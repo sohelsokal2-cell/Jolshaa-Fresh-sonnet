@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>স্মৃতি — জলশা | Jolshaa Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal:#1B6B5A;
+      --teal-hover:#165a4b;
+      --teal-mid:#217a68;
+      --teal-light:#2a9678;
+      --teal-pale:#E8F2EF;
+      --teal-xpale:#f2faf7;
+      --off-white:#F5F0E8;
+      --warm-white:#FDFAF5;
+      --card-bg:#FFFFFF;
+      --coral:#E85C4A;
+      --coral-pale:#fef3f1;
+      --coral-dark:#c94030;
+      --gold:#D4A04A;
+      --gold-pale:#fdf6eb;
+      --amber:#D97706;
+      --text-dark:#1a1a1a;
+      --text-mid:#4a4a4a;
+      --text-light:#888;
+      --text-xlight:#b0a89e;
+      --border:#E8E2DA;
+      --border-light:#F0EBE3;
+      --shadow-xs:0 1px 4px rgba(0,0,0,0.06);
+      --shadow-sm:0 2px 10px rgba(0,0,0,0.07);
+      --shadow-md:0 5px 20px rgba(0,0,0,0.10);
+      --shadow-lg:0 10px 36px rgba(0,0,0,0.13);
+      --radius-xs:8px;
+      --radius-sm:11px;
+      --radius-md:15px;
+      --radius-lg:20px;
+      --nav-h:58px;
+      --sidebar-l:275px;
+      --sidebar-r:310px;
+      --font-bn:'Hind Siliguri',sans-serif;
+      --font-en:'Inter',sans-serif;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      font-family: var(--font-bn);
+      background: var(--off-white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding-top: var(--nav-h);
+    }
+
+    a { text-decoration:none; color:inherit; }
+    button { font-family:var(--font-bn); cursor:pointer; border:none; outline:none; }
+    input { font-family:var(--font-bn); outline:none; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position:fixed; top:0; left:0; right:0; height:var(--nav-h);
+      background:var(--card-bg); border-bottom:1px solid var(--border);
+      display:flex; align-items:center; padding:0 24px; z-index:300;
+      box-shadow:var(--shadow-xs);
+    }
+    .nav-logo {
+      display:flex; align-items:center; gap:10px; flex-shrink:0; cursor:pointer;
+    }
+    .nav-logo-badge {
+      width:40px; height:40px; border-radius:12px;
+      background:var(--teal); color:#fff; font-size:22px; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+      font-family:var(--font-bn);
+    }
+    .nav-wordmark {
+      font-family:var(--font-en); font-size:22px; font-weight:700;
+      color:var(--teal); letter-spacing:-0.5px;
+    }
+    .nav-search {
+      margin-left:16px; position:relative; flex-shrink:0;
+    }
+    .nav-search input {
+      width:240px; height:38px; border-radius:20px;
+      background:var(--off-white); border:1px solid var(--border);
+      padding:0 16px 0 38px; font-size:14px; color:var(--text-dark);
+      transition:all 0.2s;
+    }
+    .nav-search input:focus {
+      border-color:var(--teal); background:#fff;
+      box-shadow:0 0 0 3px rgba(27,107,90,0.1);
+    }
+    .nav-search .search-icon {
+      position:absolute; left:12px; top:50%; transform:translateY(-50%);
+      color:var(--text-light); font-size:14px;
+    }
+    .nav-center {
+      display:flex; align-items:center; gap:6px;
+      margin:0 auto; position:relative; left:40px;
+    }
+    .nav-btn {
+      width:80px; height:var(--nav-h); display:flex; flex-direction:column;
+      align-items:center; justify-content:center; color:var(--text-light);
+      font-size:10px; border-radius:0; position:relative; transition:color 0.2s;
+      background:none;
+    }
+    .nav-btn svg { width:24px; height:24px; margin-bottom:1px; }
+    .nav-btn:hover { color:var(--teal); }
+    .nav-btn.active { color:var(--teal); }
+    .nav-btn.active::after {
+      content:''; position:absolute; bottom:0; left:16px; right:16px;
+      height:3px; background:var(--teal); border-radius:3px 3px 0 0;
+    }
+    .nav-badge {
+      position:absolute; top:8px; right:18px; min-width:18px; height:18px;
+      background:var(--coral); color:#fff; font-size:10px; font-weight:700;
+      border-radius:10px; display:flex; align-items:center; justify-content:center;
+      padding:0 5px; font-family:var(--font-en);
+    }
+    .nav-actions {
+      display:flex; align-items:center; gap:12px; margin-left:auto;
+    }
+    .nav-sahajjo {
+      height:36px; padding:0 18px; border-radius:20px;
+      background:var(--coral); color:#fff; font-size:13px; font-weight:600;
+      transition:background 0.2s;
+    }
+    .nav-sahajjo:hover { background:var(--coral-dark); }
+    .nav-avatar {
+      width:36px; height:36px; border-radius:50%;
+      background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      color:#fff; font-size:15px; font-weight:700;
+      display:flex; align-items:center; justify-content:center; cursor:pointer;
+    }
+    .nav-mobile-toggle {
+      display:none; width:36px; height:36px; border-radius:8px;
+      background:var(--off-white); border:1px solid var(--border);
+      align-items:center; justify-content:center; font-size:18px; cursor:pointer;
+    }
+
+    /* ===== LAYOUT ===== */
+    .layout {
+      display:flex; max-width:1200px; margin:0 auto; padding:20px 0;
+      gap:24px;
+    }
+    .sidebar-l {
+      width:var(--sidebar-l); flex-shrink:0; position:sticky;
+      top:calc(var(--nav-h) + 20px); align-self:flex-start;
+    }
+    .main-content {
+      flex:1; min-width:0; max-width:680px;
+    }
+    .sidebar-r {
+      width:var(--sidebar-r); flex-shrink:0; position:sticky;
+      top:calc(var(--nav-h) + 20px); align-self:flex-start;
+    }
+
+    /* ===== SIDEBAR LEFT ===== */
+    .profile-card {
+      background:var(--card-bg); border-radius:var(--radius-md);
+      box-shadow:var(--shadow-sm); overflow:hidden;
+    }
+    .profile-card-banner {
+      height:72px;
+      background:linear-gradient(135deg,var(--teal),var(--teal-light),var(--teal-mid));
+      position:relative;
+    }
+    .profile-card-body {
+      padding:0 16px 16px; text-align:center; margin-top:-30px;
+    }
+    .profile-avatar {
+      width:60px; height:60px; border-radius:50%; border:3px solid #fff;
+      background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      color:#fff; font-size:24px; font-weight:700;
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 8px; box-shadow:var(--shadow-sm);
+    }
+    .profile-name { font-size:16px; font-weight:700; color:var(--text-dark); }
+    .profile-email { font-size:12px; color:var(--text-light); margin-top:2px; font-family:var(--font-en); }
+
+    .sidebar-label {
+      padding:16px 16px 8px; font-size:11px; font-weight:700;
+      color:var(--text-xlight); letter-spacing:0.8px; text-transform:uppercase;
+      font-family:var(--font-en);
+    }
+    .nav-group {
+      background:var(--card-bg); border-radius:var(--radius-md);
+      box-shadow:var(--shadow-sm); padding:6px;
+    }
+    .nav-item {
+      display:flex; align-items:center; gap:12px; padding:10px 12px;
+      border-radius:var(--radius-xs); font-size:14px; font-weight:500;
+      color:var(--text-mid); transition:all 0.15s; cursor:pointer;
+    }
+    .nav-item:hover { background:var(--teal-pale); color:var(--teal); }
+    .nav-item.active {
+      background:var(--teal-pale); color:var(--teal); font-weight:700;
+    }
+    .nav-item-icon {
+      width:32px; height:32px; border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:16px; flex-shrink:0;
+    }
+    .nav-item.active .nav-item-icon {
+      background:var(--teal); color:#fff;
+    }
+    .nav-item .nav-item-icon { background:var(--off-white); }
+
+    .sahajjo-card {
+      margin-top:16px; background:var(--card-bg); border-radius:var(--radius-md);
+      box-shadow:var(--shadow-sm); padding:16px; text-align:center;
+    }
+    .sahajjo-card .sahajjo-icon { font-size:32px; margin-bottom:8px; }
+    .sahajjo-card h4 { font-size:14px; font-weight:700; color:var(--text-dark); margin-bottom:4px; }
+    .sahajjo-card p { font-size:12px; color:var(--text-light); line-height:1.5; margin-bottom:12px; }
+    .sahajjo-card button {
+      width:100%; height:34px; border-radius:var(--radius-xs);
+      background:var(--teal-pale); color:var(--teal); font-size:13px; font-weight:600;
+      transition:all 0.2s;
+    }
+    .sahajjo-card button:hover { background:var(--teal); color:#fff; }
+
+    /* ===== CARDS ===== */
+    .card {
+      background:var(--card-bg); border-radius:var(--radius-md);
+      box-shadow:var(--shadow-sm); overflow:hidden; margin-bottom:20px;
+    }
+
+    /* ===== ON THIS DAY HERO ===== */
+    .onthistday-hero {
+      position:relative; overflow:hidden; cursor:pointer;
+      transition:box-shadow 0.2s;
+    }
+    .onthistday-hero:hover { box-shadow:var(--shadow-md); }
+    .onthistday-image {
+      width:100%; height:280px; display:flex; align-items:center; justify-content:center;
+      font-size:80px; background:linear-gradient(135deg,#1B6B5A 0%,#2a9678 40%,#E85C4A 70%,#D4A04A 100%);
+      position:relative;
+    }
+    .onthistday-badge {
+      position:absolute; top:16px; left:16px; padding:4px 12px;
+      background:rgba(0,0,0,0.55); color:#fff; border-radius:20px;
+      font-size:12px; font-weight:600; backdrop-filter:blur(4px);
+    }
+    .onthistday-body { padding:20px; }
+    .onthistday-date {
+      font-size:13px; color:var(--text-light); margin-bottom:4px;
+    }
+    .onthistday-quote {
+      font-size:17px; font-weight:600; color:var(--text-dark);
+      line-height:1.6; margin-bottom:16px;
+    }
+    .onthistday-stats {
+      display:flex; align-items:center; gap:16px; padding-bottom:12px;
+      border-bottom:1px solid var(--border-light); margin-bottom:12px;
+    }
+    .onthistday-stat {
+      display:flex; align-items:center; gap:6px; font-size:13px;
+      color:var(--text-mid);
+    }
+    .onthistday-actions {
+      display:flex; align-items:center; gap:8px;
+    }
+    .onthistday-actions button {
+      flex:1; height:38px; border-radius:var(--radius-xs);
+      font-size:13px; font-weight:600; transition:all 0.2s;
+    }
+    .btn-share-memory {
+      background:var(--teal); color:#fff;
+    }
+    .btn-share-memory:hover { background:var(--teal-hover); }
+
+    /* ===== SECTION TITLE ===== */
+    .section-title {
+      display:flex; align-items:center; gap:8px; margin-bottom:16px;
+    }
+    .section-title h2 {
+      font-size:18px; font-weight:700; color:var(--text-dark);
+    }
+    .section-title .section-sub {
+      font-size:13px; color:var(--text-light); font-weight:400;
+    }
+
+    /* ===== RECENT MEMORIES GRID ===== */
+    .memories-grid {
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+      margin-bottom:24px;
+    }
+    .memory-card {
+      border-radius:var(--radius-md); box-shadow:var(--shadow-sm);
+      background:var(--card-bg); overflow:hidden; cursor:pointer;
+      transition:all 0.2s;
+    }
+    .memory-card:hover {
+      box-shadow:var(--shadow-md); transform:translateY(-2px);
+    }
+    .memory-card-img {
+      width:100%; height:120px; display:flex; align-items:center;
+      justify-content:center; font-size:48px; position:relative;
+    }
+    .memory-years-badge {
+      position:absolute; top:8px; right:8px; padding:3px 8px;
+      background:rgba(0,0,0,0.5); color:#fff; border-radius:10px;
+      font-size:10px; font-weight:600; backdrop-filter:blur(4px);
+    }
+    .memory-card-body {
+      padding:10px 12px 8px;
+    }
+    .memory-card-date {
+      font-size:11px; color:var(--text-light); margin-bottom:2px;
+    }
+    .memory-card-title {
+      font-size:13px; font-weight:700; color:var(--text-dark);
+      line-height:1.4; margin-bottom:2px;
+    }
+    .memory-card-desc {
+      font-size:11px; color:var(--text-mid); line-height:1.4;
+    }
+    .memory-card-footer {
+      padding:6px 12px 10px; display:flex; align-items:center; gap:12px;
+      font-size:12px; color:var(--text-light);
+    }
+
+    /* ===== MONTHLY RECAP ===== */
+    .recap-grid {
+      display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+      margin-bottom:24px;
+    }
+    .recap-card {
+      border-radius:var(--radius-md); box-shadow:var(--shadow-sm);
+      background:var(--card-bg); overflow:hidden; cursor:pointer;
+      transition:all 0.2s;
+    }
+    .recap-card:hover {
+      box-shadow:var(--shadow-md); transform:translateY(-2px);
+    }
+    .recap-card-top {
+      height:100px; display:flex; align-items:center; justify-content:center;
+      position:relative;
+    }
+    .recap-month-badge {
+      position:absolute; top:10px; left:10px; padding:3px 10px;
+      border-radius:8px; font-size:11px; font-weight:800;
+      font-family:var(--font-en); color:#fff; letter-spacing:0.5px;
+    }
+    .recap-play {
+      width:44px; height:44px; border-radius:50%;
+      background:rgba(255,255,255,0.9); display:flex; align-items:center;
+      justify-content:center; font-size:16px; color:var(--teal);
+      box-shadow:var(--shadow-sm); transition:transform 0.2s;
+    }
+    .recap-card:hover .recap-play { transform:scale(1.1); }
+    .recap-card-body { padding:12px; }
+    .recap-card-title {
+      font-size:13px; font-weight:700; color:var(--text-dark);
+      margin-bottom:2px;
+    }
+    .recap-card-meta {
+      font-size:11px; color:var(--text-light); margin-bottom:8px;
+    }
+    .recap-friends {
+      display:flex; align-items:center;
+    }
+    .recap-friend {
+      width:24px; height:24px; border-radius:50%;
+      border:2px solid #fff; margin-left:-6px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:10px; color:#fff; font-weight:700;
+    }
+    .recap-friend:first-child { margin-left:0; }
+    .recap-friend-count {
+      margin-left:6px; font-size:11px; color:var(--text-light);
+    }
+
+    /* ===== RIGHT SIDEBAR ===== */
+    .settings-card {
+      background:var(--card-bg); border-radius:var(--radius-md);
+      box-shadow:var(--shadow-sm); padding:16px;
+    }
+    .settings-card h3 {
+      font-size:15px; font-weight:700; color:var(--text-dark);
+      margin-bottom:14px;
+    }
+    .toggle-row {
+      display:flex; align-items:center; justify-content:space-between;
+      padding:10px 0;
+    }
+    .toggle-row-label {
+      font-size:13px; color:var(--text-dark); font-weight:500;
+    }
+    .toggle-row-sub {
+      font-size:11px; color:var(--text-light);
+    }
+    .toggle {
+      width:42px; height:24px; border-radius:12px;
+      background:var(--border); cursor:pointer; position:relative;
+      transition:background 0.2s; flex-shrink:0;
+    }
+    .toggle.on { background:var(--teal); }
+    .toggle::after {
+      content:''; position:absolute; top:3px; left:3px;
+      width:18px; height:18px; border-radius:50%;
+      background:#fff; box-shadow:var(--shadow-xs);
+      transition:transform 0.2s;
+    }
+    .toggle.on::after { transform:translateX(18px); }
+    .settings-divider {
+      height:1px; background:var(--border-light); margin:10px 0;
+    }
+    .hide-section-label {
+      font-size:12px; color:var(--text-light); margin-bottom:10px;
+      font-weight:500;
+    }
+    .hide-btns {
+      display:flex; gap:8px; flex-wrap:wrap; margin-bottom:4px;
+    }
+    .hide-btn {
+      padding:6px 14px; border-radius:20px; font-size:12px; font-weight:600;
+      background:var(--off-white); color:var(--text-mid);
+      border:1px solid var(--border); transition:all 0.2s;
+    }
+    .hide-btn:hover {
+      background:var(--coral-pale); color:var(--coral); border-color:var(--coral);
+    }
+    .export-btn {
+      width:100%; height:38px; border-radius:var(--radius-xs);
+      background:var(--off-white); color:var(--text-mid); font-size:13px;
+      font-weight:600; border:1px solid var(--border); transition:all 0.2s;
+      margin-top:4px;
+    }
+    .export-btn:hover {
+      background:var(--teal-pale); color:var(--teal); border-color:var(--teal);
+    }
+
+    /* Recent Friends Card */
+    .friends-card {
+      background:var(--card-bg); border-radius:var(--radius-md);
+      box-shadow:var(--shadow-sm); padding:16px; margin-top:16px;
+    }
+    .friends-card h3 {
+      font-size:15px; font-weight:700; color:var(--text-dark);
+      margin-bottom:12px;
+    }
+    .friend-row {
+      display:flex; align-items:center; gap:10px; padding:8px 0;
+    }
+    .friend-row + .friend-row { border-top:1px solid var(--border-light); }
+    .friend-avatar {
+      width:36px; height:36px; border-radius:50%; flex-shrink:0;
+      display:flex; align-items:center; justify-content:center;
+      font-size:14px; font-weight:700; color:#fff; position:relative;
+    }
+    .friend-online {
+      position:absolute; bottom:0; right:0; width:10px; height:10px;
+      border-radius:50%; background:#22c55e; border:2px solid #fff;
+    }
+    .friend-info { flex:1; min-width:0; }
+    .friend-name {
+      font-size:13px; font-weight:600; color:var(--text-dark);
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .friend-status { font-size:11px; color:var(--text-light); }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(100px);
+      padding:12px 24px; background:var(--text-dark); color:#fff;
+      border-radius:var(--radius-sm); font-size:14px; font-weight:500;
+      box-shadow:var(--shadow-lg); z-index:9999; opacity:0;
+      transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+      pointer-events:none;
+    }
+    .toast.show {
+      opacity:1; transform:translateX(-50%) translateY(0);
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width:1100px) {
+      .sidebar-r { display:none; }
+    }
+    @media (max-width:900px) {
+      .sidebar-l { display:none; }
+      .layout { padding:12px; }
+      .nav-search { display:none; }
+      .nav-center { left:0; }
+      .nav-mobile-toggle { display:flex; }
+      .nav-btn { width:60px; font-size:9px; }
+      .nav-btn svg { width:20px; height:20px; }
+      .memories-grid { grid-template-columns:repeat(2, 1fr); }
+      .recap-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:600px) {
+      .memories-grid { grid-template-columns:1fr; }
+      .onthistday-image { height:200px; font-size:60px; }
+      .nav-center { gap:2px; }
+      .nav-sahajjo { display:none; }
+    }
+
+    /* Sidebar overlay for mobile */
+    .sidebar-overlay {
+      display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4);
+      z-index:998;
+    }
+    .sidebar-l.mobile-open {
+      display:block; position:fixed; top:var(--nav-h); left:0; bottom:0;
+      z-index:999; overflow-y:auto; background:var(--off-white);
+      padding:16px; width:var(--sidebar-l);
+    }
+    @media (max-width:900px) {
+      .sidebar-overlay.show { display:block; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="nav-logo" onclick="window.location='newsfeed.html'">
+    <div class="nav-logo-badge">জ</div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </div>
+  <div class="nav-search">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="খুঁজুন...">
+  </div>
+  <div class="nav-center">
+    <button class="nav-btn" onclick="window.location='newsfeed.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>হোম</span>
+    </button>
+    <button class="nav-btn" onclick="window.location='groups.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      <span>গ্রুপ</span>
+    </button>
+    <button class="nav-btn" onclick="window.location='watch.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      <span>ওয়াচ</span>
+    </button>
+    <button class="nav-btn" onclick="window.location='events.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>ইভেন্ট</span>
+    </button>
+    <button class="nav-btn" onclick="window.location='messenger.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>বার্তা</span>
+      <span class="nav-badge">5</span>
+    </button>
+    <button class="nav-btn" onclick="window.location='notifications.html'">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span>নোটিফি</span>
+      <span class="nav-badge">৭</span>
+    </button>
+  </div>
+  <div class="nav-actions">
+    <button class="nav-sahajjo" onclick="showToast('সাহায্য চাই ক্লিক হয়েছে!')">সাহায্য চাই</button>
+    <div class="nav-avatar" onclick="window.location='profile.html'">আ</div>
+    <button class="nav-mobile-toggle" onclick="toggleMobileSidebar()">☰</button>
+  </div>
+</nav>
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleMobileSidebar()"></div>
+
+<!-- ===== LAYOUT ===== -->
+<div class="layout">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-l" id="sidebarL">
+    <div class="profile-card">
+      <div class="profile-card-banner"></div>
+      <div class="profile-card-body">
+        <div class="profile-avatar">আ</div>
+        <div class="profile-name">রহিম উদ্দিন</div>
+        <div class="profile-email">rahim@jolshaa.com</div>
+      </div>
+    </div>
+
+    <div class="sidebar-label">NAVIGATION</div>
+    <div class="nav-group">
+      <div class="nav-item" onclick="window.location='newsfeed.html'">
+        <div class="nav-item-icon">🏠</div>
+        <span>হোম / News Feed</span>
+      </div>
+      <div class="nav-item active" onclick="window.location='memories.html'">
+        <div class="nav-item-icon">📸</div>
+        <span>স্মৃতি / Memories</span>
+      </div>
+      <div class="nav-item" onclick="window.location='marketplace.html'">
+        <div class="nav-item-icon">🛒</div>
+        <span>Marketplace</span>
+      </div>
+      <div class="nav-item" onclick="window.location='groups.html'">
+        <div class="nav-item-icon">👥</div>
+        <span>গ্রুপ / Groups</span>
+      </div>
+      <div class="nav-item" onclick="window.location='events.html'">
+        <div class="nav-item-icon">📅</div>
+        <span>ইভেন্ট / Events</span>
+      </div>
+    </div>
+
+    <div class="sahajjo-card">
+      <div class="sahajjo-icon">🤝</div>
+      <h4>সাহায্য দরকার?</h4>
+      <p>আমাদের সাপোর্ট টিম সবসময় আপনাকে সাহায্য করতে প্রস্তুত।</p>
+      <button>সাহায্য চাই</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ON THIS DAY HERO -->
+    <div class="card onthistday-hero" onclick="showToast('আজকের এই স্মৃতি শেয়ার করা হচ্ছে...')">
+      <div class="onthistday-image">
+        🌅
+        <div class="onthistday-badge">৩ বছর আগে</div>
+      </div>
+      <div class="onthistday-body">
+        <div class="onthistday-date">📅 ২৪ জুলাই, ২০২৩</div>
+        <div class="onthistday-quote">
+          "সূর্যাস্তের সময় সমুদ্র সৈকতে বসে আমরা সকলে — জীবনের সবচেয়ে সুন্দর মুহূর্তগুলো অনেক সময় সাধারণই থাকে।"
+        </div>
+        <div class="onthistday-stats">
+          <div class="onthistday-stat">❤️ ৪২৮ likes</div>
+          <div class="onthistday-stat">💬 ৩২ comments</div>
+        </div>
+        <div class="onthistday-actions">
+          <button class="btn-share-memory" onclick="event.stopPropagation(); showToast('আবার শেয়ার করা হচ্ছে...')">আবার শেয়ার করো</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECENT MEMORIES -->
+    <div style="margin-top:24px;">
+      <div class="section-title">
+        <h2>সাম্প্রতিক স্মৃতি</h2>
+        <span class="section-sub">Recent Memories</span>
+      </div>
+      <div class="memories-grid">
+
+        <!-- Memory 1 -->
+        <div class="memory-card" onclick="showToast('ঈদের নামাজের স্মৃতি খোলা হচ্ছে...')">
+          <div class="memory-card-img" style="background:linear-gradient(135deg,#1B6B5A,#2a9678);">
+            🕌
+            <div class="memory-years-badge">২ বছর আগে</div>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-date">📅 ২১ এপ্রিল, ২০২৪</div>
+            <div class="memory-card-title">ঈদের নামাজ</div>
+            <div class="memory-card-desc">ঈদের দিনে পরিবারের সবাই মিলে নামাজ পড়ে আনন্দে কাটিয়েছি।</div>
+          </div>
+          <div class="memory-card-footer">
+            <span>❤️ ১৮৬</span>
+            <span>💬 ২৪</span>
+          </div>
+        </div>
+
+        <!-- Memory 2 -->
+        <div class="memory-card" onclick="showToast('পহেলা বৈশাখের স্মৃতি খোলা হচ্ছে...')">
+          <div class="memory-card-img" style="background:linear-gradient(135deg,#E85C4A,#D4A04A);">
+            🎨
+            <div class="memory-years-badge">১ বছর আগে</div>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-date">📅 ১৪ এপ্রিল, ২০২৫</div>
+            <div class="memory-card-title">পহেলা বৈশাখ</div>
+            <div class="memory-card-desc">ঐতিহ্যবাহী পহেলা বৈশাখে রমনার মেলায় আমরা সবাই গিয়েছিলাম।</div>
+          </div>
+          <div class="memory-card-footer">
+            <span>❤️ ৩১২</span>
+            <span>💬 ৪১</span>
+          </div>
+        </div>
+
+        <!-- Memory 3 -->
+        <div class="memory-card" onclick="showToast('চাঁদ রাতের স্মৃতি খোলা হচ্ছে...')">
+          <div class="memory-card-img" style="background:linear-gradient(135deg,#1a1a3e,#4a4a8a);">
+            🌙
+            <div class="memory-years-badge">১ বছর আগে</div>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-date">📅 ১৫ আগস্ট, ২০২৫</div>
+            <div class="memory-card-title">চাঁদ রাত</div>
+            <div class="memory-card-desc">পূর্ণিমার রাতে ছাদে উঠে চাঁদ দেখেছি বন্ধুদের সাথে।</div>
+          </div>
+          <div class="memory-card-footer">
+            <span>❤️ ২৭৪</span>
+            <span>💬 ১৮</span>
+          </div>
+        </div>
+
+        <!-- Memory 4 -->
+        <div class="memory-card" onclick="showToast('ক্রিকেট ম্যাচের স্মৃতি খোলা হচ্ছে...')">
+          <div class="memory-card-img" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+            🏏
+            <div class="memory-years-badge">২ বছর আগে</div>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-date">📅 ১০ মার্চ, ২০২৪</div>
+            <div class="memory-card-title">ক্রিকেট ম্যাচ</div>
+            <div class="memory-card-desc">মাঠে ক্রিকেট খেলেছি বন্ধুদের সাথে — অসাধারণ ছিল!</div>
+          </div>
+          <div class="memory-card-footer">
+            <span>❤️ ১৯৮</span>
+            <span>💬 ২২</span>
+          </div>
+        </div>
+
+        <!-- Memory 5 -->
+        <div class="memory-card" onclick="showToast('রমজানের স্মৃতি খোলা হচ্ছে...')">
+          <div class="memory-card-img" style="background:linear-gradient(135deg,#D4A04A,#D97706);">
+            🌙
+            <div class="memory-years-badge">১ বছর আগে</div>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-date">📅 ১০ মার্চ, ২০২৫</div>
+            <div class="memory-card-title">রমজানের ইফতার</div>
+            <div class="memory-card-desc">পরিবারের সবাই মিলে ইফতার করেছি — তারবীহ নামাজের পর।</div>
+          </div>
+          <div class="memory-card-footer">
+            <span>❤️ ৪০২</span>
+            <span>💬 ৫৬</span>
+          </div>
+        </div>
+
+        <!-- Memory 6 -->
+        <div class="memory-card" onclick="showToast('আমন্ত্রণ পত্রের স্মৃতি খোলা হচ্ছে...')">
+          <div class="memory-card-img" style="background:linear-gradient(135deg,#E85C4A,#c94030);">
+            💌
+            <div class="memory-years-badge">৩ বছর আগে</div>
+          </div>
+          <div class="memory-card-body">
+            <div class="memory-card-date">📅 ২০ ডিসেম্বর, ২০২৩</div>
+            <div class="memory-card-title">আমন্ত্রণ পত্র</div>
+            <div class="memory-card-desc">বিয়ের আমন্ত্রণ পত্র তৈরি করেছি — সবাইকে পাঠিয়েছি।</div>
+          </div>
+          <div class="memory-card-footer">
+            <span>❤️ ১৫৬</span>
+            <span>💬 ১৪</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MONTHLY RECAP -->
+    <div>
+      <div class="section-title">
+        <h2>মাসিক রিক্যাপ</h2>
+        <span class="section-sub">Monthly Highlights</span>
+      </div>
+      <div class="recap-grid">
+
+        <!-- Recap 1 -->
+        <div class="recap-card" onclick="showToast('জুলাই ২০২৫ রিক্যাপ চালু হচ্ছে...')">
+          <div class="recap-card-top" style="background:linear-gradient(135deg,var(--teal),var(--teal-light));">
+            <div class="recap-month-badge" style="background:var(--teal);">JUL</div>
+            <div class="recap-play">▶</div>
+          </div>
+          <div class="recap-card-body">
+            <div class="recap-card-title">জুলাই ২০২৫ রিক্যাপ</div>
+            <div class="recap-card-meta">১৮টি ছবি · ৬টি ভিডিও</div>
+            <div class="recap-friends">
+              <div class="recap-friend" style="background:linear-gradient(135deg,#E85C4A,#c94030);">ন</div>
+              <div class="recap-friend" style="background:linear-gradient(135deg,#D4A04A,#D97706);">ক</div>
+              <div class="recap-friend" style="background:linear-gradient(135deg,#1B6B5A,#2a9678);">স</div>
+              <span class="recap-friend-count">+৫ বন্ধু</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recap 2 -->
+        <div class="recap-card" onclick="showToast('মার্চ ২০২৫ রিক্যাপ চালু হচ্ছে...')">
+          <div class="recap-card-top" style="background:linear-gradient(135deg,#E85C4A,#D4A04A);">
+            <div class="recap-month-badge" style="background:#E85C4A;">MAR</div>
+            <div class="recap-play">▶</div>
+          </div>
+          <div class="recap-card-body">
+            <div class="recap-card-title">মার্চ ২০২৫ রিক্যাপ</div>
+            <div class="recap-card-meta">২৪টি ছবি · ৩টি ভিডিও</div>
+            <div class="recap-friends">
+              <div class="recap-friend" style="background:linear-gradient(135deg,#22c55e,#16a34a);">র</div>
+              <div class="recap-friend" style="background:linear-gradient(135deg,#1B6B5A,#2a9678);">ম</div>
+              <span class="recap-friend-count">+৮ বন্ধু</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recap 3 -->
+        <div class="recap-card" onclick="showToast('অক্টোবর ২০২৪ রিক্যাপ চালু হচ্ছে...')">
+          <div class="recap-card-top" style="background:linear-gradient(135deg,#D4A04A,#D97706);">
+            <div class="recap-month-badge" style="background:#D97706;">OCT</div>
+            <div class="recap-play">▶</div>
+          </div>
+          <div class="recap-card-body">
+            <div class="recap-card-title">অক্টোবর ২০২৪ রিক্যাপ</div>
+            <div class="recap-card-meta">১২টি ছবি · ২টি ভিডিও</div>
+            <div class="recap-friends">
+              <div class="recap-friend" style="background:linear-gradient(135deg,#E85C4A,#c94030);">আ</div>
+              <div class="recap-friend" style="background:linear-gradient(135deg,#22c55e,#16a34a);">জ</div>
+              <div class="recap-friend" style="background:linear-gradient(135deg,#D4A04A,#D97706);">হ</div>
+              <span class="recap-friend-count">+৪ বন্ধু</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-r">
+
+    <!-- Memory Settings -->
+    <div class="settings-card">
+      <h3>স্মৃতি সেটিংস</h3>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-row-label">দৈনিক হাইলাইট</div>
+          <div class="toggle-row-sub">Daily Highlights</div>
+        </div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-row-label">মাসিক রিক্যাপ</div>
+          <div class="toggle-row-sub">Monthly Recaps</div>
+        </div>
+        <div class="toggle on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-divider"></div>
+      <div class="hide-section-label">মনে করতে চাই না / Hide Memories</div>
+      <div class="hide-btns">
+        <button class="hide-btn" onclick="showToast('মানুষ নির্বাচিত হয়েছে')">মানুষ</button>
+        <button class="hide-btn" onclick="showToast('তারিখ ও সময়কাল নির্বাচিত হয়েছে')">তারিখ ও সময়কাল</button>
+      </div>
+      <div class="settings-divider"></div>
+      <button class="export-btn" onclick="showToast('আর্কাইভ ডাউনলোড শুরু হচ্ছে...')">আর্কাইভ ডাউনলোড / Export Archive</button>
+    </div>
+
+    <!-- Recent Friends -->
+    <div class="friends-card">
+      <h3>সম্প্রতি বন্ধুরা</h3>
+
+      <div class="friend-row">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#E85C4A,#c94030);">
+          ন
+          <div class="friend-online"></div>
+        </div>
+        <div class="friend-info">
+          <div class="friend-name">নাফিসা আক্তার</div>
+          <div class="friend-status">অনলাইনে</div>
+        </div>
+      </div>
+
+      <div class="friend-row">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#1B6B5A,#2a9678);">
+          ক
+          <div class="friend-online"></div>
+        </div>
+        <div class="friend-info">
+          <div class="friend-name">কামাল হোসেন</div>
+          <div class="friend-status">অনলাইনে</div>
+        </div>
+      </div>
+
+      <div class="friend-row">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#D4A04A,#D97706);">
+          স
+          <div class="friend-online"></div>
+        </div>
+        <div class="friend-info">
+          <div class="friend-name">সাবরিনা রহমান</div>
+          <div class="friend-status">অনলাইনে</div>
+        </div>
+      </div>
+
+      <div class="friend-row">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
+          র
+          <div class="friend-online"></div>
+        </div>
+        <div class="friend-info">
+          <div class="friend-name">রাকিবুল হাসান</div>
+          <div class="friend-status">অনলাইনে</div>
+        </div>
+      </div>
+
+      <div class="friend-row">
+        <div class="friend-avatar" style="background:linear-gradient(135deg,#6366f1,#818cf8);">
+          ম
+          <div class="friend-online"></div>
+        </div>
+        <div class="friend-info">
+          <div class="friend-name">মাহমুদা বেগম</div>
+          <div class="friend-status">অনলাইনে</div>
+        </div>
+      </div>
+
+    </div>
+
+  </aside>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+
+function toggleMobileSidebar() {
+  var sl = document.getElementById('sidebarL');
+  var ov = document.getElementById('sidebarOverlay');
+  sl.classList.toggle('mobile-open');
+  ov.classList.toggle('show');
+}
+</script>
+
+</body>
+</html>

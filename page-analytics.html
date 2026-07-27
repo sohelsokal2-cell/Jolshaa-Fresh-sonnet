@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পেজ অ্যানালিটিক্স — জলশা | Jolshaa Page Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1B6B5A;
+      --teal-hover: #165a4b;
+      --teal-light: #2a9678;
+      --teal-pale: #E8F2EF;
+      --teal-xpale: #f2faf7;
+      --off-white: #F5F0E8;
+      --warm-white: #FDFAF5;
+      --card-bg: #FFFFFF;
+      --coral: #E85C4A;
+      --coral-pale: #fef3f1;
+      --coral-dark: #c94030;
+      --gold: #D4A04A;
+      --gold-pale: #fef8ed;
+      --pink: #e84393;
+      --pink-pale: #fef0f7;
+      --purple: #7c3aed;
+      --purple-pale: #f5f0ff;
+      --green: #15803d;
+      --green-pale: #f0fdf4;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a4a;
+      --text-light: #888;
+      --text-xlight: #aaa;
+      --border: #E8E2DA;
+      --border-light: #F0EBE3;
+      --shadow-sm: 0 1px 6px rgba(0,0,0,0.07);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.09);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --font-en: 'Inter', sans-serif;
+      --nav-h: 58px;
+      --sidebar-l: 275px;
+      --sidebar-r: 310px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-bn);
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: var(--nav-h); background: var(--card-bg);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; padding: 0 16px; gap: 10px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(27,107,90,0.28); flex-shrink: 0;
+    }
+    .nav-logo-badge span { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; line-height: 1; }
+    .nav-wordmark { font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.3px; }
+    .nav-search { flex: 1; max-width: 280px; position: relative; margin-left: 4px; }
+    .nav-search input {
+      width: 100%; padding: 9px 16px 9px 38px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .nav-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.1); }
+    .nav-search input::placeholder { color: var(--text-light); font-family: var(--font-en); font-size: 13px; }
+    .nav-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; }
+    .nav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-icon-btn {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 46px; border-radius: var(--radius-sm);
+      border: none; background: transparent; cursor: pointer;
+      color: var(--text-light); transition: all 0.2s; text-decoration: none;
+    }
+    .nav-icon-btn:hover { background: var(--off-white); color: var(--teal); }
+    .nav-icon-btn.active { color: var(--teal); }
+    .nav-icon-btn.active::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 32px; height: 3px; background: var(--teal); border-radius: 2px 2px 0 0;
+    }
+    .nav-badge {
+      position: absolute; top: 5px; right: 7px; background: var(--coral); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 700;
+      min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: center; border: 2px solid white;
+    }
+    .nav-sahajjo {
+      position: relative; display: flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 50px; background: var(--coral); color: white;
+      border: none; cursor: pointer; flex-shrink: 0;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      box-shadow: 0 3px 12px rgba(232,92,74,0.35); transition: all 0.2s;
+      animation: sahajjoPulse 3s ease-in-out infinite;
+    }
+    .nav-sahajjo:hover { background: var(--coral-dark); transform: translateY(-1px); }
+    .nav-sahajjo-dot { width: 7px; height: 7px; border-radius: 50%; background: white; animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes sahajjoPulse { 0%,100% { box-shadow: 0 3px 12px rgba(232,92,74,0.35); } 50% { box-shadow: 0 3px 18px rgba(232,92,74,0.55); } }
+    @keyframes dotPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: white;
+      cursor: pointer; border: 2px solid var(--teal-pale); transition: all 0.2s;
+    }
+    .nav-avatar:hover { border-color: var(--teal); }
+
+    /* ===================== PAGE BODY ===================== */
+    .page-body { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
+
+    /* ===================== LEFT SIDEBAR ===================== */
+    .sidebar-left {
+      width: var(--sidebar-l); position: fixed;
+      top: var(--nav-h); left: 0; bottom: 0;
+      overflow-y: auto; padding: 12px 10px 24px; background: transparent;
+    }
+    .sb-profile-card {
+      display: flex; align-items: center; gap: 11px;
+      padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm); cursor: pointer; text-decoration: none;
+      transition: all 0.2s; margin-bottom: 6px;
+    }
+    .sb-profile-card:hover { background: var(--teal-xpale); border-color: var(--teal-pale); transform: translateX(3px); }
+    .sb-profile-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: white;
+      flex-shrink: 0; border: 2px solid var(--teal-pale);
+    }
+    .sb-profile-name { font-family: var(--font-bn); font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .sb-profile-sub { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 1px; }
+    .sb-section-label {
+      font-family: var(--font-en); font-size: 11px; font-weight: 600;
+      color: var(--text-xlight); letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 14px 6px;
+    }
+    .sb-nav-group {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+      overflow: hidden; margin-bottom: 6px;
+    }
+    .sb-nav-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; cursor: pointer; text-decoration: none;
+      transition: background 0.15s; border-bottom: 1px solid var(--border-light);
+    }
+    .sb-nav-item:last-child { border-bottom: none; }
+    .sb-nav-item:hover { background: var(--off-white); }
+    .sb-nav-item.active { background: var(--teal-xpale); }
+    .sb-nav-icon {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 16px; transition: transform 0.2s;
+    }
+    .sb-nav-item:hover .sb-nav-icon { transform: scale(1.08); }
+    .sb-nav-icon.teal-bg { background: var(--teal-pale); color: var(--teal); }
+    .sb-nav-icon.gold-bg { background: var(--gold-pale); color: var(--gold); }
+    .sb-nav-icon.purple-bg { background: var(--purple-pale); color: var(--purple); }
+    .sb-nav-icon.blue-bg { background: #eff6ff; color: #2563eb; }
+    .sb-nav-text-bn { font-family: var(--font-bn); font-size: 14px; font-weight: 500; color: var(--text-dark); }
+    .sb-nav-text-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .sb-sahajjo-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 14px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--coral-pale), #fff5f4);
+      border: 1.5px solid rgba(232,92,74,0.2);
+      box-shadow: 0 3px 10px rgba(232,92,74,0.1);
+      cursor: pointer; margin-bottom: 6px; transition: all 0.2s;
+    }
+    .sb-sahajjo-card:hover { transform: translateX(3px); }
+    .sb-sahajjo-icon {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      background: var(--coral); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 2px 8px rgba(232,92,74,0.3);
+    }
+    .sb-sahajjo-title { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--coral-dark); }
+    .sb-sahajjo-sub { font-family: var(--font-en); font-size: 10px; color: var(--coral); margin-top: 1px; font-weight: 500; }
+
+    /* ===================== CENTER CONTENT ===================== */
+    .feed-center {
+      margin-left: var(--sidebar-l); margin-right: var(--sidebar-r);
+      flex: 1; min-height: calc(100vh - var(--nav-h));
+      display: flex; justify-content: center; padding: 18px 12px 40px;
+    }
+    .feed-inner { width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* ===================== RIGHT SIDEBAR ===================== */
+    .sidebar-right {
+      width: var(--sidebar-r); position: fixed;
+      top: var(--nav-h); right: 0; bottom: 0;
+      overflow-y: auto; padding: 12px 10px 24px; background: transparent;
+    }
+    .sb-right-card {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm);
+      padding: 14px; margin-bottom: 6px;
+    }
+    .sb-right-title { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-mid); margin-bottom: 10px; }
+    .sb-online-item { display: flex; align-items: center; gap: 10px; padding: 7px 0; cursor: pointer; transition: all 0.15s; }
+    .sb-online-item:hover { transform: translateX(3px); }
+    .sb-online-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white;
+      position: relative; flex-shrink: 0;
+    }
+    .sb-online-avatar.online::after {
+      content: ''; position: absolute; bottom: 0; right: 0;
+      width: 9px; height: 9px; border-radius: 50%; background: #22c55e; border: 2px solid white;
+    }
+    .sb-online-name { font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); }
+
+    /* ===================== PAGE HEADER ===================== */
+    .page-header {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      padding: 18px 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .page-title {
+      font-family: var(--font-bn); font-size: 22px; font-weight: 700;
+      color: var(--text-dark); display: flex; align-items: center; gap: 10px;
+    }
+    .page-title-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      background: var(--purple-pale); color: var(--purple);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .page-subtitle { font-family: var(--font-bn); font-size: 13px; color: var(--text-light); margin-top: 2px; }
+    .header-actions { display: flex; gap: 10px; }
+    .header-btn {
+      padding: 8px 16px; border-radius: 50px; border: none;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .header-btn.primary { background: var(--teal); color: white; box-shadow: 0 4px 14px rgba(27,107,90,0.3); }
+    .header-btn.primary:hover { transform: translateY(-2px); }
+    .header-btn.secondary { background: var(--off-white); color: var(--text-dark); border: 1.5px solid var(--border); }
+    .header-btn.secondary:hover { border-color: var(--teal); color: var(--teal); }
+
+    /* ===================== STATS GRID ===================== */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .stat-card {
+      background: var(--card-bg); border-radius: var(--radius-md);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; margin-bottom: 12px;
+    }
+    .stat-value { font-family: var(--font-en); font-size: 24px; font-weight: 700; color: var(--text-dark); }
+    .stat-label { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin-top: 4px; }
+    .stat-change { font-family: var(--font-en); font-size: 11px; font-weight: 600; margin-top: 6px; }
+    .stat-change.up { color: var(--green); }
+    .stat-change.down { color: var(--coral); }
+
+    /* ===================== CHART CARD ===================== */
+    .chart-card {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      padding: 20px;
+    }
+    .chart-header {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
+    }
+    .chart-title { font-family: var(--font-bn); font-size: 16px; font-weight: 600; color: var(--text-dark); }
+    .chart-tabs { display: flex; gap: 6px; }
+    .chart-tab {
+      padding: 6px 14px; border-radius: 50px; border: 1.5px solid var(--border);
+      background: transparent; font-family: var(--font-bn); font-size: 12px;
+      color: var(--text-light); cursor: pointer; transition: all 0.2s;
+    }
+    .chart-tab.active { background: var(--teal); color: white; border-color: var(--teal); }
+    .chart-tab:hover:not(.active) { border-color: var(--teal); color: var(--teal); }
+
+    /* ===================== BAR CHART ===================== */
+    .bar-chart {
+      display: flex; align-items: flex-end; gap: 8px; height: 160px;
+      padding: 0 10px; border-bottom: 1px solid var(--border-light);
+    }
+    .bar-wrapper { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .bar {
+      width: 100%; border-radius: 4px 4px 0 0;
+      background: linear-gradient(to top, var(--teal), var(--teal-light));
+      transition: height 0.5s ease;
+      min-height: 4px;
+    }
+    .bar:hover { opacity: 0.8; }
+    .bar-label { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+
+    /* ===================== TOP POSTS ===================== */
+    .top-post-item {
+      display: flex; gap: 14px; padding: 14px;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-light);
+      margin-bottom: 10px; transition: all 0.2s;
+    }
+    .top-post-item:last-child { margin-bottom: 0; }
+    .top-post-item:hover { background: var(--off-white); }
+    .top-post-rank {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--teal-pale); color: var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-size: 14px; font-weight: 700; flex-shrink: 0;
+    }
+    .top-post-content { flex: 1; }
+    .top-post-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); line-height: 1.5; margin-bottom: 6px; }
+    .top-post-stats { display: flex; gap: 12px; }
+    .top-post-stat { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+
+    /* ===================== AUDIENCE CARD ===================== */
+    .audience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .audience-card {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      padding: 18px;
+    }
+    .audience-title { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 14px; }
+    .audience-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .audience-bar-row:last-child { margin-bottom: 0; }
+    .audience-bar-label { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); width: 60px; flex-shrink: 0; }
+    .audience-bar-track { flex: 1; height: 8px; background: var(--off-white); border-radius: 50px; overflow: hidden; }
+    .audience-bar-fill { height: 100%; border-radius: 50px; background: linear-gradient(to right, var(--teal), var(--teal-light)); }
+    .audience-bar-value { font-family: var(--font-en); font-size: 11px; color: var(--text-light); width: 36px; text-align: right; }
+
+    /* ===================== TOAST ===================== */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: var(--text-dark); color: white;
+      font-family: var(--font-bn); font-size: 13px;
+      padding: 10px 20px; border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25); z-index: 1000;
+      opacity: 0; visibility: hidden; transition: all 0.3s;
+    }
+    .toast.show { opacity: 1; visibility: visible; }
+
+    /* ===================== MOBILE ===================== */
+    @media (max-width: 1100px) {
+      .sidebar-right { display: none; }
+      .feed-center { margin-right: 0; }
+    }
+    @media (max-width: 860px) {
+      .sidebar-left { display: none; }
+      .feed-center { margin-left: 0; }
+    }
+    @media (max-width: 600px) {
+      .nav-search { display: none; }
+      .nav-center { display: none; }
+      .nav-sahajjo span:last-child { display: none; }
+      .nav-sahajjo { padding: 8px 12px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .audience-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="newsfeed.html" class="nav-logo">
+      <div class="nav-logo-badge"><span>জ</span></div>
+      <span class="nav-wordmark">Jolshaa</span>
+    </a>
+    <div class="nav-search">
+      <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="Search analytics..." />
+    </div>
+    <div class="nav-center">
+      <a href="newsfeed.html" class="nav-icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </a>
+      <a href="friends.html" class="nav-icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="nav-badge">3</span>
+      </a>
+      <a href="watch.html" class="nav-icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </a>
+      <a href="marketplace.html" class="nav-icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </a>
+      <a href="groups.html" class="nav-icon-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </a>
+    </div>
+    <a href="sahajjo.html" class="nav-sahajjo">
+      <span class="nav-sahajjo-dot"></span>
+      <span>সাহায্য চাই</span>
+    </a>
+    <div class="nav-right">
+      <a href="messenger.html" class="nav-icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span class="nav-badge">2</span>
+      </a>
+      <a href="notifications.html" class="nav-icon-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="nav-badge">5</span>
+      </a>
+      <div class="nav-avatar" onclick="window.location='profile.html'">র</div>
+    </div>
+  </nav>
+
+  <!-- PAGE BODY -->
+  <div class="page-body">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left">
+      <a href="profile.html" class="sb-profile-card">
+        <div class="sb-profile-avatar">র</div>
+        <div>
+          <div class="sb-profile-name">রহিম উদ্দিন</div>
+          <div class="sb-profile-sub">@rahim_uddin</div>
+        </div>
+      </a>
+
+      <div class="sb-section-label">Menu</div>
+      <div class="sb-nav-group">
+        <a href="newsfeed.html" class="sb-nav-item"><div class="sb-nav-icon teal-bg">📰</div><div><div class="sb-nav-text-bn">নিউজ ফিড</div><div class="sb-nav-text-en">News Feed</div></div></a>
+        <a href="messenger.html" class="sb-nav-item"><div class="sb-nav-icon blue-bg">💬</div><div><div class="sb-nav-text-bn">মেসেঞ্জার</div><div class="sb-nav-text-en">Messenger</div></div></a>
+        <a href="watch.html" class="sb-nav-item"><div class="sb-nav-icon purple-bg">🎬</div><div><div class="sb-nav-text-bn">ওয়াচ</div><div class="sb-nav-text-en">Watch</div></div></a>
+        <a href="marketplace.html" class="sb-nav-item"><div class="sb-nav-icon gold-bg">🏪</div><div><div class="sb-nav-text-bn">মার্কেটপ্লেস</div><div class="sb-nav-text-en">Marketplace</div></div></a>
+        <a href="groups.html" class="sb-nav-item"><div class="sb-nav-icon teal-bg">👥</div><div><div class="sb-nav-text-bn">গ্রুপ</div><div class="sb-nav-text-en">Groups</div></div></a>
+        <a href="pages.html" class="sb-nav-item active"><div class="sb-nav-icon purple-bg">📄</div><div><div class="sb-nav-text-bn">পেজ</div><div class="sb-nav-text-en">Pages</div></div></a>
+        <a href="saved.html" class="sb-nav-item"><div class="sb-nav-icon gold-bg">🔖</div><div><div class="sb-nav-text-bn">সেভ করা</div><div class="sb-nav-text-en">Saved</div></div></a>
+        <a href="birthdays.html" class="sb-nav-item"><div class="sb-nav-icon pink-bg">🎂</div><div><div class="sb-nav-text-bn">জন্মদিন</div><div class="sb-nav-text-en">Birthdays</div></div></a>
+        <a href="events.html" class="sb-nav-item"><div class="sb-nav-icon blue-bg">📅</div><div><div class="sb-nav-text-bn">ইভেন্ট</div><div class="sb-nav-text-en">Events</div></div></a>
+        <a href="friends.html" class="sb-nav-item"><div class="sb-nav-icon teal-bg">👤</div><div><div class="sb-nav-text-bn">বন্ধু</div><div class="sb-nav-text-en">Friends</div></div></a>
+        <a href="reels.html" class="sb-nav-item"><div class="sb-nav-icon pink-bg">🎞️</div><div><div class="sb-nav-text-bn">রিলস</div><div class="sb-nav-text-en">Reels</div></div></a>
+        <a href="creator.html" class="sb-nav-item"><div class="sb-nav-icon purple-bg">✨</div><div><div class="sb-nav-text-bn">ক্রিয়েটর</div><div class="sb-nav-text-en">Creator</div></div></a>
+      </div>
+
+      <div class="sb-sahajjo-card" onclick="window.location='sahajjo.html'">
+        <div class="sb-sahajjo-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div><div class="sb-sahajjo-title">সাহায্য চাই</div><div class="sb-sahajjo-sub">Sahajjo Chai</div></div>
+      </div>
+
+      <div class="sb-section-label">Shortcuts</div>
+      <div class="sb-nav-group">
+        <a href="profile.html" class="sb-nav-item"><div class="sb-nav-icon teal-bg">👤</div><div><div class="sb-nav-text-bn">আমার প্রোফাইল</div><div class="sb-nav-text-en">My Profile</div></div></a>
+        <a href="settings.html" class="sb-nav-item"><div class="sb-nav-icon blue-bg">⚙️</div><div><div class="sb-nav-text-bn">সেটিংস</div><div class="sb-nav-text-en">Settings</div></div></a>
+        <a href="admin.html" class="sb-nav-item"><div class="sb-nav-icon purple-bg">🛡️</div><div><div class="sb-nav-text-bn">অ্যাডমিন</div><div class="sb-nav-text-en">Admin Panel</div></div></a>
+        <a href="factcheck.html" class="sb-nav-item"><div class="sb-nav-icon gold-bg">✅</div><div><div class="sb-nav-text-bn">ফ্যাক্টচেক</div><div class="sb-nav-text-en">Fact Check</div></div></a>
+        <a href="search.html" class="sb-nav-item"><div class="sb-nav-icon teal-bg">🔍</div><div><div class="sb-nav-text-bn">সার্চ</div><div class="sb-nav-text-en">Search</div></div></a>
+        <a href="notifications.html" class="sb-nav-item"><div class="sb-nav-icon blue-bg">🔔</div><div><div class="sb-nav-text-bn">নোটিফিকেশন</div><div class="sb-nav-text-en">Notifications</div></div></a>
+      </div>
+    </aside>
+
+    <!-- CENTER FEED -->
+    <main class="feed-center">
+      <div class="feed-inner">
+
+        <!-- PAGE HEADER -->
+        <div class="page-header">
+          <div>
+            <div class="page-title">
+              <div class="page-title-icon">📊</div>
+              পেজ অ্যানালিটিক্স
+            </div>
+            <div class="page-subtitle">বাংলা ফুডিস লাভারস — পারফরম্যান্স ড্যাশবোর্ড</div>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn secondary" onclick="exportReport()">রিপোর্ট ডাউনলোড</button>
+            <button class="header-btn primary">লাইভ ভিউ</button>
+          </div>
+        </div>
+
+        <!-- STATS GRID -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--teal-pale);color:var(--teal);">👥</div>
+            <div class="stat-value">১২,৪৫০</div>
+            <div class="stat-label">মোট ফলোয়ার</div>
+            <div class="stat-change up">↑ ৮.৫% এই মাসে</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--coral-pale);color:var(--coral);">❤️</div>
+            <div class="stat-value">৪৫,২৩০</div>
+            <div class="stat-label">মোট এনগেজমেন্ট</div>
+            <div class="stat-change up">↑ ১২.৩% এই মাসে</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--purple-pale);color:var(--purple);">👁️</div>
+            <div class="stat-value">১.২M</div>
+            <div class="stat-label">মোট রিচ</div>
+            <div class="stat-change up">↑ ২৩.১% এই মাসে</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--gold-pale);color:var(--gold);">📈</div>
+            <div class="stat-value">৬.৮%</div>
+            <div class="stat-label">এনগেজমেন্ট রেট</div>
+            <div class="stat-change down">↓ ০.৫% এই মাসে</div>
+          </div>
+        </div>
+
+        <!-- CHART: WEEKLY ACTIVITY -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">সাপ্তাহিক কার্যক্রম</div>
+            <div class="chart-tabs">
+              <button class="chart-tab active" onclick="switchTab(this)">৭ দিন</button>
+              <button class="chart-tab" onclick="switchTab(this)">৩০ দিন</button>
+              <button class="chart-tab" onclick="switchTab(this)">৯০ দিন</button>
+            </div>
+          </div>
+          <div class="bar-chart">
+            <div class="bar-wrapper"><div class="bar" style="height:45%;"></div><div class="bar-label">শনি</div></div>
+            <div class="bar-wrapper"><div class="bar" style="height:65%;"></div><div class="bar-label">রবি</div></div>
+            <div class="bar-wrapper"><div class="bar" style="height:85%;"></div><div class="bar-label">সোম</div></div>
+            <div class="bar-wrapper"><div class="bar" style="height:55%;"></div><div class="bar-label">মঙ্গল</div></div>
+            <div class="bar-wrapper"><div class="bar" style="height:95%;"></div><div class="bar-label">বুধ</div></div>
+            <div class="bar-wrapper"><div class="bar" style="height:75%;"></div><div class="bar-label">বৃহ</div></div>
+            <div class="bar-wrapper"><div class="bar" style="height:40%;"></div><div class="bar-label">শুক্র</div></div>
+          </div>
+        </div>
+
+        <!-- TOP POSTS -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <div class="chart-title">শীর্ষ পোস্ট</div>
+          </div>
+          <div class="top-post-item">
+            <div class="top-post-rank">১</div>
+            <div class="top-post-content">
+              <div class="top-post-text">আজকে রান্না করেছি ঘরের তৈরি বিরিয়ানি! মশলা সব নিজেই তৈরি করেছি।</div>
+              <div class="top-post-stats">
+                <span class="top-post-stat">❤️ ২,৪৫০</span>
+                <span class="top-post-stat">💬 ৩৪২</span>
+                <span class="top-post-stat">🔄 ১২৮</span>
+                <span class="top-post-stat">👁️ ৪৫,২০০</span>
+              </div>
+            </div>
+          </div>
+          <div class="top-post-item">
+            <div class="top-post-rank">২</div>
+            <div class="top-post-content">
+              <div class="top-post-text">চাটগ্রামের সিদ্ধ মাছ — সবচেয়ে জনপ্রিয় রেসিপি!</div>
+              <div class="top-post-stats">
+                <span class="top-post-stat">❤️ ১,৮৯০</span>
+                <span class="top-post-stat">💬 ২৫৬</span>
+                <span class="top-post-stat">🔄 ৯৮</span>
+                <span class="top-post-stat">👁️ ৩৮,৫০০</span>
+              </div>
+            </div>
+          </div>
+          <div class="top-post-item">
+            <div class="top-post-rank">৩</div>
+            <div class="top-post-content">
+              <div class="top-post-text">ফাইভার থেকে আয় করার গাইড — বাংলাদেশি ফ্রিল্যান্সারদের জন্য।</div>
+              <div class="top-post-stats">
+                <span class="top-post-stat">❤️ ১,৫৬০</span>
+                <span class="top-post-stat">💬 ১৮৯</span>
+                <span class="top-post-stat">🔄 ৮৭</span>
+                <span class="top-post-stat">👁️ ৩২,১০০</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AUDIENCE INSIGHTS -->
+        <div class="audience-grid">
+          <div class="audience-card">
+            <div class="audience-title">বয়স বিতরণ</div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">১৮-২৪</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:35%;"></div></div>
+              <span class="audience-bar-value">৩৫%</span>
+            </div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">২৫-৩৪</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:42%;"></div></div>
+              <span class="audience-bar-value">৪২%</span>
+            </div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">৩৫-৪৪</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:15%;"></div></div>
+              <span class="audience-bar-value">১৫%</span>
+            </div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">৪৫+</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:8%;"></div></div>
+              <span class="audience-bar-value">৮%</span>
+            </div>
+          </div>
+          <div class="audience-card">
+            <div class="audience-title">লিঙ্গ বিতরণ</div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">পুরুষ</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:55%;"></div></div>
+              <span class="audience-bar-value">৫৫%</span>
+            </div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">মহিলা</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:40%;"></div></div>
+              <span class="audience-bar-value">৪০%</span>
+            </div>
+            <div class="audience-bar-row">
+              <span class="audience-bar-label">অন্যান্য</span>
+              <div class="audience-bar-track"><div class="audience-bar-fill" style="width:5%;"></div></div>
+              <span class="audience-bar-value">৫%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar-right">
+      <div class="sb-right-card">
+        <div class="sb-right-title">পেজ সম্পর্কে</div>
+        <div class="sb-online-item"><div class="sb-online-avatar">📄</div><div class="sb-online-name">বাংলা ফুডিস লাভারস</div></div>
+        <div class="sb-online-item"><div class="sb-online-avatar">📅</div><div class="sb-online-name">তৈরি: জানু ২০২৪</div></div>
+        <div class="sb-online-item"><div class="sb-online-avatar">👥</div><div class="sb-online-name">১২,৪৫০ ফলোয়ার</div></div>
+      </div>
+
+      <div class="sb-right-card">
+        <div class="sb-right-title">অনলাইন ফলোয়ার</div>
+        <div class="sb-online-item"><div class="sb-online-avatar online">স</div><div class="sb-online-name">সাবরিনা আক্তার</div></div>
+        <div class="sb-online-item"><div class="sb-online-avatar online">র</div><div class="sb-online-name">রাকিব হাসান</div></div>
+        <div class="sb-online-item"><div class="sb-online-avatar online">ন</div><div class="sb-online-name">নাসরিন জাহান</div></div>
+        <div class="sb-online-item"><div class="sb-online-avatar online">ত</div><div class="sb-online-name">তাসনিম আহমেদ</div></div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">রিপোর্ট ডাউনলোড শুরু হয়েছে!</div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function exportReport() {
+      showToast('📥 রিপোর্ট ডাউনলোড শুরু হয়েছে!');
+    }
+
+    function switchTab(btn) {
+      btn.parentElement.querySelectorAll('.chart-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      showToast('📊 চার্ট আপডেট হয়েছে');
+    }
+  </script>
+
+</body>
+</html>

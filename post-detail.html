@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>পোস্ট — জলশা | Jolshaa Post</title>
+  <meta name="description" content="জলশা পোস্ট দেখুন। View post on Jolshaa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1B6B5A; --teal-hover: #165a4b; --teal-mid: #217a68; --teal-light: #2a9678; --teal-pale: #E8F2EF; --teal-xpale: #f2faf7;
+      --off-white: #F5F0E8; --warm-white: #FDFAF5; --card-bg: #FFFFFF;
+      --coral: #E85C4A; --coral-pale: #fef3f1; --coral-dark: #c94030;
+      --gold: #D4A04A;
+      --text-dark: #1a1a1a; --text-mid: #4a4a4a; --text-light: #888; --text-xlight: #aaa;
+      --border: #E8E2DA; --border-light: #F0EBE3;
+      --shadow-sm: 0 1px 6px rgba(0,0,0,0.07); --shadow-md: 0 4px 16px rgba(0,0,0,0.09); --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+      --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px;
+      --font-bn: 'Hind Siliguri', sans-serif; --font-en: 'Inter', sans-serif;
+      --nav-h: 58px; --sidebar-l: 275px; --sidebar-r: 310px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: var(--nav-h); background: var(--card-bg);
+      border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; padding: 0 16px; gap: 10px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(27,107,90,0.28); flex-shrink: 0;
+    }
+    .nav-logo-badge span { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; line-height: 1; }
+    .nav-wordmark { font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.3px; }
+
+    .nav-search { flex: 1; max-width: 280px; position: relative; margin-left: 4px; }
+    .nav-search input {
+      width: 100%; padding: 9px 16px 9px 38px; border-radius: 50px; border: 1.5px solid var(--border);
+      background: var(--off-white); font-family: var(--font-bn); font-size: 14px; color: var(--text-dark); outline: none; transition: all 0.2s;
+    }
+    .nav-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.1); }
+    .nav-search input::placeholder { color: var(--text-light); font-family: var(--font-en); font-size: 13px; }
+    .nav-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; }
+
+    .nav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-icon-btn {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 46px; border-radius: var(--radius-sm);
+      border: none; background: transparent; cursor: pointer; color: var(--text-light); transition: all 0.2s;
+    }
+    .nav-icon-btn:hover { background: var(--off-white); color: var(--teal); }
+    .nav-icon-btn.active { color: var(--teal); }
+    .nav-icon-btn.active::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 32px; height: 3px; background: var(--teal); border-radius: 2px 2px 0 0;
+    }
+    .nav-badge {
+      position: absolute; top: 5px; right: 7px; background: var(--coral); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 700;
+      min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: center; border: 2px solid white;
+    }
+    .nav-sahajjo {
+      position: relative; display: flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 50px; background: var(--coral); color: white;
+      border: none; cursor: pointer; flex-shrink: 0; font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      box-shadow: 0 3px 12px rgba(232,92,74,0.35); transition: all 0.2s;
+    }
+    .nav-sahajjo:hover { background: var(--coral-dark); transform: translateY(-1px); }
+    .nav-sahajjo-dot { width: 7px; height: 7px; border-radius: 50%; background: white; animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)} }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: white;
+      cursor: pointer; border: 2px solid var(--teal-pale); transition: all 0.2s;
+    }
+    .nav-avatar:hover { border-color: var(--teal); }
+
+    /* ===================== PAGE BODY ===================== */
+    .page-body { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
+
+    /* ===================== LEFT SIDEBAR ===================== */
+    .sidebar-left {
+      width: var(--sidebar-l); position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+      overflow-y: auto; padding: 12px 10px 24px; background: transparent;
+    }
+    .sb-profile-card {
+      display: flex; align-items: center; gap: 11px; padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--card-bg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      cursor: pointer; text-decoration: none; transition: all 0.2s; margin-bottom: 6px;
+    }
+    .sb-profile-card:hover { background: var(--teal-xpale); border-color: var(--teal-pale); transform: translateX(3px); }
+    .sb-profile-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: white; flex-shrink: 0; border: 2px solid var(--teal-pale);
+    }
+    .sb-profile-name { font-family: var(--font-bn); font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .sb-profile-sub { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 1px; }
+
+    .sb-section-label {
+      font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-xlight);
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 14px 6px;
+    }
+    .sb-nav-group {
+      background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 6px;
+    }
+    .sb-nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 11px 14px;
+      cursor: pointer; text-decoration: none; transition: background 0.15s; border-bottom: 1px solid var(--border-light);
+    }
+    .sb-nav-item:last-child { border-bottom: none; }
+    .sb-nav-item:hover { background: var(--off-white); }
+    .sb-nav-item.active { background: var(--teal-xpale); }
+    .sb-nav-icon {
+      width: 34px; height: 34px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; transition: transform 0.2s;
+    }
+    .sb-nav-item:hover .sb-nav-icon { transform: scale(1.08); }
+    .sb-nav-icon.teal-bg { background: var(--teal-pale); color: var(--teal); }
+    .sb-nav-icon.gold-bg { background: #fef8ed; color: var(--gold); }
+    .sb-nav-icon.purple-bg { background: #f5f0ff; color: #7c3aed; }
+    .sb-nav-icon.blue-bg { background: #eff6ff; color: #2563eb; }
+    .sb-nav-text-bn { font-family: var(--font-bn); font-size: 14px; font-weight: 500; color: var(--text-dark); }
+    .sb-nav-text-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    .sb-sahajjo-card {
+      display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--coral-pale), #fff5f4); border: 1.5px solid rgba(232,92,74,0.2);
+      box-shadow: 0 3px 10px rgba(232,92,74,0.1); cursor: pointer; margin-bottom: 6px; transition: all 0.2s;
+    }
+    .sb-sahajjo-card:hover { transform: translateX(3px); box-shadow: 0 4px 14px rgba(232,92,74,0.18); }
+    .sb-sahajjo-icon {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      background: var(--coral); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 2px 8px rgba(232,92,74,0.3);
+    }
+    .sb-sahajjo-text-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--coral-dark); }
+    .sb-sahajjo-text-en { font-family: var(--font-en); font-size: 10px; color: var(--coral); font-weight: 500; }
+
+    /* ===================== FEED CENTER ===================== */
+    .feed-center { flex: 1; margin-left: var(--sidebar-l); margin-right: var(--sidebar-r); padding: 18px 20px 40px; }
+    .feed-inner { width: 100%; max-width: 612px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+
+    /* ===================== BACK BUTTON ===================== */
+    .back-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px;
+      background: var(--card-bg); border: 1px solid var(--border-light); border-radius: 50px;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-mid);
+      cursor: pointer; text-decoration: none; transition: all 0.2s; box-shadow: var(--shadow-sm);
+    }
+    .back-btn:hover { background: var(--teal-xpale); border-color: var(--teal); color: var(--teal); }
+    .back-btn svg { width: 16px; height: 16px; }
+
+    /* ===================== POST CARD ===================== */
+    .post-card {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      overflow: hidden; transition: box-shadow 0.2s;
+    }
+    .post-card:hover { box-shadow: var(--shadow-md); }
+
+    .post-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      padding: 14px 16px 10px; gap: 10px;
+    }
+    .post-header-left { display: flex; gap: 10px; }
+    .post-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white;
+      border: 2px solid var(--border-light);
+    }
+    .post-avatar-1 { background: linear-gradient(135deg, #f97316, #dc2626); }
+
+    .post-meta-name { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); cursor: pointer; }
+    .post-meta-name:hover { color: var(--teal); }
+    .post-meta-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .post-meta-time { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+    .post-meta-sep { color: var(--border); font-size: 10px; }
+    .post-meta-privacy {
+      display: flex; align-items: center; gap: 3px;
+      font-family: var(--font-en); font-size: 11px; color: var(--text-light);
+    }
+
+    .post-more-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-light); transition: background 0.15s;
+    }
+    .post-more-btn:hover { background: var(--off-white); color: var(--text-mid); }
+
+    .post-text { padding: 0 16px 12px; font-family: var(--font-bn); font-size: 15px; line-height: 1.65; color: var(--text-dark); }
+
+    .post-media { width: 100%; max-height: 500px; object-fit: cover; display: block; }
+
+    /* Reaction summary row */
+    .post-react-summary {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 16px; border-bottom: 1px solid var(--border-light);
+    }
+    .post-react-emojis { display: flex; align-items: center; gap: 3px; }
+    .post-react-emoji-bubble {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; background: var(--off-white); border: 1.5px solid white;
+      margin-left: -5px;
+    }
+    .post-react-emoji-bubble:first-child { margin-left: 0; }
+    .post-react-count { font-family: var(--font-en); font-size: 12px; color: var(--text-light); margin-left: 6px; }
+    .post-comment-count { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+
+    /* Reaction bar */
+    .post-reaction-bar { display: flex; align-items: center; padding: 4px 8px; gap: 2px; }
+    .react-btn {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 9px 6px; border-radius: var(--radius-sm); border: none; background: transparent;
+      cursor: pointer; transition: background 0.15s; color: var(--text-mid);
+    }
+    .react-btn:hover { background: var(--off-white); }
+    .react-btn.reacted { color: var(--coral); }
+    .react-btn-label-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 500; }
+    .react-btn-label-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+
+    /* ===================== COMMENTS SECTION ===================== */
+    .comments-section { padding: 14px 16px; }
+
+    .comment-input-row { display: flex; gap: 10px; margin-bottom: 16px; }
+    .comment-input-avatar {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white;
+    }
+    .comment-input-wrap {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      background: var(--off-white); border-radius: 50px; padding: 6px 12px 6px 16px;
+      border: 1.5px solid var(--border); transition: border-color 0.2s;
+    }
+    .comment-input-wrap:focus-within { border-color: var(--teal); background: white; }
+    .comment-input {
+      flex: 1; border: none; background: transparent; outline: none;
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+    }
+    .comment-input::placeholder { color: var(--text-light); }
+    .comment-send-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--teal); color: white; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s; flex-shrink: 0;
+    }
+    .comment-send-btn:hover { background: var(--teal-hover); transform: scale(1.05); }
+
+    /* Comment item */
+    .comment-item { display: flex; gap: 10px; margin-bottom: 14px; }
+    .comment-item:last-child { margin-bottom: 0; }
+    .comment-avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white;
+    }
+    .comment-body { flex: 1; }
+    .comment-bubble {
+      background: var(--off-white); border-radius: var(--radius-md); padding: 10px 14px;
+    }
+    .comment-author { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .comment-text { font-family: var(--font-bn); font-size: 14px; color: var(--text-dark); margin-top: 3px; line-height: 1.5; }
+    .comment-actions { display: flex; align-items: center; gap: 12px; margin-top: 6px; padding-left: 4px; }
+    .comment-action-btn {
+      font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-light);
+      background: none; border: none; cursor: pointer; padding: 2px 4px; border-radius: 4px;
+      transition: color 0.15s, background 0.15s;
+    }
+    .comment-action-btn:hover { color: var(--teal); background: var(--teal-xpale); }
+    .comment-action-btn.liked { color: var(--coral); }
+    .comment-time { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 4px; }
+
+    /* Reply */
+    .comment-replies { margin-left: 44px; margin-top: 10px; }
+    .reply-item { display: flex; gap: 8px; margin-bottom: 10px; }
+    .reply-avatar {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 11px; font-weight: 700; color: white;
+    }
+    .reply-bubble { background: var(--off-white); border-radius: 12px; padding: 8px 12px; }
+    .reply-author { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); }
+    .reply-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); margin-top: 2px; line-height: 1.4; }
+    .reply-actions { display: flex; gap: 10px; margin-top: 4px; padding-left: 2px; }
+    .reply-action-btn {
+      font-family: var(--font-en); font-size: 10px; font-weight: 600; color: var(--text-light);
+      background: none; border: none; cursor: pointer; padding: 1px 3px; border-radius: 3px;
+    }
+    .reply-action-btn:hover { color: var(--teal); }
+
+    .load-more-comments {
+      display: block; width: 100%; padding: 10px; text-align: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--teal);
+      background: none; border: none; cursor: pointer; border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+    .load-more-comments:hover { background: var(--teal-xpale); }
+
+    /* ===================== RIGHT SIDEBAR ===================== */
+    .sidebar-right {
+      width: var(--sidebar-r); position: fixed; top: var(--nav-h); right: 0; bottom: 0;
+      overflow-y: auto; padding: 12px 10px 24px; background: transparent;
+    }
+    .sb-right-card {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 14px; margin-bottom: 10px;
+    }
+    .sb-right-title { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 12px; }
+
+    .sb-contact-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+      border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s;
+    }
+    .sb-contact-item:hover { background: var(--off-white); }
+    .sb-contact-avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white;
+    }
+    .sb-contact-name { font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); }
+    .sb-contact-status { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .sb-online-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: #22c55e;
+      border: 2px solid white; margin-left: auto; flex-shrink: 0;
+    }
+
+    .sb-footer-links { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 8px 0; }
+    .sb-footer-link { font-family: var(--font-en); font-size: 11px; color: var(--text-light); text-decoration: none; transition: color 0.15s; }
+    .sb-footer-link:hover { color: var(--teal); }
+    .sb-footer-copy { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 8px; }
+
+    /* ===================== ANIMATIONS ===================== */
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .feed-inner > * { animation: fadeSlideUp 0.5s ease both; }
+    .feed-inner > *:nth-child(1) { animation-delay: 0.05s; }
+    .feed-inner > *:nth-child(2) { animation-delay: 0.10s; }
+    .feed-inner > *:nth-child(3) { animation-delay: 0.15s; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1200px) { .sidebar-right { display: none; } .feed-center { margin-right: 0; } }
+    @media (max-width: 900px) {
+      .sidebar-left { display: none; }
+      .feed-center { margin-left: 0; padding: 14px 12px 40px; }
+      .nav-center { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================= NAVBAR ========================= -->
+<nav class="navbar" aria-label="Main navigation">
+  <a href="newsfeed.html" class="nav-logo">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </a>
+
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Search Jolshaa..." aria-label="Search" />
+  </div>
+
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn active" title="News Feed">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </a>
+    <a href="watch.html" class="nav-icon-btn" title="Watch">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    </a>
+    <a href="marketplace.html" class="nav-icon-btn" title="Marketplace">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+    </a>
+    <a href="groups.html" class="nav-icon-btn" title="Groups">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    </a>
+    <a href="stories.html" class="nav-icon-btn" title="Stories">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+    </a>
+    <a href="messenger.html" class="nav-icon-btn" title="Messenger">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="nav-badge">3</span>
+    </a>
+    <a href="notifications.html" class="nav-icon-btn" title="Notifications">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <span class="nav-badge">5</span>
+    </a>
+    <button class="nav-sahajjo">
+      <span class="nav-sahajjo-dot"></span>
+      সাহায্য চাই
+    </button>
+  </div>
+
+  <div class="nav-right">
+    <div class="nav-avatar" title="আমার প্রোফাইল">র</div>
+  </div>
+</nav>
+
+<!-- ========================= PAGE BODY ========================= -->
+<div class="page-body">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left" aria-label="Left sidebar">
+    <a href="profile.html" class="sb-profile-card">
+      <div class="sb-profile-avatar">র</div>
+      <div>
+        <div class="sb-profile-name">রহিম উদ্দিন</div>
+        <div class="sb-profile-sub">Rahim Uddin</div>
+      </div>
+    </a>
+
+    <div class="sb-section-label">Shortcuts</div>
+    <div class="sb-nav-group">
+      <a href="newsfeed.html" class="sb-nav-item">
+        <div class="sb-nav-icon teal-bg">📰</div>
+        <div><div class="sb-nav-text-bn">নিউজ ফিড</div><div class="sb-nav-text-en">News Feed</div></div>
+      </a>
+      <a href="stories.html" class="sb-nav-item">
+        <div class="sb-nav-icon" style="background:#fff0f0;color:#E85C4A;">📖</div>
+        <div><div class="sb-nav-text-bn">স্টোরি</div><div class="sb-nav-text-en">Stories</div></div>
+      </a>
+      <a href="watch.html" class="sb-nav-item">
+        <div class="sb-nav-icon purple-bg">🎬</div>
+        <div><div class="sb-nav-text-bn">ওয়াচ</div><div class="sb-nav-text-en">Watch</div></div>
+      </a>
+      <a href="groups.html" class="sb-nav-item">
+        <div class="sb-nav-icon blue-bg">👥</div>
+        <div><div class="sb-nav-text-bn">গ্রুপ</div><div class="sb-nav-text-en">Groups</div></div>
+      </a>
+      <a href="marketplace.html" class="sb-nav-item">
+        <div class="sb-nav-icon gold-bg">🛒</div>
+        <div><div class="sb-nav-text-bn">মার্কেটপ্লেস</div><div class="sb-nav-text-en">Marketplace</div></div>
+      </a>
+    </div>
+
+    <div class="sb-section-label">Your Shortcuts</div>
+    <div class="sb-nav-group">
+      <a href="#" class="sb-nav-item">
+        <div class="sb-nav-icon" style="background:#f0fdf4;color:#15803d;">🕌</div>
+        <div><div class="sb-nav-text-bn">ঢাকা মসজিদ</div><div class="sb-nav-text-en">Dhaka Masjid</div></div>
+      </a>
+      <a href="#" class="sb-nav-item">
+        <div class="sb-nav-icon" style="background:#fef3c7;color:#b45309;">🍳</div>
+        <div><div class="sb-nav-text-bn">বাংলা রান্না</div><div class="sb-nav-text-en">Bangla Recipes</div></div>
+      </a>
+    </div>
+
+    <div class="sb-sahajjo-card" onclick="window.location='sahajjo.html'">
+      <div class="sb-sahajjo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </div>
+      <div>
+        <div class="sb-sahajjo-text-bn">সাহায্য চাই</div>
+        <div class="sb-sahajjo-text-en">Need Help · Community Support</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- FEED CENTER -->
+  <main class="feed-center" aria-label="Post Detail">
+    <div class="feed-inner">
+
+      <!-- Back button -->
+      <a href="newsfeed.html" class="back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>ফিডে ফিরে যান</span>
+      </a>
+
+      <!-- ====== POST CARD ====== -->
+      <article class="post-card" aria-label="Post by রহিম আহমেদ">
+        <div class="post-header">
+          <div class="post-header-left">
+            <div class="post-avatar post-avatar-1" aria-hidden="true">র</div>
+            <div>
+              <div class="post-meta-name" tabindex="0">রহিম আহমেদ</div>
+              <div class="post-meta-row">
+                <span class="post-meta-time">৩ ঘণ্টা আগে · 3h ago</span>
+                <span class="post-meta-sep">·</span>
+                <span class="post-meta-privacy">
+                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+                  Public
+                </span>
+              </div>
+            </div>
+          </div>
+          <button class="post-more-btn" aria-label="More options">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+        </div>
+
+        <p class="post-text">
+          আজকের ইফতার পার্টিতে পুরো মহল্লা একসাথে! 🍛❤️ এই মুহূর্তগুলোই জীবনকে সুন্দর করে।<br/>
+          <span style="font-family:var(--font-en);font-size:13px;color:var(--text-light);">The whole neighborhood came together for iftar today! These moments make life beautiful.</span>
+        </p>
+
+        <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering" />
+
+        <div class="post-react-summary">
+          <div style="display:flex;align-items:center;">
+            <div class="post-react-emojis">
+              <div class="post-react-emoji-bubble">❤️</div>
+              <div class="post-react-emoji-bubble">😊</div>
+              <div class="post-react-emoji-bubble">🔥</div>
+            </div>
+            <span class="post-react-count">১৮৪ জন · 184</span>
+          </div>
+          <span class="post-comment-count">৩৭ মন্তব্য · 37 comments</span>
+        </div>
+
+        <div class="post-reaction-bar" role="group" aria-label="Post reactions">
+          <button class="react-btn reacted" onclick="toggleReact(this)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+            </svg>
+            <div>
+              <div class="react-btn-label-bn">প্রতিক্রিয়া</div>
+              <div class="react-btn-label-en">React</div>
+            </div>
+          </button>
+          <button class="react-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+              <circle cx="8.5" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/>
+            </svg>
+            <div>
+              <div class="react-btn-label-bn">মন্তব্য</div>
+              <div class="react-btn-label-en">Comment</div>
+            </div>
+          </button>
+          <button class="react-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="7" cy="12" r="3"/><path d="M10 12h11M18 9l3 3-3 3"/>
+            </svg>
+            <div>
+              <div class="react-btn-label-bn">শেয়ার</div>
+              <div class="react-btn-label-en">Share</div>
+            </div>
+          </button>
+          <button class="react-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
+            </svg>
+            <div>
+              <div class="react-btn-label-bn">সেভ</div>
+              <div class="react-btn-label-en">Save</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- COMMENTS SECTION -->
+        <div class="comments-section">
+          <div class="comment-input-row">
+            <div class="comment-input-avatar">র</div>
+            <div class="comment-input-wrap">
+              <input class="comment-input" type="text" placeholder="মন্তব্য লিখুন..." id="commentInput" />
+              <button class="comment-send-btn" onclick="addComment()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="commentsList">
+            <!-- Comment 1 -->
+            <div class="comment-item">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">ন</div>
+              <div class="comment-body">
+                <div class="comment-bubble">
+                  <div class="comment-author">নাসিম উদ্দিন</div>
+                  <div class="comment-text">মাশাআল্লাহ! খুব সুন্দর ছবি। ইফতারের রান্না কেমন ছিল? 😊</div>
+                </div>
+                <div class="comment-actions">
+                  <button class="comment-action-btn liked">❤️ ১২</button>
+                  <button class="comment-action-btn">Reply</button>
+                  <span class="comment-time">২ ঘণ্টা আগে</span>
+                </div>
+                <!-- Reply -->
+                <div class="comment-replies">
+                  <div class="reply-item">
+                    <div class="reply-avatar" style="background:linear-gradient(135deg,#f97316,#dc2626)">র</div>
+                    <div>
+                      <div class="reply-bubble">
+                        <div class="reply-author">রহিম আহমেদ</div>
+                        <div class="reply-text">খুব মজা ছিল! বিশেষ করে তেলে ভাজা পিঠা। 🍮</div>
+                      </div>
+                      <div class="reply-actions">
+                        <button class="reply-action-btn liked">❤️ ৫</button>
+                        <button class="reply-action-btn">Reply</button>
+                        <span class="comment-time">১ ঘণ্টা আগে</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comment 2 -->
+            <div class="comment-item">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">ফ</div>
+              <div class="comment-body">
+                <div class="comment-bubble">
+                  <div class="comment-author">ফারজানা বেগম</div>
+                  <div class="comment-text">পরের বার আমাকেও ডাকবেন! আমিও এলাকায় থাকি। 🏘️</div>
+                </div>
+                <div class="comment-actions">
+                  <button class="comment-action-btn">❤️ ৮</button>
+                  <button class="comment-action-btn">Reply</button>
+                  <span class="comment-time">১ ঘণ্টা আগে</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comment 3 -->
+            <div class="comment-item">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">ক</div>
+              <div class="comment-body">
+                <div class="comment-bubble">
+                  <div class="comment-author">করিম ভাই</div>
+                  <div class="comment-text">এই ধরনের অনুষ্ঠানই আমাদের মহল্লাকে একসাথে রাখে। দারুণ! 👏</div>
+                </div>
+                <div class="comment-actions">
+                  <button class="comment-action-btn">❤️ ১৫</button>
+                  <button class="comment-action-btn">Reply</button>
+                  <span class="comment-time">৪৫ মিনিট আগে</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comment 4 -->
+            <div class="comment-item">
+              <div class="comment-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">স</div>
+              <div class="comment-body">
+                <div class="comment-bubble">
+                  <div class="comment-author">সুমাইয়া আক্তার</div>
+                  <div class="comment-text">সুন্দর মুহূর্ত! আল্লাহ আমাদের সবাইকে একসাথে রাখুন। 🤲</div>
+                </div>
+                <div class="comment-actions">
+                  <button class="comment-action-btn liked">❤️ ২০</button>
+                  <button class="comment-action-btn">Reply</button>
+                  <span class="comment-time">৩০ মিনিট আগে</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <button class="load-more-comments" onclick="this.textContent='আরো লোড হচ্ছে...'">আরো ২৩টি মন্তব্য দেখুন · View 23 more comments</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="sidebar-right" aria-label="Right sidebar">
+    <div class="sb-right-card">
+      <div class="sb-right-title">বন্ধুরা অনলাইনে · Friends Online</div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#f97316,#dc2626)">ন</div>
+        <div><div class="sb-contact-name">নাসিম উদ্দিন</div><div class="sb-contact-status">Active now</div></div>
+        <div class="sb-online-dot"></div>
+      </div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9)">ফ</div>
+        <div><div class="sb-contact-name">ফারজানা বেগম</div><div class="sb-contact-status">Active 5m ago</div></div>
+        <div class="sb-online-dot"></div>
+      </div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#06b6d4,#0891b2)">ত</div>
+        <div><div class="sb-contact-name">তানভীর আহমেদ</div><div class="sb-contact-status">Active 12m ago</div></div>
+        <div class="sb-online-dot"></div>
+      </div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">স</div>
+        <div><div class="sb-contact-name">সুমাইয়া আক্তার</div><div class="sb-contact-status">Active 1h ago</div></div>
+      </div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">আ</div>
+        <div><div class="sb-contact-name">আনিসুর রহমান</div><div class="sb-contact-status">Active 2h ago</div></div>
+      </div>
+    </div>
+
+    <div class="sb-right-card">
+      <div class="sb-right-title">কনট্যাক্ট · Contacts</div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#ec4899,#be185d)">ম</div>
+        <div><div class="sb-contact-name">মাহমুদা পারভিন</div><div class="sb-contact-status">Last active 3h ago</div></div>
+      </div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8)">জ</div>
+        <div><div class="sb-contact-name">জাহাঙ্গীর আলম</div><div class="sb-contact-status">Last active 5h ago</div></div>
+      </div>
+      <div class="sb-contact-item">
+        <div class="sb-contact-avatar" style="background:linear-gradient(135deg,#14b8a6,#0d9488)">র</div>
+        <div><div class="sb-contact-name">রশিদুল হাসান</div><div class="sb-contact-status">Last active 8h ago</div></div>
+      </div>
+    </div>
+
+    <div class="sb-footer-links">
+      <a href="#" class="sb-footer-link">Privacy</a>
+      <a href="#" class="sb-footer-link">Terms</a>
+      <a href="#" class="sb-footer-link">Advertising</a>
+      <a href="#" class="sb-footer-link">Cookies</a>
+      <a href="#" class="sb-footer-link">More</a>
+      <a href="admin.html" class="sb-footer-link">Admin</a>
+    </div>
+    <div class="sb-footer-copy">© 2026 Jolshaa · Bangladesh</div>
+  </aside>
+
+</div>
+
+<script>
+  function toggleReact(btn) {
+    btn.classList.toggle('reacted');
+  }
+
+  function addComment() {
+    var input = document.getElementById('commentInput');
+    var text = input.value.trim();
+    if (!text) return;
+
+    var commentsList = document.getElementById('commentsList');
+    var newComment = document.createElement('div');
+    newComment.className = 'comment-item';
+    newComment.style.animation = 'fadeSlideUp 0.3s ease both';
+    newComment.innerHTML =
+      '<div class="comment-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>' +
+      '<div class="comment-body">' +
+        '<div class="comment-bubble">' +
+          '<div class="comment-author">রহিম উদ্দিন</div>' +
+          '<div class="comment-text">' + text.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
+        '</div>' +
+        '<div class="comment-actions">' +
+          '<button class="comment-action-btn">❤️ ০</button>' +
+          '<button class="comment-action-btn">Reply</button>' +
+          '<span class="comment-time">এইমাত্র</span>' +
+        '</div>' +
+      '</div>';
+    commentsList.insertBefore(newComment, commentsList.firstChild);
+    input.value = '';
+  }
+
+  document.getElementById('commentInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); addComment(); }
+  });
+</script>
+
+</body>
+</html>

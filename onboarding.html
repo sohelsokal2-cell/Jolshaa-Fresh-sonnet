@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>জলশায় স্বাগতম — প্রোফাইল সেটআপ | Jolshaa</title>
+  <meta name="description" content="জলশায় স্বাগতম। Welcome to Jolshaa — set up your profile." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --teal:#1B6B5A;--teal-mid:#217a68;--teal-light:#2a9678;--teal-pale:#E8F2EF;--teal-xpale:#f0f8f5;
+      --off-white:#F5F0E8;--warm-white:#FDFAF5;--coral:#E85C4A;--gold:#D4A04A;
+      --text-dark:#1a1a1a;--text-mid:#4a4a4a;--text-light:#888;--text-en:#6a6a6a;
+      --border:#e0dbd3;
+      --shadow-card:0 8px 28px rgba(0,0,0,0.13),0 2px 8px rgba(0,0,0,0.07);
+      --radius-card:18px;--radius-btn:12px;
+      --font-bn:'Hind Siliguri',sans-serif;--font-en:'Inter',sans-serif;
+    }
+    html,body{height:100%;font-family:var(--font-bn);background:var(--off-white);color:var(--text-dark);overflow-x:hidden}
+    .page-wrapper{display:flex;min-height:100vh}
+
+    .brand-side{
+      position:relative;width:55%;min-height:100vh;overflow:hidden;
+      display:flex;flex-direction:column;justify-content:center;padding:48px 52px;
+    }
+    .brand-side::before{
+      content:'';position:absolute;inset:0;z-index:0;
+      background:radial-gradient(ellipse at 20% 30%,rgba(27,107,90,0.12) 0%,transparent 55%),
+                 radial-gradient(ellipse at 80% 75%,rgba(212,160,74,0.07) 0%,transparent 45%),
+                 linear-gradient(145deg,#F5EFE6 0%,#EEF7F3 50%,#F2EDE5 100%);
+    }
+
+    /* COLLAGE */
+    .collage{position:absolute;inset:0;z-index:1}
+    .photo-card{
+      position:absolute;border-radius:var(--radius-card);overflow:hidden;
+      box-shadow:var(--shadow-card);border:3px solid rgba(255,255,255,0.9);
+      transition:transform 0.4s cubic-bezier(.34,1.56,.64,1);
+      animation:floatY 6s ease-in-out infinite;
+    }
+    .photo-card:nth-child(2){animation-delay:-2s}
+    .photo-card:nth-child(3){animation-delay:-4s}
+    .photo-card:nth-child(4){animation-delay:-1s}
+    .photo-card img{width:100%;height:100%;object-fit:cover;display:block}
+    .c1-meal{width:240px;height:170px;top:12%;left:6%;transform:rotate(-4deg);--rot:-4deg}
+    .c1-rickshaw{width:210px;height:155px;top:28%;left:32%;transform:rotate(3.5deg);--rot:3.5deg}
+    .c1-video{width:200px;height:145px;top:14%;left:55%;transform:rotate(-2deg);--rot:-2deg}
+    .c1-tea{width:225px;height:160px;top:54%;left:10%;transform:rotate(2.5deg);--rot:2.5deg}
+
+    /* FLOATING BADGES */
+    .float-badge{
+      position:absolute;z-index:20;border-radius:50px;display:flex;align-items:center;
+      gap:6px;font-size:12px;font-weight:600;padding:6px 12px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.12);backdrop-filter:blur(8px);
+      transition:transform 0.3s ease;cursor:default;white-space:nowrap;
+      animation:floatBadge 4s ease-in-out infinite;
+    }
+    .float-badge:nth-child(6){animation-delay:-1.5s}
+    .float-badge:nth-child(7){animation-delay:-3s}
+    .float-badge:nth-child(8){animation-delay:-0.8s}
+    .badge-sahajjo{background:rgba(255,255,255,0.95);color:#E85C4A;border:1.5px solid rgba(232,92,74,0.25)}
+    .badge-sahajjo .dot{width:8px;height:8px;border-radius:50%;background:#E85C4A;animation:pulse 2s infinite}
+    .badge-clock{background:rgba(27,107,90,0.92);color:white;border:1.5px solid rgba(255,255,255,0.2);font-family:var(--font-en)}
+    .badge-verified{background:rgba(255,255,255,0.95);color:var(--teal);border:1.5px solid rgba(27,107,90,0.2)}
+    .badge-reaction{background:rgba(255,255,255,0.97);border:1.5px solid #f0e8dd;padding:8px 12px}
+
+    .headline-block{position:absolute;z-index:10;bottom:9%;left:6%;right:5%}
+    .headline-bn{font-family:var(--font-bn);font-size:clamp(26px,3.5vw,44px);font-weight:700;line-height:1.25;color:var(--teal);letter-spacing:-0.01em}
+    .headline-en{font-family:var(--font-en);font-size:clamp(13px,1.5vw,19px);font-weight:300;color:var(--text-mid);margin-top:6px;letter-spacing:0.01em}
+    .subline{margin-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+    .subline-bn{font-family:var(--font-bn);font-size:14px;color:var(--text-mid);font-weight:500}
+    .subline-sep{color:var(--border);font-size:12px}
+    .subline-en{font-family:var(--font-en);font-size:12px;color:var(--text-light);font-weight:400;font-style:italic}
+
+    .login-side{
+      width:45%;min-height:100vh;background:var(--warm-white);
+      display:flex;align-items:center;justify-content:center;
+      padding:40px 32px;position:relative;border-left:1px solid rgba(27,107,90,0.08);
+    }
+    .login-side::before{
+      content:'';position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(ellipse at 70% 20%,rgba(27,107,90,0.04) 0%,transparent 60%);
+    }
+    .login-card{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:0}
+    .login-card > *{animation:fadeSlideUp 0.6s ease both}
+    .login-card > *:nth-child(1){animation-delay:0.05s}
+    .login-card > *:nth-child(2){animation-delay:0.12s}
+    .login-card > *:nth-child(3){animation-delay:0.18s}
+    .login-card > *:nth-child(4){animation-delay:0.24s}
+    .login-card > *:nth-child(5){animation-delay:0.30s}
+    .login-card > *:nth-child(6){animation-delay:0.36s}
+
+    .logo-badge{
+      width:64px;height:64px;border-radius:50%;
+      background:linear-gradient(145deg,var(--teal),var(--teal-light));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 24px rgba(27,107,90,0.3),0 2px 8px rgba(27,107,90,0.2);
+      animation:shimmer 5s ease-in-out infinite;flex-shrink:0;
+    }
+    .logo-badge .j-mark{font-family:var(--font-bn);font-size:28px;font-weight:700;color:white;letter-spacing:-1px;line-height:1;text-shadow:0 2px 4px rgba(0,0,0,0.2)}
+    .brand-wordmark{font-family:var(--font-en);font-size:24px;font-weight:700;color:var(--teal);letter-spacing:-0.5px;margin-top:10px}
+
+    /* WELCOME BLOCK */
+    .welcome-block{text-align:center;margin-top:20px;margin-bottom:24px}
+    .welcome-bn{font-family:var(--font-bn);font-size:22px;font-weight:600;color:var(--text-dark)}
+    .welcome-en{font-family:var(--font-en);font-size:13px;color:var(--text-en);font-weight:400;margin-top:3px;letter-spacing:0.02em}
+    .welcome-sub{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);margin-top:8px;line-height:1.5}
+
+    /* PROGRESS STRIP */
+    .progress-strip{display:flex;align-items:flex-start;width:100%;margin-bottom:24px}
+    .progress-step{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+    .step-dot{
+      width:32px;height:32px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-family:var(--font-en);font-size:13px;font-weight:600;
+      transition:all 0.4s ease;
+    }
+    .step-dot.active{background:var(--teal);color:white;box-shadow:0 2px 12px rgba(27,107,90,0.4)}
+    .step-dot.done{background:var(--teal-pale);color:var(--teal)}
+    .step-dot.idle{background:#f0ece6;color:var(--text-light);border:1.5px solid var(--border)}
+    .step-label{font-family:var(--font-bn);font-size:10px;font-weight:500;color:var(--text-light);text-align:center}
+    .step-label.active{color:var(--teal);font-weight:600}
+    .progress-line{flex:1;height:2px;background:var(--border);border-radius:2px;margin:14px 4px 0;transition:background 0.3s}
+    .progress-line.done{background:var(--teal)}
+
+    /* STEP CONTAINERS */
+    .step-panel{display:none;width:100%}
+    .step-panel.active{display:block;animation:fadeSlideUp 0.4s ease both}
+
+    /* FORM ELEMENTS */
+    .login-form{width:100%;display:flex;flex-direction:column;gap:16px}
+    .field-group{display:flex;flex-direction:column;gap:5px}
+    .field-label{display:flex;align-items:baseline;gap:6px}
+    .field-label-bn{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .field-label-sep{color:var(--border);font-size:11px}
+    .field-label-en{font-family:var(--font-en);font-size:11px;color:var(--text-light);font-weight:400}
+    .field-input{
+      width:100%;padding:13px 16px;border-radius:10px;border:1.5px solid var(--border);
+      background:white;font-family:var(--font-bn);font-size:15px;color:var(--text-dark);
+      outline:none;transition:border-color 0.2s,box-shadow 0.2s;
+    }
+    .field-input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .field-input::placeholder{color:#bbb;font-family:var(--font-en);font-size:14px}
+    .field-input.valid{border-color:var(--teal);background:rgba(232,242,239,0.15)}
+    .field-input.invalid{border-color:#E85C4A;box-shadow:0 0 0 3px rgba(232,92,74,0.08)}
+
+    /* SELECT */
+    .field-select{
+      width:100%;padding:13px 40px 13px 16px;border-radius:10px;border:1.5px solid var(--border);
+      background:white;font-family:var(--font-bn);font-size:15px;color:var(--text-dark);
+      outline:none;cursor:pointer;appearance:none;-webkit-appearance:none;
+      transition:border-color 0.2s,box-shadow 0.2s;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%231B6B5A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 13px center;background-size:11px;
+    }
+    .field-select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+
+    /* PHOTO UPLOAD */
+    .avatar-upload{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0}
+    .avatar-preview{
+      width:110px;height:110px;border-radius:50%;background:var(--teal-pale);
+      border:3px solid var(--teal-light);display:flex;align-items:center;justify-content:center;
+      overflow:hidden;position:relative;cursor:pointer;transition:transform 0.3s,box-shadow 0.3s;
+    }
+    .avatar-preview:hover{transform:scale(1.04);box-shadow:0 6px 20px rgba(27,107,90,0.2)}
+    .avatar-preview svg{width:44px;height:44px;color:var(--teal-light)}
+    .avatar-preview img{width:100%;height:100%;object-fit:cover;display:none}
+    .avatar-hint{font-family:var(--font-bn);font-size:12px;color:var(--text-light);text-align:center}
+    .avatar-hint-en{font-family:var(--font-en);font-size:11px;color:#bbb;text-align:center;margin-top:2px}
+    .skip-link{
+      font-family:var(--font-bn);font-size:12px;color:var(--teal);font-weight:500;
+      text-decoration:none;cursor:pointer;transition:color 0.2s;
+    }
+    .skip-link:hover{color:var(--teal-mid)}
+
+    /* DISTRICT GRID */
+    .district-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+    .district-option{
+      display:flex;align-items:center;gap:8px;padding:11px 14px;
+      border-radius:10px;border:1.5px solid var(--border);background:white;
+      cursor:pointer;transition:all 0.2s;font-family:var(--font-bn);font-size:13px;
+    }
+    .district-option:hover{border-color:var(--teal-light);background:var(--teal-xpale)}
+    .district-option.selected{border-color:var(--teal);background:var(--teal-pale);font-weight:600}
+    .district-option .district-icon{font-size:16px}
+
+    /* INTEREST CHIPS */
+    .interest-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+    .interest-chip{
+      padding:8px 16px;border-radius:50px;font-family:var(--font-bn);font-size:13px;
+      border:1.5px solid var(--border);background:white;color:var(--text-dark);
+      cursor:pointer;transition:all 0.2s;user-select:none;
+    }
+    .interest-chip:hover{border-color:var(--teal-light);background:var(--teal-xpale)}
+    .interest-chip.selected{border-color:var(--teal);background:var(--teal);color:white;font-weight:600}
+    .interest-chip .chip-emoji{margin-right:4px}
+
+    /* BUTTONS */
+    .btn-primary{
+      width:100%;padding:14px 20px;background:linear-gradient(135deg,var(--teal),var(--teal-mid));
+      color:white;border:none;border-radius:var(--radius-btn);cursor:pointer;
+      display:flex;flex-direction:column;align-items:center;gap:2px;
+      transition:transform 0.15s ease,box-shadow 0.15s ease,background 0.2s;
+      box-shadow:0 4px 16px rgba(27,107,90,0.35);margin-top:4px;
+    }
+    .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,107,90,0.40);background:linear-gradient(135deg,#1d7564,#25a07f)}
+    .btn-primary:active{transform:translateY(0)}
+    .btn-primary:disabled{opacity:0.6;cursor:default;transform:none}
+    .btn-primary .btn-bn{font-family:var(--font-bn);font-size:17px;font-weight:700;letter-spacing:0.01em}
+    .btn-primary .btn-en{font-family:var(--font-en);font-size:11px;font-weight:400;opacity:0.8;letter-spacing:0.05em}
+
+    .btn-secondary{
+      width:100%;padding:13px 20px;background:transparent;color:var(--teal);
+      border:2px solid var(--teal);border-radius:var(--radius-btn);cursor:pointer;
+      display:flex;flex-direction:column;align-items:center;gap:2px;transition:all 0.2s ease;
+    }
+    .btn-secondary:hover{background:var(--teal-xpale);border-color:var(--teal-light);transform:translateY(-1px)}
+    .btn-secondary .btn-bn{font-family:var(--font-bn);font-size:15px;font-weight:600}
+    .btn-secondary .btn-en{font-family:var(--font-en);font-size:11px;font-weight:400;color:var(--teal-light)}
+
+    .btn-skip{
+      width:100%;padding:12px 20px;background:transparent;color:var(--text-light);
+      border:1.5px solid var(--border);border-radius:var(--radius-btn);cursor:pointer;
+      font-family:var(--font-bn);font-size:13px;font-weight:500;text-align:center;
+      transition:all 0.2s ease;margin-top:4px;
+    }
+    .btn-skip:hover{border-color:var(--teal-light);color:var(--teal);background:var(--teal-xpale)}
+
+    .back-link{text-align:center;margin-top:-4px}
+    .back-link a{text-decoration:none;display:inline-flex;align-items:baseline;gap:5px;padding:4px 0}
+    .back-link-bn{font-family:var(--font-bn);font-size:12px;color:var(--teal);font-weight:500}
+    .back-link-en{font-family:var(--font-en);font-size:10px;color:var(--teal-light);font-weight:400}
+
+    /* DIVIDER */
+    .divider{display:flex;align-items:center;gap:12px;margin:4px 0}
+    .divider-line{flex:1;height:1px;background:var(--border)}
+    .divider-text{display:flex;align-items:baseline;gap:5px}
+    .divider-bn{font-family:var(--font-bn);font-size:12px;color:var(--text-light);font-weight:500}
+    .divider-sep{color:var(--border);font-size:10px}
+    .divider-en{font-family:var(--font-en);font-size:10px;color:#bbb;font-weight:400;text-transform:uppercase;letter-spacing:0.1em}
+
+    /* SUCCESS STATE */
+    .success-state{display:none;text-align:center;padding:20px 0}
+    .success-state.active{display:block}
+    .success-icon-wrap{width:80px;height:80px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:0 8px 32px rgba(27,107,90,0.3)}
+    .success-icon-wrap svg{width:40px;height:40px;color:white}
+    .success-title-bn{font-family:var(--font-bn);font-size:22px;font-weight:600;color:var(--text-dark);margin-bottom:8px}
+    .success-title-en{font-family:var(--font-en);font-size:13px;color:var(--text-en);margin-bottom:20px}
+    .success-text-bn{font-family:var(--font-bn);font-size:14px;color:var(--text-mid);line-height:1.6}
+    .success-text-en{font-family:var(--font-en);font-size:12px;color:var(--text-light);margin-top:6px;line-height:1.5}
+
+    /* LANGUAGE SELECTOR */
+    .lang-selector{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+    .lang-item{font-family:var(--font-en);font-size:11px;color:var(--text-light);cursor:pointer;padding:2px 6px;border-radius:4px;transition:color 0.2s,background 0.2s;border:none;background:transparent}
+    .lang-item:hover{color:var(--teal);background:var(--teal-xpale)}
+    .lang-item.active{color:var(--teal);font-weight:600}
+    .lang-dot{color:var(--border);font-size:8px}
+
+    /* FOOTER */
+    .login-footer{margin-top:12px;text-align:center;display:flex;align-items:center;gap:8px}
+    .footer-bn{font-family:var(--font-bn);font-size:11px;color:var(--text-light)}
+    .footer-sep{color:var(--border);font-size:10px}
+    .footer-en{font-family:var(--font-en);font-size:10px;color:#bbb}
+
+    /* FIELD ERROR */
+    .field-error{font-family:var(--font-bn);font-size:11.5px;color:#E85C4A;display:none}
+    .field-error.show{display:block}
+
+    @media(max-width:768px){
+      .page-wrapper{flex-direction:column}
+      .brand-side{width:100%;min-height:55vw;max-height:56vh;padding:32px 20px 24px}
+      .login-side{width:100%;min-height:auto;padding:32px 24px 48px;border-left:none;border-top:1px solid rgba(27,107,90,0.1)}
+      .photo-card{transform:scale(0.72) !important}
+      .headline-block{bottom:4%;left:3%;right:3%}
+      .headline-bn{font-size:18px}
+      .headline-en{font-size:12px}
+      .float-badge{transform:scale(0.8) !important}
+      .district-grid{grid-template-columns:1fr}
+    }
+
+    @keyframes shimmer{0%,100%{box-shadow:0 6px 24px rgba(27,107,90,0.3),0 2px 8px rgba(27,107,90,0.2)}50%{box-shadow:0 8px 32px rgba(27,107,90,0.45),0 4px 16px rgba(42,150,120,0.25)}}
+    @keyframes fadeSlideUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes floatY{0%,100%{transform:translateY(0px) rotate(var(--rot,0deg))}50%{transform:translateY(-8px) rotate(var(--rot,0deg))}}
+    @keyframes floatBadge{0%,100%{transform:translateY(0px)}50%{transform:translateY(-5px)}}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+  <div class="brand-side">
+    <!-- Photo Collage -->
+    <div class="collage">
+      <div class="photo-card c1-meal" style="width:240px;height:170px;top:12%;left:6%;--rot:-4deg;transform:rotate(-4deg)">
+        <img src="card_meal_1783598025690.png" alt="Family sharing home-cooked meal" />
+      </div>
+      <div class="photo-card c1-rickshaw" style="width:210px;height:155px;top:28%;left:32%;--rot:3.5deg;transform:rotate(3.5deg)">
+        <img src="card_rickshaw_1783598075647.png" alt="Colorful Dhaka rickshaw" />
+      </div>
+      <div class="photo-card c1-video" style="width:200px;height:145px;top:14%;left:55%;--rot:-2deg;transform:rotate(-2deg)">
+        <img src="card_video_call_1783598116850.png" alt="Family video call" />
+      </div>
+      <div class="photo-card c1-tea" style="width:225px;height:160px;top:54%;left:10%;--rot:2.5deg;transform:rotate(2.5deg)">
+        <img src="card_tea_shop_1783598165220.png" alt="Local tea shop" />
+      </div>
+      <!-- Floating Badges -->
+      <div class="float-badge badge-sahajjo" style="top:42%;left:4%">
+        <span class="dot"></span>
+        <span style="font-family:'Hind Siliguri',sans-serif;font-size:11px">সাহায্য চাই</span>
+        <span style="font-family:'Inter',sans-serif;font-size:10px;color:#aaa;font-weight:400"> · need help</span>
+      </div>
+      <div class="float-badge badge-verified" style="top:70%;left:38%">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1B6B5A" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+        <span style="font-family:'Hind Siliguri',sans-serif;font-size:11px;color:#1B6B5A">যাচাইকৃত কমিউনিটি</span>
+      </div>
+      <div class="float-badge badge-reaction" style="top:48%;left:52%;font-size:17px">❤️ 🎉 😂</div>
+    </div>
+
+    <div class="headline-block">
+      <div class="headline-bn">জলশায় স্বাগতম!</div>
+      <div class="headline-en">Welcome to Jolshaa!</div>
+      <div class="subline">
+        <span class="subline-bn">তোমার প্রোফাইল তৈরি করো, শুরু করো নতুন যাত্রা।</span>
+        <span class="subline-sep">·</span>
+        <span class="subline-en">Set up your profile and start your journey.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-side">
+    <div class="login-card">
+      <div class="logo-badge"><span class="j-mark">জ</span></div>
+      <div class="brand-wordmark">Jolshaa</div>
+
+      <!-- PROGRESS STRIP -->
+      <div class="progress-strip">
+        <div class="progress-step">
+          <div class="step-dot active" id="dot1">1</div>
+          <div class="step-label active" id="label1">প্রোফাইল</div>
+        </div>
+        <div class="progress-line" id="line1"></div>
+        <div class="progress-step">
+          <div class="step-dot idle" id="dot2">2</div>
+          <div class="step-label" id="label2">তথ্য</div>
+        </div>
+        <div class="progress-line" id="line2"></div>
+        <div class="progress-step">
+          <div class="step-dot idle" id="dot3">3</div>
+          <div class="step-label" id="label3">এলাকা</div>
+        </div>
+        <div class="progress-line" id="line3"></div>
+        <div class="progress-step">
+          <div class="step-dot idle" id="dot4">4</div>
+          <div class="step-label" id="label4">আগ্রহ</div>
+        </div>
+      </div>
+
+      <!-- ===== STEP 1: PROFILE PHOTO ===== -->
+      <div class="step-panel active" id="step1">
+        <div class="login-form">
+          <div class="welcome-block">
+            <div class="welcome-bn">তোমার ছবি যোগ করো</div>
+            <div class="welcome-en">Add your profile photo</div>
+            <div class="welcome-sub">একটি প্রোফাইল ছবি দিয়ে মানুষরা তোমাকে সহজে চিনতে পারবে।</div>
+          </div>
+          <div class="avatar-upload">
+            <div class="avatar-preview" id="avatarPreview" onclick="document.getElementById('avatarInput').click()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" id="avatarPlaceholder">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <img id="avatarImg" src="" alt="Profile photo" />
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="previewAvatar(event)" />
+            <div>
+              <div class="avatar-hint">ছবি আপলোড করতে ক্লিক করুন</div>
+              <div class="avatar-hint-en">Click to upload a photo</div>
+            </div>
+            <a class="skip-link" onclick="goStep(2)">এখনই ছাড়ি → Skip for now</a>
+          </div>
+          <button class="btn-primary" onclick="goStep(2)">
+            <span class="btn-bn">পরবর্তী ধাপ</span>
+            <span class="btn-en">Next Step</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 2: BASIC INFO ===== -->
+      <div class="step-panel" id="step2">
+        <div class="login-form">
+          <div class="welcome-block">
+            <div class="welcome-bn">তোমার সম্পর্কে জানাও</div>
+            <div class="welcome-en">Tell us about yourself</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <span class="field-label-bn">পুরো নাম</span>
+              <span class="field-label-sep">/</span>
+              <span class="field-label-en">Full name</span>
+            </div>
+            <input class="field-input" type="text" id="fullName" placeholder="যেমন: রহিম উদ্দিন" autocomplete="name" />
+            <div class="field-error" id="nameError">নাম লিখুন / Enter your name</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <span class="field-label-bn">ফোন নম্বর</span>
+              <span class="field-label-sep">/</span>
+              <span class="field-label-en">Phone number</span>
+            </div>
+            <input class="field-input" type="tel" id="phone" placeholder="01XXXXXXXXX" autocomplete="tel" />
+            <div class="field-error" id="phoneError">সঠিক ফোন নম্বর লিখুন / Enter a valid phone number</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <span class="field-label-bn">জন্ম তারিখ</span>
+              <span class="field-label-sep">/</span>
+              <span class="field-label-en">Date of birth</span>
+            </div>
+            <input class="field-input" type="date" id="dob" max="2010-01-01" />
+          </div>
+          <button class="btn-primary" onclick="validateStep2()">
+            <span class="btn-bn">পরবর্তী ধাপ</span>
+            <span class="btn-en">Next Step</span>
+          </button>
+          <button class="btn-skip" onclick="goStep(3)">এখনই ছাড়ি → Skip for now</button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 3: DISTRICT ===== -->
+      <div class="step-panel" id="step3">
+        <div class="login-form">
+          <div class="welcome-block">
+            <div class="welcome-bn">তোমার এলাকা নির্বাচন করো</div>
+            <div class="welcome-en">Select your district</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <span class="field-label-bn">জেলা</span>
+              <span class="field-label-sep">/</span>
+              <span class="field-label-en">District</span>
+            </div>
+            <select class="field-select" id="district">
+              <option value="">-- জেলা বাছাই করুন --</option>
+              <option value="dhaka">ঢাকা / Dhaka</option>
+              <option value="chattogram">চট্টগ্রাম / Chattogram</option>
+              <option value="sylhet">সিলেট / Sylhet</option>
+              <option value="rajshahi">রাজশাহী / Rajshahi</option>
+              <option value="khulna">খুলনা / Khulna</option>
+              <option value="barishal">বরিশাল / Barishal</option>
+              <option value="rangpur">রংপুর / Rangpur</option>
+              <option value="mymensingh">ময়মনসিংহ / Mymensingh</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <div class="field-label">
+              <span class="field-label-bn">থানা / এলাকা</span>
+              <span class="field-label-sep">/</span>
+              <span class="field-label-en">Upazila / Area</span>
+            </div>
+            <input class="field-input" type="text" id="area" placeholder="যেমন: ধানমন্ডি, গুলশান" />
+          </div>
+          <button class="btn-primary" onclick="validateStep3()">
+            <span class="btn-bn">পরবর্তী ধাপ</span>
+            <span class="btn-en">Next Step</span>
+          </button>
+          <button class="btn-skip" onclick="goStep(4)">এখনই ছাড়ি → Skip for now</button>
+        </div>
+      </div>
+
+      <!-- ===== STEP 4: INTERESTS ===== -->
+      <div class="step-panel" id="step4">
+        <div class="login-form">
+          <div class="welcome-block">
+            <div class="welcome-bn">তোমার আগ্রহ বাছাই করো</div>
+            <div class="welcome-en">Choose your interests</div>
+            <div class="welcome-sub">কমপক্ষে ৩টি আগ্রহ নির্বাচন করুন।</div>
+          </div>
+          <div class="interest-chips" id="interestChips">
+            <div class="interest-chip" data-interest="news" onclick="toggleInterest(this)"><span class="chip-emoji">📰</span> সংবাদ</div>
+            <div class="interest-chip" data-interest="sports" onclick="toggleInterest(this)"><span class="chip-emoji">⚽</span> খেলাধুলা</div>
+            <div class="interest-chip" data-interest="tech" onclick="toggleInterest(this)"><span class="chip-emoji">💻</span> প্রযুক্তি</div>
+            <div class="interest-chip" data-interest="food" onclick="toggleInterest(this)"><span class="chip-emoji">🍛</span> খাবার</div>
+            <div class="interest-chip" data-interest="music" onclick="toggleInterest(this)"><span class="chip-emoji">🎵</span> সংগীত</div>
+            <div class="interest-chip" data-interest="movies" onclick="toggleInterest(this)"><span class="chip-emoji">🎬</span> চলচ্চিত্র</div>
+            <div class="interest-chip" data-interest="education" onclick="toggleInterest(this)"><span class="chip-emoji">📚</span> শিক্ষা</div>
+            <div class="interest-chip" data-interest="travel" onclick="toggleInterest(this)"><span class="chip-emoji">✈️</span> ভ্রমণ</div>
+            <div class="interest-chip" data-interest="business" onclick="toggleInterest(this)"><span class="chip-emoji">💼</span> ব্যবসা</div>
+            <div class="interest-chip" data-interest="health" onclick="toggleInterest(this)"><span class="chip-emoji">🏥</span> স্বাস্থ্য</div>
+            <div class="interest-chip" data-interest="art" onclick="toggleInterest(this)"><span class="chip-emoji">🎨</span> শিল্প</div>
+            <div class="interest-chip" data-interest="science" onclick="toggleInterest(this)"><span class="chip-emoji">🔬</span> বিজ্ঞান</div>
+            <div class="interest-chip" data-interest="religion" onclick="toggleInterest(this)"><span class="chip-emoji">🕌</span> ধর্ম</div>
+            <div class="interest-chip" data-interest="fashion" onclick="toggleInterest(this)"><span class="chip-emoji">👗</span> ফ্যাশন</div>
+          </div>
+          <div class="field-error" id="interestError">কমপক্ষে ৩টি আগ্রহ নির্বাচন করুন / Select at least 3 interests</div>
+          <button class="btn-primary" onclick="validateStep4()">
+            <span class="btn-bn">জলশায় যোগ দাও!</span>
+            <span class="btn-en">Join Jolshaa!</span>
+          </button>
+          <button class="btn-skip" onclick="finishOnboarding()">এখনই ছাড়ি → Skip for now</button>
+        </div>
+      </div>
+
+      <!-- ===== SUCCESS STATE ===== -->
+      <div class="success-state" id="successState">
+        <div class="success-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <div class="success-title-bn">স্বাগতম, <span id="welcomeName"></span>!</div>
+        <div class="success-title-en">Welcome, <span id="welcomeNameEn"></span>!</div>
+        <div class="success-text-bn">তোমার অ্যাকাউন্ট প্রস্তুত। এখন তোমার ফিড দেখো, বন্ধুদের খুঁজো এবং জলশা উপভোগ করো!</div>
+        <div class="success-text-en">Your account is ready. Explore your feed, find friends, and enjoy Jolshaa!</div>
+        <button class="btn-primary" style="margin-top:24px" onclick="window.location='newsfeed.html'">
+          <span class="btn-bn">ফিডে যাও</span>
+          <span class="btn-en">Go to Feed</span>
+        </button>
+      </div>
+
+      <!-- LANGUAGE SELECTOR -->
+      <nav class="lang-selector" aria-label="Language selector">
+        <button class="lang-item active">বাংলা</button>
+        <span class="lang-dot">●</span>
+        <button class="lang-item">English</button>
+      </nav>
+
+      <!-- FOOTER -->
+      <div class="login-footer">
+        <span class="footer-bn">© ২০২৬ জলশা</span>
+        <span class="footer-sep">·</span>
+        <span class="footer-en">© 2026 Jolshaa — All rights reserved</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var currentStep = 1;
+  var selectedInterests = [];
+
+  function goStep(n) {
+    // Hide all panels
+    document.querySelectorAll('.step-panel').forEach(function(p) { p.classList.remove('active'); });
+    // Show target panel
+    document.getElementById('step' + n).classList.add('active');
+    // Update progress dots
+    for (var i = 1; i <= 4; i++) {
+      var dot = document.getElementById('dot' + i);
+      var label = document.getElementById('label' + i);
+      var line = document.getElementById('line' + (i - 1));
+      dot.className = 'step-dot';
+      label.className = 'step-label';
+      if (i < n) { dot.classList.add('done'); dot.textContent = '✓'; }
+      else if (i === n) { dot.classList.add('active'); label.classList.add('active'); dot.textContent = i; }
+      else { dot.classList.add('idle'); dot.textContent = i; }
+      if (line && i <= n) line.classList.add('done');
+    }
+    currentStep = n;
+  }
+
+  function previewAvatar(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = document.getElementById('avatarImg');
+      img.src = ev.target.result;
+      img.style.display = 'block';
+      document.getElementById('avatarPlaceholder').style.display = 'none';
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function validateStep2() {
+    var name = document.getElementById('fullName').value.trim();
+    var phone = document.getElementById('phone').value.trim();
+    var nameErr = document.getElementById('nameError');
+    var phoneErr = document.getElementById('phoneError');
+    var valid = true;
+    if (!name) { nameErr.classList.add('show'); document.getElementById('fullName').classList.add('invalid'); valid = false; }
+    else { nameErr.classList.remove('show'); document.getElementById('fullName').classList.remove('invalid'); document.getElementById('fullName').classList.add('valid'); }
+    if (!phone || phone.length < 10) { phoneErr.classList.add('show'); document.getElementById('phone').classList.add('invalid'); valid = false; }
+    else { phoneErr.classList.remove('show'); document.getElementById('phone').classList.remove('invalid'); document.getElementById('phone').classList.add('valid'); }
+    if (valid) goStep(3);
+  }
+
+  function validateStep3() {
+    goStep(4);
+  }
+
+  function toggleInterest(el) {
+    el.classList.toggle('selected');
+    var interest = el.getAttribute('data-interest');
+    var idx = selectedInterests.indexOf(interest);
+    if (idx > -1) selectedInterests.splice(idx, 1);
+    else selectedInterests.push(interest);
+    document.getElementById('interestError').classList.remove('show');
+  }
+
+  function validateStep4() {
+    if (selectedInterests.length < 3) {
+      document.getElementById('interestError').classList.add('show');
+      return;
+    }
+    finishOnboarding();
+  }
+
+  function finishOnboarding() {
+    var name = document.getElementById('fullName').value.trim() || 'ব্যবহারকারী';
+    document.getElementById('welcomeName').textContent = name;
+    document.getElementById('welcomeNameEn').textContent = name;
+    // Hide all panels and progress
+    document.querySelectorAll('.step-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.querySelector('.progress-strip').style.display = 'none';
+    document.getElementById('successState').classList.add('active');
+  }
+
+  // Language toggle
+  document.querySelectorAll('.lang-item').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.lang-item').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+    });
+  });
+
+  // Enter key navigation
+  document.querySelectorAll('.field-input').forEach(function(input) {
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (currentStep === 2) validateStep2();
+      }
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মেসেজ অনুরোধ — জলশা | Jolshaa Message Requests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1B6B5A;
+      --teal-hover: #165a4b;
+      --teal-pale: #E8F2EF;
+      --off-white: #F5F0E8;
+      --card-bg: #FFFFFF;
+      --coral: #E85C4A;
+      --coral-pale: #fef3f1;
+      --gold: #D4A04A;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a4a;
+      --text-light: #888;
+      --border: #E8E2DA;
+      --border-light: #F0EBE3;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --font-en: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-bn);
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      background: var(--card-bg); border-bottom: 1px solid var(--border);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+      height: 56px; position: sticky; top: 0; z-index: 300;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-back {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--off-white); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); transition: all 0.2s;
+    }
+    .nav-back:hover { background: var(--teal-pale); color: var(--teal); }
+    .nav-back svg { width: 18px; height: 18px; }
+    .nav-title { font-family: var(--font-bn); font-size: 18px; font-weight: 600; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--off-white); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); transition: all 0.2s;
+    }
+    .nav-btn:hover { background: var(--teal-pale); color: var(--teal); }
+    .nav-btn svg { width: 18px; height: 18px; }
+
+    /* ===================== TABS ===================== */
+    .tabs-bar {
+      display: flex; background: var(--card-bg); border-bottom: 1px solid var(--border);
+    }
+    .tab-item {
+      flex: 1; padding: 12px; text-align: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 500;
+      color: var(--text-light); cursor: pointer; position: relative; transition: all 0.2s;
+    }
+    .tab-item:hover { color: var(--text-mid); }
+    .tab-item.active { color: var(--teal); font-weight: 600; }
+    .tab-item.active::after {
+      content: ''; position: absolute; bottom: 0; left: 20%; right: 20%;
+      height: 3px; border-radius: 3px 3px 0 0;
+      background: var(--teal);
+    }
+    .tab-badge {
+      display: inline-block; margin-left: 4px;
+      padding: 1px 6px; border-radius: 50px;
+      background: var(--coral); color: white;
+      font-family: var(--font-en); font-size: 10px; font-weight: 600;
+    }
+
+    /* ===================== FILTER ROW ===================== */
+    .filter-row {
+      padding: 10px 24px; display: flex; gap: 8px; overflow-x: auto;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      padding: 5px 14px; border-radius: 50px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      font-family: var(--font-bn); font-size: 12px; color: var(--text-mid);
+      cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    }
+    .filter-pill:hover { border-color: var(--teal); color: var(--teal); }
+    .filter-pill.active { background: var(--teal); color: white; border-color: var(--teal); }
+
+    /* ===================== REQUEST LIST ===================== */
+    .requests-list { flex: 1; padding: 0 0 20px; }
+
+    .request-group-title {
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      color: var(--text-light); padding: 12px 24px 6px;
+    }
+
+    .request-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 24px; cursor: pointer; transition: all 0.15s;
+    }
+    .request-item:hover { background: rgba(27,107,90,0.04); }
+
+    .request-avatar {
+      width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: white;
+      position: relative;
+    }
+    .request-avatar .online-dot {
+      position: absolute; bottom: 2px; right: 2px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #22c55e; border: 2px solid white;
+    }
+
+    .request-info { flex: 1; min-width: 0; }
+    .request-name { font-family: var(--font-bn); font-size: 14px; font-weight: 600; }
+    .request-mutual { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); }
+    .request-time { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .request-msg {
+      font-family: var(--font-bn); font-size: 12px; color: var(--text-mid);
+      background: var(--off-white); padding: 6px 10px; border-radius: 10px;
+      margin-top: 6px; display: inline-block; max-width: 280px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .request-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .action-btn {
+      padding: 6px 16px; border-radius: 6px; border: none;
+      font-family: var(--font-bn); font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .action-btn.accept { background: var(--teal); color: white; }
+    .action-btn.accept:hover { background: var(--teal-hover); }
+    .action-btn.decline { background: var(--off-white); color: var(--text-mid); }
+    .action-btn.decline:hover { background: #eee; }
+
+    /* ===================== MUTUALS ===================== */
+    .mutual-avatars {
+      display: flex; margin-top: 4px;
+    }
+    .mutual-avatars img, .mutual-avatars .m-avatar {
+      width: 20px; height: 20px; border-radius: 50%;
+      border: 2px solid white; margin-left: -6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 8px; font-weight: 700; color: white;
+    }
+    .mutual-avatars .m-avatar:first-child { margin-left: 0; }
+
+    .request-divider { height: 1px; background: var(--border-light); margin: 0 24px; }
+
+    /* ===================== EMPTY ===================== */
+    .empty-requests {
+      display: none; flex-direction: column; align-items: center;
+      justify-content: center; padding: 60px 20px; text-align: center; gap: 12px;
+    }
+    .empty-requests.show { display: flex; }
+    .empty-icon {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+    }
+    .empty-requests h3 { font-family: var(--font-bn); font-size: 18px; font-weight: 600; }
+    .empty-requests p { font-family: var(--font-bn); font-size: 13px; color: var(--text-light); }
+
+    /* ===================== BULK ACTIONS ===================== */
+    .bulk-bar {
+      position: sticky; bottom: 0; background: var(--card-bg);
+      border-top: 1px solid var(--border); padding: 12px 24px;
+      display: none; align-items: center; justify-content: space-between;
+    }
+    .bulk-bar.show { display: flex; }
+    .bulk-count { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); }
+    .bulk-actions { display: flex; gap: 8px; }
+    .bulk-btn {
+      padding: 8px 16px; border-radius: 6px; border: none;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .bulk-btn.accept-all { background: var(--teal); color: white; }
+    .bulk-btn.accept-all:hover { background: var(--teal-hover); }
+    .bulk-btn.delete-all { background: var(--off-white); color: var(--text-mid); }
+    .bulk-btn.delete-all:hover { background: #eee; }
+
+    @media (max-width: 600px) {
+      .request-item { padding: 10px 16px; flex-wrap: wrap; }
+      .request-actions { width: 100%; justify-content: flex-end; margin-top: 4px; }
+      .bulk-bar { padding: 10px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="nav-back" onclick="window.location='messenger.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <span class="nav-title">মেসেজ অনুরোধ</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" title="সব মুছুন">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <div class="tab-item active" onclick="switchTab(this)">অনুরোধ <span class="tab-badge">৪</span></div>
+    <div class="tab-item" onclick="switchTab(this)">ফিল্টার করা</div>
+    <div class="tab-item" onclick="switchTab(this)">ব্লক করা</div>
+  </div>
+
+  <!-- FILTER -->
+  <div class="filter-row">
+    <button class="filter-pill active" onclick="setPill(this)">সব</button>
+    <button class="filter-pill" onclick="setPill(this)">অজানা</button>
+    <button class="filter-pill" onclick="setPill(this)">গ্রুপ থেকে</button>
+    <button class="filter-pill" onclick="setPill(this)">পেজ থেকে</button>
+    <button class="filter-pill" onclick="setPill(this)">বন্ধুর বন্ধু</button>
+  </div>
+
+  <!-- REQUESTS -->
+  <div class="requests-list" id="requestsList">
+    <div class="request-group-title">নতুন অনুরোধ (৪)</div>
+
+    <!-- Request 1 -->
+    <div class="request-item">
+      <div class="request-avatar" style="background: linear-gradient(135deg, #3B82F6, #2563eb);">
+        ত
+        <div class="online-dot"></div>
+      </div>
+      <div class="request-info">
+        <div class="request-name">তানভীর আহমেদ</div>
+        <div class="request-mutual">৫ জন পারস্পরিক বন্ধু</div>
+        <div class="request-time">২ ঘণ্টা আগে</div>
+        <div class="request-msg">হাই! আমরা একই বিশ্ববিদ্যালয়ে পড়ি। কেমন আছেন?</div>
+        <div class="mutual-avatars">
+          <div class="m-avatar" style="background: #E85C4A;">ন</div>
+          <div class="m-avatar" style="background: #F59E0B;">ক</div>
+          <div class="m-avatar" style="background: #22c55e;">স</div>
+        </div>
+      </div>
+      <div class="request-actions">
+        <button class="action-btn decline" onclick="declineRequest(this)">বাতিল</button>
+        <button class="action-btn accept" onclick="acceptRequest(this)">গ্রহণ</button>
+      </div>
+    </div>
+    <div class="request-divider"></div>
+
+    <!-- Request 2 -->
+    <div class="request-item">
+      <div class="request-avatar" style="background: linear-gradient(135deg, #F59E0B, #d97706);">ম</div>
+      <div class="request-info">
+        <div class="request-name">মাহমুদা বেগম</div>
+        <div class="request-mutual">২ জন পারস্পরিক বন্ধু</div>
+        <div class="request-time">৫ ঘণ্টা আগে</div>
+        <div class="request-msg">আমি আপনার পেজের ফ্যান! কথা বলতে চাই।</div>
+        <div class="mutual-avatars">
+          <div class="m-avatar" style="background: #EC4899;">র</div>
+          <div class="m-avatar" style="background: #8B5CF6;">অ</div>
+        </div>
+      </div>
+      <div class="request-actions">
+        <button class="action-btn decline" onclick="declineRequest(this)">বাতিল</button>
+        <button class="action-btn accept" onclick="acceptRequest(this)">গ্রহণ</button>
+      </div>
+    </div>
+    <div class="request-divider"></div>
+
+    <!-- Request 3 -->
+    <div class="request-item">
+      <div class="request-avatar" style="background: linear-gradient(135deg, #EC4899, #db2777);">জ</div>
+      <div class="request-info">
+        <div class="request-name">জাহাঙ্গীর আলম</div>
+        <div class="request-mutual">১ জন পারস্পরিক বন্ধু</div>
+        <div class="request-time">কাল</div>
+        <div class="request-msg">সালাম! গ্রুপের মিটিং কবে?</div>
+        <div class="mutual-avatars">
+          <div class="m-avatar" style="background: #F97316;">হ</div>
+        </div>
+      </div>
+      <div class="request-actions">
+        <button class="action-btn decline" onclick="declineRequest(this)">বাতিল</button>
+        <button class="action-btn accept" onclick="acceptRequest(this)">গ্রহণ</button>
+      </div>
+    </div>
+    <div class="request-divider"></div>
+
+    <!-- Request 4 -->
+    <div class="request-item">
+      <div class="request-avatar" style="background: linear-gradient(135deg, #06B6D4, #0891b2);">শ</div>
+      <div class="request-info">
+        <div class="request-name">শারমিন সুলতানা</div>
+        <div class="request-mutual">৮ জন পারস্পরিক বন্ধু</div>
+        <div class="request-time">২ দিন আগে</div>
+        <div class="request-msg">ফ্রিল্যান্সিং নিয়ে কথা বলতে চাই।</div>
+        <div class="mutual-avatars">
+          <div class="m-avatar" style="background: #E85C4A;">ন</div>
+          <div class="m-avatar" style="background: #F59E0B;">ক</div>
+          <div class="m-avatar" style="background: #22c55e;">স</div>
+          <div class="m-avatar" style="background: #8B5CF6;">অ</div>
+        </div>
+      </div>
+      <div class="request-actions">
+        <button class="action-btn decline" onclick="declineRequest(this)">বাতিল</button>
+        <button class="action-btn accept" onclick="acceptRequest(this)">গ্রহণ</button>
+      </div>
+    </div>
+
+    <!-- Previously handled -->
+    <div class="request-group-title">আগের অনুরোধ</div>
+
+    <div class="request-item" style="opacity: 0.6;">
+      <div class="request-avatar" style="background: linear-gradient(135deg, #6B7280, #4b5563);">ই</div>
+      <div class="request-info">
+        <div class="request-name">ইমরান হোসেন</div>
+        <div class="request-mutual">৩ জন পারস্পরিক বন্ধু</div>
+        <div class="request-time">স্বীকৃত — ৫ দিন আগে</div>
+      </div>
+    </div>
+
+    <div class="request-item" style="opacity: 0.6;">
+      <div class="request-avatar" style="background: linear-gradient(135deg, #6B7280, #4b5563);">ল</div>
+      <div class="request-info">
+        <div class="request-name">লায়লা আক্তার</div>
+        <div class="request-mutual">০ জন পারস্পরিক বন্ধু</div>
+        <div class="request-time">স্বীকৃত — ১ সপ্তাহ আগে</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="empty-requests" id="emptyState">
+    <div class="empty-icon">📭</div>
+    <h3>কোনো নতুন অনুরোধ নেই</h3>
+    <p>নতুন মেসেজ অনুরোধ এলে এখানে দেখা যাবে</p>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" style="position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.8);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;opacity:0;visibility:hidden;transition:all 0.3s;z-index:100;"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.opacity = '1'; t.style.visibility = 'visible';
+      setTimeout(() => { t.style.opacity = '0'; t.style.visibility = 'hidden'; }, 2000);
+    }
+
+    function acceptRequest(btn) {
+      const item = btn.closest('.request-item');
+      item.style.opacity = '0.5';
+      item.style.transition = 'all 0.3s';
+      btn.closest('.request-actions').innerHTML = '<span style="color:var(--teal);font-size:12px;font-weight:600;">✓ গ্রহণ করা হয়েছে</span>';
+      showToast('✅ অনুরোধ গ্রহণ করা হয়েছে');
+    }
+
+    function declineRequest(btn) {
+      const item = btn.closest('.request-item');
+      item.style.transition = 'all 0.3s';
+      item.style.maxHeight = item.scrollHeight + 'px';
+      setTimeout(() => {
+        item.style.maxHeight = '0';
+        item.style.padding = '0 24px';
+        item.style.opacity = '0';
+        item.style.overflow = 'hidden';
+      }, 10);
+      showToast('❌ অনুরোধ বাতিল করা হয়েছে');
+    }
+
+    function switchTab(el) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function setPill(el) {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>

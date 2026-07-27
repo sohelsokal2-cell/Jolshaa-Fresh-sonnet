@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>মার্কেটপ্লেস — জলশা | Jolshaa Marketplace</title>
+  <meta name="description" content="জলশা মার্কেটপ্লেস — বাংলাদেশের স্থানীয় বাজার। Jolshaa Marketplace — buy &amp; sell locally." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+    :root{
+      --teal:#1B6B5A;--teal-hover:#165a4b;--teal-mid:#217a68;--teal-light:#2a9678;
+      --teal-pale:#E8F2EF;--teal-xpale:#f2faf7;
+      --off-white:#F5F0E8;--warm-white:#FDFAF5;--card-bg:#FFFFFF;
+      --coral:#E85C4A;--coral-pale:#fef3f1;--coral-dark:#c94030;
+      --gold:#D4A04A;--gold-pale:#fdf6eb;
+      --amber:#D97706;--amber-pale:#fffbeb;
+      --text-dark:#1a1a1a;--text-mid:#4a4a4a;--text-light:#888;--text-xlight:#b0a89e;
+      --border:#E8E2DA;--border-light:#F0EBE3;
+      --shadow-xs:0 1px 4px rgba(0,0,0,0.06);--shadow-sm:0 2px 10px rgba(0,0,0,0.07);
+      --shadow-md:0 5px 20px rgba(0,0,0,0.10);--shadow-lg:0 10px 36px rgba(0,0,0,0.13);
+      --shadow-teal:0 6px 28px rgba(27,107,90,0.18);
+      --radius-xs:8px;--radius-sm:11px;--radius-md:15px;--radius-lg:20px;--radius-xl:24px;
+      --nav-h:58px;--sidebar-w:288px;
+      --font-bn:'Hind Siliguri',sans-serif;--font-en:'Inter',sans-serif;
+    }
+
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-bn);background:var(--off-white);color:var(--text-dark);min-height:100vh;overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:transparent}
+    ::-webkit-scrollbar-thumb{background:#cfc8be;border-radius:4px}
+
+    /* ═══════════════════ NAVBAR ═══════════════════ */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px}
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light);font-family:var(--font-en);font-size:13px}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:10px;border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-icon-btn.active{color:var(--teal);background:var(--teal-xpale)}
+    .nav-icon-btn.active::after{content:'';position:absolute;bottom:-2px;left:50%;transform:translateX(-50%);width:32px;height:3px;background:var(--teal);border-radius:2px 2px 0 0}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s;animation:sahajjoPulse 3s ease-in-out infinite}
+    .nav-sahajjo:hover{background:var(--coral-dark);transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes sahajjoPulse{0%,100%{box-shadow:0 3px 12px rgba(232,92,74,0.35)}50%{box-shadow:0 3px 20px rgba(232,92,74,0.55)}}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale);transition:all 0.2s}
+    .nav-avatar:hover{border-color:var(--teal)}
+
+    /* ═══════════════════ PAGE BODY ═══════════════════ */
+    .page-body{display:flex;padding-top:var(--nav-h);min-height:100vh}
+
+    /* ═══════════════════ LEFT SIDEBAR ═══════════════════ */
+    .sidebar-left{width:var(--sidebar-w);position:fixed;top:var(--nav-h);left:0;bottom:0;overflow-y:auto;padding:16px 12px 32px;background:var(--card-bg);border-right:1px solid var(--border-light)}
+    .sb-header{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+    .sb-hdr-icon{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sb-title-bn{font-family:var(--font-bn);font-size:20px;font-weight:700;color:var(--text-dark)}
+    .sb-title-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+
+    /* Sell Button */
+    .btn-sell{
+      display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px 16px;
+      border-radius:var(--radius-md);background:linear-gradient(135deg,var(--teal),var(--teal-light));
+      color:white;border:none;cursor:pointer;font-family:var(--font-bn);font-size:14px;font-weight:700;
+      box-shadow:0 4px 16px rgba(27,107,90,0.30);transition:all 0.22s;margin-bottom:14px;text-decoration:none;position:relative;overflow:hidden
+    }
+    .btn-sell::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.13) 0%,transparent 60%);pointer-events:none}
+    .btn-sell:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(27,107,90,0.45)}
+    .btn-sell-plus{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.2s}
+    .btn-sell:hover .btn-sell-plus{transform:rotate(90deg)}
+    .btn-sell-bn{font-family:var(--font-bn);font-size:14px;font-weight:700}
+    .btn-sell-en{font-family:var(--font-en);font-size:10px;font-weight:400;opacity:0.8}
+
+    /* Sidebar Search */
+    .sb-search{position:relative;margin-bottom:14px}
+    .sb-search input{width:100%;padding:10px 16px 10px 40px;border-radius:12px;border:1.5px solid var(--teal-pale);background:var(--teal-xpale);font-family:var(--font-bn);font-size:14px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .sb-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .sb-search input::placeholder{color:var(--text-light);font-family:var(--font-bn);font-size:13px}
+    .sb-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--teal-light);pointer-events:none}
+
+    /* Category Navigation */
+    .sb-nav-block{background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-xs);overflow:hidden;margin-bottom:10px}
+    .sb-nav-item{display:flex;align-items:center;gap:13px;padding:12px 14px;cursor:pointer;text-decoration:none;transition:all 0.18s;position:relative;border-bottom:1px solid var(--border-light)}
+    .sb-nav-item:last-child{border-bottom:none}
+    .sb-nav-item::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:3px;border-radius:0 3px 3px 0;background:var(--teal);transform:scaleY(0);transform-origin:center;transition:transform 0.2s cubic-bezier(.34,1.56,.64,1)}
+    .sb-nav-item:hover::before{transform:scaleY(1)}
+    .sb-nav-item:hover{background:var(--teal-xpale);padding-left:17px}
+    .sb-nav-item.active{background:var(--teal-xpale);padding-left:17px}
+    .sb-nav-item.active::before{transform:scaleY(1)}
+    .sb-nav-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform 0.2s}
+    .sb-nav-item:hover .sb-nav-icon{transform:scale(1.08)}
+
+    .icon-all{background:linear-gradient(135deg,var(--teal),var(--teal-light))}
+    .icon-elec{background:linear-gradient(135deg,#3b82f6,#60a5fa)}
+    .icon-fashion{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+    .icon-furn{background:linear-gradient(135deg,#8b5cf6,#a78bfa)}
+    .icon-veh{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+    .icon-home{background:linear-gradient(135deg,#10b981,#34d399)}
+    .icon-job{background:linear-gradient(135deg,#6366f1,#818cf8)}
+    .icon-book{background:linear-gradient(135deg,#ef4444,#f87171)}
+
+    .sb-nav-text-bn{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .sb-nav-text-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+    .sb-nav-item.active .sb-nav-text-bn{color:var(--teal);font-weight:700}
+    .sb-nav-count{margin-left:auto;font-family:var(--font-en);font-size:10px;color:var(--text-light);background:var(--off-white);padding:2px 7px;border-radius:8px}
+
+    /* Price Range */
+    .sb-section-lbl{font-family:var(--font-en);font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.7px;color:var(--text-xlight);padding:4px 6px 8px;margin-top:6px}
+    .sb-price-range{display:flex;gap:8px;padding:0 4px;margin-bottom:12px;align-items:center}
+    .price-input{flex:1;padding:9px 11px;border-radius:var(--radius-xs);border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-en);font-size:12px;color:var(--text-dark);outline:none;transition:border-color 0.2s}
+    .price-input:focus{border-color:var(--teal)}
+    .price-input::placeholder{color:var(--text-xlight);font-size:11px}
+    .price-sep{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .btn-price-filter{width:100%;padding:9px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--teal);background:var(--teal-xpale);color:var(--teal);font-family:var(--font-bn);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.18s;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:6px}
+    .btn-price-filter:hover{background:var(--teal);color:white}
+
+    /* Location Filter */
+    .sb-location{position:relative;padding:0 4px;margin-bottom:12px}
+    .location-trigger{width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);cursor:pointer;text-align:left;display:flex;align-items:center;justify-content:space-between;transition:all 0.18s}
+    .location-trigger:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .location-trigger svg{flex-shrink:0;color:var(--text-light)}
+    .location-dropdown{position:absolute;top:calc(100% + 6px);left:4px;right:4px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-md);z-index:100;max-height:220px;overflow-y:auto;display:none}
+    .location-dropdown.open{display:block}
+    .loc-option{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;transition:background 0.14s;border-bottom:1px solid var(--border-light);font-family:var(--font-bn);font-size:13px;color:var(--text-dark)}
+    .loc-option:last-child{border-bottom:none}
+    .loc-option:hover{background:var(--teal-xpale)}
+    .loc-option.selected{color:var(--teal);font-weight:600}
+    .loc-option svg{flex-shrink:0;color:var(--teal-light)}
+
+    /* ═══════════════════ MAIN CONTENT ═══════════════════ */
+    .content-area{margin-left:var(--sidebar-w);flex:1;display:flex;gap:0;min-width:0}
+    .feed-col{flex:1;min-width:0;padding:22px 18px 60px}
+    .detail-col{width:360px;flex-shrink:0;border-left:1px solid var(--border-light);background:var(--card-bg);position:sticky;top:var(--nav-h);height:calc(100vh - var(--nav-h));overflow-y:auto;display:none}
+    .detail-col.visible{display:block}
+
+    /* Feed Header */
+    .feed-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px}
+    .fh-titles{}
+    .fh-title-bn{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark)}
+    .fh-title-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:2px}
+    .feed-sort{display:flex;align-items:center;gap:6px}
+    .sort-label{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .sort-select{padding:7px 10px;border-radius:var(--radius-xs);border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-en);font-size:11.5px;color:var(--text-mid);outline:none;cursor:pointer}
+    .sort-select:focus{border-color:var(--teal)}
+
+    /* ═══════════════════ LISTING GRID ═══════════════════ */
+    .listings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+    /* Listing Card */
+    .listing-card{
+      background:var(--card-bg);border-radius:var(--radius-lg);
+      border:1px solid var(--border-light);box-shadow:var(--shadow-sm);
+      overflow:hidden;cursor:pointer;transition:all 0.24s;
+      animation:fadeUp 0.4s ease both;position:relative;text-decoration:none;color:inherit;display:block
+    }
+    .listing-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+    .listing-card.selected{border-color:rgba(27,107,90,0.35);box-shadow:var(--shadow-teal),0 0 0 2px rgba(27,107,90,0.12)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .listing-card:nth-child(2){animation-delay:.08s}
+    .listing-card:nth-child(3){animation-delay:.16s}
+    .listing-card:nth-child(4){animation-delay:.24s}
+    .listing-card:nth-child(5){animation-delay:.32s}
+    .listing-card:nth-child(6){animation-delay:.40s}
+
+    /* Sold stamp */
+    .listing-card.sold::after{content:'বিক্রি হয়ে গেছে';position:absolute;top:12px;right:12px;z-index:5;background:rgba(0,0,0,0.6);color:white;font-family:var(--font-bn);font-size:11px;font-weight:700;padding:5px 12px;border-radius:var(--radius-xs);letter-spacing:0.02em;backdrop-filter:blur(4px)}
+    .listing-card.sold .lc-img-wrap{filter:grayscale(50%) brightness(0.7)}
+    .listing-card.sold .lc-price{color:var(--text-xlight)}
+    .listing-card.sold .lc-title{color:var(--text-xlight)}
+
+    /* Card Image */
+    .lc-img-wrap{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+    .lc-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.3s}
+    .listing-card:hover .lc-img{transform:scale(1.04)}
+    .lc-img-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--text-xlight)}
+    .lc-photo-count{position:absolute;bottom:8px;right:8px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);color:white;padding:3px 8px;border-radius:20px;font-family:var(--font-en);font-size:10px;font-weight:600}
+    .lc-photo-count svg{flex-shrink:0}
+
+    /* Card Body */
+    .lc-body{padding:12px 14px 14px}
+    .lc-price{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:4px;line-height:1.2}
+    .lc-title{font-family:var(--font-bn);font-size:14px;font-weight:500;color:var(--text-mid);line-height:1.35;margin-bottom:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .lc-meta{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+    .lc-location{display:flex;align-items:center;gap:4px;font-family:var(--font-bn);font-size:11.5px;color:var(--text-light);font-weight:500}
+    .lc-location svg{flex-shrink:0}
+    .lc-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--text-xlight);flex-shrink:0}
+    .lc-time{font-family:var(--font-en);font-size:11px;color:var(--text-xlight)}
+    .lc-seller{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border-light)}
+    .lc-seller-av{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:11px;font-weight:700;color:white;flex-shrink:0}
+    .lc-seller-name{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid)}
+    .av-green{background:linear-gradient(135deg,var(--teal),var(--teal-light))}
+    .av-coral{background:linear-gradient(135deg,var(--coral),#f97316)}
+    .av-purple{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+    .av-blue{background:linear-gradient(135deg,#0ea5e9,#38bdf8)}
+    .av-amber{background:linear-gradient(135deg,var(--amber),#fbbf24)}
+    .av-pink{background:linear-gradient(135deg,#ec4899,#f43f5e)}
+
+    /* ═══════════════════ DETAIL PANEL ═══════════════════ */
+    .detail-inner{padding:0 0 40px}
+    .detail-cover{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--border-light)}
+    .detail-cover img{width:100%;height:100%;object-fit:cover}
+    .detail-cover-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:64px;color:var(--text-xlight);background:linear-gradient(135deg,#f0f0f0,#e8e8e8)}
+
+    /* Thumbnails */
+    .thumb-strip{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid var(--border-light)}
+    .thumb-item{width:56px;height:56px;border-radius:var(--radius-sm);overflow:hidden;border:2px solid var(--border-light);flex-shrink:0;cursor:pointer;transition:border-color 0.18s}
+    .thumb-item:hover,.thumb-item.active{border-color:var(--teal)}
+    .thumb-item img{width:100%;height:100%;object-fit:cover}
+    .thumb-placeholder{width:100%;height:100%;background:linear-gradient(135deg,#e8e8e8,#d4d4d4);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text-light)}
+
+    /* Detail body */
+    .detail-body{padding:16px 18px}
+    .detail-cat-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;font-family:var(--font-bn);font-size:11px;font-weight:700;margin-bottom:10px}
+    .badge-elec{background:#eff6ff;color:#2563eb;border:1px solid #bfdbfe}
+    .badge-fashion{background:#fdf2f8;color:#db2777;border:1px solid #fbcfe8}
+    .badge-furn{background:#f5f3ff;color:#7c3aed;border:1px solid #ddd6fe}
+    .badge-veh{background:#fffbeb;color:#d97706;border:1px solid #fde68a}
+    .detail-title{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark);line-height:1.35;margin-bottom:8px}
+    .detail-price{font-family:var(--font-bn);font-size:22px;font-weight:700;color:var(--teal);margin-bottom:14px}
+
+    /* Description */
+    .detail-desc{font-family:var(--font-bn);font-size:13.5px;color:var(--text-mid);line-height:1.7;margin-bottom:16px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+    .btn-read-more{font-family:var(--font-bn);font-size:12.5px;color:var(--teal);font-weight:600;background:none;border:none;cursor:pointer;padding:0;margin-bottom:16px}
+
+    /* Seller card */
+    .seller-card{background:var(--off-white);border-radius:var(--radius-md);border:1px solid var(--border-light);padding:14px 16px;margin-bottom:14px}
+    .seller-row{display:flex;align-items:center;gap:10px}
+    .seller-av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:17px;font-weight:700;color:white;border:2px solid white;box-shadow:0 2px 6px rgba(0,0,0,0.10);flex-shrink:0}
+    .seller-info{flex:1;min-width:0}
+    .seller-name-lg{font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--text-dark)}
+    .seller-meta{font-family:var(--font-en);font-size:10.5px;color:var(--text-light);margin-top:2px}
+    .seller-rating{display:flex;align-items:center;gap:4px;margin-top:4px}
+    .rating-stars{font-family:var(--font-en);font-size:11px;color:#f59e0b}
+    .rating-text{font-family:var(--font-en);font-size:10px;color:var(--text-light)}
+
+    /* Detail info rows */
+    .detail-info-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+    .dir-icon{width:30px;height:30px;border-radius:var(--radius-xs);background:var(--teal-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .dir-icon svg{color:var(--teal)}
+    .dir-bn{font-family:var(--font-bn);font-size:12.5px;color:var(--text-mid)}
+
+    /* Actions */
+    .detail-actions{display:flex;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid var(--border-light)}
+    .btn-chat{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;border:none;cursor:pointer;font-family:var(--font-bn);font-size:13.5px;font-weight:700;box-shadow:0 4px 14px rgba(27,107,90,0.30);transition:all 0.22s}
+    .btn-chat:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,107,90,0.40)}
+    .btn-save{width:44px;height:44px;border-radius:var(--radius-sm);background:var(--off-white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-light);transition:all 0.18s;flex-shrink:0}
+    .btn-save:hover,.btn-save.saved{background:var(--teal-xpale);color:var(--teal);border-color:var(--teal)}
+    .btn-save.saved svg{fill:var(--teal)}
+    .btn-more{width:44px;height:44px;border-radius:var(--radius-sm);background:transparent;border:1.5px solid transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-light);transition:all 0.18s;flex-shrink:0;position:relative}
+    .btn-more:hover{background:var(--off-white);color:var(--text-mid)}
+    .more-dropdown{position:absolute;top:calc(100% + 8px);right:0;z-index:400;background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:0 8px 32px rgba(0,0,0,0.13);min-width:200px;overflow:hidden;display:none}
+    .more-dropdown.open{display:block}
+    .more-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;transition:background 0.14s;border-bottom:1px solid var(--border-light);font-family:var(--font-bn);font-size:13px;color:var(--text-dark)}
+    .more-item:last-child{border-bottom:none}
+    .more-item:hover{background:var(--teal-xpale)}
+    .more-item svg{flex-shrink:0;color:var(--text-light)}
+
+    /* ═══════════════════ RESPONSIVE ═══════════════════ */
+    @media(max-width:1280px){:root{--sidebar-w:256px}}
+    @media(max-width:1100px){.detail-col{width:320px}}
+    @media(max-width:960px){:root{--sidebar-w:220px}.listings-grid{grid-template-columns:repeat(2,1fr)}.detail-col{position:fixed;top:var(--nav-h);right:0;bottom:0;width:360px;z-index:250;box-shadow:var(--shadow-lg)}}
+    @media(max-width:860px){.sidebar-left{transform:translateX(-100%);transition:transform 0.3s ease;z-index:260}.sidebar-left.open{transform:translateX(0)}.content-area{margin-left:0!important}.mobile-menu-btn{display:flex!important}}
+    @media(max-width:700px){.listings-grid{grid-template-columns:1fr}}
+    @media(max-width:500px){.nav-wordmark{display:none}.detail-col{width:100%}.nav-sahajjo span{display:none}}
+
+    .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1.5px solid var(--border);background:var(--card-bg);align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);flex-shrink:0}
+
+    /* ═══════════════════ SELLER DASHBOARD ═══════════════════ */
+    .seller-dashboard{display:none}
+    .seller-dashboard.active{display:block;padding:0}
+    .sd-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .sd-title{font-family:var(--font-bn);font-size:1.5rem;font-weight:700;color:#000}
+    .sd-subtitle{font-family:var(--font-en);font-size:0.78rem;color:#6b7280;margin-top:2px}
+    .sd-back-btn{display:flex;align-items:center;gap:4px;padding:6px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--teal);background:none;color:var(--teal);font-family:var(--font-bn);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+    .sd-back-btn:hover{background:var(--teal);color:#fff}
+    .sd-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+    .sd-stat-card{background:#fff;border-radius:var(--radius-md);padding:16px;border:1px solid #e5e7eb;position:relative;overflow:hidden}
+    .sd-stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+    .sd-stat-card.teal::before{background:var(--teal)}
+    .sd-stat-card.green::before{background:#22c55e}
+    .sd-stat-card.blue::before{background:#3b82f6}
+    .sd-stat-card.coral::before{background:var(--coral)}
+    .sd-stat-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+    .sd-stat-icon.teal{background:rgba(27,107,90,0.1);color:var(--teal)}
+    .sd-stat-icon.green{background:rgba(34,197,94,0.1);color:#22c55e}
+    .sd-stat-icon.blue{background:rgba(59,130,246,0.1);color:#3b82f6}
+    .sd-stat-icon.coral{background:rgba(232,92,74,0.1);color:var(--coral)}
+    .sd-stat-value{font-family:var(--font-bn);font-size:1.6rem;font-weight:700;color:#000}
+    .sd-stat-label{font-family:var(--font-bn);font-size:0.72rem;color:#6b7280;margin-top:2px}
+    .sd-table-wrap{background:#fff;border-radius:var(--radius-md);border:1px solid #e5e7eb;margin-bottom:18px;overflow:hidden}
+    .sd-table-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #e5e7eb}
+    .sd-table-title{font-family:var(--font-bn);font-size:0.92rem;font-weight:700;color:#000}
+    .sd-table-count{font-family:var(--font-bn);font-size:0.75rem;color:#6b7280;background:#f3f4f6;padding:3px 10px;border-radius:100px}
+    .sd-table{width:100%;border-collapse:collapse}
+    .sd-table th{font-family:var(--font-bn);font-size:0.72rem;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:0.3px;padding:10px 16px;text-align:left;border-bottom:1px solid #e5e7eb;background:#f9fafb}
+    .sd-table td{padding:10px 16px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+    .sd-table tr:last-child td{border-bottom:none}
+    .sd-table tr:hover td{background:#fafafa}
+    .sd-product-cell{display:flex;align-items:center;gap:10px}
+    .sd-product-img{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .sd-product-name{font-family:var(--font-bn);font-size:0.82rem;font-weight:600;color:#000}
+    .sd-product-cat{font-family:var(--font-bn);font-size:0.68rem;color:#6b7280;margin-top:1px}
+    .sd-status{font-family:var(--font-bn);font-size:0.68rem;font-weight:600;padding:3px 10px;border-radius:100px;display:inline-block}
+    .sd-status.active{background:rgba(34,197,94,0.12);color:#16a34a}
+    .sd-status.sold{background:rgba(232,92,74,0.12);color:var(--coral)}
+    .sd-status.expired{background:rgba(107,114,128,0.12);color:#6b7280}
+    .sd-actions{display:flex;gap:6px}
+    .sd-action-btn{width:30px;height:30px;border-radius:8px;border:1px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;color:#6b7280}
+    .sd-action-btn:hover{background:#f3f4f6;border-color:#d1d5db}
+    .sd-action-btn svg{width:14px;height:14px}
+    .sd-action-btn.danger:hover{background:rgba(232,92,74,0.08);border-color:var(--coral);color:var(--coral)}
+    .sd-inquiries{background:#fff;border-radius:var(--radius-md);border:1px solid #e5e7eb;overflow:hidden}
+    .sd-inquiry-item{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-bottom:1px solid #f0f0f0;cursor:pointer;transition:background 0.15s}
+    .sd-inquiry-item:last-child{border-bottom:none}
+    .sd-inquiry-item:hover{background:#fafafa}
+    .sd-inquiry-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-bn);font-size:0.82rem;font-weight:700;flex-shrink:0}
+    .sd-inquiry-info{flex:1;min-width:0}
+    .sd-inquiry-name{font-family:var(--font-bn);font-size:0.82rem;font-weight:600;color:#000}
+    .sd-inquiry-item-name{font-family:var(--font-bn);font-size:0.72rem;color:var(--teal);margin-top:1px}
+    .sd-inquiry-preview{font-family:var(--font-bn);font-size:0.72rem;color:#6b7280;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sd-inquiry-meta{text-align:right;flex-shrink:0}
+    .sd-inquiry-time{font-family:var(--font-bn);font-size:0.68rem;color:#9ca3af;margin-bottom:4px}
+    .sd-inquiry-chat-link{font-family:var(--font-bn);font-size:0.72rem;font-weight:600;color:var(--teal);text-decoration:none;padding:4px 10px;border-radius:var(--radius-sm);border:1px solid var(--teal);transition:all 0.2s}
+    .sd-inquiry-chat-link:hover{background:var(--teal);color:#fff}
+    .sd-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:0.82rem;font-weight:600;color:#fff;z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.3s}
+    .sd-toast.show{opacity:1}
+    @media(max-width:900px){.sd-stats{grid-template-columns:repeat(2,1fr)}.sd-table{font-size:0.72rem}.sd-inquiry-meta{display:none}}
+    @media(max-width:500px){.sd-stats{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Jolshaa main navigation">
+  <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </a>
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open marketplace filters">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+  <div class="nav-search">
+    <span class="nav-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+    <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search Jolshaa" onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'"/>
+  </div>
+  <div class="nav-center">
+    <button class="nav-icon-btn" title="হোম / Home" onclick="window.location='newsfeed.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
+    <button class="nav-icon-btn" title="গ্রুপ / Groups" onclick="window.location='groups.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></button>
+    <button class="nav-icon-btn" title="ভিডিও / Watch" onclick="window.location='watch.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn" title="ইভেন্ট / Events" onclick="window.location='events.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/><circle cx="16" cy="15" r="1.5" fill="currentColor"/></svg></button>
+    <button class="nav-icon-btn" title="বার্তা / Messages" onclick="window.location='messenger.html'"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg></button>
+    <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" onclick="window.location='notifications.html'"><div class="nav-badge">৭</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+  </div>
+  <button class="nav-sahajjo" onclick="window.location='sahajjo.html'">
+    <span class="nav-sahajjo-dot"></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>সাহায্য চাই</span>
+  </button>
+  <div class="nav-right">
+    <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল / My Profile">আ</div>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════ PAGE BODY ═══════════════════ -->
+<div class="page-body">
+
+  <!-- ═══════════════════ LEFT SIDEBAR ═══════════════════ -->
+  <aside class="sidebar-left" id="marketplaceSidebar" aria-label="Marketplace filters">
+    <div class="sb-header">
+      <div class="sb-hdr-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      </div>
+      <div>
+        <div class="sb-title-bn">মার্কেটপ্লেস</div>
+        <div class="sb-title-en">Marketplace</div>
+      </div>
+    </div>
+
+    <!-- Sell Something Button -->
+    <button class="btn-sell" aria-label="কিছু বিক্রি করো" onclick="showToast('শীঘ্রই আসছে — লিস্টিং তৈরি পেজ!')">
+      <div class="btn-sell-plus">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div style="text-align:center">
+        <div class="btn-sell-bn">কিছু বিক্রি করো</div>
+        <div class="btn-sell-en">Sell Something</div>
+      </div>
+    </button>
+
+    <!-- My Listings (Seller Dashboard) -->
+    <button class="btn-sell" style="background:linear-gradient(135deg,#D4A04A,#f59e0b);margin-bottom:10px;" onclick="showSellerDashboard()" aria-label="আমার লিস্টিং">
+      <div class="btn-sell-plus">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      </div>
+      <div style="text-align:center">
+        <div class="btn-sell-bn">আমার লিস্টিং</div>
+        <div class="btn-sell-en">My Listings</div>
+      </div>
+    </button>
+
+    <!-- Search -->
+    <div class="sb-search">
+      <span class="sb-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+      <input type="text" id="marketplaceSearchInput" placeholder="খুঁজুন... / Search items..." aria-label="Search marketplace"/>
+    </div>
+
+    <!-- Categories -->
+    <nav class="sb-nav-block" aria-label="Marketplace categories">
+      <a href="#" class="sb-nav-item active" aria-current="page" data-cat="all">
+        <div class="sb-nav-icon icon-all"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg></div>
+        <div><div class="sb-nav-text-bn">সব</div><div class="sb-nav-text-en">All</div></div>
+        <span class="sb-nav-count">১৪২</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="elec">
+        <div class="sb-nav-icon icon-elec"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+        <div><div class="sb-nav-text-bn">ইলেকট্রনিক্স</div><div class="sb-nav-text-en">Electronics</div></div>
+        <span class="sb-nav-count">৩৮</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="fashion">
+        <div class="sb-nav-icon icon-fashion"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M6 2v14l6 6 6-6V2"/><path d="M2 2h20"/><path d="M6 2c0 4 3 6 6 6s6-2 6-6"/></svg></div>
+        <div><div class="sb-nav-text-bn">ফ্যাশন</div><div class="sb-nav-text-en">Fashion</div></div>
+        <span class="sb-nav-count">২৭</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="furn">
+        <div class="sb-nav-icon icon-furn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M3 12h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><line x1="5" y1="22" x2="5" y2="19"/><line x1="19" y1="22" x2="19" y2="19"/></svg></div>
+        <div><div class="sb-nav-text-bn">আসবাবপত্র</div><div class="sb-nav-text-en">Furniture</div></div>
+        <span class="sb-nav-count">১৯</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="veh">
+        <div class="sb-nav-icon icon-veh"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M5 17h14M5 17a2 2 0 01-2-2V8a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v7a2 2 0 01-2 2M5 17a2 2 0 002 2h10a2 2 0 002-2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div>
+        <div><div class="sb-nav-text-bn">গাড়ি</div><div class="sb-nav-text-en">Vehicles</div></div>
+        <span class="sb-nav-count">১৫</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="home">
+        <div class="sb-nav-icon icon-home"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <div><div class="sb-nav-text-bn">বাড়ি-ঘর</div><div class="sb-nav-text-en">Home &amp; Living</div></div>
+        <span class="sb-nav-count">২১</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="job">
+        <div class="sb-nav-icon icon-job"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg></div>
+        <div><div class="sb-nav-text-bn">চাকরি</div><div class="sb-nav-text-en">Jobs</div></div>
+        <span class="sb-nav-count">১১</span>
+      </a>
+      <a href="#" class="sb-nav-item" data-cat="book">
+        <div class="sb-nav-icon icon-book"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+        <div><div class="sb-nav-text-bn">বই ও শিক্ষা</div><div class="sb-nav-text-en">Books &amp; Education</div></div>
+        <span class="sb-nav-count">১১</span>
+      </a>
+    </nav>
+
+    <!-- Price Range Filter -->
+    <div class="sb-section-lbl">দাম / Price Range</div>
+    <div class="sb-price-range">
+      <input type="number" class="price-input" placeholder="ন্যূনতম / Min" aria-label="Minimum price"/>
+      <span class="price-sep">—</span>
+      <input type="number" class="price-input" placeholder="সর্বোচ্চ / Max" aria-label="Maximum price"/>
+    </div>
+    <button class="btn-price-filter" id="applyPriceFilter">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      ফিল্টার প্রয়োগ / Apply
+    </button>
+
+    <!-- Location Filter -->
+    <div class="sb-section-lbl">এলাকা / Location</div>
+    <div class="sb-location">
+      <button class="location-trigger" id="locationTrigger">
+        <span id="locationLabel">সব এলাকা / All Locations</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="location-dropdown" id="locationDropdown">
+        <div class="loc-option selected" data-loc="all">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/></svg>
+          সব এলাকা / All
+        </div>
+        <div class="loc-option" data-loc="dhaka">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ঢাকা / Dhaka
+        </div>
+        <div class="loc-option" data-loc="chittagong">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          চট্টগ্রাম / Chittagong
+        </div>
+        <div class="loc-option" data-loc="khulna">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          খুলনা / Khulna
+        </div>
+        <div class="loc-option" data-loc="rajshahi">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          রাজশাহী / Rajshahi
+        </div>
+        <div class="loc-option" data-loc="sylhet">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          সিলেট / Sylhet
+        </div>
+        <div class="loc-option" data-loc="barisal">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          বরিশাল / Barisal
+        </div>
+        <div class="loc-option" data-loc="rangpur">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          রংপুর / Rangpur
+        </div>
+        <div class="loc-option" data-loc="mymensingh">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ময়মনসিংহ / Mymensingh
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <!-- ═══════════════════ CONTENT AREA ═══════════════════ -->
+  <div class="content-area">
+
+    <!-- ═══════════════════ LISTING FEED ═══════════════════ -->
+    <div class="feed-col" id="feedCol">
+      <div class="feed-hdr">
+        <div class="fh-titles">
+          <div class="fh-title-bn">সাম্প্রতিক লিস্টিং</div>
+          <div class="fh-title-en">Recent Listings</div>
+        </div>
+        <div class="feed-sort">
+          <span class="sort-label">Sort:</span>
+          <select class="sort-select" id="sortSelect">
+            <option value="newest">নতুন প্রথমে / Newest First</option>
+            <option value="low">কম দাম প্রথমে / Price: Low to High</option>
+            <option value="high">বেশি দাম প্রথমে / Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Listing Grid -->
+      <div class="listings-grid" id="listingsGrid">
+
+        <!-- CARD 1 -->
+        <a href="#" class="listing-card" onclick="openDetail(0);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">📱</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৪</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">২৪,৫০০ টাকা</div>
+            <div class="lc-title">iPhone 14 Pro Max 256GB — Space Black, স্টেইল নতুন</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ঢাকা</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">৩ দিন আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-green">র</div>
+              <span class="lc-seller-name">রাহেলা বেগম</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 2 -->
+        <a href="#" class="listing-card" onclick="openDetail(1);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🪑</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ২</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">৮,৫০০ টাকা</div>
+            <div class="lc-title">সাইড বাংশের ডাইনিং চেয়ার — ৬টা সেট</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> চট্টগ্রাম</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">১ ঘণ্টা আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-purple">আ</div>
+              <span class="lc-seller-name">আমিনুল হক</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 3 — SOLD -->
+        <a href="#" class="listing-card sold" onclick="return false" style="pointer-events:none">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">👟</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">৩,২০০ টাকা</div>
+            <div class="lc-title">Nike Air Max 270 — Women's Size 8, White/Black</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> খুলনা</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">২ সপ্তাহ আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-pink">স</div>
+              <span class="lc-seller-name">সামীরা খাতুন</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 4 -->
+        <a href="#" class="listing-card" onclick="openDetail(2);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">💻</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৩</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">৪৫,০০০ টাকা</div>
+            <div class="lc-title">MacBook Air M2 2023 — 8GB RAM, 256GB SSD, Silver</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ঢাকা</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">৫ দিন আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-blue">ক</div>
+              <span class="lc-seller-name">কামরুজ্জামান</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 5 -->
+        <a href="#" class="listing-card" onclick="openDetail(3);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">🏍️</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৫</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">৮৫,০০০ টাকা</div>
+            <div class="lc-title">Yamaha MT-15 2023 — মাত্র ৮,০০০ কিমি চালিত</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> রাজশাহী</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">২ দিন আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-amber">ত</div>
+              <span class="lc-seller-name">তানভীর আহমেদ</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 6 -->
+        <a href="#" class="listing-card" onclick="openDetail(4);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ffe4e6,#fecdd3)">👗</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ২</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">১,৮০০ টাকা</div>
+            <div class="lc-title">বোরকা সেট — কালো, নতুন, ট্যাগসহ</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> সিলেট</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">৪ ঘণ্টা আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-coral">ন</div>
+              <span class="lc-seller-name">নুসরাত জাহান</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 7 -->
+        <a href="#" class="listing-card" onclick="openDetail(5);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde047)">📚</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">৩৫০ টাকা</div>
+            <div class="lc-title">HSC Physics 1st Paper — সকল চ্যাপ্টার, নোটসহ</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ঢাকা</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">১ দিন আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-green">ই</div>
+              <span class="lc-seller-name">ইমরান হোসেন</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 8 -->
+        <a href="#" class="listing-card" onclick="openDetail(6);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">📺</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ১</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">১৫,৫০০ টাকা</div>
+            <div class="lc-title">Samsung 43ইঞ্চি Smart TV — 2023 মডেল</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> খুলনা</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">৬ দিন আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-purple">ম</div>
+              <span class="lc-seller-name">মোঃ শফিকুল ইসলাম</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- CARD 9 -->
+        <a href="#" class="listing-card" onclick="openDetail(7);return false">
+          <div class="lc-img-wrap">
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4)">🏠</div>
+            <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৬</div>
+          </div>
+          <div class="lc-body">
+            <div class="lc-price">১২,০০০ টাকা / মাস</div>
+            <div class="lc-title">২ বেডরুম ফ্ল্যাট — গুলশান, ফার্নিচারসহ</div>
+            <div class="lc-meta">
+              <span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ঢাকা</span>
+              <span class="lc-meta-dot"></span>
+              <span class="lc-time">৮ ঘণ্টা আগে</span>
+            </div>
+            <div class="lc-seller">
+              <div class="lc-seller-av av-amber">শ</div>
+              <span class="lc-seller-name">শাহজাহান আলী</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ═══════════════════ DETAIL PANEL ═══════════════════ -->
+    <div class="detail-col" id="detailPanel">
+      <div class="detail-inner">
+        <!-- Cover Image -->
+        <div class="detail-cover" id="detailCover">
+          <div class="detail-cover-placeholder" id="detailCoverPlaceholder">📱</div>
+        </div>
+        <!-- Thumbnails -->
+        <div class="thumb-strip" id="thumbStrip">
+          <div class="thumb-item active"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">📱</div></div>
+          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#7dd3fc)">📱</div></div>
+          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#bae6fd,#38bdf8)">📱</div></div>
+          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#7dd3fc,#0ea5e9)">📱</div></div>
+        </div>
+
+        <!-- Body -->
+        <div class="detail-body">
+          <div class="detail-cat-badge badge-elec" id="detailBadge">ইলেকট্রনিক্স / Electronics</div>
+          <div class="detail-title" id="detailTitle">iPhone 14 Pro Max 256GB — Space Black, স্টেইল নতুন</div>
+          <div class="detail-price" id="detailPrice">২৪,৫০০ টাকা</div>
+
+          <div class="detail-desc" id="detailDesc">
+            iPhone 14 Pro Max 256GB Space Black স্টেইল নতুন। মূল প্যাকেজ ও অ্যাক্সেসরিস সহ পাওয়া যাবে। স্ক্রিনে টেম্পারড গ্লাস এবং পাশে ক্যাস ছিল। কোনো স্ক্র্যাচ নেই। ব্যাটারি হেলথ ৯৮%।
+          </div>
+
+          <!-- Seller Card -->
+          <div class="seller-card">
+            <div class="seller-row">
+              <div class="seller-av av-green">র</div>
+              <div class="seller-info">
+                <div class="seller-name-lg">রাহেলা বেগম</div>
+                <div class="seller-meta">সদস্য যত দিন · জানুয়ারি ২০২৪ থেকে</div>
+                <div class="seller-rating">
+                  <span class="rating-stars">★★★★★</span>
+                  <span class="rating-text">৪.৮ (৩২ রিভিউ)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Info Rows -->
+          <div class="detail-info-row">
+            <div class="dir-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <span class="dir-bn">ঢাকা, বাংলাদেশ</span>
+          </div>
+          <div class="detail-info-row">
+            <div class="dir-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <span class="dir-bn">৩ দিন আগে পোস্ট করা হয়েছে</span>
+          </div>
+
+          <!-- Actions -->
+          <div class="detail-actions">
+            <button class="btn-chat" onclick="window.location='messenger.html'">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              বিক্রেতার সাথে চ্যাট করো
+            </button>
+            <button class="btn-save" id="btnSave" onclick="toggleSave()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5l7-5 7 5z"/></svg>
+            </button>
+            <button class="btn-more" id="btnMore" onclick="toggleMore()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+              <div class="more-dropdown" id="moreDropdown">
+                <div class="more-item" onclick="event.stopPropagation()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                  শেয়ার করো / Share
+                </div>
+                <div class="more-item" onclick="event.stopPropagation()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  রিপোর্ট করো / Report
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ SELLER DASHBOARD VIEW ═══════════════════ -->
+    <div class="seller-dashboard" id="sellerDashboard">
+      <div class="feed-col">
+
+        <!-- Header -->
+        <div class="sd-header">
+          <div>
+            <div class="sd-title">আমার লিস্টিং</div>
+            <div class="sd-subtitle">My Listings · Seller Dashboard</div>
+          </div>
+          <button class="sd-back-btn" onclick="showListingsView()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            বাজারে ফিরুন
+          </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="sd-stats">
+          <div class="sd-stat-card teal">
+            <div class="sd-stat-icon teal">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            </div>
+            <div class="sd-stat-value">১২</div>
+            <div class="sd-stat-label">মোট লিস্টিং / Total</div>
+          </div>
+          <div class="sd-stat-card green">
+            <div class="sd-stat-icon green">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="sd-stat-value">৮</div>
+            <div class="sd-stat-label">সক্রিয় / Active</div>
+          </div>
+          <div class="sd-stat-card blue">
+            <div class="sd-stat-icon blue">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div class="sd-stat-value">১,২৪৭</div>
+            <div class="sd-stat-label">দেখেছে / Views</div>
+          </div>
+          <div class="sd-stat-card coral">
+            <div class="sd-stat-icon coral">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <div class="sd-stat-value">৮৯</div>
+            <div class="sd-stat-label">সেভ করেছে / Saves</div>
+          </div>
+        </div>
+
+        <!-- My Listings Table -->
+        <div class="sd-table-wrap">
+          <div class="sd-table-header">
+            <div class="sd-table-title">আমার লিস্টিংসমূহ</div>
+            <div class="sd-table-count">৫ টি লিস্টিং</div>
+          </div>
+          <div style="overflow-x:auto">
+            <table class="sd-table">
+              <thead>
+                <tr>
+                  <th>প্রোডাক্ট / Product</th>
+                  <th>দাম / Price</th>
+                  <th>অবস্থা / Status</th>
+                  <th>দেখেছে / Views</th>
+                  <th>অনুসন্ধান / Inquiries</th>
+                  <th>কাজ / Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="sd-product-cell">
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">📱</div>
+                      <div>
+                        <div class="sd-product-name">iPhone 14 Pro Max 256GB</div>
+                        <div class="sd-product-cat">ইলেকট্রনিক্স</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="font-family:var(--font-bn);font-weight:600;color:var(--teal)">২৪,৫০০ টাকা</td>
+                  <td><span class="sd-status active">সক্রিয়</span></td>
+                  <td style="font-family:var(--font-en);font-weight:600">৩২৪</td>
+                  <td style="font-family:var(--font-en);font-weight:600">৮</td>
+                  <td>
+                    <div class="sd-actions">
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
+                      <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="sd-product-cell">
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">💻</div>
+                      <div>
+                        <div class="sd-product-name">MacBook Air M2 2023</div>
+                        <div class="sd-product-cat">ইলেকট্রনিক্স</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="font-family:var(--font-bn);font-weight:600;color:var(--teal)">৪৫,০০০ টাকা</td>
+                  <td><span class="sd-status active">সক্রিয়</span></td>
+                  <td style="font-family:var(--font-en);font-weight:600">১৮৯</td>
+                  <td style="font-family:var(--font-en);font-weight:600">৫</td>
+                  <td>
+                    <div class="sd-actions">
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
+                      <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="sd-product-cell">
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">🏍️</div>
+                      <div>
+                        <div class="sd-product-name">Yamaha MT-15 2023</div>
+                        <div class="sd-product-cat">গাড়ি</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="font-family:var(--font-bn);font-weight:600;color:var(--teal)">৮৫,০০০ টাকা</td>
+                  <td><span class="sd-status active">সক্রিয়</span></td>
+                  <td style="font-family:var(--font-en);font-weight:600">২৫৬</td>
+                  <td style="font-family:var(--font-en);font-weight:600">১২</td>
+                  <td>
+                    <div class="sd-actions">
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
+                      <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="sd-product-cell">
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🪑</div>
+                      <div>
+                        <div class="sd-product-name">সাইড বাংশের ডাইনিং চেয়ার</div>
+                        <div class="sd-product-cat">আসবাবপত্র</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="font-family:var(--font-bn);font-weight:600;color:var(--teal)">৮,৫০০ টাকা</td>
+                  <td><span class="sd-status sold">বিক্রি হয়েছে</span></td>
+                  <td style="font-family:var(--font-en);font-weight:600">৪১২</td>
+                  <td style="font-family:var(--font-en);font-weight:600">১৫</td>
+                  <td>
+                    <div class="sd-actions">
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="sd-product-cell">
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#ffe4e6,#fecdd3)">👗</div>
+                      <div>
+                        <div class="sd-product-name">বোরকা সেট — কালো</div>
+                        <div class="sd-product-cat">ফ্যাশন</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td style="font-family:var(--font-bn);font-weight:600;color:var(--teal)">১,৮০০ টাকা</td>
+                  <td><span class="sd-status active">সক্রিয়</span></td>
+                  <td style="font-family:var(--font-en);font-weight:600">৬৬</td>
+                  <td style="font-family:var(--font-en);font-weight:600">২</td>
+                  <td>
+                    <div class="sd-actions">
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
+                      <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Recent Inquiries -->
+        <div class="sd-inquiries">
+          <div class="sd-table-header">
+            <div class="sd-table-title">সাম্প্রতিক অনুসন্ধান</div>
+            <div class="sd-table-count">Recent Inquiries</div>
+          </div>
+          <div class="sd-inquiry-item" onclick="window.location='messenger.html'">
+            <div class="sd-inquiry-av" style="background:linear-gradient(135deg,#f97316,#ea580c);">ত</div>
+            <div class="sd-inquiry-info">
+              <div class="sd-inquiry-name">তানভীর আহমেদ</div>
+              <div class="sd-inquiry-item-name">📱 iPhone 14 Pro Max সম্পর্কে</div>
+              <div class="sd-inquiry-preview">হাই! ফোনটা এখনো আছে? দাম কমাবেন?</div>
+            </div>
+            <div class="sd-inquiry-meta">
+              <div class="sd-inquiry-time">২ ঘণ্টা</div>
+              <a href="messenger.html" class="sd-inquiry-chat-link">চ্যাটে যান</a>
+            </div>
+          </div>
+          <div class="sd-inquiry-item" onclick="window.location='messenger.html'">
+            <div class="sd-inquiry-av" style="background:linear-gradient(135deg,#ec4899,#db2777);">ন</div>
+            <div class="sd-inquiry-info">
+              <div class="sd-inquiry-name">নুসরাত জাহান</div>
+              <div class="sd-inquiry-item-name">💻 MacBook Air সম্পর্কে</div>
+              <div class="sd-inquiry-preview">ওয়ারেন্টি আছে? ছবি দিতে পারবেন?</div>
+            </div>
+            <div class="sd-inquiry-meta">
+              <div class="sd-inquiry-time">৫ ঘণ্টা</div>
+              <a href="messenger.html" class="sd-inquiry-chat-link">চ্যাটে যান</a>
+            </div>
+          </div>
+          <div class="sd-inquiry-item" onclick="window.location='messenger.html'">
+            <div class="sd-inquiry-av" style="background:linear-gradient(135deg,#22c55e,#16a34a);">আ</div>
+            <div class="sd-inquiry-info">
+              <div class="sd-inquiry-name">আমিনুল হক</div>
+              <div class="sd-inquiry-item-name">🏍️ Yamaha MT-15 সম্পর্কে</div>
+              <div class="sd-inquiry-preview">টেস্ট ড্রাইভ করা যাবে? কাগজপত্র দেখতে চাই</div>
+            </div>
+            <div class="sd-inquiry-meta">
+              <div class="sd-inquiry-time">কাল</div>
+              <a href="messenger.html" class="sd-inquiry-chat-link">চ্যাটে যান</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="sd-toast" id="sdToast"></div>
+
+<script>
+// Product data for detail panel
+var products = [
+  {title:'iPhone 14 Pro Max 256GB — Space Black, স্টেইল নতুন',price:'২৪,৫০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'iPhone 14 Pro Max 256GB Space Black স্টেইল নতুন। মূল প্যাকেজ ও অ্যাক্সেসরিস সহ পাওয়া যাবে। স্ক্রিনে টেম্পারড গ্লাস এবং পাশে ক্যাস ছিল। কোনো স্ক্র্যাচ নেই। ব্যাটারি হেলথ ৯৮%।',emoji:'📱',grad:'linear-gradient(135deg,#e0f2fe,#bae6fd)',seller:'রাহেলা বেগম',sellerAv:'র',loc:'ঢাকা',time:'৩ দিন আগে'},
+  {title:'সাইড বাংশের ডাইনিং চেয়ার — ৬টা সেট',price:'৮,৫০০ টাকা',badge:'আসবাবপত্র / Furniture',badgeClass:'badge-furn',desc:'সাইড বাংশের ডাইনিং চেয়ার ৬টা। অবস্থা ভালো। চট্টগ্রামের হোমশপ থেকে কেনা। দাম কম রাখছি কারণ তাড়াতাড়ি দরকার।',emoji:'🪑',grad:'linear-gradient(135deg,#fef3c7,#fde68a)',seller:'আমিনুল হক',sellerAv:'আ',loc:'চট্টগ্রাম',time:'১ ঘণ্টা আগে'},
+  {title:'MacBook Air M2 2023 — 8GB RAM, 256GB SSD, Silver',price:'৪৫,০০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'MacBook Air M2 2023। 8GB RAM, 256GB SSD। সিলভার কালার। অফিসিয়াল ওয়ারেন্টি আছে। বক্স ও চার্জার সহ। স্টেইল নতুন অবস্থায়।',emoji:'💻',grad:'linear-gradient(135deg,#ede9fe,#ddd6fe)',seller:'কামরুজ্জামান',sellerAv:'ক',loc:'ঢাকা',time:'৫ দিন আগে'},
+  {title:'Yamaha MT-15 2023 — মাত্র ৮,০০০ কিমি চালিত',price:'৮৫,০০০ টাকা',badge:'গাড়ি / Vehicles',badgeClass:'badge-veh',desc:'Yamaha MT-15 2023 মডেল। মাত্র ৮,০০০ কিমি চালিত। রেজিস্ট্রেশন ও সকল কাগজপত্র আছে। এক্সিডেন্ট ফ্রি। সার্ভিস রেকর্ড আছে।',emoji:'🏍️',grad:'linear-gradient(135deg,#dcfce7,#bbf7d0)',seller:'তানভীর আহমেদ',sellerAv:'ত',loc:'রাজশাহী',time:'২ দিন আগে'},
+  {title:'বোরকা সেট — কালো, নতুন, ট্যাগসহ',price:'১,৮০০ টাকা',badge:'ফ্যাশন / Fashion',badgeClass:'badge-fashion',desc:'নতুন বোরকা সেট। কালো রঙ। মূল ট্যাগসহ। একবারও পরা হয়নি। সাইজ M। সিলেট থেকে কুরিয়ার করে দেওয়া যাবে।',emoji:'👗',grad:'linear-gradient(135deg,#ffe4e6,#fecdd3)',seller:'নুসরাত জাহান',sellerAv:'ন',loc:'সিলেট',time:'৪ ঘণ্টা আগে'},
+  {title:'HSC Physics 1st Paper — সকল চ্যাপ্টার, নোটসহ',price:'৩৫০ টাকা',badge:'বই ও শিক্ষা / Books',badgeClass:'badge-elec',desc:'HSC Physics 1st Paper বই। সকল চ্যাপ্টার কভার করা। হাতে লেখা নোটসহ। পরীক্ষার আগে দরকার হলে সাশ্রয়ী দামে দিচ্ছি।',emoji:'📚',grad:'linear-gradient(135deg,#fef9c3,#fde047)',seller:'ইমরান হোসেন',sellerAv:'ই',loc:'ঢাকা',time:'১ দিন আগে'},
+  {title:'Samsung 43ইঞ্চি Smart TV — 2023 মডেল',price:'১৫,৫০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'Samsung 43 ইঞ্চি Smart TV। 2023 মডেল। কোনো সমস্যা নেই। রিমোট ও স্ট্যান্ড সহ। বড় টিভি নেওয়ার কারণে বিক্রি করছি।',emoji:'📺',grad:'linear-gradient(135deg,#e0e7ff,#c7d2fe)',seller:'মোঃ শফিকুল ইসলাম',sellerAv:'ম',loc:'খুলনা',time:'৬ দিন আগে'},
+  {title:'২ বেডরুম ফ্ল্যাট — গুলশান, ফার্নিচারসহ',price:'১২,০০০ টাকা / মাস',badge:'বাড়ি-ঘর / Home',badgeClass:'badge-furn',desc:'গুলশান ২ এ ২ বেডরুমের ফ্ল্যাট। সম্পূর্ণ ফার্নিচারসহ। ১২০০ স্কয়ার ফুট। লিফট সহ। নিরাপদ এলাকা। এডভান্স ৩ মাস।',emoji:'🏠',grad:'linear-gradient(135deg,#ccfbf1,#99f6e4)',seller:'শাহজাহান আলী',sellerAv:'শ',loc:'ঢাকা',time:'৮ ঘণ্টা আগে'}
+];
+
+function openDetail(idx){
+  var p = products[idx];
+  if(!p) return;
+  document.getElementById('detailTitle').textContent = p.title;
+  document.getElementById('detailPrice').textContent = p.price;
+  document.getElementById('detailBadge').textContent = p.badge;
+  document.getElementById('detailBadge').className = 'detail-cat-badge ' + p.badgeClass;
+  document.getElementById('detailDesc').textContent = p.desc;
+  document.getElementById('detailCoverPlaceholder').textContent = p.emoji;
+  document.getElementById('detailCoverPlaceholder').style.background = p.grad;
+  document.querySelector('.seller-av').textContent = p.sellerAv;
+  document.querySelector('.seller-name-lg').textContent = p.seller;
+  document.querySelector('.dir-bn').textContent = p.loc + ', বাংলাদেশ';
+  document.querySelectorAll('.dir-bn')[1].textContent = p.time + ' পোস্ট করা হয়েছে';
+  // Update thumbnails
+  var thumbs = document.querySelectorAll('.thumb-item .thumb-placeholder');
+  thumbs.forEach(function(t){t.textContent=p.emoji;t.style.background=p.grad});
+  // Show detail panel on desktop
+  var panel = document.getElementById('detailPanel');
+  panel.classList.add('visible');
+  // Highlight selected card
+  document.querySelectorAll('.listing-card').forEach(function(c){c.classList.remove('selected')});
+  document.querySelectorAll('.listing-card')[idx].classList.add('selected');
+}
+
+function toggleSave(){
+  var btn = document.getElementById('btnSave');
+  btn.classList.toggle('saved');
+}
+function toggleMore(){
+  document.getElementById('moreDropdown').classList.toggle('open');
+}
+
+// Category filter
+document.querySelectorAll('.sb-nav-item').forEach(function(item){
+  item.addEventListener('click',function(e){
+    e.preventDefault();
+    document.querySelectorAll('.sb-nav-item').forEach(function(i){i.classList.remove('active')});
+    this.classList.add('active');
+  });
+});
+
+// Location dropdown
+document.getElementById('locationTrigger').addEventListener('click',function(){
+  document.getElementById('locationDropdown').classList.toggle('open');
+});
+document.querySelectorAll('.loc-option').forEach(function(opt){
+  opt.addEventListener('click',function(){
+    document.querySelectorAll('.loc-option').forEach(function(o){o.classList.remove('selected')});
+    this.classList.add('selected');
+    document.getElementById('locationLabel').textContent = this.textContent.trim();
+    document.getElementById('locationDropdown').classList.remove('open');
+  });
+});
+
+// Close dropdowns on outside click
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.sb-location')) document.getElementById('locationDropdown').classList.remove('open');
+  if(!e.target.closest('.btn-more')) document.getElementById('moreDropdown').classList.remove('open');
+});
+
+// Mobile sidebar toggle
+document.getElementById('mobileMenuBtn').addEventListener('click',function(){
+  document.getElementById('marketplaceSidebar').classList.toggle('open');
+});
+
+// Price filter
+document.getElementById('applyPriceFilter').addEventListener('click',function(){
+  var min = document.querySelectorAll('.price-input')[0].value;
+  var max = document.querySelectorAll('.price-input')[1].value;
+  if(min || max){
+    alert('ফিল্টার প্রয়োগ করা হয়েছে' + (min ? ' — ন্যূনতম: '+min+' টাকা' : '') + (max ? ' — সর্বোচ্চ: '+max+' টাকা' : ''));
+  }
+});
+
+// Sort
+document.getElementById('sortSelect').addEventListener('change',function(){
+  alert('সাজানো হয়েছে: ' + this.options[this.selectedIndex].text);
+});
+
+// Show detail panel on desktop by default
+if(window.innerWidth > 960){
+  document.getElementById('detailPanel').classList.add('visible');
+}
+
+// ═══════════════════ SELLER DASHBOARD ═══════════════════
+function showSellerDashboard(){
+  document.querySelector('.sidebar-left').style.display = 'none';
+  document.querySelector('.feed-col').style.display = 'none';
+  document.querySelector('.detail-col').style.display = 'none';
+  var sd = document.getElementById('sellerDashboard');
+  sd.classList.add('active');
+}
+function showListingsView(){
+  document.querySelector('.sidebar-left').style.display = '';
+  document.querySelector('.feed-col').style.display = '';
+  document.querySelector('.detail-col').style.display = '';
+  if(window.innerWidth <= 960) document.querySelector('.detail-col').style.display = 'none';
+  document.getElementById('sellerDashboard').classList.remove('active');
+}
+function showToast(msg){
+  var t = document.getElementById('sdToast');
+  t.textContent = msg;
+  t.style.background = 'var(--teal)';
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show')},2500);
+}
+function markSold(btn){
+  var tr = btn.closest('tr');
+  var statusCell = tr.querySelector('.sd-status');
+  statusCell.className = 'sd-status sold';
+  statusCell.textContent = 'বিক্রি হয়েছে';
+  btn.style.display = 'none';
+  showToast('লিস্টিং "বিক্রি হয়েছে" হিসেবে চিহ্নিত হয়েছে');
+}
+function deleteListing(btn){
+  if(!confirm('আপনি কি এই লিস্টিংটি মুছে ফেলতে চান?')) return;
+  var tr = btn.closest('tr');
+  tr.style.transition = 'opacity 0.3s';
+  tr.style.opacity = '0';
+  setTimeout(function(){tr.remove();showToast('লিস্টিং মুছে ফেলা হয়েছে')},300);
+}
+</script>
+
+</body>
+</html>

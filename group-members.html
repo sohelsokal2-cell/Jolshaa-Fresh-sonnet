@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>গ্রুপ সদস্য — জলশা | Jolshaa Group Members</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #1B6B5A;
+      --teal-hover: #165a4b;
+      --teal-pale: #E8F2EF;
+      --off-white: #F5F0E8;
+      --card-bg: #FFFFFF;
+      --coral: #E85C4A;
+      --coral-pale: #fef3f1;
+      --gold: #D4A04A;
+      --text-dark: #1a1a1a;
+      --text-mid: #4a4a4a;
+      --text-light: #888;
+      --border: #E8E2DA;
+      --border-light: #F0EBE3;
+      --font-bn: 'Hind Siliguri', sans-serif;
+      --font-en: 'Inter', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-bn);
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      background: var(--card-bg); border-bottom: 1px solid var(--border);
+      padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+      height: 56px; position: sticky; top: 0; z-index: 300;
+    }
+    .nav-left { display: flex; align-items: center; gap: 12px; }
+    .nav-back {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--off-white); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); transition: all 0.2s;
+    }
+    .nav-back:hover { background: var(--teal-pale); color: var(--teal); }
+    .nav-back svg { width: 18px; height: 18px; }
+    .nav-title { font-family: var(--font-bn); font-size: 18px; font-weight: 600; }
+    .nav-subtitle { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+
+    /* ===================== SEARCH ===================== */
+    .search-bar {
+      padding: 12px 24px; background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .search-inner {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--off-white); border-radius: 10px; padding: 8px 14px;
+    }
+    .search-inner svg { width: 16px; height: 16px; color: var(--text-light); flex-shrink: 0; }
+    .search-inner input {
+      flex: 1; border: none; background: none; outline: none;
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+    }
+    .search-inner input::placeholder { color: var(--text-light); }
+
+    /* ===================== TABS ===================== */
+    .tabs-bar {
+      display: flex; background: var(--card-bg); border-bottom: 1px solid var(--border);
+    }
+    .tab-item {
+      flex: 1; padding: 12px; text-align: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 500;
+      color: var(--text-light); cursor: pointer; position: relative; transition: all 0.2s;
+    }
+    .tab-item:hover { color: var(--text-mid); }
+    .tab-item.active { color: var(--teal); font-weight: 600; }
+    .tab-item.active::after {
+      content: ''; position: absolute; bottom: 0; left: 20%; right: 20%;
+      height: 3px; border-radius: 3px 3px 0 0; background: var(--teal);
+    }
+    .tab-count { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-left: 2px; }
+
+    /* ===================== SECTION ===================== */
+    .section-title {
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      color: var(--text-light); padding: 16px 24px 8px;
+    }
+
+    .member-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 24px; cursor: pointer; transition: all 0.15s;
+    }
+    .member-item:hover { background: rgba(27,107,90,0.04); }
+    .member-avatar {
+      width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white;
+      position: relative;
+    }
+    .member-avatar .online-dot {
+      position: absolute; bottom: 1px; right: 1px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #22c55e; border: 2px solid white;
+    }
+    .member-info { flex: 1; min-width: 0; }
+    .member-name { font-family: var(--font-bn); font-size: 14px; font-weight: 600; }
+    .member-name .admin-badge {
+      display: inline-block; margin-left: 4px; padding: 1px 6px;
+      border-radius: 4px; background: var(--gold); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 600; text-transform: uppercase;
+    }
+    .member-name .mod-badge {
+      display: inline-block; margin-left: 4px; padding: 1px 6px;
+      border-radius: 4px; background: var(--teal); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 600; text-transform: uppercase;
+    }
+    .member-joined { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); }
+    .member-role { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); }
+    .member-actions { flex-shrink: 0; }
+    .member-action-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--off-white); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); transition: all 0.2s;
+    }
+    .member-action-btn:hover { background: var(--teal-pale); color: var(--teal); }
+    .member-action-btn svg { width: 16px; height: 16px; }
+
+    .member-divider { height: 1px; background: var(--border-light); margin: 0 24px; }
+
+    /* ===================== INVITE BAR ===================== */
+    .invite-bar {
+      position: sticky; bottom: 0; background: var(--card-bg);
+      border-top: 1px solid var(--border); padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .invite-info { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); }
+    .invite-btn {
+      padding: 8px 20px; border-radius: 8px; border: none;
+      background: var(--teal); color: white;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+    }
+    .invite-btn:hover { background: var(--teal-hover); transform: translateY(-1px); }
+    .invite-btn svg { width: 16px; height: 16px; }
+
+    /* ===================== MODAL ===================== */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: none; align-items: center; justify-content: center; z-index: 500;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: var(--card-bg); border-radius: 16px; width: 90%; max-width: 360px;
+      padding: 24px; text-align: center; animation: modalPop 0.2s ease-out;
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal h3 { font-family: var(--font-bn); font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .modal p { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); margin-bottom: 20px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; }
+    .modal-btn {
+      padding: 10px 24px; border-radius: 8px; border: none;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .modal-btn.cancel { background: var(--off-white); color: var(--text-mid); }
+    .modal-btn.cancel:hover { background: #eee; }
+    .modal-btn.confirm { background: var(--coral); color: white; }
+    .modal-btn.confirm:hover { background: var(--coral); opacity: 0.9; }
+
+    /* ===================== TOAST ===================== */
+    #toast {
+      position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.8); color: white; font-family: var(--font-bn);
+      font-size: 13px; padding: 10px 20px; border-radius: 50px;
+      opacity: 0; visibility: hidden; transition: all 0.3s; z-index: 600;
+    }
+
+    @media (max-width: 600px) {
+      .member-item { padding: 8px 16px; }
+      .section-title { padding: 12px 16px 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button class="nav-back" onclick="window.location='group-detail.html'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div>
+        <div class="nav-title">সদস্যপ্রদর্শনী</div>
+        <div class="nav-subtitle">ঢাকা ফ্রিল্যান্সার গ্রুপ</div>
+      </div>
+    </div>
+    <div class="nav-right">
+      <button class="nav-back" onclick="showToast('📧 আমন্ত্রণ পাঠানো হয়েছে')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- SEARCH -->
+  <div class="search-bar">
+    <div class="search-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="সদস্য খুঁজুন..." />
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs-bar">
+    <div class="tab-item active" onclick="setTab(this)">সদস্য <span class="tab-count">(১২৮)</span></div>
+    <div class="tab-item" onclick="setTab(this)">পেন্ডিং <span class="tab-count">(৩)</span></div>
+    <div class="tab-item" onclick="setTab(this)">বহিস্কৃত</div>
+  </div>
+
+  <!-- MEMBERS LIST -->
+  <div id="membersList">
+
+    <!-- Admin -->
+    <div class="section-title">অ্যাডমিন (১)</div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, var(--teal), #2a9678);">
+        র
+        <div class="online-dot"></div>
+      </div>
+      <div class="member-info">
+        <div class="member-name">
+          রহিম উদ্দিন
+          <span class="admin-badge">অ্যাডমিন</span>
+        </div>
+        <div class="member-joined">গ্রুপ প্রতিষ্ঠাতা · সবসময় অনলাইনে</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Moderators -->
+    <div class="section-title">মডারেটর (২)</div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #F59E0B, #d97706);">ক</div>
+      <div class="member-info">
+        <div class="member-name">
+          কামরুন নাহার
+          <span class="mod-badge">মডারেটর</span>
+        </div>
+        <div class="member-joined">যোগদান: জানুয়ারি ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #8B5CF6, #7c3aed);">অ</div>
+      <div class="member-info">
+        <div class="member-name">
+          অঞ্জলি রায়
+          <span class="mod-badge">মডারেটর</span>
+        </div>
+        <div class="member-joined">যোগদান: মার্চ ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Regular Members -->
+    <div class="section-title">সদস্য (১২৫)</div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #E85C4A, #c94030);">
+        ন
+        <div class="online-dot"></div>
+      </div>
+      <div class="member-info">
+        <div class="member-name">নাদিম রহমান</div>
+        <div class="member-joined">যোগদান: ফেব্রুয়ারি ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #22c55e, #16a34a);">স</div>
+      <div class="member-info">
+        <div class="member-name">সাবরিনা আক্তার</div>
+        <div class="member-joined">যোগদান: এপ্রিল ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #3B82F6, #2563eb);">ফ</div>
+      <div class="member-info">
+        <div class="member-name">ফারহানা বেগম</div>
+        <div class="member-joined">যোগদান: মে ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #EC4899, #db2777);">র</div>
+      <div class="member-info">
+        <div class="member-name">রিমা খানম</div>
+        <div class="member-joined">যোগদান: জুন ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #F97316, #ea580c);">হ</div>
+      <div class="member-info">
+        <div class="member-name">হাসান মাহমুদ</div>
+        <div class="member-joined">যোগদান: জুলাই ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #06B6D4, #0891b2);">জ</div>
+      <div class="member-info">
+        <div class="member-name">জাহাঙ্গীর আলম</div>
+        <div class="member-joined">যোগদান: আগস্ট ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #10B981, #059669);">ল</div>
+      <div class="member-info">
+        <div class="member-name">লায়লা আক্তার</div>
+        <div class="member-joined">যোগদান: সেপ্টেম্বর ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #A855F7, #9333ea);">ম</div>
+      <div class="member-info">
+        <div class="member-name">মাহমুদা বেগম</div>
+        <div class="member-joined">যোগদান: অক্টোবর ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="member-item">
+      <div class="member-avatar" style="background: linear-gradient(135deg, #EF4444, #dc2626);">ই</div>
+      <div class="member-info">
+        <div class="member-name">ইমরান হোসেন</div>
+        <div class="member-joined">যোগদান: নভেম্বর ২০২৫</div>
+      </div>
+      <div class="member-actions">
+        <button class="member-action-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INVITE BAR -->
+  <div class="invite-bar">
+    <div class="invite-info">১২৫ জন সদস্য আছেন</div>
+    <button class="invite-btn" onclick="showToast('📧 আমন্ত্রণ পাঠানো হয়েছে')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+      বন্ধুকে আমন্ত্রণ জানান
+    </button>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.opacity = '1'; t.style.visibility = 'visible';
+      setTimeout(() => { t.style.opacity = '0'; t.style.visibility = 'hidden'; }, 2000);
+    }
+
+    function setTab(el) {
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
