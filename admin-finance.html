@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Finance — Jolshaa Admin</title>
+  <meta name="description" content="Jolshaa admin panel — page finance management, revenue tracking, payouts, and transactions."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #1B6B5A; --teal-hover: #165a4b; --teal-light: #2a9678; --teal-pale: #E8F2EF; --teal-xpale: #f2faf7;
+      --bg: #F0F2F5; --bg-dark: #E6E9EE;
+      --sidebar-bg: #111C1A; --sidebar-dark: #0d1614;
+      --card-bg: #FFFFFF; --topbar-bg: #FFFFFF;
+      --green: #16a34a; --green-pale: #DCFCE7;
+      --amber: #D97706; --amber-pale: #FEF3C7;
+      --coral: #E85C4A; --coral-pale: #FFE4E1;
+      --blue: #0ea5e9; --blue-pale: #E0F2FE;
+      --purple: #7c3aed; --purple-pale: #EDE9FE;
+      --red: #DC2626; --red-pale: #FEE2E2;
+      --gold: #D4A017; --gold-pale: #FDF6E3;
+      --text-dark: #1a1a1a; --text-mid: #4a4a4a; --text-light: #6b7280; --text-xlight: #9ca3af;
+      --border: #E5E7EB; --border-dark: #D1D5DB;
+      --shadow-xs: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08); --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+      --font-bn: 'Hind Siliguri', sans-serif; --font-en: 'Inter', sans-serif;
+      --sb-w: 240px; --topbar-h: 54px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-en); background: var(--bg); color: var(--text-dark); min-height: 100vh; display: flex; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+    /* ═══════════ SIDEBAR ═══════════ */
+    .sidebar { width: var(--sb-w); min-height: 100vh; background: var(--sidebar-bg); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 200; overflow-y: auto; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 16px 14px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .sb-brand-badge { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; background: linear-gradient(145deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.40); }
+    .sb-brand-title { font-family: var(--font-en); font-size: 13px; font-weight: 800; color: white; letter-spacing: 0.1px; }
+    .sb-brand-sub { font-family: var(--font-en); font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 1px; }
+    .sb-section { padding: 14px 14px 4px; font-family: var(--font-en); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.25); }
+    .sb-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 1px 8px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.18s; border: none; background: transparent; text-align: left; width: calc(100% - 16px); text-decoration: none; }
+    .sb-item:hover { background: rgba(255,255,255,0.07); }
+    .sb-item.active { background: linear-gradient(135deg,rgba(27,107,90,0.55),rgba(42,150,120,0.35)); border-left: 3px solid var(--teal-light); padding-left: 9px; }
+    .si-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .sb-item.active .si-icon { background: rgba(27,107,90,0.35); }
+    .sb-item:hover:not(.active) .si-icon { background: rgba(255,255,255,0.06); }
+    .si-label { font-family: var(--font-en); font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.55); }
+    .sb-item.active .si-label { color: white; font-weight: 600; }
+    .sb-item:hover .si-label { color: rgba(255,255,255,0.80); }
+    .si-bn { font-family: var(--font-bn); font-size: 10px; color: rgba(255,255,255,0.28); margin-top: 1px; }
+    .sb-item.active .si-bn { color: rgba(255,255,255,0.50); }
+    .si-badge { margin-left: auto; font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--coral); color: white; border-radius: 6px; padding: 1px 7px; flex-shrink: 0; }
+    .si-badge.amber { background: var(--amber); }
+    .si-badge.green { background: var(--green); }
+    .sb-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 14px; }
+    .sb-footer { margin-top: auto; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .sf-admin-row { display: flex; align-items: center; gap: 9px; }
+    .sf-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+    .sf-name { font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.75); }
+    .sf-role { font-family: var(--font-en); font-size: 9px; color: rgba(255,255,255,0.30); margin-top: 1px; }
+
+    /* ═══════════ TOP BAR ═══════════ */
+    .topbar { position: fixed; top: 0; left: var(--sb-w); right: 0; height: var(--topbar-h); z-index: 100; background: var(--topbar-bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 12px; box-shadow: var(--shadow-xs); }
+    .tb-breadcrumb { display: flex; align-items: center; gap: 6px; }
+    .tbc-root { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+    .tbc-sep { color: var(--text-xlight); font-size: 11px; }
+    .tbc-page { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .tb-spacer { flex: 1; }
+    .tb-search { position: relative; }
+    .tb-search input { padding: 7px 14px 7px 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); outline: none; width: 220px; transition: all 0.18s; }
+    .tb-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .tb-search input::placeholder { color: var(--text-xlight); }
+    .tb-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .tb-icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-light); transition: all 0.18s; position: relative; }
+    .tb-icon-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .tb-notif-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); border: 1.5px solid white; }
+    .tb-admin-chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); }
+    .tac-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .tac-text { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: white; }
+
+    /* ═══════════ MAIN AREA ═══════════ */
+    .main-area { margin-left: var(--sb-w); padding-top: var(--topbar-h); flex: 1; min-width: 0; }
+    .main-inner { display: flex; gap: 0; min-height: calc(100vh - var(--topbar-h)); }
+    .center-col { flex: 1; min-width: 0; padding: 20px 18px 40px; }
+    .right-col { width: 310px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--card-bg); padding: 20px 16px 40px; overflow-y: auto; max-height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); }
+
+    /* Overview Header */
+    .overview-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .oh-title { font-family: var(--font-en); font-size: 17px; font-weight: 800; color: var(--text-dark); }
+    .oh-sub { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
+    .oh-sub span { font-family: var(--font-bn); }
+    .oh-right { display: flex; gap: 7px; }
+    .btn-export { display: flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-dark); background: var(--card-bg); font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .btn-export:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-primary-sm { display: flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: var(--radius-sm); border: none; background: var(--teal); font-family: var(--font-en); font-size: 11.5px; font-weight: 700; color: white; cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .btn-primary-sm:hover { background: var(--teal-hover); }
+
+    /* Stat Cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 1000px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { background: var(--card-bg); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-xs); position: relative; overflow: hidden; transition: all 0.20s; }
+    .stat-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .stat-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:var(--radius-md) 0 0 var(--radius-md); }
+    .sc-revenue::before { background: var(--teal); }
+    .sc-payout::before { background: var(--green); }
+    .sc-pending::before { background: var(--amber); }
+    .sc-refund::before { background: var(--coral); }
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+    .sc-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sci-revenue { background: var(--teal-xpale); }
+    .sci-payout { background: var(--green-pale); }
+    .sci-pending { background: var(--amber-pale); }
+    .sci-refund { background: var(--coral-pale); }
+    .sc-trend { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .sc-trend.up { background: var(--green-pale); color: var(--green); }
+    .sc-trend.down { background: var(--red-pale); color: var(--red); }
+    .sc-trend.warn { background: var(--amber-pale); color: var(--amber); }
+    .sc-label { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .sc-bn { font-family: var(--font-bn); font-size: 10.5px; color: var(--text-xlight); margin-bottom: 5px; }
+    .sc-value { font-family: var(--font-en); font-size: 26px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; line-height: 1; }
+    .sc-value .sc-unit { font-size: 14px; font-weight: 600; color: var(--text-light); margin-right: 2px; }
+    .sc-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 5px; }
+
+    /* Tab Bar */
+    .tab-bar { display: flex; gap: 3px; background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 4px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 8px 14px; border-radius: 8px; border: none; background: transparent; font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.18s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-btn:hover { color: var(--text-dark); background: var(--bg); }
+    .tab-btn.active { background: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .tab-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: white; }
+    .tab-btn:not(.active) .tab-badge { background: var(--bg-dark); color: var(--text-light); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Chart Card */
+    .chart-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); margin-bottom: 16px; overflow: hidden; }
+    .cc-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .cc-title { font-family: var(--font-en); font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .cc-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .cc-body { padding: 20px 16px; }
+    .chart-placeholder { height: 200px; display: flex; align-items: center; justify-content: center; position: relative; }
+    .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 100%; padding: 0 10px; }
+    .chart-bar { flex: 1; border-radius: 6px 6px 0 0; position: relative; min-width: 28px; transition: all 0.3s; cursor: pointer; }
+    .chart-bar:hover { opacity: 0.85; transform: scaleY(1.02); transform-origin: bottom; }
+    .chart-bar .cb-label { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-family: var(--font-en); font-size: 9px; color: var(--text-xlight); white-space: nowrap; }
+    .chart-bar .cb-value { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: var(--font-en); font-size: 9px; font-weight: 700; color: var(--text-dark); white-space: nowrap; }
+    .chart-line-container { height: 200px; position: relative; padding: 10px 0; }
+    .chart-line-svg { width: 100%; height: 100%; }
+    .cl-grid-line { stroke: var(--border); stroke-width: 0.5; stroke-dasharray: 4,4; }
+    .cl-line { fill: none; stroke: var(--teal); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .cl-area { fill: url(#tealGradient); opacity: 0.3; }
+    .cl-dot { fill: var(--teal); stroke: white; stroke-width: 2; }
+    .cl-label { font-family: var(--font-en); font-size: 9px; fill: var(--text-xlight); }
+    .cl-value-label { font-family: var(--font-en); font-size: 9px; font-weight: 700; fill: var(--text-dark); }
+
+    /* Table */
+    .data-table-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); overflow: hidden; margin-bottom: 16px; }
+    .dtc-header { display: flex; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .dtc-title { font-family: var(--font-en); font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .dtc-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .dtc-count { font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--teal-pale); color: var(--teal); padding: 2px 8px; border-radius: 6px; }
+    .dtc-spacer { flex: 1; }
+    .table-search { position: relative; }
+    .table-search input { padding: 6px 10px 6px 30px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12px; color: var(--text-dark); outline: none; width: 180px; transition: all 0.18s; }
+    .table-search input:focus { border-color: var(--teal); background: white; }
+    .table-search input::placeholder { color: var(--text-xlight); }
+    .ts-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .filter-select { padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12px; color: var(--text-mid); outline: none; cursor: pointer; }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .data-table th { padding: 9px 14px; text-align: left; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+    .data-table th:first-child { padding-left: 16px; }
+    .data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.14s; }
+    .data-table tbody tr:last-child { border-bottom: none; }
+    .data-table tbody tr:hover { background: rgba(27,107,90,0.03); }
+    .data-table tbody tr:nth-child(even) { background: rgba(245,247,250,0.60); }
+    .data-table tbody tr:nth-child(even):hover { background: rgba(27,107,90,0.04); }
+    .data-table td { padding: 10px 14px; vertical-align: middle; font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); }
+    .data-table td:first-child { padding-left: 16px; }
+
+    /* Status Badges */
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; }
+    .sb-completed { background: var(--green-pale); color: var(--green); }
+    .sb-pending { background: var(--amber-pale); color: var(--amber); }
+    .sb-failed { background: var(--red-pale); color: var(--red); }
+    .sb-processing { background: var(--blue-pale); color: var(--blue); }
+    .sb-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    /* Payment Method Tags */
+    .pm-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-family: var(--font-en); font-size: 10px; font-weight: 600; }
+    .pm-bkash { background: var(--coral-pale); color: var(--coral); }
+    .pm-nagad { background: var(--amber-pale); color: var(--amber); }
+    .pm-bank { background: var(--blue-pale); color: var(--blue); }
+    .pm-stripe { background: var(--purple-pale); color: var(--purple); }
+
+    /* Revenue Source Tags */
+    .rs-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-family: var(--font-en); font-size: 10px; font-weight: 600; }
+    .rs-ads { background: var(--blue-pale); color: var(--blue); }
+    .rs-reels { background: var(--purple-pale); color: var(--purple); }
+    .rs-stars { background: var(--gold-pale); color: var(--gold); }
+    .rs-subs { background: var(--green-pale); color: var(--green); }
+    .rs-branded { background: var(--coral-pale); color: var(--coral); }
+
+    /* Payment Method Cards */
+    .pm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .pm-grid { grid-template-columns: 1fr; } }
+    .pm-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 16px; transition: all 0.18s; position: relative; overflow: hidden; }
+    .pm-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .pm-card.primary { border: 2px solid var(--teal); }
+    .pm-card-badge { position: absolute; top: 10px; right: 10px; font-family: var(--font-en); font-size: 9px; font-weight: 700; background: var(--teal); color: white; padding: 2px 7px; border-radius: 5px; }
+    .pm-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; font-family: var(--font-en); font-size: 16px; font-weight: 800; }
+    .pmci-bkash { background: linear-gradient(135deg,#E85C4A,#c94030); color: white; }
+    .pmci-nagad { background: linear-gradient(135deg,#D97706,#b45309); color: white; }
+    .pmci-bank { background: linear-gradient(135deg,#0ea5e9,#0284c7); color: white; }
+    .pm-card-name { font-family: var(--font-en); font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 2px; }
+    .pm-card-detail { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-bottom: 8px; }
+    .pm-card-actions { display: flex; gap: 6px; }
+    .pm-card-btn { padding: 5px 10px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: var(--font-en); font-size: 10px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.16s; }
+    .pm-card-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .pm-card-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    /* Right Panel */
+    .rp-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .rp-title { font-family: var(--font-en); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .rp-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .rp-section { margin-bottom: 20px; }
+    .rp-section-title { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+
+    /* Revenue Breakdown */
+    .rb-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 6px; transition: all 0.16s; }
+    .rb-item:hover { border-color: rgba(27,107,90,0.30); box-shadow: var(--shadow-xs); }
+    .rb-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .rb-info { flex: 1; min-width: 0; }
+    .rb-name { font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-dark); }
+    .rb-name-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); }
+    .rb-amount { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); text-align: right; flex-shrink: 0; }
+    .rb-bar { height: 4px; border-radius: 2px; background: var(--bg-dark); margin-top: 6px; overflow: hidden; }
+    .rb-bar-fill { height: 100%; border-radius: 2px; transition: width 0.5s; }
+
+    /* Payout Schedule */
+    .ps-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 6px; }
+    .ps-date { width: 40px; height: 40px; border-radius: 8px; background: var(--teal-pale); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ps-date-day { font-family: var(--font-en); font-size: 14px; font-weight: 800; color: var(--teal); line-height: 1; }
+    .ps-date-month { font-family: var(--font-en); font-size: 8px; font-weight: 700; color: var(--teal-light); text-transform: uppercase; }
+    .ps-info { flex: 1; }
+    .ps-label { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); }
+    .ps-label-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); }
+    .ps-amount { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--green); text-align: right; flex-shrink: 0; }
+
+    /* Quick Stats */
+    .qs-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .qs-row:last-child { border-bottom: none; }
+    .qs-label { font-family: var(--font-en); font-size: 11px; font-weight: 500; color: var(--text-light); }
+    .qs-value { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); }
+
+    /* Tax Info Card */
+    .tax-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 16px; margin-bottom: 16px; }
+    .tax-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .tax-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--amber-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tax-title { font-family: var(--font-en); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .tax-title-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); }
+    .tax-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .tax-row:last-child { border-bottom: none; }
+    .tax-label { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); }
+    .tax-value { font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-dark); }
+
+    /* Pagination */
+    .table-pagination { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--border); }
+    .tp-info { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); }
+    .tp-pages { display: flex; gap: 4px; }
+    .tp-page { width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.16s; display: flex; align-items: center; justify-content: center; }
+    .tp-page:hover, .tp-page.active { background: var(--teal); border-color: var(--teal); color: white; }
+
+    @media (max-width: 1100px) { .right-col { display: none; } }
+    @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════ SIDEBAR ════════════ -->
+  <aside class="sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sb-brand">
+      <div class="sb-brand-badge">জ</div>
+      <div>
+        <div class="sb-brand-title">Jolshaa Admin</div>
+        <div class="sb-brand-sub">Internal Dashboard</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="sb-section">Main</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div><div class="si-label">Overview</div><div class="si-bn">ওভারভিউ</div></div>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="si-label">User Management</div><div class="si-bn">ইউজার ব্যবস্থাপনা</div></div>
+      </button>
+    </div>
+
+    <!-- MODERATION -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Moderation</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div><div class="si-label">Reports Queue</div><div class="si-bn">রিপোর্ট তালিকা</div></div>
+        <span class="si-badge">23</span>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="si-label">Content Moderation</div><div class="si-bn">কনটেন্ট মডারেশন</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div><div class="si-label">Brand Safety</div><div class="si-bn">ব্র্যান্ড নিরাপত্তা</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="si-label">Fact-Check Review</div><div class="si-bn">ফ্যাক্টচেক রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11" stroke-width="2.5"/></svg></div>
+        <div><div class="si-label">Rumor Review</div><div class="si-bn">গুজব রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+    </div>
+
+    <!-- PAGES & CREATORS -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Pages & Creators</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div><div class="si-label">Page Management</div><div class="si-bn">পেজ ব্যবস্থাপনা</div></div>
+        <span class="si-badge green">1.2K</span>
+      </a>
+      <a href="admin-creators.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="si-label">Creator Management</div><div class="si-bn">ক্রিয়েটর ব্যবস্থাপনা</div></div>
+      </a>
+    </div>
+
+    <!-- ADVERTISING -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Advertising</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Management</div><div class="si-bn">বিজ্ঞাপন ব্যবস্থাপনা</div></div>
+      </a>
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Review Queue</div><div class="si-bn">বিজ্ঞাপন রিভিউ</div></div>
+        <span class="si-badge">15</span>
+      </a>
+    </div>
+
+    <!-- PLATFORM -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Platform</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Health</div><div class="si-bn">প্ল্যাটফর্ম স্বাস্থ্য</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg></div>
+        <div><div class="si-label">Live Monitoring</div><div class="si-bn">লাইভ মনিটরিং</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><div class="si-label">Emergency Response</div><div class="si-bn">জরুরি প্রতিক্রিয়া</div></div>
+      </a>
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><div class="si-label">Verification Queue</div><div class="si-bn">যাচাইকরণ তালিকা</div></div>
+        <span class="si-badge amber">34</span>
+      </a>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Finance</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-finance.html" class="sb-item active">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg></div>
+        <div><div class="si-label">Page Finance</div><div class="si-bn">পেজ আর্থিক</div></div>
+      </a>
+      <a href="admin-creators.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="si-label">Creator Payouts</div><div class="si-bn">ক্রিয়েটর পেমেন্ট</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Revenue</div><div class="si-bn">প্ল্যাটফর্ম আয়</div></div>
+      </a>
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="si-label">Ad Revenue</div><div class="si-bn">বিজ্ঞাপন আয়</div></div>
+      </a>
+    </div>
+
+    <!-- SYSTEM -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">System</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="security-audit.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><div class="si-label">Security & Audit</div><div class="si-bn">নিরাপত্তা ও অডিট</div></div>
+      </a>
+      <a href="settings.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">Settings</div><div class="si-bn">সেটিংস</div></div>
+      </a>
+    </div>
+
+    <!-- Sidebar footer -->
+    <div class="sb-footer">
+      <div class="sf-admin-row">
+        <div class="sf-av">আ</div>
+        <div>
+          <div class="sf-name">আরিফ হোসেন</div>
+          <div class="sf-role">Super Admin · v2.4.1</div>
+        </div>
+        <button style="margin-left:auto;background:rgba(255,255,255,0.07);border:none;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="showToast('লগআউট করা হচ্ছে...')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.40)" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════ TOP BAR ════════════ -->
+  <header class="topbar">
+    <div class="tb-breadcrumb">
+      <span class="tbc-root">Admin</span>
+      <span class="tbc-sep">/</span>
+      <span class="tbc-page">Page Finance</span>
+    </div>
+    <div class="tb-spacer"></div>
+    <div class="tb-search">
+      <svg class="tb-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search transactions..."/>
+    </div>
+    <button class="tb-icon-btn" title="Notifications">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <div class="tb-notif-dot"></div>
+    </button>
+    <div class="tb-admin-chip">
+      <div class="tac-dot"></div>
+      <span class="tac-text">Admin</span>
+    </div>
+  </header>
+
+  <!-- ════════════ MAIN AREA ════════════ -->
+  <main class="main-area">
+    <div class="main-inner">
+
+      <!-- ═══ CENTER COLUMN ═══ -->
+      <div class="center-col">
+
+        <!-- Header -->
+        <div class="overview-hdr">
+          <div>
+            <div class="oh-title">Page Finance Dashboard</div>
+            <div class="oh-sub"><span>পেজ আর্থিক ড্যাশবোর্ড — </span>Revenue, payouts & transactions</div>
+          </div>
+          <div class="oh-right">
+            <button class="btn-export" onclick="showToast('Exporting finance report...')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Report
+            </button>
+            <button class="btn-primary-sm" onclick="showToast('Opening payout settings...')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              Payout Settings
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card sc-revenue">
+            <div class="sc-top">
+              <div class="sc-icon sci-revenue">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg>
+              </div>
+              <span class="sc-trend up">+18.3%</span>
+            </div>
+            <div class="sc-label">Total Revenue</div>
+            <div class="sc-bn">মোট আয়</div>
+            <div class="sc-value"><span class="sc-unit">৳</span>4,87,320</div>
+            <div class="sc-sub">Last 30 days</div>
+          </div>
+          <div class="stat-card sc-payout">
+            <div class="sc-top">
+              <div class="sc-icon sci-payout">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <span class="sc-trend up">+12.7%</span>
+            </div>
+            <div class="sc-label">Total Paid Out</div>
+            <div class="sc-bn">মোট পরিশোধিত</div>
+            <div class="sc-value"><span class="sc-unit">৳</span>3,65,800</div>
+            <div class="sc-sub">14 payouts processed</div>
+          </div>
+          <div class="stat-card sc-pending">
+            <div class="sc-top">
+              <div class="sc-icon sci-pending">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <span class="sc-trend warn">Pending</span>
+            </div>
+            <div class="sc-label">Pending Payout</div>
+            <div class="sc-bn">অপেক্ষমাণ পরিশোধ</div>
+            <div class="sc-value"><span class="sc-unit">৳</span>1,21,520</div>
+            <div class="sc-sub">Next payout: Aug 21</div>
+          </div>
+          <div class="stat-card sc-refund">
+            <div class="sc-top">
+              <div class="sc-icon sci-refund">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+              </div>
+              <span class="sc-trend down">-2.1%</span>
+            </div>
+            <div class="sc-label">Refunds & Adjustments</div>
+            <div class="sc-bn">রিফান্ড ও সমন্বয়</div>
+            <div class="sc-value"><span class="sc-unit">৳</span>8,450</div>
+            <div class="sc-sub">3 adjustments this month</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="setTab(this,'tab-revenue')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            Revenue
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-payouts')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg>
+            Payouts
+            <span class="tab-badge">14</span>
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-transactions')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Transactions
+            <span class="tab-badge">156</span>
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-methods')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            Payment Methods
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-tax')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Tax Info
+          </button>
+        </div>
+
+        <!-- ═══ TAB: REVENUE ═══ -->
+        <div class="tab-panel active" id="tab-revenue">
+          <!-- Revenue Chart -->
+          <div class="chart-card">
+            <div class="cc-header">
+              <div>
+                <div class="cc-title">Revenue Overview</div>
+                <div class="cc-bn">আয়ের সারসংক্ষেপ — Last 7 months</div>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button class="btn-export" style="font-size:10.5px;padding:5px 10px" onclick="showToast('Switching to 7 days...')">7D</button>
+                <button class="btn-export" style="font-size:10.5px;padding:5px 10px;border-color:var(--teal);color:var(--teal)" onclick="showToast('Switching to 30 days...')">30D</button>
+                <button class="btn-export" style="font-size:10.5px;padding:5px 10px" onclick="showToast('Switching to 90 days...')">90D</button>
+              </div>
+            </div>
+            <div class="cc-body">
+              <div class="chart-bars" style="height:180px;padding-bottom:24px">
+                <div class="chart-bar" style="height:45%;background:var(--teal-pale);border:1.5px solid var(--teal)">
+                  <span class="cb-value">৳2.1L</span>
+                  <span class="cb-label">Feb</span>
+                </div>
+                <div class="chart-bar" style="height:58%;background:var(--teal-pale);border:1.5px solid var(--teal)">
+                  <span class="cb-value">৳2.8L</span>
+                  <span class="cb-label">Mar</span>
+                </div>
+                <div class="chart-bar" style="height:52%;background:var(--teal-pale);border:1.5px solid var(--teal)">
+                  <span class="cb-value">৳2.5L</span>
+                  <span class="cb-label">Apr</span>
+                </div>
+                <div class="chart-bar" style="height:70%;background:var(--teal-pale);border:1.5px solid var(--teal)">
+                  <span class="cb-value">৳3.4L</span>
+                  <span class="cb-label">May</span>
+                </div>
+                <div class="chart-bar" style="height:65%;background:var(--teal-pale);border:1.5px solid var(--teal)">
+                  <span class="cb-value">৳3.1L</span>
+                  <span class="cb-label">Jun</span>
+                </div>
+                <div class="chart-bar" style="height:82%;background:var(--teal-pale);border:1.5px solid var(--teal)">
+                  <span class="cb-value">৳4.0L</span>
+                  <span class="cb-label">Jul</span>
+                </div>
+                <div class="chart-bar" style="height:100%;background:linear-gradient(180deg,var(--teal),var(--teal-light));">
+                  <span class="cb-value" style="font-weight:800">৳4.87L</span>
+                  <span class="cb-label" style="font-weight:700;color:var(--teal)">Aug*</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revenue Breakdown Table -->
+          <div class="data-table-card">
+            <div class="dtc-header">
+              <div>
+                <div class="dtc-title">Revenue by Source</div>
+                <div class="dtc-bn">উৎস অনুযায়ী আয়</div>
+              </div>
+              <span class="dtc-count">5 sources</span>
+              <div class="dtc-spacer"></div>
+              <div class="table-search">
+                <svg class="ts-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" placeholder="Search sources..."/>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Source / উৎস</th>
+                  <th>Revenue</th>
+                  <th>Share</th>
+                  <th>Trend</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="rs-tag rs-ads">In-Stream Ads</span></td>
+                  <td style="font-weight:700">৳1,95,200</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;border-radius:3px;background:var(--bg-dark);overflow:hidden;max-width:80px">
+                        <div style="height:100%;width:40%;background:var(--blue);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;color:var(--text-light)">40%</span>
+                    </div>
+                  </td>
+                  <td><span class="sc-trend up" style="font-size:10px">+22%</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Active</span></td>
+                </tr>
+                <tr>
+                  <td><span class="rs-tag rs-reels">Reels Bonus</span></td>
+                  <td style="font-weight:700">৳1,21,830</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;border-radius:3px;background:var(--bg-dark);overflow:hidden;max-width:80px">
+                        <div style="height:100%;width:25%;background:var(--purple);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;color:var(--text-light)">25%</span>
+                    </div>
+                  </td>
+                  <td><span class="sc-trend up" style="font-size:10px">+15%</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Active</span></td>
+                </tr>
+                <tr>
+                  <td><span class="rs-tag rs-stars">Stars</span></td>
+                  <td style="font-weight:700">৳73,098</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;border-radius:3px;background:var(--bg-dark);overflow:hidden;max-width:80px">
+                        <div style="height:100%;width:15%;background:var(--gold);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;color:var(--text-light)">15%</span>
+                    </div>
+                  </td>
+                  <td><span class="sc-trend up" style="font-size:10px">+8%</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Active</span></td>
+                </tr>
+                <tr>
+                  <td><span class="rs-tag rs-subs">Subscriptions</span></td>
+                  <td style="font-weight:700">৳68,226</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;border-radius:3px;background:var(--bg-dark);overflow:hidden;max-width:80px">
+                        <div style="height:100%;width:14%;background:var(--green);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;color:var(--text-light)">14%</span>
+                    </div>
+                  </td>
+                  <td><span class="sc-trend up" style="font-size:10px">+5%</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Active</span></td>
+                </tr>
+                <tr>
+                  <td><span class="rs-tag rs-branded">Branded Content</span></td>
+                  <td style="font-weight:700">৳28,966</td>
+                  <td>
+                    <div style="display:flex;align-items:center;gap:8px">
+                      <div style="flex:1;height:6px;border-radius:3px;background:var(--bg-dark);overflow:hidden;max-width:80px">
+                        <div style="height:100%;width:6%;background:var(--coral);border-radius:3px"></div>
+                      </div>
+                      <span style="font-size:11px;font-weight:600;color:var(--text-light)">6%</span>
+                    </div>
+                  </td>
+                  <td><span class="sc-trend down" style="font-size:10px">-3%</span></td>
+                  <td><span class="status-badge sb-pending"><span class="sb-dot"></span> Review</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: PAYOUTS ═══ -->
+        <div class="tab-panel" id="tab-payouts">
+          <div class="data-table-card">
+            <div class="dtc-header">
+              <div>
+                <div class="dtc-title">Payout History</div>
+                <div class="dtc-bn">পরিশোধের ইতিহাস</div>
+              </div>
+              <span class="dtc-count">14 payouts</span>
+              <div class="dtc-spacer"></div>
+              <select class="filter-select">
+                <option>All Status</option>
+                <option>Completed</option>
+                <option>Pending</option>
+                <option>Processing</option>
+              </select>
+              <button class="btn-export" onclick="showToast('Exporting payout history...')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export
+              </button>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Payout ID</th>
+                  <th>Period</th>
+                  <th>Amount</th>
+                  <th>Method</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-014</td>
+                  <td>Jul 2026</td>
+                  <td style="font-weight:700">৳42,500</td>
+                  <td><span class="pm-tag pm-bkash">bKash</span></td>
+                  <td><span class="status-badge sb-processing"><span class="sb-dot"></span> Processing</span></td>
+                  <td style="color:var(--text-light)">Aug 21, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-013</td>
+                  <td>Jun 2026</td>
+                  <td style="font-weight:700">৳38,200</td>
+                  <td><span class="pm-tag pm-bkash">bKash</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Jul 21, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-012</td>
+                  <td>May 2026</td>
+                  <td style="font-weight:700">৳35,800</td>
+                  <td><span class="pm-tag pm-bkash">bKash</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Jun 21, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-011</td>
+                  <td>Apr 2026</td>
+                  <td style="font-weight:700">৳31,500</td>
+                  <td><span class="pm-tag pm-nagad">Nagad</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">May 21, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-010</td>
+                  <td>Mar 2026</td>
+                  <td style="font-weight:700">৳28,900</td>
+                  <td><span class="pm-tag pm-bkash">bKash</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Apr 21, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-009</td>
+                  <td>Feb 2026</td>
+                  <td style="font-weight:700">৳25,600</td>
+                  <td><span class="pm-tag pm-bank">Bank</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Mar 21, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#PAY-2026-008</td>
+                  <td>Jan 2026</td>
+                  <td style="font-weight:700">৳22,100</td>
+                  <td><span class="pm-tag pm-bkash">bKash</span></td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Feb 21, 2026</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="table-pagination">
+              <span class="tp-info">Showing 1-7 of 14 payouts</span>
+              <div class="tp-pages">
+                <button class="tp-page active">1</button>
+                <button class="tp-page">2</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: TRANSACTIONS ═══ -->
+        <div class="tab-panel" id="tab-transactions">
+          <div class="data-table-card">
+            <div class="dtc-header">
+              <div>
+                <div class="dtc-title">Transaction Log</div>
+                <div class="dtc-bn">লেনদেনের তালিকা</div>
+              </div>
+              <span class="dtc-count">156 transactions</span>
+              <div class="dtc-spacer"></div>
+              <select class="filter-select">
+                <option>All Types</option>
+                <option>Ad Revenue</option>
+                <option>Stars</option>
+                <option>Subscriptions</option>
+                <option>Payout</option>
+                <option>Refund</option>
+              </select>
+              <div class="table-search">
+                <svg class="ts-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" placeholder="Search transactions..."/>
+              </div>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>TXN ID</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88421</td>
+                  <td><span class="rs-tag rs-ads">Ad Revenue</span></td>
+                  <td>In-stream ads — "বাংলা সিনেমার ইতিহাস" video</td>
+                  <td style="font-weight:700;color:var(--green)">+৳2,450</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Aug 28, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88420</td>
+                  <td><span class="rs-tag rs-stars">Stars</span></td>
+                  <td>Stars from user রাকিব হাসান — Live stream</td>
+                  <td style="font-weight:700;color:var(--green)">+৳850</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Aug 28, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88419</td>
+                  <td><span class="rs-tag rs-reels">Reels Bonus</span></td>
+                  <td>Reels performance bonus — 50K views milestone</td>
+                  <td style="font-weight:700;color:var(--green)">+৳5,200</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Aug 27, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88418</td>
+                  <td><span class="rs-tag rs-subs">Subscription</span></td>
+                  <td>Monthly subscription — 23 new subscribers</td>
+                  <td style="font-weight:700;color:var(--green)">+৳11,500</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Aug 27, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88417</td>
+                  <td><span class="rs-tag rs-ads">Ad Revenue</span></td>
+                  <td>In-stream ads — "ঢাকা ফুড ট্যুর" video</td>
+                  <td style="font-weight:700;color:var(--green)">+৳1,890</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Aug 26, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88416</td>
+                  <td><span class="rs-tag" style="background:var(--red-pale);color:var(--red)">Refund</span></td>
+                  <td>Ad spend refund — Campaign #AD-4421 cancelled</td>
+                  <td style="font-weight:700;color:var(--red)">-৳3,200</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
+                  <td style="color:var(--text-light)">Aug 26, 2026</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;color:var(--teal)">#TXN-88415</td>
+                  <td><span class="rs-tag rs-branded">Branded Content</span></td>
+                  <td>Sponsored post — Pran snacks partnership</td>
+                  <td style="font-weight:700;color:var(--green)">+৳15,000</td>
+                  <td><span class="status-badge sb-pending"><span class="sb-dot"></span> Pending</span></td>
+                  <td style="color:var(--text-light)">Aug 25, 2026</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="table-pagination">
+              <span class="tp-info">Showing 1-7 of 156 transactions</span>
+              <div class="tp-pages">
+                <button class="tp-page active">1</button>
+                <button class="tp-page">2</button>
+                <button class="tp-page">3</button>
+                <button class="tp-page">...</button>
+                <button class="tp-page">23</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: PAYMENT METHODS ═══ -->
+        <div class="tab-panel" id="tab-methods">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark)">Payment Methods / <span style="font-family:var(--font-bn);font-weight:500;color:var(--text-light);font-size:12px">পেমেন্ট পদ্ধতি</span></div>
+            <button class="btn-primary-sm" onclick="showToast('Add payment method dialog coming soon...')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Method
+            </button>
+          </div>
+          <div class="pm-grid">
+            <div class="pm-card primary">
+              <div class="pm-card-badge">DEFAULT</div>
+              <div class="pm-card-icon pmci-bkash">b</div>
+              <div class="pm-card-name">bKash</div>
+              <div class="pm-card-detail">01712-345678</div>
+              <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Jan 15, 2026</div>
+              <div class="pm-card-actions">
+                <button class="pm-card-btn" onclick="showToast('Edit bKash details...')">Edit</button>
+                <button class="pm-card-btn danger" onclick="showToast('Remove bKash?')">Remove</button>
+              </div>
+            </div>
+            <div class="pm-card">
+              <div class="pm-card-icon pmci-nagad">N</div>
+              <div class="pm-card-name">Nagad</div>
+              <div class="pm-card-detail">01912-345678</div>
+              <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Mar 22, 2026</div>
+              <div class="pm-card-actions">
+                <button class="pm-card-btn" onclick="showToast('Set as default...')">Set Default</button>
+                <button class="pm-card-btn" onclick="showToast('Edit Nagad details...')">Edit</button>
+                <button class="pm-card-btn danger" onclick="showToast('Remove Nagad?')">Remove</button>
+              </div>
+            </div>
+            <div class="pm-card">
+              <div class="pm-card-icon pmci-bank">B</div>
+              <div class="pm-card-name">Bank Transfer</div>
+              <div class="pm-card-detail">DBBL — ****4521</div>
+              <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: May 10, 2026</div>
+              <div class="pm-card-actions">
+                <button class="pm-card-btn" onclick="showToast('Set as default...')">Set Default</button>
+                <button class="pm-card-btn" onclick="showToast('Edit bank details...')">Edit</button>
+                <button class="pm-card-btn danger" onclick="showToast('Remove bank?')">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payout Schedule -->
+          <div class="chart-card">
+            <div class="cc-header">
+              <div>
+                <div class="cc-title">Payout Schedule</div>
+                <div class="cc-bn">পরিশোধের সময়সূচী</div>
+              </div>
+            </div>
+            <div class="cc-body">
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--green-pale)">
+                  <div style="width:36px;height:36px;border-radius:8px;background:var(--green);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </div>
+                  <div style="flex:1">
+                    <div style="font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--text-dark)">Next payout: August 21, 2026</div>
+                    <div style="font-family:var(--font-bn);font-size:10px;color:var(--text-light)">পরবর্তী পরিশোধ — ৳42,500 via bKash</div>
+                  </div>
+                  <div style="font-family:var(--font-en);font-size:22px;font-weight:800;color:var(--green)">৳42,500</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:var(--radius-sm);border:1px solid var(--border)">
+                  <div style="width:36px;height:36px;border-radius:8px;background:var(--bg-dark);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </div>
+                  <div style="flex:1">
+                    <div style="font-family:var(--font-en);font-size:12px;font-weight:600;color:var(--text-dark)">After: September 21, 2026</div>
+                    <div style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">আনুমানিক — Based on current earnings</div>
+                  </div>
+                  <div style="font-family:var(--font-en);font-size:12px;font-weight:600;color:var(--text-light)">~৳45,000</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: TAX INFO ═══ -->
+        <div class="tab-panel" id="tab-tax">
+          <div class="tax-card">
+            <div class="tax-header">
+              <div class="tax-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              </div>
+              <div>
+                <div class="tax-title">Tax Information</div>
+                <div class="tax-title-bn">কর তথ্য</div>
+              </div>
+            </div>
+            <div class="tax-row">
+              <span class="tax-label">Tax ID (TIN)</span>
+              <span class="tax-value">1234567890123</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-label">Business Type</span>
+              <span class="tax-value">Individual / ব্যক্তিগত</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-label">Tax Rate</span>
+              <span class="tax-value">15% withholding</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-label">YTD Tax Deducted</span>
+              <span class="tax-value" style="color:var(--coral)">৳73,098</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-label">Tax Filing Status</span>
+              <span class="status-badge sb-completed"><span class="sb-dot"></span> Up to date</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-label">Last Filing</span>
+              <span class="tax-value">Jun 30, 2026</span>
+            </div>
+          </div>
+
+          <!-- Tax Documents -->
+          <div class="data-table-card">
+            <div class="dtc-header">
+              <div>
+                <div class="dtc-title">Tax Documents</div>
+                <div class="dtc-bn">কর নথিপত্র</div>
+              </div>
+              <span class="dtc-count">3 documents</span>
+            </div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Document</th>
+                  <th>Period</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600">Withholding Tax Certificate — Q2 2026</td>
+                  <td>Apr-Jun 2026</td>
+                  <td style="font-weight:700">৳24,366</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Filed</span></td>
+                  <td><button class="btn-export" style="font-size:10px;padding:4px 8px" onclick="showToast('Downloading...')">Download</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">Withholding Tax Certificate — Q1 2026</td>
+                  <td>Jan-Mar 2026</td>
+                  <td style="font-weight:700">৳18,950</td>
+                  <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Filed</span></td>
+                  <td><button class="btn-export" style="font-size:10px;padding:4px 8px" onclick="showToast('Downloading...')">Download</button></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600">Annual Tax Summary — FY 2025-26</td>
+                  <td>Jul 2025 - Jun 2026</td>
+                  <td style="font-weight:700">৳73,098</td>
+                  <td><span class="status-badge sb-pending"><span class="sb-dot"></span> Pending</span></td>
+                  <td><button class="btn-export" style="font-size:10px;padding:4px 8px" onclick="showToast('Generating...')">Generate</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══ RIGHT COLUMN ═══ -->
+      <div class="right-col">
+
+        <!-- Revenue Breakdown -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            <span>Revenue Breakdown</span>
+            <span style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">আয়ের খণ্ডবিভাগ</span>
+          </div>
+          <div class="rb-item">
+            <div class="rb-icon" style="background:var(--blue-pale)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="rb-info">
+              <div class="rb-name">In-Stream Ads</div>
+              <div class="rb-bar"><div class="rb-bar-fill" style="width:40%;background:var(--blue)"></div></div>
+            </div>
+            <div class="rb-amount">৳1,95,200</div>
+          </div>
+          <div class="rb-item">
+            <div class="rb-icon" style="background:var(--purple-pale)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg>
+            </div>
+            <div class="rb-info">
+              <div class="rb-name">Reels Bonus</div>
+              <div class="rb-bar"><div class="rb-bar-fill" style="width:25%;background:var(--purple)"></div></div>
+            </div>
+            <div class="rb-amount">৳1,21,830</div>
+          </div>
+          <div class="rb-item">
+            <div class="rb-icon" style="background:var(--gold-pale)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="rb-info">
+              <div class="rb-name">Stars</div>
+              <div class="rb-bar"><div class="rb-bar-fill" style="width:15%;background:var(--gold)"></div></div>
+            </div>
+            <div class="rb-amount">৳73,098</div>
+          </div>
+          <div class="rb-item">
+            <div class="rb-icon" style="background:var(--green-pale)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="rb-info">
+              <div class="rb-name">Subscriptions</div>
+              <div class="rb-bar"><div class="rb-bar-fill" style="width:14%;background:var(--green)"></div></div>
+            </div>
+            <div class="rb-amount">৳68,226</div>
+          </div>
+          <div class="rb-item">
+            <div class="rb-icon" style="background:var(--coral-pale)">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <div class="rb-info">
+              <div class="rb-name">Branded Content</div>
+              <div class="rb-bar"><div class="rb-bar-fill" style="width:6%;background:var(--coral)"></div></div>
+            </div>
+            <div class="rb-amount">৳28,966</div>
+          </div>
+        </div>
+
+        <!-- Payout Schedule -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            <span>Upcoming Payouts</span>
+            <span style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">আসন্ন পরিশোধ</span>
+          </div>
+          <div class="ps-item">
+            <div class="ps-date">
+              <div class="ps-date-day">21</div>
+              <div class="ps-date-month">AUG</div>
+            </div>
+            <div class="ps-info">
+              <div class="ps-label">Monthly Payout</div>
+              <div class="ps-label-bn">মাসিক পরিশোধ</div>
+            </div>
+            <div class="ps-amount">৳42,500</div>
+          </div>
+          <div class="ps-item">
+            <div class="ps-date">
+              <div class="ps-date-day">21</div>
+              <div class="ps-date-month">SEP</div>
+            </div>
+            <div class="ps-info">
+              <div class="ps-label">Estimated Payout</div>
+              <div class="ps-label-bn">আনুমানিক পরিশোধ</div>
+            </div>
+            <div class="ps-amount">~৳45,000</div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            <span>Quick Stats</span>
+            <span style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">দ্রুত পরিসংখ্যান</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Avg. Monthly Revenue</span>
+            <span class="qs-value">৳34,800</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Revenue per 1K Views</span>
+            <span class="qs-value">৳28.50</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Total Subscribers</span>
+            <span class="qs-value">1,247</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Stars This Month</span>
+            <span class="qs-value">8,500</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Payout Threshold</span>
+            <span class="qs-value">৳1,000</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Platform Fee</span>
+            <span class="qs-value">45%</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--sidebar-bg);color:white;padding:10px 18px;border-radius:10px;font-family:var(--font-en);font-size:12px;font-weight:600;box-shadow:var(--shadow-md);z-index:9999;display:none;animation:slideUp .3s"></div>
+
+  <script>
+    function setTab(btn, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      var panel = document.getElementById(tabId);
+      if (panel) panel.classList.add('active');
+    }
+
+    function setNav(el) {
+      document.querySelectorAll('.sb-item').forEach(function(b) { b.classList.remove('active'); });
+      el.classList.add('active');
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(function() { t.style.display = 'none'; }, 2500);
+    }
+  </script>
+</body>
+</html>
