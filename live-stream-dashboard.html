@@ -285,11 +285,70 @@
     .modal-btn-confirm{padding:10px 18px;border-radius:10px;border:none;background:var(--teal);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(27,107,90,0.25)}
     .modal-btn-confirm:hover{background:var(--teal-hover)}
 
-    /* RESPONSIVE */
-    @media(max-width:1100px){.sidebar-right{display:none}.main{margin-right:0}}
-    @media(max-width:780px){.sidebar-left{transform:translateX(-100%)}.main{margin-left:0}}
-    @media(max-width:500px){.nav-wordmark{display:none}.nav-search{display:none}.nav-center{display:none}}
-  </style>
+    /* ═══ GO LIVE SETUP OVERLAY ═══ */
+    .golive-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:#0d0d0d;z-index:600;display:none;overflow:hidden}
+    .golive-overlay.show{display:flex}
+    .golive-setup{width:380px;flex-shrink:0;background:#1a1a1a;border-right:1px solid #333;display:flex;flex-direction:column;overflow-y:auto}
+    .golive-setup-header{padding:16px 20px;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between}
+    .golive-setup-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:white}
+    .golive-close{width:32px;height:32px;border-radius:8px;border:1px solid #444;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#aaa;transition:all 0.18s}
+    .golive-close:hover{background:#333;color:white}
+    .golive-setup-body{flex:1;padding:20px;overflow-y:auto}
+    .golive-preview-wrap{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9;margin-bottom:20px;display:flex;align-items:center;justify-content:center}
+    .golive-preview-cam{display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,0.4)}
+    .golive-preview-cam svg{width:48px;height:48px;opacity:0.4}
+    .golive-preview-cam span{font-family:var(--font-bn);font-size:13px}
+    .golive-preview-badge{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:5px;background:rgba(232,92,74,0.9);padding:4px 10px;border-radius:6px;font-family:var(--font-en);font-size:10px;font-weight:700;color:white;opacity:0;transition:opacity 0.3s}
+    .golive-preview-badge.show{opacity:1}
+    .golive-preview-badge-dot{width:6px;height:6px;border-radius:50%;background:white;animation:liveDotPulse 1s ease-in-out infinite}
+    .golive-section{margin-bottom:20px}
+    .golive-section-title{font-family:var(--font-en);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#666;margin-bottom:10px}
+    .golive-field{margin-bottom:14px}
+    .golive-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:#ccc;margin-bottom:6px}
+    .golive-field input,.golive-field textarea,.golive-field select{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid #333;background:#252525;font-family:var(--font-bn);font-size:13px;color:white;outline:none;transition:all 0.2s}
+    .golive-field input:focus,.golive-field textarea:focus,.golive-field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,107,90,0.2)}
+    .golive-field textarea{resize:vertical;min-height:60px}
+    .golive-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+    .golive-field select option{background:#252525;color:white}
+    .golive-audience{display:flex;gap:8px}
+    .golive-audience-btn{flex:1;padding:10px 8px;border-radius:10px;border:1.5px solid #333;background:#252525;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:all 0.18s}
+    .golive-audience-btn:hover{border-color:#555}
+    .golive-audience-btn.active{border-color:var(--teal);background:rgba(27,107,90,0.15)}
+    .golive-audience-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+    .golive-audience-label{font-family:var(--font-bn);font-size:11px;font-weight:600;color:#ccc;text-align:center}
+    .golive-audience-btn.active .golive-audience-label{color:white}
+    .golive-device-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:#252525;border:1px solid #333;margin-bottom:8px}
+    .golive-device-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .golive-device-icon.mic{background:rgba(27,107,90,0.2)}
+    .golive-device-icon.cam{background:rgba(124,58,237,0.2)}
+    .golive-device-info{flex:1;min-width:0}
+    .golive-device-name{font-family:var(--font-en);font-size:12px;font-weight:600;color:white;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .golive-device-status{font-family:var(--font-en);font-size:10px;color:#888;margin-top:2px}
+    .golive-device-toggle{width:36px;height:20px;border-radius:10px;border:none;cursor:pointer;position:relative;transition:all 0.2s;background:#444;flex-shrink:0}
+    .golive-device-toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:white;transition:all 0.2s;box-shadow:0 1px 3px rgba(0,0,0,0.3)}
+    .golive-device-toggle.on{background:var(--teal)}
+    .golive-device-toggle.on::after{left:19px}
+    .golive-setup-footer{padding:16px 20px;border-top:1px solid #333;display:flex;gap:10px}
+    .golive-btn-cancel{flex:1;padding:12px;border-radius:12px;border:1.5px solid #444;background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:#aaa;cursor:pointer;transition:all 0.18s;text-align:center}
+    .golive-btn-cancel:hover{background:#333;color:white}
+    .golive-btn-start{flex:2;padding:12px;border-radius:12px;border:none;background:var(--coral);font-family:var(--font-bn);font-size:14px;font-weight:700;color:white;cursor:pointer;transition:all 0.22s;box-shadow:0 4px 16px rgba(232,92,74,0.4);display:flex;align-items:center;justify-content:center;gap:8px}
+    .golive-btn-start:hover{background:#d94a3a;transform:translateY(-1px);box-shadow:0 6px 22px rgba(232,92,74,0.55)}
+    .golive-btn-start svg{flex-shrink:0}
+    .golive-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+    .golive-main-preview{width:100%;max-width:900px;aspect-ratio:16/9;background:#111;border-radius:16px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;margin:20px}
+    .golive-main-cam{display:flex;flex-direction:column;align-items:center;gap:14px;color:rgba(255,255,255,0.3)}
+    .golive-main-cam svg{width:80px;height:80px;opacity:0.3}
+    .golive-main-cam span{font-family:var(--font-bn);font-size:15px}
+    .golive-main-badge{position:absolute;top:16px;left:16px;display:flex;align-items:center;gap:6px;background:rgba(232,92,74,0.9);padding:6px 14px;border-radius:8px;font-family:var(--font-en);font-size:12px;font-weight:700;color:white;opacity:0;transition:opacity 0.3s}
+    .golive-main-badge.show{opacity:1}
+    .golive-main-badge-dot{width:7px;height:7px;border-radius:50%;background:white;animation:liveDotPulse 1s ease-in-out infinite}
+    .golive-main-viewers{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,0.6);padding:5px 12px;border-radius:20px;font-family:var(--font-en);font-size:12px;font-weight:700;color:white;backdrop-filter:blur(4px);opacity:0;transition:opacity 0.3s}
+    .golive-main-viewers.show{opacity:1}
+    .golive-main-timer{position:absolute;bottom:16px;right:16px;background:rgba(0,0,0,0.6);padding:5px 12px;border-radius:8px;font-family:var(--font-en);font-size:12px;font-weight:600;color:white;backdrop-filter:blur(4px);opacity:0;transition:opacity 0.3s}
+    .golive-main-timer.show{opacity:1}
+    .golive-main-title{position:absolute;bottom:16px;left:16px;font-family:var(--font-bn);font-size:14px;font-weight:700;color:white;text-shadow:0 2px 8px rgba(0,0,0,0.5);opacity:0;transition:opacity 0.3s}
+    .golive-main-title.show{opacity:1}
+    @media(max-width:800px){.golive-overlay.show{flex-direction:column}.golive-setup{width:100%;max-height:45vh}.golive-main{display:none}}
 </head>
 <body>
 
@@ -369,7 +428,7 @@
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
         শেডিউল করুন
       </button>
-      <button class="btn-primary" onclick="switchTab('live');toggleGoLive()">
+      <button class="btn-primary" onclick="openGoLiveSetup()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
         নতুন লাইভ
       </button>
@@ -922,6 +981,120 @@
   </div>
 </div>
 
+<!-- GO LIVE SETUP OVERLAY -->
+<div class="golive-overlay" id="goLiveOverlay">
+  <div class="golive-setup">
+    <div class="golive-setup-header">
+      <div class="golive-setup-title">লাইভ সেটআপ</div>
+      <button class="golive-close" onclick="closeGoLiveSetup()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="golive-setup-body">
+      <!-- Camera Preview -->
+      <div class="golive-preview-wrap">
+        <div class="golive-preview-cam">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>ক্যামেরা প্রিভিউ</span>
+        </div>
+        <div class="golive-preview-badge" id="previewLiveBadge"><span class="golive-preview-badge-dot"></span> LIVE</div>
+      </div>
+
+      <!-- Stream Info -->
+      <div class="golive-section">
+        <div class="golive-section-title">Stream Info</div>
+        <div class="golive-field">
+          <label>স্ট্রিমের শিরোনাম *</label>
+          <input type="text" id="goliveTitle" placeholder="যেমন: সন্ধ্যার কথাবার্তা — লাইভ"/>
+        </div>
+        <div class="golive-field">
+          <label>বিবরণ</label>
+          <textarea id="goliveDesc" rows="2" placeholder="দর্শকদের জানান আজকের লাইভে কী থাকবে..."></textarea>
+        </div>
+      </div>
+
+      <!-- Audience -->
+      <div class="golive-section">
+        <div class="golive-section-title">Audience</div>
+        <div class="golive-audience">
+          <button class="golive-audience-btn active" onclick="selectAudience(this,'public')">
+            <div class="golive-audience-icon" style="background:rgba(27,107,90,0.15)">🌍</div>
+            <div class="golive-audience-label">সবাই</div>
+          </button>
+          <button class="golive-audience-btn" onclick="selectAudience(this,'friends')">
+            <div class="golive-audience-icon" style="background:rgba(124,58,237,0.15)">👥</div>
+            <div class="golive-audience-label">বন্ধুরা</div>
+          </button>
+          <button class="golive-audience-btn" onclick="selectAudience(this,'onlyme')">
+            <div class="golive-audience-icon" style="background:rgba(232,92,74,0.15)">🔒</div>
+            <div class="golive-audience-label">শুধু আমি</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Devices -->
+      <div class="golive-section">
+        <div class="golive-section-title">Devices</div>
+        <div class="golive-device-row">
+          <div class="golive-device-icon cam" style="background:rgba(124,58,237,0.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </div>
+          <div class="golive-device-info">
+            <div class="golive-device-name">ক্যামেরা</div>
+            <div class="golive-device-status">Default Camera</div>
+          </div>
+          <button class="golive-device-toggle on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'ক্যামেরা চালু':'ক্যামেরা বন্ধ')"></button>
+        </div>
+        <div class="golive-device-row">
+          <div class="golive-device-icon mic" style="background:rgba(27,107,90,0.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          </div>
+          <div class="golive-device-info">
+            <div class="golive-device-name">মাইক্রোফোন</div>
+            <div class="golive-device-status">Default Microphone</div>
+          </div>
+          <button class="golive-device-toggle on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'মাইক চালু':'মাইক বন্ধ')"></button>
+        </div>
+      </div>
+
+      <!-- Quality -->
+      <div class="golive-section">
+        <div class="golive-section-title">Quality</div>
+        <div class="golive-field">
+          <label>রেজোলিউশন</label>
+          <select id="goliveQuality">
+            <option value="720">720p HD</option>
+            <option value="1080" selected>1080p Full HD</option>
+            <option value="480">480p SD</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="golive-setup-footer">
+      <button class="golive-btn-cancel" onclick="closeGoLiveSetup()">বাতিল</button>
+      <button class="golive-btn-start" onclick="startLiveFromSetup()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        লাইভ শুরু করুন
+      </button>
+    </div>
+  </div>
+  <div class="golive-main">
+    <div class="golive-main-preview" id="goliveMainPreview">
+      <div class="golive-main-cam" id="mainPreviewPlaceholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        <span>প্রিভিউ এখানে দেখা যাবে</span>
+      </div>
+      <div class="golive-main-badge" id="mainLiveBadge"><span class="golive-main-badge-dot"></span> LIVE</div>
+      <div class="golive-main-viewers" id="mainViewerCount">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span id="mainViewerNum">0</span>
+      </div>
+      <div class="golive-main-timer" id="mainTimer">00:00:00</div>
+      <div class="golive-main-title" id="mainStreamTitle"></div>
+    </div>
+  </div>
+</div>
+
 <script>
 function switchTab(tab) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -944,19 +1117,113 @@ function showToast(msg) {
 }
 
 function toggleGoLive() {
-  const btn = document.getElementById('goLiveBtn');
-  const badge = document.querySelector('.live-badge');
-  if (btn.classList.contains('running')) {
-    btn.classList.remove('running');
-    btn.textContent = 'লাইভ শুরু করুন';
-    badge.style.display = 'flex';
-    showToast('লাইভ সমাপ্ত হয়েছে!');
-  } else {
-    btn.classList.add('running');
-    btn.textContent = 'লাইভ বন্ধ করুন';
-    badge.style.display = 'flex';
-    showToast('লাইভ শুরু হয়েছে! 🔴');
+  openGoLiveSetup();
+}
+
+function openGoLiveSetup() {
+  document.getElementById('goLiveOverlay').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeGoLiveSetup() {
+  document.getElementById('goLiveOverlay').classList.remove('show');
+  document.body.style.overflow = '';
+  const badge = document.getElementById('previewLiveBadge');
+  if (badge) badge.classList.remove('show');
+  const mainBadge = document.getElementById('mainLiveBadge');
+  if (mainBadge) mainBadge.classList.remove('show');
+  const viewers = document.getElementById('mainViewerCount');
+  if (viewers) viewers.classList.remove('show');
+  const timer = document.getElementById('mainTimer');
+  if (timer) timer.classList.remove('show');
+  const title = document.getElementById('mainStreamTitle');
+  if (title) title.classList.remove('show');
+}
+
+let goLiveActive = false;
+let goLiveTimer = null;
+let goLiveSec = 0;
+
+function startLiveFromSetup() {
+  const titleInput = document.getElementById('goliveTitle');
+  const title = titleInput.value.trim();
+  if (!title) {
+    titleInput.style.borderColor = 'var(--coral)';
+    titleInput.focus();
+    showToast('শিরোনাম দিন!');
+    return;
   }
+  titleInput.style.borderColor = '';
+
+  document.getElementById('mainStreamTitle').textContent = title;
+  document.getElementById('previewLiveBadge').classList.add('show');
+  document.getElementById('mainLiveBadge').classList.add('show');
+  document.getElementById('mainViewerCount').classList.add('show');
+  document.getElementById('mainTimer').classList.add('show');
+  document.getElementById('mainStreamTitle').classList.add('show');
+  document.getElementById('mainPreviewPlaceholder').style.display = 'none';
+
+  goLiveActive = true;
+  goLiveSec = 0;
+
+  const setupBtn = document.querySelector('.golive-btn-start');
+  setupBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg> লাইভ বন্ধ করুন';
+  setupBtn.onclick = stopLiveFromSetup;
+  setupBtn.style.background = '#dc2626';
+  setupBtn.style.boxShadow = '0 4px 16px rgba(220,38,38,0.4)';
+
+  goLiveTimer = setInterval(() => {
+    goLiveSec++;
+    const h = String(Math.floor(goLiveSec / 3600)).padStart(2, '0');
+    const m = String(Math.floor((goLiveSec % 3600) / 60)).padStart(2, '0');
+    const s = String(goLiveSec % 60).padStart(2, '0');
+    document.getElementById('mainTimer').textContent = h + ':' + m + ':' + s;
+  }, 1000);
+
+  simulateViewers();
+  showToast('লাইভ শুরু হয়েছে! 🔴');
+}
+
+function stopLiveFromSetup() {
+  goLiveActive = false;
+  clearInterval(goLiveTimer);
+  clearInterval(window._viewerInterval);
+
+  document.getElementById('previewLiveBadge').classList.remove('show');
+  document.getElementById('mainLiveBadge').classList.remove('show');
+  document.getElementById('mainViewerCount').classList.remove('show');
+  document.getElementById('mainTimer').classList.remove('show');
+  document.getElementById('mainStreamTitle').classList.remove('show');
+  document.getElementById('mainPreviewPlaceholder').style.display = '';
+
+  const setupBtn = document.querySelector('.golive-btn-start');
+  setupBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg> লাইভ শুরু করুন';
+  setupBtn.onclick = startLiveFromSetup;
+  setupBtn.style.background = '';
+  setupBtn.style.boxShadow = '';
+
+  const btn = document.getElementById('goLiveBtn');
+  btn.classList.remove('running');
+  btn.textContent = 'লাইভ শুরু করুন';
+
+  showToast('লাইভ সমাপ্ত হয়েছে!');
+  setTimeout(closeGoLiveSetup, 1500);
+}
+
+function simulateViewers() {
+  let viewers = Math.floor(Math.random() * 50) + 10;
+  document.getElementById('mainViewerNum').textContent = viewers;
+  window._viewerInterval = setInterval(() => {
+    if (!goLiveActive) return;
+    viewers += Math.floor(Math.random() * 7) - 2;
+    if (viewers < 5) viewers = 5;
+    document.getElementById('mainViewerNum').textContent = viewers;
+  }, 2000);
+}
+
+function selectAudience(el, type) {
+  document.querySelectorAll('.golive-audience-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
 }
 
 function sendChat() {
