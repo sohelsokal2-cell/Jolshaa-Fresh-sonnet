@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ট্যাক্স ডকুমেন্ট — জলশা | Tax Documents</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --teal:#1B6B5A;--teal-hover:#165a4b;--teal-light:#2a9678;--teal-pale:#E8F2EF;--teal-xpale:#f2faf7;--off-white:#F5F0E8;--card-bg:#FFF;--gold:#D4A017;--gold-light:#F0C040;--gold-pale:#FDF6E3;--amber:#D97706;--amber-pale:#FFFBEB;--coral:#E85C4A;--coral-pale:#fff2f0;--green:#16a34a;--green-pale:#f0fdf4;--purple:#7c3aed;--purple-pale:#f5f3ff;--blue:#0ea5e9;--blue-pale:#f0f9ff;--red:#DC2626;--red-pale:#fef2f2;--text-dark:#1a1a1a;--text-mid:#4a4a4a;--text-light:#888;--text-xlight:#bbb;--border:#E8E2DA;--border-light:#F0EBE3;--shadow-xs:0 1px 4px rgba(0,0,0,0.05);--shadow-sm:0 2px 12px rgba(0,0,0,0.08);--shadow-md:0 6px 26px rgba(0,0,0,0.10);--shadow-teal:0 8px 32px rgba(27,107,90,0.16);--radius-sm:10px;--radius-md:14px;--radius-lg:18px;--font-bn:'Hind Siliguri',sans-serif;--font-en:'Inter',sans-serif;--nav-h:58px;--sb-w:240px; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #cfc8be; border-radius: 4px; }
+
+    .navbar { position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: var(--nav-h); background: var(--card-bg); border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-sm); display: flex; align-items: center; padding: 0 16px; gap: 10px; }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-badge { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; }
+    .nav-logo-badge span { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; }
+    .nav-wordmark { font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--teal); }
+    .nav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-icon-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 52px; height: 46px; border-radius: 10px; border: none; background: transparent; cursor: pointer; color: var(--text-light); transition: all 0.2s; }
+    .nav-icon-btn:hover { background: var(--off-white); color: var(--teal); }
+    .nav-sahajjo { display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 50px; background: var(--coral); color: white; border: none; cursor: pointer; font-family: var(--font-bn); font-size: 13px; font-weight: 600; box-shadow: 0 3px 12px rgba(232,92,74,0.35); text-decoration: none; }
+    .nav-sahajjo-dot { width: 7px; height: 7px; border-radius: 50%; background: white; animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)} }
+    .nav-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: white; cursor: pointer; border: 2px solid var(--teal-pale); }
+
+    .page-body { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
+    .sidebar-left { width: var(--sb-w); position: fixed; top: var(--nav-h); left: 0; bottom: 0; overflow-y: auto; padding: 16px 10px 40px; background: var(--card-bg); border-right: 1px solid var(--border-light); }
+    .sb-creator-badge { display: flex; align-items: center; gap: 10px; padding: 12px 12px; margin-bottom: 14px; border-radius: var(--radius-md); background: linear-gradient(135deg,#0a1f1a,var(--teal)); border: 1px solid rgba(212,160,23,0.25); box-shadow: var(--shadow-teal); }
+    .scb-av { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg,var(--gold-light),var(--gold)); border: 2px solid rgba(212,160,23,0.50); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: #1a1200; flex-shrink: 0; }
+    .scb-name { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white; }
+    .scb-badge { display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+    .scb-badge-text { font-family: var(--font-en); font-size: 9.5px; font-weight: 700; color: var(--gold-light); }
+    .sb-nav { display: flex; flex-direction: column; gap: 2px; }
+    .sb-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 11px; border: none; background: transparent; cursor: pointer; transition: all 0.18s; text-align: left; width: 100%; text-decoration: none; }
+    .sb-item:hover { background: var(--off-white); }
+    .sb-item.active { background: linear-gradient(135deg,var(--teal-xpale),var(--gold-pale)); border-left: 3px solid var(--teal); padding-left: 7px; }
+    .si-icon { width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .si-bn { font-family: var(--font-bn); font-size: 12.5px; font-weight: 600; color: var(--text-dark); }
+    .sb-item.active .si-bn { color: var(--teal); }
+    .si-en { font-family: var(--font-en); font-size: 9.5px; color: var(--text-light); margin-top: 1px; }
+    .sb-divider { height: 1px; background: var(--border-light); margin: 10px 4px; }
+    .sb-section-lbl { font-family: var(--font-en); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-xlight); padding: 4px 8px 6px; }
+
+    .main { margin-left: var(--sb-w); flex: 1; padding: 24px 22px 60px; min-width: 0; }
+    .page-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; padding: 18px 22px; border-radius: var(--radius-lg); background: linear-gradient(135deg,#0d2b24 0%,var(--teal) 50%,#2a7a64 100%); border: 1px solid rgba(212,160,23,0.15); box-shadow: var(--shadow-teal); position: relative; overflow: hidden; }
+    .page-hdr::before { content:''; position:absolute; top:-30px; right:-30px; width:140px; height:140px; border-radius:50%; background:radial-gradient(circle,rgba(212,160,23,0.15),transparent 70%); pointer-events:none; }
+    .ph-title { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; }
+    .ph-sub { font-family: var(--font-en); font-size: 11px; color: rgba(255,255,255,0.60); margin-top: 2px; }
+
+    .card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-xs); overflow: hidden; margin-bottom: 18px; }
+    .card-hdr { padding: 14px 18px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
+    .card-title { font-family: var(--font-bn); font-size: 14.5px; font-weight: 700; color: var(--text-dark); }
+    .card-sub { font-family: var(--font-en); font-size: 9.5px; color: var(--text-light); margin-top: 1px; }
+    .card-body { padding: 18px; }
+
+    .btn { display: inline-flex; align-items: center; gap: 5px; padding: 8px 16px; border-radius: var(--radius-sm); font-family: var(--font-bn); font-size: 12.5px; font-weight: 600; cursor: pointer; transition: all 0.2s; border: none; }
+    .btn-teal { background: var(--teal); color: white; }
+    .btn-teal:hover { background: var(--teal-hover); box-shadow: 0 3px 12px rgba(27,107,90,0.25); }
+    .btn-outline { background: white; color: var(--text-mid); border: 1.5px solid var(--border); }
+    .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-sm { padding: 6px 12px; font-size: 11.5px; }
+    .btn-gold { background: linear-gradient(135deg,var(--gold),var(--gold-light)); color: #1a1200; }
+
+    .doc-row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border-light); }
+    .doc-row:last-child { border-bottom: none; }
+    .doc-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .doc-info { flex: 1; }
+    .doc-name { font-family: var(--font-bn); font-size: 13.5px; font-weight: 600; color: var(--text-dark); }
+    .doc-meta { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 2px; }
+    .doc-status { padding: 3px 8px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; flex-shrink: 0; }
+    .status-ready { background: var(--green-pale); color: var(--green); }
+    .status-pending { background: var(--amber-pale); color: var(--amber); }
+    .status-required { background: var(--red-pale); color: var(--red); }
+    .doc-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .info-box { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--amber-pale); border: 1px solid rgba(217,119,6,0.15); margin-bottom: 16px; }
+    .info-box-title { font-family: var(--font-bn); font-size: 12.5px; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
+    .info-box-text { font-family: var(--font-bn); font-size: 11.5px; color: var(--text-mid); line-height: 1.5; }
+
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+    .stat-card { background: var(--card-bg); border-radius: var(--radius-lg); padding: 18px; border: 1px solid var(--border-light); box-shadow: var(--shadow-xs); position: relative; overflow: hidden; }
+    .stat-card::before { content:''; display:block; position:absolute; top:0; left:0; right:0; height:3px; border-radius:var(--radius-lg) var(--radius-lg) 0 0; }
+    .stat-card.teal::before { background: var(--teal); }
+    .stat-card.gold::before { background: var(--gold); }
+    .stat-card.green::before { background: var(--green); }
+    .stat-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .stat-label { font-family: var(--font-en); font-size: 10.5px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); margin-top: 1px; }
+    .stat-value { font-family: var(--font-en); font-size: 22px; font-weight: 800; color: var(--text-dark); margin-top: 6px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-label { font-family: var(--font-bn); font-size: 12.5px; font-weight: 600; color: var(--text-mid); margin-bottom: 6px; display: block; }
+    .form-input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-en); font-size: 13px; color: var(--text-dark); background: white; }
+    .form-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    @media (max-width: 1100px) { .stat-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .sidebar-left { display: none; } .main { margin-left: 0; } .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <div class="nav-center">
+    <button class="nav-icon-btn" onclick="window.location='newsfeed.html'" title="হোম"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='groups.html'" title="গ্রুপ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='watch.html'" title="ভিডিও"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='events.html'" title="ইভেন্ট"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='messenger.html'" title="বার্তা"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='notifications.html'" title="বিজ্ঞপ্তি"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span>সাহায্য চাই</a>
+  <div class="nav-avatar" onclick="window.location='profile.html'">আ</div>
+</nav>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sb-creator-badge"><div class="scb-av">আ</div><div><div class="scb-name">আরিফ হোসেন</div><div class="scb-badge"><span>⭐</span><span class="scb-badge-text">VERIFIED CREATOR</span></div></div></div>
+    <div class="sb-section-lbl">Dashboard</div>
+    <div class="sb-nav">
+      <a href="creator.html" class="sb-item"><div class="si-icon" style="background:var(--teal-xpale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><div><div class="si-bn">সারসংক্ষেপ</div><div class="si-en">Overview</div></div></a>
+      <a href="creator-earnings.html" class="sb-item"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div><div class="si-bn">আয় বিবরণ</div><div class="si-en">Earnings</div></div></a>
+      <a href="creator-subscribers.html" class="sb-item"><div class="si-icon" style="background:var(--purple-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><div class="si-bn">সাবস্ক্রাইবার</div><div class="si-en">Subscribers</div></div></a>
+      <a href="page-analytics.html" class="sb-item"><div class="si-icon" style="background:var(--teal-xpale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="si-bn">বিশ্লেষণ</div><div class="si-en">Analytics</div></div></a>
+      <a href="creator-studio.html" class="sb-item"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div><div><div class="si-bn">ক্রিয়েটর স্টুডিও</div><div class="si-en">Creator Studio</div></div></a>
+      <a href="audience-manager.html" class="sb-item"><div class="si-icon" style="background:var(--teal-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><div><div class="si-bn">অডিয়েন্স ম্যানেজার</div><div class="si-en">Audience Manager</div></div></a>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section-lbl">Monetization</div>
+    <div class="sb-nav">
+      <a href="payment-methods.html" class="sb-item"><div class="si-icon" style="background:var(--blue-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="M2 10h20"/></svg></div><div><div class="si-bn">পেমেন্ট পদ্ধতি</div><div class="si-en">Payment Methods</div></div></a>
+      <a href="billing-payment.html" class="sb-item"><div class="si-icon" style="background:var(--green-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M21 4H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="si-bn">বিলিং ও পেমেন্ট</div><div class="si-en">Billing & Payment</div></div></a>
+      <a href="tax-documents.html" class="sb-item active"><div class="si-icon" style="background:var(--green-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="si-bn">ট্যাক্স ডকুমেন্ট</div><div class="si-en">Tax Documents</div></div></a>
+    </div>
+    <div class="sb-divider"></div>
+    <div class="sb-section-lbl">Live Stream</div>
+    <div class="sb-nav">
+      <a href="live-stream-dashboard.html" class="sb-item"><div class="si-icon" style="background:var(--coral-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16" fill="var(--coral)" opacity="0.7" stroke="none"/></svg></div><div><div class="si-bn">লাইভ ড্যাশবোর্ড</div><div class="si-en">Live Dashboard</div></div></a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="page-hdr">
+      <div><div class="ph-title">📋 ট্যাক্স ডকুমেন্ট</div><div class="ph-sub">Tax Documents — আপনার ট্যাক্স সংক্রান্ত ডকুমেন্ট ও তথ্য</div></div>
+    </div>
+
+    <div class="info-box">
+      <div class="info-box-title">⚠️ FY 2025-26 ট্যাক্স রিটার্ন ডেডলাইন</div>
+      <div class="info-box-text">২০২৫-২৬ অর্থবছরের ট্যাক্স রিটার্ন জমা দেওয়ার শেষ তারিখ ৩০ নভেম্বর ২০২৬। আপনার সকল ডকুমেন্ট আপডেট রাখুন।</div>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-card teal"><div class="stat-icon" style="background:var(--teal-xpale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="stat-label">মোট ডকুমেন্ট</div><div class="stat-bn">Total Documents</div><div class="stat-value">12</div></div>
+      <div class="stat-card gold"><div class="stat-icon" style="background:var(--gold-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="stat-label">মোট আয় (FY)</div><div class="stat-bn">Total Income (FY)</div><div class="stat-value">৳5.8M</div></div>
+      <div class="stat-card green"><div class="stat-icon" style="background:var(--green-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><div class="stat-label">স্ট্যাটাস</div><div class="stat-bn">Compliance Status</div><div class="stat-value" style="color:var(--green)">সম্পূর্ণ</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div><div class="card-title">📄 ট্যাক্স ডকুমেন্ট তালিকা</div><div class="card-sub">Tax Document List</div></div></div>
+      <div class="card-body">
+        <div class="doc-row">
+          <div class="doc-icon" style="background:var(--green-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+          <div class="doc-info"><div class="doc-name">TIN Certificate (ট্যাক্স আইডেন্টিফিকেশন নম্বর)</div><div class="doc-meta">Uploaded: Jan 15, 2026 · Valid until: Dec 31, 2027</div></div>
+          <span class="doc-status status-ready">Verified</span>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button></div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon" style="background:var(--green-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+          <div class="doc-info"><div class="doc-name">National ID Card (জাতীয় পরিচয়পত্র)</div><div class="doc-meta">Uploaded: Jan 15, 2026</div></div>
+          <span class="doc-status status-ready">Verified</span>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button></div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon" style="background:var(--green-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+          <div class="doc-info"><div class="doc-name">FY 2024-25 Tax Return (আয়কর রিটার্ন)</div><div class="doc-meta">Submitted: Oct 28, 2025 · Acknowledgment: TR-2025-BD-4521</div></div>
+          <span class="doc-status status-ready">Filed</span>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button></div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon" style="background:var(--amber-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="doc-info"><div class="doc-name">FY 2025-26 Quarterly Statement (Q3)</div><div class="doc-meta">Due: Aug 15, 2026 · Auto-generated from earnings</div></div>
+          <span class="doc-status status-pending">Pending</span>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">View</button></div>
+        </div>
+        <div class="doc-row">
+          <div class="doc-icon" style="background:var(--red-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+          <div class="doc-info"><div class="doc-name">Bank Statement (ব্যাংক স্টেটমেন্ট)</div><div class="doc-meta">Required for tax filing · Upload your bank statement</div></div>
+          <span class="doc-status status-required">Required</span>
+          <div class="doc-actions"><button class="btn btn-teal btn-sm">📤 Upload</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div><div class="card-title">📤 ডকুমেন্ট আপলোড</div><div class="card-sub">Upload Document</div></div></div>
+      <div class="card-body">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">ডকুমেন্টের ধরন</label><select class="form-input"><option>TIN Certificate</option><option>National ID</option><option>Bank Statement</option><option>Tax Return</option><option>Other</option></select></div>
+          <div class="form-group"><label class="form-label">অর্থবছর</label><select class="form-input"><option>FY 2025-26</option><option>FY 2024-25</option><option>FY 2023-24</option></select></div>
+        </div>
+        <div class="form-group"><label class="form-label">ফাইল নির্বাচন করুন</label><input class="form-input" type="file" accept=".pdf,.jpg,.jpeg,.png"/></div>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-teal">📤 আপলোড করুন</button><button class="btn btn-outline">বাতিল</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
