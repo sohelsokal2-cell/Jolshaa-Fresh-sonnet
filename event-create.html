@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ইভেন্ট তৈরি করো — জলশা | Create Event — Jolshaa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-bn);
+      background: var(--off-white);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ── Navbar ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: var(--nav-h); background: var(--card-bg);
+      border-bottom: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; padding: 0 16px; gap: 10px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(27,107,90,0.28); flex-shrink: 0;
+    }
+    .nav-logo-badge span { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; line-height: 1; }
+    .nav-wordmark { font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.3px; }
+    .nav-search { flex: 1; max-width: 280px; position: relative; margin-left: 4px; }
+    .nav-search input {
+      width: 100%; padding: 9px 16px 9px 38px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .nav-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.1); }
+    .nav-search input::placeholder { color: var(--text-light); font-family: var(--font-en); font-size: 13px; }
+    .nav-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; }
+    .nav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-icon-btn {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      width: 52px; height: 46px; border-radius: var(--radius-sm);
+      border: none; background: transparent; cursor: pointer;
+      color: var(--text-light); transition: all 0.2s; text-decoration: none;
+    }
+    .nav-icon-btn:hover { background: var(--off-white); color: var(--teal); }
+    .nav-icon-btn.active { color: var(--teal); }
+    .nav-icon-btn.active::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 32px; height: 3px; background: var(--teal); border-radius: 2px 2px 0 0;
+    }
+    .nav-badge {
+      position: absolute; top: 5px; right: 7px; background: var(--coral); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 700;
+      min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: center; border: 2px solid white;
+    }
+    .nav-sahajjo {
+      position: relative; display: flex; align-items: center; gap: 7px;
+      padding: 8px 14px; border-radius: 50px; background: var(--coral); color: white;
+      border: none; cursor: pointer; flex-shrink: 0;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      box-shadow: 0 3px 12px rgba(232,92,74,0.35); transition: all 0.2s;
+      animation: sahajjoPulse 3s ease-in-out infinite;
+    }
+    .nav-sahajjo:hover { background: var(--coral-dark); transform: translateY(-1px); }
+    .nav-sahajjo-dot { width: 7px; height: 7px; border-radius: 50%; background: white; animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes sahajjoPulse { 0%,100% { box-shadow: 0 3px 12px rgba(232,92,74,0.35); } 50% { box-shadow: 0 3px 18px rgba(232,92,74,0.55); } }
+    @keyframes dotPulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.8); } }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: white;
+      cursor: pointer; border: 2px solid var(--teal-pale); transition: all 0.2s;
+      text-decoration: none;
+    }
+    .nav-avatar:hover { border-color: var(--teal); }
+
+    /* ── Page body ── */
+    .page-body { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
+
+    /* ── Left sidebar ── */
+    .sidebar-left {
+      width: var(--sidebar-l); position: fixed;
+      top: var(--nav-h); left: 0; bottom: 0;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border-light);
+      overflow-y: auto; padding: 16px 14px 24px;
+      z-index: 100;
+    }
+    .sb-hdr {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .sb-hdr-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal), var(--teal-mid));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(27,107,90,0.2); flex-shrink: 0;
+    }
+    .sb-title-bn { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark); }
+    .sb-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: -2px; }
+
+    .sb-create-btn {
+      width: 100%; padding: 14px 18px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--coral), #c94030);
+      color: white; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 4px 16px rgba(232,92,74,0.28);
+      transition: all 0.2s; margin-bottom: 18px; text-decoration: none;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700;
+    }
+    .sb-create-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,92,74,0.38); }
+    .sb-create-plus {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sb-create-text-en { font-family: var(--font-en); font-size: 10px; font-weight: 400; opacity: 0.8; }
+
+    .sb-nav-block {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-xs);
+      overflow: hidden; margin-bottom: 10px;
+    }
+    .sb-nav-item {
+      display: flex; align-items: center; gap: 13px;
+      padding: 12px 14px; cursor: pointer; text-decoration: none;
+      transition: all 0.18s; position: relative;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .sb-nav-item:last-child { border-bottom: none; }
+    .sb-nav-item::before {
+      content: ''; position: absolute; left: 0; top: 20%; bottom: 20%;
+      width: 3px; border-radius: 0 3px 3px 0; background: var(--teal);
+      transform: scaleY(0); transform-origin: center;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1);
+    }
+    .sb-nav-item:hover::before { transform: scaleY(1); }
+    .sb-nav-item:hover { background: var(--teal-xpale); padding-left: 17px; }
+    .sb-nav-item.active { background: var(--teal-xpale); padding-left: 17px; }
+    .sb-nav-item.active::before { transform: scaleY(1); }
+    .sb-nav-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; transition: transform 0.2s;
+    }
+    .sb-nav-item:hover .sb-nav-icon { transform: scale(1.08); }
+    .icon-yours  { background: linear-gradient(135deg, #E8F2EF, #d4ede5); }
+    .icon-disc   { background: linear-gradient(135deg, #fef6eb, #fdefd5); }
+    .icon-host   { background: linear-gradient(135deg, #f3e8ff, #e9d5ff); }
+    .sb-nav-text-bn { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); }
+    .sb-nav-text-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .sb-nav-badge {
+      margin-left: auto; font-family: var(--font-en); font-size: 11px;
+      font-weight: 600; color: var(--teal); background: var(--teal-pale);
+      padding: 2px 8px; border-radius: 10px;
+    }
+
+    .sb-section-lbl {
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700;
+      color: var(--text-dark); padding: 0 4px; margin-bottom: 8px;
+    }
+    .sb-cat-wrap { display: flex; flex-direction: column; gap: 2px; margin-bottom: 14px; }
+    .cat-filter-item {
+      display: flex; align-items: center; gap: 11px;
+      padding: 9px 10px; border-radius: var(--radius-sm);
+      cursor: pointer; text-decoration: none; transition: all 0.18s;
+      border: none; background: transparent; width: 100%; text-align: left;
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
+    }
+    .cat-filter-item:hover { background: var(--teal-xpale); }
+    .cat-filter-item.active { background: var(--teal-xpale); }
+    .cfi-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+    .cfi-music { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+    .cfi-sports { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .cfi-comm { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .cfi-edu { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+    .cfi-arts { background: linear-gradient(135deg, #ec4899, #db2777); }
+    .cfi-count { margin-left: auto; font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+
+    .sb-divider { height: 1px; background: var(--border-light); margin: 10px 4px; }
+    .sb-upcoming {}
+    .sb-upcoming-hdr { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); padding: 0 4px; margin-bottom: 10px; }
+    .upcoming-row {
+      display: flex; align-items: center; gap: 11px;
+      padding: 9px 10px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .upcoming-row:hover { background: var(--teal-xpale); }
+    .ur-date-badge {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .udb-day { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--teal); line-height: 1; }
+    .udb-mon { font-family: var(--font-en); font-size: 9px; font-weight: 600; color: var(--text-light); text-transform: uppercase; }
+    .ur-title { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+
+    /* ── Main content ── */
+    .feed-center {
+      flex: 1; margin-left: var(--sidebar-l);
+      padding: 24px 20px 60px;
+      max-width: 680px;
+    }
+    .feed-inner { max-width: 580px; margin: 0 auto; }
+
+    /* ── Back link ── */
+    .back-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 500;
+      color: var(--text-mid); text-decoration: none; margin-bottom: 16px;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--teal); }
+    .back-link svg { flex-shrink: 0; }
+
+    /* ── Create form card ── */
+    .create-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .create-header { padding: 24px 28px 0; }
+    .create-title-bn { font-family: var(--font-bn); font-size: 22px; font-weight: 700; color: var(--text-dark); }
+    .create-title-en { font-family: var(--font-en); font-size: 13px; color: var(--text-light); margin-top: 2px; }
+    .create-divider { height: 1px; background: var(--border-light); margin: 20px 28px 0; }
+
+    /* Step indicator */
+    .step-indicator {
+      display: flex; align-items: center; gap: 0;
+      padding: 20px 28px 0;
+    }
+    .step-item {
+      display: flex; align-items: center; gap: 8px;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 500;
+      color: var(--text-light); position: relative;
+    }
+    .step-item.active { color: var(--teal); font-weight: 600; }
+    .step-item.done { color: var(--text-mid); }
+    .step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--border); background: var(--card-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-size: 11px; font-weight: 700;
+      flex-shrink: 0; transition: all 0.2s;
+    }
+    .step-item.active .step-num { border-color: var(--teal); background: var(--teal); color: white; }
+    .step-item.done .step-num { border-color: var(--teal); background: var(--teal-pale); color: var(--teal); }
+    .step-line {
+      flex: 1; height: 2px; background: var(--border-light);
+      margin: 0 12px; min-width: 20px;
+    }
+    .step-line.done { background: var(--teal); }
+
+    /* Cover photo upload */
+    .cover-upload {
+      margin: 24px 28px 0;
+      border: 2px dashed var(--border);
+      border-radius: var(--radius-md);
+      padding: 32px 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      cursor: pointer; transition: all 0.2s;
+      background: var(--off-white);
+    }
+    .cover-upload:hover { border-color: var(--coral); background: var(--coral-pale); }
+    .cover-upload-icon { color: var(--text-light); }
+    .cover-upload:hover .cover-upload-icon { color: var(--coral); }
+    .cover-upload-text-bn { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); }
+    .cover-upload-text-en { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+    .cover-upload-hint { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
+    /* Form fields */
+    .form-section { padding: 20px 28px 0; }
+    .form-group { margin-bottom: 18px; }
+    .form-row { display: flex; gap: 14px; }
+    .form-row .form-group { flex: 1; }
+    .form-label-bn {
+      display: block; font-family: var(--font-bn); font-size: 14px;
+      font-weight: 600; color: var(--text-dark); margin-bottom: 6px;
+    }
+    .form-label-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); font-weight: 400; }
+    .form-label-req { color: var(--coral); margin-left: 2px; }
+    .form-input {
+      width: 100%; padding: 12px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .form-input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.1); }
+    .form-input::placeholder { color: var(--text-xlight); }
+    textarea.form-input { resize: vertical; min-height: 90px; line-height: 1.5; }
+    select.form-input { cursor: pointer; }
+    .form-char-count { font-family: var(--font-en); font-size: 11px; color: var(--text-light); text-align: right; margin-top: 4px; }
+
+    /* Privacy selector */
+    .privacy-options { display: flex; flex-direction: column; gap: 10px; }
+    .privacy-option {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .privacy-option:hover { border-color: var(--coral); background: var(--coral-pale); }
+    .privacy-option.selected { border-color: var(--coral); background: var(--coral-pale); box-shadow: 0 0 0 3px rgba(232,92,74,0.08); }
+    .privacy-radio {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .privacy-option.selected .privacy-radio { border-color: var(--coral); }
+    .privacy-option.selected .privacy-radio::after {
+      content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--coral);
+    }
+    .privacy-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .privacy-icon-pub { background: linear-gradient(135deg, #E8F2EF, #d4ede5); }
+    .privacy-icon-friends { background: linear-gradient(135deg, #fef6eb, #fdefd5); }
+    .privacy-icon-priv { background: linear-gradient(135deg, #fef3f1, #fde4e0); }
+    .privacy-text-bn { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); }
+    .privacy-text-en { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+
+    /* Location type */
+    .loc-options { display: flex; gap: 10px; }
+    .loc-option {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      cursor: pointer; transition: all 0.2s;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark);
+    }
+    .loc-option:hover { border-color: var(--coral); background: var(--coral-pale); }
+    .loc-option.selected { border-color: var(--coral); background: var(--coral-pale); box-shadow: 0 0 0 3px rgba(232,92,74,0.08); }
+    .loc-option svg { flex-shrink: 0; }
+
+    /* Ticket type */
+    .ticket-options { display: flex; gap: 10px; }
+    .ticket-option {
+      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 16px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      cursor: pointer; transition: all 0.2s;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark);
+    }
+    .ticket-option:hover { border-color: var(--coral); background: var(--coral-pale); }
+    .ticket-option.selected { border-color: var(--coral); background: var(--coral-pale); box-shadow: 0 0 0 3px rgba(232,92,74,0.08); }
+
+    /* Category tags */
+    .category-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .category-tag {
+      padding: 8px 16px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-mid);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .category-tag:hover { border-color: var(--coral); color: var(--coral); background: var(--coral-pale); }
+    .category-tag.selected { border-color: var(--coral); color: white; background: var(--coral); }
+
+    /* Co-hosts */
+    .cohost-list { display: flex; flex-direction: column; gap: 8px; }
+    .cohost-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: var(--radius-sm);
+      background: var(--off-white); border: 1px solid var(--border-light);
+    }
+    .cohost-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-pale), #d4ede5);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--teal);
+      flex-shrink: 0;
+    }
+    .cohost-name { flex: 1; font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); }
+    .cohost-remove {
+      width: 24px; height: 24px; border-radius: 50%; border: none;
+      background: transparent; color: var(--text-light); cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .cohost-remove:hover { background: var(--coral-pale); color: var(--coral); }
+    .add-cohost-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border); background: transparent;
+      font-family: var(--font-bn); font-size: 13px; color: var(--coral);
+      cursor: pointer; transition: all 0.15s; margin-top: 4px;
+    }
+    .add-cohost-btn:hover { border-color: var(--coral); background: var(--coral-pale); }
+
+    /* Action buttons */
+    .form-actions {
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+      padding: 24px 28px 28px;
+      border-top: 1px solid var(--border-light); margin-top: 24px;
+    }
+    .btn-cancel {
+      padding: 12px 28px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--card-bg);
+      font-family: var(--font-bn); font-size: 14px; font-weight: 600;
+      color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    }
+    .btn-cancel:hover { border-color: var(--text-light); color: var(--text-dark); }
+    .btn-create {
+      padding: 12px 32px; border-radius: var(--radius-sm);
+      border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--coral), #c94030);
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700;
+      color: white; box-shadow: 0 4px 16px rgba(232,92,74,0.28);
+      transition: all 0.2s;
+    }
+    .btn-create:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,92,74,0.38); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .sidebar-left { display: none; }
+      .feed-center { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম — Jolshaa Home">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </a>
+
+  <div class="nav-search">
+    <span class="nav-search-icon">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+    </span>
+    <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search Jolshaa" />
+  </div>
+
+  <div class="nav-center" role="menubar">
+    <button class="nav-icon-btn" title="হোম / Home" aria-label="Home" role="menuitem" onclick="window.location='newsfeed.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="গ্রুপ / Groups" aria-label="Groups" role="menuitem" onclick="window.location='groups.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="9" height="9" rx="2.5"/><rect x="13" y="3" width="9" height="9" rx="2.5"/><rect x="2" y="14" width="9" height="9" rx="2.5"/><rect x="13" y="14" width="9" height="9" rx="2.5"/></svg>
+    </button>
+    <button class="nav-icon-btn active" title="ইভেন্ট / Events" aria-label="Events — currently active" aria-current="page" role="menuitem">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/><circle cx="16" cy="15" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="ভিডিও / Watch" aria-label="Watch" onclick="window.location='watch.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages — 5 unread" role="menuitem" onclick="window.location='messenger.html'">
+      <div class="nav-badge" aria-label="5 unread messages">5</div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" aria-label="Notifications" role="menuitem" onclick="window.location='notifications.html'">
+      <div class="nav-badge">৭</div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+    </button>
+  </div>
+
+  <button class="nav-sahajjo" id="navSahajjoBtn" aria-label="সাহায্য চাই — Emergency Help Request" onclick="window.location='sahajjo.html'">
+    <span class="nav-sahajjo-dot" aria-hidden="true"></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+      <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <span>সাহায্য চাই</span>
+  </button>
+
+  <div class="nav-right">
+    <a href="profile.html" class="nav-avatar" title="আমার প্রোফাইল / My Profile" tabindex="0" role="button" aria-label="Profile menu">আ</a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════
+     PAGE BODY
+══════════════════════════════════════════════ -->
+<div class="page-body">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="sidebar-left" id="sidebarLeft" aria-label="Events navigation sidebar">
+    <div class="sb-hdr">
+      <div class="sb-hdr-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <div>
+        <div class="sb-title-bn">ইভেন্ট</div>
+        <div class="sb-title-en">Events · Jolshaa</div>
+      </div>
+    </div>
+
+    <a href="event-create.html" class="sb-create-btn" style="pointer-events:none;opacity:0.6;">
+      <div class="sb-create-plus" aria-hidden="true">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </div>
+      <div>
+        <div>ইভেন্ট তৈরি করো</div>
+        <div class="sb-create-text-en">Create Event</div>
+      </div>
+    </a>
+
+    <nav class="sb-nav-block" aria-label="Events sub-navigation">
+      <a href="events.html" class="sb-nav-item">
+        <div class="sb-nav-icon icon-yours">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">তোমার ইভেন্ট</div>
+          <div class="sb-nav-text-en">Your Events</div>
+        </div>
+        <span class="sb-nav-badge">৩</span>
+      </a>
+      <a href="events.html" class="sb-nav-item">
+        <div class="sb-nav-icon icon-disc">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">আবিষ্কার করো</div>
+          <div class="sb-nav-text-en">Discover</div>
+        </div>
+      </a>
+      <a href="events.html" class="sb-nav-item">
+        <div class="sb-nav-icon icon-host">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">তুমি আয়োজন করছো</div>
+          <div class="sb-nav-text-en">Hosting</div>
+        </div>
+      </a>
+    </nav>
+
+    <div class="sb-section-lbl">বিভাগ / Category</div>
+    <div class="sb-cat-wrap">
+      <a href="events.html" class="cat-filter-item active">
+        <div class="cfi-dot" style="background:linear-gradient(135deg,#1B6B5A,#2a9678)"></div>
+        <div><div class="cfi-bn">সব বিভাগ</div><div class="cfi-en">All Categories</div></div>
+        <span class="cfi-count">৪৭</span>
+      </a>
+      <a href="events.html" class="cat-filter-item">
+        <div class="cfi-dot cfi-music"></div>
+        <div><div class="cfi-bn">সংগীত</div><div class="cfi-en">Music</div></div>
+        <span class="cfi-count">১২</span>
+      </a>
+      <a href="events.html" class="cat-filter-item">
+        <div class="cfi-dot cfi-sports"></div>
+        <div><div class="cfi-bn">খেলাধুলা</div><div class="cfi-en">Sports</div></div>
+        <span class="cfi-count">৮</span>
+      </a>
+      <a href="events.html" class="cat-filter-item">
+        <div class="cfi-dot cfi-comm"></div>
+        <div><div class="cfi-bn">সম্প্রদায়</div><div class="cfi-en">Community</div></div>
+        <span class="cfi-count">১৫</span>
+      </a>
+      <a href="events.html" class="cat-filter-item">
+        <div class="cfi-dot cfi-edu"></div>
+        <div><div class="cfi-bn">শিক্ষা</div><div class="cfi-en">Education</div></div>
+        <span class="cfi-count">৭</span>
+      </a>
+      <a href="events.html" class="cat-filter-item">
+        <div class="cfi-dot cfi-arts"></div>
+        <div><div class="cfi-bn">শিল্পকলা</div><div class="cfi-en">Arts &amp; Culture</div></div>
+        <span class="cfi-count">৫</span>
+      </a>
+    </div>
+
+    <div class="sb-divider"></div>
+    <div class="sb-upcoming">
+      <div class="sb-upcoming-hdr">📅 আসছে শীঘ্রই</div>
+      <a href="events.html" class="upcoming-row">
+        <div class="ur-date-badge" style="background:var(--teal-xpale);border:1.5px solid var(--teal-pale)">
+          <div class="udb-day">১৫</div><div class="udb-mon">Aug</div>
+        </div>
+        <div class="ur-title">ঢাকা লোকসংগীত উৎসব ২০২৫</div>
+      </a>
+      <a href="events.html" class="upcoming-row">
+        <div class="ur-date-badge" style="background:var(--gold-pale);border:1.5px solid #fde68a">
+          <div class="udb-day" style="color:var(--gold)">২২</div><div class="udb-mon">Aug</div>
+        </div>
+        <div class="ur-title">জলশা কমিউনিটি মিট-আপ</div>
+      </a>
+    </div>
+  </aside>
+
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN CONTENT — CREATE EVENT FORM
+  ═══════════════════════════════════════════════ -->
+  <main class="feed-center" aria-label="Create a new event">
+    <div class="feed-inner">
+
+      <!-- Back link -->
+      <a href="events.html" class="back-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <span>ইভেন্টে ফিরে যাও · Back to Events</span>
+      </a>
+
+      <div class="create-card">
+        <!-- Header -->
+        <div class="create-header">
+          <div class="create-title-bn">নতুন ইভেন্ট তৈরি করো</div>
+          <div class="create-title-en">Create a New Event</div>
+        </div>
+        <div class="create-divider"></div>
+
+        <!-- Step indicator -->
+        <div class="step-indicator">
+          <div class="step-item active" data-step="1">
+            <div class="step-num">১</div>
+            <span>বিস্তারিত</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" data-step="2">
+            <div class="step-num">২</div>
+            <span>স্থান</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" data-step="3">
+            <div class="step-num">৩</div>
+            <span>টিকেট</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step-item" data-step="4">
+            <div class="step-num">৪</div>
+            <span>পর্যালোচনা</span>
+          </div>
+        </div>
+
+        <!-- Cover photo upload -->
+        <div class="cover-upload" id="coverUpload" role="button" tabindex="0" aria-label="Upload cover photo">
+          <div class="cover-upload-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="cover-upload-text-bn">কভার ছবি যোগ করো</div>
+          <div class="cover-upload-text-en">Add Cover Photo</div>
+          <div class="cover-upload-hint">1200 × 628 px recommended</div>
+        </div>
+
+        <!-- Form fields -->
+        <div class="form-section">
+          <!-- Event Name -->
+          <div class="form-group">
+            <label class="form-label-bn" for="eventName">
+              ইভেন্টের নাম <span class="form-label-req">*</span>
+              <span class="form-label-en">Event Name</span>
+            </label>
+            <input class="form-input" type="text" id="eventName" placeholder="যেমন: ঢাকা লোকসংগীত উৎসব ২০২৫" maxlength="120" />
+            <div class="form-char-count"><span id="nameCount">0</span>/120</div>
+          </div>
+
+          <!-- Category -->
+          <div class="form-group">
+            <div class="form-label-bn" style="margin-bottom:10px;">
+              বিভাগ <span class="form-label-en">Category</span>
+            </div>
+            <div class="category-tags" role="group" aria-label="Event categories">
+              <div class="category-tag selected" tabindex="0">🎵 সংগীত</div>
+              <div class="category-tag" tabindex="0">⚽ খেলাধুলা</div>
+              <div class="category-tag" tabindex="0">🤝 সম্প্রদায়</div>
+              <div class="category-tag" tabindex="0">📚 শিক্ষা</div>
+              <div class="category-tag" tabindex="0">🎨 শিল্পকলা</div>
+              <div class="category-tag" tabindex="0">💻 টেক</div>
+              <div class="category-tag" tabindex="0">🍳 খাদ্য</div>
+              <div class="category-tag" tabindex="0">💼 ব্যবসা</div>
+            </div>
+          </div>
+
+          <!-- Date & Time -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label-bn" for="eventDate">
+                শুরুর তারিখ <span class="form-label-req">*</span>
+                <span class="form-label-en">Start Date</span>
+              </label>
+              <input class="form-input" type="date" id="eventDate" />
+            </div>
+            <div class="form-group">
+              <label class="form-label-bn" for="eventTime">
+                শুরুর সময়
+                <span class="form-label-en">Start Time</span>
+              </label>
+              <input class="form-input" type="time" id="eventTime" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label-bn" for="eventEndDate">
+                শেষ তারিখ
+                <span class="form-label-en">End Date</span>
+              </label>
+              <input class="form-input" type="date" id="eventEndDate" />
+            </div>
+            <div class="form-group">
+              <label class="form-label-bn" for="eventEndTime">
+                শেষ সময়
+                <span class="form-label-en">End Time</span>
+              </label>
+              <input class="form-input" type="time" id="eventEndTime" />
+            </div>
+          </div>
+
+          <!-- Description -->
+          <div class="form-group">
+            <label class="form-label-bn" for="eventDesc">
+              বিবরণ <span class="form-label-en">Description</span>
+            </label>
+            <textarea class="form-input" id="eventDesc" placeholder="অতিথিদের জন্য ইভেন্ট সম্পর্কে লিখো... / Write about the event for your guests..." maxlength="2000" rows="5"></textarea>
+            <div class="form-char-count"><span id="descCount">0</span>/2000</div>
+          </div>
+
+          <!-- Location -->
+          <div class="form-group">
+            <div class="form-label-bn" style="margin-bottom:10px;">
+              স্থান <span class="form-label-en">Location</span>
+            </div>
+            <div class="loc-options" role="radiogroup" aria-label="Event location type">
+              <div class="loc-option selected" role="radio" aria-checked="true" tabindex="0" data-loc="in-person" id="locInPerson">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                ব্যক্তিগত / In-Person
+              </div>
+              <div class="loc-option" role="radio" aria-checked="false" tabindex="0" data-loc="online" id="locOnline">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                অনলাইন / Online
+              </div>
+            </div>
+          </div>
+
+          <!-- Venue (shown for in-person) -->
+          <div class="form-group" id="venueGroup">
+            <label class="form-label-bn" for="eventVenue">
+              ভেন্যু <span class="form-label-en">Venue</span>
+            </label>
+            <input class="form-input" type="text" id="eventVenue" placeholder="যেমন: বাংলাদেশ শিল্পকলা একাডেমি, ঢাকা" />
+          </div>
+
+          <!-- Online link (hidden by default) -->
+          <div class="form-group" id="onlineGroup" style="display:none;">
+            <label class="form-label-bn" for="eventOnlineLink">
+              অনলাইন লিংক <span class="form-label-en">Online Link</span>
+            </label>
+            <input class="form-input" type="url" id="eventOnlineLink" placeholder="https://meet.jit.si/your-event" />
+          </div>
+
+          <!-- Tickets -->
+          <div class="form-group">
+            <div class="form-label-bn" style="margin-bottom:10px;">
+              টিকেট <span class="form-label-en">Tickets</span>
+            </div>
+            <div class="ticket-options" role="radiogroup" aria-label="Ticket type">
+              <div class="ticket-option selected" role="radio" aria-checked="true" tabindex="0" data-ticket="free" id="ticketFree">
+                🎟️ ফ্রি / Free
+              </div>
+              <div class="ticket-option" role="radio" aria-checked="false" tabindex="0" data-ticket="paid" id="ticketPaid">
+                💰 পেইড / Paid
+              </div>
+            </div>
+          </div>
+
+          <!-- Price (hidden for free) -->
+          <div class="form-group" id="priceGroup" style="display:none;">
+            <label class="form-label-bn" for="eventPrice">
+              টিকেট মূল্য (BDT) <span class="form-label-en">Ticket Price</span>
+            </label>
+            <input class="form-input" type="number" id="eventPrice" placeholder="যেমন: 200" min="0" />
+          </div>
+
+          <!-- Capacity -->
+          <div class="form-group">
+            <label class="form-label-bn" for="eventCapacity">
+              অতিথি সংখ্যা <span class="form-label-en">Capacity</span>
+            </label>
+            <input class="form-input" type="number" id="eventCapacity" placeholder="যেমন: 500" min="1" />
+          </div>
+
+          <!-- Privacy -->
+          <div class="form-group">
+            <div class="form-label-bn" style="margin-bottom:10px;">
+              গোপনীয়তা <span class="form-label-en">Privacy</span>
+            </div>
+            <div class="privacy-options" role="radiogroup" aria-label="Event privacy">
+              <div class="privacy-option selected" role="radio" aria-checked="true" tabindex="0" data-privacy="public">
+                <div class="privacy-radio"></div>
+                <div class="privacy-icon privacy-icon-pub">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1B6B5A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+                </div>
+                <div>
+                  <div class="privacy-text-bn">পাবলিক</div>
+                  <div class="privacy-text-en">Public — everyone can see</div>
+                </div>
+              </div>
+              <div class="privacy-option" role="radio" aria-checked="false" tabindex="0" data-privacy="friends">
+                <div class="privacy-radio"></div>
+                <div class="privacy-icon privacy-icon-friends">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4A04A" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <div>
+                  <div class="privacy-text-bn">ফ্রেন্ডস</div>
+                  <div class="privacy-text-en">Friends — only friends can see</div>
+                </div>
+              </div>
+              <div class="privacy-option" role="radio" aria-checked="false" tabindex="0" data-privacy="private">
+                <div class="privacy-radio"></div>
+                <div class="privacy-icon privacy-icon-priv">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E85C4A" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <div>
+                  <div class="privacy-text-bn">প্রাইভেট</div>
+                  <div class="privacy-text-en">Private — invite only</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Co-hosts -->
+          <div class="form-group">
+            <label class="form-label-bn">
+              সহ-আয়োজক <span class="form-label-en">Co-hosts</span>
+            </label>
+            <div class="cohost-list" id="cohostList">
+              <div class="cohost-row">
+                <div class="cohost-avatar">র</div>
+                <div class="cohost-name">রাহেলা বেগম</div>
+                <button class="cohost-remove" aria-label="Remove co-host">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+            </div>
+            <button class="add-cohost-btn" id="addCohostBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              সহ-আয়োজক যোগ করো
+            </button>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="form-actions">
+          <button class="btn-cancel" onclick="window.location='events.html'">বাতিল</button>
+          <button class="btn-create" id="createBtn">ইভেন্ট তৈরি করো</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+
+<script>
+  // Character counters
+  var nameInput = document.getElementById('eventName');
+  var descInput = document.getElementById('eventDesc');
+  var nameCount = document.getElementById('nameCount');
+  var descCount = document.getElementById('descCount');
+  nameInput.addEventListener('input', function() { nameCount.textContent = this.value.length; });
+  descInput.addEventListener('input', function() { descCount.textContent = this.value.length; });
+
+  // Category tag toggle
+  document.querySelectorAll('.category-tag').forEach(function(tag) {
+    tag.addEventListener('click', function() { tag.classList.toggle('selected'); });
+    tag.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tag.click(); }
+    });
+  });
+
+  // Privacy selection
+  document.querySelectorAll('.privacy-option').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.privacy-option').forEach(function(o) {
+        o.classList.remove('selected');
+        o.setAttribute('aria-checked', 'false');
+      });
+      opt.classList.add('selected');
+      opt.setAttribute('aria-checked', 'true');
+    });
+    opt.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.click(); }
+    });
+  });
+
+  // Location type toggle
+  var locInPerson = document.getElementById('locInPerson');
+  var locOnline = document.getElementById('locOnline');
+  var venueGroup = document.getElementById('venueGroup');
+  var onlineGroup = document.getElementById('onlineGroup');
+
+  function setLoc(type) {
+    document.querySelectorAll('.loc-option').forEach(function(o) {
+      o.classList.remove('selected');
+      o.setAttribute('aria-checked', 'false');
+    });
+    if (type === 'in-person') {
+      locInPerson.classList.add('selected');
+      locInPerson.setAttribute('aria-checked', 'true');
+      venueGroup.style.display = '';
+      onlineGroup.style.display = 'none';
+    } else {
+      locOnline.classList.add('selected');
+      locOnline.setAttribute('aria-checked', 'true');
+      venueGroup.style.display = 'none';
+      onlineGroup.style.display = '';
+    }
+  }
+  locInPerson.addEventListener('click', function() { setLoc('in-person'); });
+  locOnline.addEventListener('click', function() { setLoc('online'); });
+  locInPerson.addEventListener('keydown', function(e) { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); setLoc('in-person'); }});
+  locOnline.addEventListener('keydown', function(e) { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); setLoc('online'); }});
+
+  // Ticket type toggle
+  var ticketFree = document.getElementById('ticketFree');
+  var ticketPaid = document.getElementById('ticketPaid');
+  var priceGroup = document.getElementById('priceGroup');
+
+  function setTicket(type) {
+    document.querySelectorAll('.ticket-option').forEach(function(o) {
+      o.classList.remove('selected');
+      o.setAttribute('aria-checked', 'false');
+    });
+    if (type === 'free') {
+      ticketFree.classList.add('selected');
+      ticketFree.setAttribute('aria-checked', 'true');
+      priceGroup.style.display = 'none';
+    } else {
+      ticketPaid.classList.add('selected');
+      ticketPaid.setAttribute('aria-checked', 'true');
+      priceGroup.style.display = '';
+    }
+  }
+  ticketFree.addEventListener('click', function() { setTicket('free'); });
+  ticketPaid.addEventListener('click', function() { setTicket('paid'); });
+  ticketFree.addEventListener('keydown', function(e) { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); setTicket('free'); }});
+  ticketPaid.addEventListener('keydown', function(e) { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); setTicket('paid'); }});
+
+  // Add co-host
+  document.getElementById('addCohostBtn').addEventListener('click', function() {
+    var name = prompt('সহ-আয়োজকের নাম / Co-host name:');
+    if (!name || !name.trim()) return;
+    var list = document.getElementById('cohostList');
+    var row = document.createElement('div');
+    row.className = 'cohost-row';
+    row.innerHTML = '<div class="cohost-avatar">' + name.trim()[0] + '</div>' +
+      '<div class="cohost-name">' + name.trim() + '</div>' +
+      '<button class="cohost-remove" aria-label="Remove co-host"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>';
+    row.querySelector('.cohost-remove').addEventListener('click', function() { row.remove(); });
+    list.appendChild(row);
+  });
+
+  // Remove co-host
+  document.querySelectorAll('.cohost-remove').forEach(function(btn) {
+    btn.addEventListener('click', function() { btn.closest('.cohost-row').remove(); });
+  });
+
+  // Cover upload
+  document.getElementById('coverUpload').addEventListener('click', function() {
+    alert('কভার ছবি আপলোড — ডেমো / Cover photo upload — demo');
+  });
+
+  // Create button (static demo)
+  document.getElementById('createBtn').addEventListener('click', function() {
+    if (!nameInput.value.trim()) {
+      nameInput.focus();
+      nameInput.style.borderColor = 'var(--coral)';
+      setTimeout(function() { nameInput.style.borderColor = ''; }, 2000);
+      return;
+    }
+    if (!document.getElementById('eventDate').value) {
+      document.getElementById('eventDate').focus();
+      document.getElementById('eventDate').style.borderColor = 'var(--coral)';
+      setTimeout(function() { document.getElementById('eventDate').style.borderColor = ''; }, 2000);
+      return;
+    }
+    alert('ইভেন্ট তৈরি হয়েছে! / Event created! (Demo)');
+    window.location = 'events.html';
+  });
+</script>
+
+</body>
+</html>
