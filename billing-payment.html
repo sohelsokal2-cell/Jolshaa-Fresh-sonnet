@@ -251,11 +251,11 @@
   <aside class="sidebar-left">
     <div class="sb-section-lbl">Billing</div>
     <div class="sb-nav">
-      <button class="sb-item active"><div class="si-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M21 4H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="si-bn">সারসংক্ষেপ</div><div class="si-en">Overview</div></div></button>
-      <button class="sb-item"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="si-bn">সাবস্ক্রিপশন</div><div class="si-en">Subscription</div></div></button>
-      <button class="sb-item"><div class="si-icon" style="background:var(--blue-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="si-bn">পেমেন্ট মেথড</div><div class="si-en">Payment Methods</div></div></button>
-      <button class="sb-item"><div class="si-icon" style="background:var(--purple-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="si-bn">বিলিং ইতিহাস</div><div class="si-en">Billing History</div></div></button>
-      <button class="sb-item"><div class="si-icon" style="background:var(--green-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><div class="si-bn">ইনভয়েস</div><div class="si-en">Invoices</div></div></button>
+      <button class="sb-item active" onclick="switchSection('সারসংক্ষেপ')"><div class="si-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M21 4H3a2 2 0 00-2 2v12a2 2 0 002 2h18a2 2 0 002-2V6a2 2 0 00-2-2z"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="si-bn">সারসংক্ষেপ</div><div class="si-en">Overview</div></div></button>
+      <button class="sb-item" onclick="switchSection('সাবস্ক্রিপশন')"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="si-bn">সাবস্ক্রিপশন</div><div class="si-en">Subscription</div></div></button>
+      <button class="sb-item" onclick="switchSection('পেমেন্ট মেথড')"><div class="si-icon" style="background:var(--blue-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="si-bn">পেমেন্ট মেথড</div><div class="si-en">Payment Methods</div></div></button>
+      <button class="sb-item" onclick="switchSection('বিলিং ইতিহাস')"><div class="si-icon" style="background:var(--purple-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="si-bn">বিলিং ইতিহাস</div><div class="si-en">Billing History</div></div></button>
+      <button class="sb-item" onclick="switchSection('ইনভয়েস')"><div class="si-icon" style="background:var(--green-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><div class="si-bn">ইনভয়েস</div><div class="si-en">Invoices</div></div></button>
     </div>
 
     <div class="sb-divider"></div>
@@ -397,7 +397,7 @@
               <div class="plan-feature"><div class="plan-feature-icon pf-yes">✓</div> HD ভিডিও কল</div>
               <div class="plan-feature"><div class="plan-feature-icon pf-no">✕</div> অগ্রাধিকার সাপোর্ট</div>
             </div>
-            <button class="plan-btn primary" onclick="showToast('প্রো প্ল্যান সিলেক্ট করা হয়েছে!')">এখনই শুরু করুন</button>
+            <button class="plan-btn primary" onclick="selectPlan('Pro', '199')">এখনই শুরু করুন</button>
           </div>
 
           <!-- Business Plan -->
@@ -418,7 +418,7 @@
               <div class="plan-feature"><div class="plan-feature-icon pf-yes">✓</div> API অ্যাক্সেস</div>
               <div class="plan-feature"><div class="plan-feature-icon pf-yes">✓</div> ২৪/৭ অগ্রাধিকার সাপোর্ট</div>
             </div>
-            <button class="plan-btn secondary" onclick="showToast('বিজনেস প্ল্যান সিলেক্ট করা হয়েছে!')">এখনই শুরু করুন</button>
+            <button class="plan-btn secondary" onclick="selectPlan('Business', '499')">এখনই শুরু করুন</button>
           </div>
         </div>
       </div>
@@ -434,7 +434,7 @@
             <div class="sc-title-en">Payment Methods</div>
           </div>
         </div>
-        <button class="ss-action-btn" onclick="showToast('নতুন পেমেন্ট মেথড যোগ করুন...')">
+        <button class="ss-action-btn" onclick="openModal()">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           যোগ করুন
         </button>
@@ -448,8 +448,8 @@
               <div class="pay-detail">01712345678</div>
             </div>
             <div class="pay-actions">
-              <button class="pay-btn" onclick="showToast('ডিফল্ট সেট করা হয়েছে!')">ডিফল্ট</button>
-              <button class="pay-btn danger" onclick="showToast('মুছে ফেলা হয়েছে!')">মুছুন</button>
+              <button class="pay-btn" onclick="setDefault(this)">ডিফল্ট</button>
+              <button class="pay-btn danger" onclick="deletePayment(this)">মুছুন</button>
             </div>
           </div>
           <div class="pay-card default">
@@ -460,7 +460,7 @@
             </div>
             <div class="pay-actions">
               <span class="pay-default-badge">Default</span>
-              <button class="pay-btn danger" onclick="showToast('মুছে ফেলা হয়েছে!')">মুছুন</button>
+              <button class="pay-btn danger" onclick="deletePayment(this)">মুছুন</button>
             </div>
           </div>
           <div class="pay-card">
@@ -470,8 +470,8 @@
               <div class="pay-detail">01912345678</div>
             </div>
             <div class="pay-actions">
-              <button class="pay-btn" onclick="showToast('ডিফল্ট সেট করা হয়েছে!')">ডিফল্ট</button>
-              <button class="pay-btn danger" onclick="showToast('মুছে ফেলা হয়েছে!')">মুছুন</button>
+              <button class="pay-btn" onclick="setDefault(this)">ডিফল্ট</button>
+              <button class="pay-btn danger" onclick="deletePayment(this)">মুছুন</button>
             </div>
           </div>
           <div class="pay-card">
@@ -481,8 +481,8 @@
               <div class="pay-detail">Dutch-Bangla Bank</div>
             </div>
             <div class="pay-actions">
-              <button class="pay-btn" onclick="showToast('ডিফল্ট সেট করা হয়েছে!')">ডিফল্ট</button>
-              <button class="pay-btn danger" onclick="showToast('মুছে ফেলা হয়েছে!')">মুছুন</button>
+              <button class="pay-btn" onclick="setDefault(this)">ডিফল্ট</button>
+              <button class="pay-btn danger" onclick="deletePayment(this)">মুছুন</button>
             </div>
           </div>
         </div>
@@ -518,7 +518,7 @@
               <td><div style="font-weight:600;color:var(--text-dark)">ফ্রি প্ল্যান</div><div style="font-family:var(--font-en);font-size:10.5px;color:var(--text-light)">Free Plan - No Charge</div></td>
               <td><span class="billing-amount">৳০</span></td>
               <td><span class="billing-status paid">✓ Active</span></td>
-              <td><span class="billing-invoice" onclick="showToast('ইনভয়েস ডাউনলোড হচ্ছে...')">
+              <td><span class="billing-invoice" onclick="downloadInvoice('INV-001')">
                 <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Download
               </span></td>
@@ -576,14 +576,231 @@
   </main>
 </div>
 
+<!-- Add Payment Method Modal -->
+<div id="addPaymentModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:var(--card-bg);border-radius:var(--radius-lg);padding:28px;max-width:420px;width:90%;box-shadow:var(--shadow-lg)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div style="font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark)">নতুন পেমেন্ট মেথড যোগ করুন</div>
+      <button onclick="closeModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s" onmouseover="this.style.background='var(--coral-pale)'" onmouseout="this.style.background='var(--off-white)'">×</button>
+    </div>
+    <div style="margin-bottom:16px">
+      <label style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);display:block;margin-bottom:6px">পেমেন্ট মেথড সিলেক্ট করুন</label>
+      <select id="paymentType" style="width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);background:var(--off-white);outline:none;cursor:pointer">
+        <option value="bkash">বিকাশ</option>
+        <option value="nagad">নগদ</option>
+        <option value="rocket">রকেট</option>
+        <option value="bank">ব্যাংক ট্রান্সফার</option>
+      </select>
+    </div>
+    <div style="margin-bottom:16px">
+      <label style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);display:block;margin-bottom:6px">অ্যাকাউন্ট নম্বর / তথ্য</label>
+      <input id="paymentNumber" type="text" placeholder="01XXXXXXXXX" style="width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-en);font-size:13px;color:var(--text-dark);background:var(--off-white);outline:none" onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border)'" />
+    </div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="closeModal()" style="padding:10px 18px;border-radius:var(--radius-sm);border:1.5px solid var(--border-light);background:var(--card-bg);font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);cursor:pointer;transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">বাতিল</button>
+      <button onclick="addPaymentMethod()" style="padding:10px 18px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--teal),var(--teal-light));font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.3);transition:all 0.18s" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Plan Upgrade Modal -->
+<div id="upgradeModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:var(--card-bg);border-radius:var(--radius-lg);padding:28px;max-width:420px;width:90%;box-shadow:var(--shadow-lg)">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div style="font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark)" id="upgradeTitle">প্ল্যান আপগ্রেড</div>
+      <button onclick="closeUpgradeModal()" style="width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.2s" onmouseover="this.style.background='var(--coral-pale)'" onmouseout="this.style.background='var(--off-white)'">×</button>
+    </div>
+    <div id="upgradeContent" style="margin-bottom:20px"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end">
+      <button onclick="closeUpgradeModal()" style="padding:10px 18px;border-radius:var(--radius-sm);border:1.5px solid var(--border-light);background:var(--card-bg);font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);cursor:pointer;transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">বাতিল</button>
+      <button onclick="confirmUpgrade()" style="padding:10px 18px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--gold),var(--gold-light));font-family:var(--font-bn);font-size:13px;font-weight:700;color:#1a1200;cursor:pointer;box-shadow:0 3px 12px rgba(212,160,23,0.3);transition:all 0.18s" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="deleteModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center">
+  <div style="background:var(--card-bg);border-radius:var(--radius-lg);padding:28px;max-width:380px;width:90%;box-shadow:var(--shadow-lg)">
+    <div style="text-align:center;margin-bottom:20px">
+      <div style="width:60px;height:60px;border-radius:50%;background:var(--coral-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px">⚠️</div>
+      <div style="font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:6px">মুছে ফেলতে চান?</div>
+      <div style="font-family:var(--font-bn);font-size:13px;color:var(--text-mid)" id="deleteMsg">এই পেমেন্ট মেথড মুছে ফেলা হবে।</div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button onclick="closeDeleteModal()" style="padding:10px 20px;border-radius:var(--radius-sm);border:1.5px solid var(--border-light);background:var(--card-bg);font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);cursor:pointer;transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">বাতিল</button>
+      <button onclick="confirmDelete()" style="padding:10px 20px;border-radius:var(--radius-sm);border:none;background:var(--coral);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;box-shadow:0 3px 12px rgba(232,92,74,0.3);transition:all 0.18s" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='none'">মুছে ফেলুন</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
+let deleteTarget = null;
+let selectedPlan = null;
+
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
   clearTimeout(window._tt);
   window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2600);
+}
+
+// Payment Methods
+function openModal() {
+  document.getElementById('addPaymentModal').style.display = 'flex';
+  document.getElementById('paymentNumber').value = '';
+}
+function closeModal() {
+  document.getElementById('addPaymentModal').style.display = 'none';
+}
+function addPaymentMethod() {
+  const type = document.getElementById('paymentType').value;
+  const number = document.getElementById('paymentNumber').value.trim();
+  if (!number) {
+    showToast('অ্যাকাউন্ট নম্বর দিন!');
+    return;
+  }
+  const names = { bkash: 'বিকাশ', nagad: 'নগদ', rocket: 'রকেট', bank: 'ব্যাংক ট্রান্সফার' };
+  const icons = { bkash: '📱', nagad: 'Orange', rocket: '🚀', bank: '🏦' };
+  const colors = { bkash: 'linear-gradient(135deg,#e91e63,#f06292)', nagad: 'linear-gradient(135deg,#ff6f00,#ffb74d)', rocket: 'linear-gradient(135deg,#7c3aed,#a78bfa)', bank: 'linear-gradient(135deg,var(--teal),var(--teal-light))' };
+  
+  const container = document.querySelector('.pay-methods');
+  const card = document.createElement('div');
+  card.className = 'pay-card';
+  card.innerHTML = `
+    <div class="pay-icon" style="background:${colors[type]}">${icons[type]}</div>
+    <div class="pay-info">
+      <div class="pay-name">${names[type]}</div>
+      <div class="pay-detail">${number}</div>
+    </div>
+    <div class="pay-actions">
+      <button class="pay-btn" onclick="setDefault(this)">ডিফল্ট</button>
+      <button class="pay-btn danger" onclick="deletePayment(this)">মুছুন</button>
+    </div>
+  `;
+  container.appendChild(card);
+  closeModal();
+  showToast(names[type] + ' যোগ করা হয়েছে!');
+  updateStats();
+}
+
+function setDefault(btn) {
+  document.querySelectorAll('.pay-card').forEach(c => {
+    c.classList.remove('default');
+    const badge = c.querySelector('.pay-default-badge');
+    if (badge) badge.remove();
+    const actions = c.querySelector('.pay-actions');
+    const defBtn = actions.querySelector('.pay-btn:not(.danger)');
+    if (defBtn) defBtn.style.display = '';
+  });
+  const card = btn.closest('.pay-card');
+  card.classList.add('default');
+  btn.style.display = 'none';
+  const badge = document.createElement('span');
+  badge.className = 'pay-default-badge';
+  badge.textContent = 'Default';
+  card.querySelector('.pay-actions').prepend(badge);
+  showToast('ডিফল্ট পেমেন্ট মেথড সেট করা হয়েছে!');
+}
+
+function deletePayment(btn) {
+  deleteTarget = btn.closest('.pay-card');
+  document.getElementById('deleteModal').style.display = 'flex';
+}
+function closeDeleteModal() {
+  document.getElementById('deleteModal').style.display = 'none';
+  deleteTarget = null;
+}
+function confirmDelete() {
+  if (deleteTarget) {
+    const name = deleteTarget.querySelector('.pay-name').textContent;
+    deleteTarget.remove();
+    showToast(name + ' মুছে ফেলা হয়েছে!');
+    updateStats();
+  }
+  closeDeleteModal();
+}
+
+// Plan Selection
+function selectPlan(plan, price) {
+  selectedPlan = { name: plan, price: price };
+  document.getElementById('upgradeTitle').textContent = plan + ' প্ল্যান সিলেক্ট';
+  document.getElementById('upgradeContent').innerHTML = `
+    <div style="text-align:center;padding:20px;background:var(--off-white);border-radius:var(--radius-md);margin-bottom:16px">
+      <div style="font-family:var(--font-bn);font-size:24px;margin-bottom:8px">${plan === 'Pro' ? '⭐' : '💼'}</div>
+      <div style="font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:4px">${plan} প্ল্যান</div>
+      <div style="font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--teal)">৳${price}<span style="font-size:14px;font-weight:500;color:var(--text-light)">/মাস</span></div>
+    </div>
+    <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid);line-height:1.6">
+      • প্রিমিয়াম ফিচার আনলক হবে<br>
+      • পেমেন্ট মেথড থেকে অটো চার্জ হবে<br>
+      • যেকোনো সময় ক্যানসেল করতে পারবেন
+    </div>
+  `;
+  document.getElementById('upgradeModal').style.display = 'flex';
+}
+function closeUpgradeModal() {
+  document.getElementById('upgradeModal').style.display = 'none';
+  selectedPlan = null;
+}
+function confirmUpgrade() {
+  if (selectedPlan) {
+    showToast(selectedPlan.name + ' প্ল্যানে আপগ্রেড হয়েছে!');
+    
+    // Update subscription status card
+    const badge = document.querySelector('.ss-plan-badge');
+    badge.className = 'ss-plan-badge premium';
+    badge.innerHTML = '<div class="ss-plan-icon">⭐</div><div class="ss-plan-label">PRO</div>';
+    document.querySelector('.ss-title').textContent = 'বর্তমান প্ল্যান: ' + selectedPlan.name;
+    document.querySelector('.ss-desc').textContent = 'আপনি ' + selectedPlan.name + ' প্ল্যানে আছেন। সব প্রিমিয়াম ফিচার আনলক করা হয়েছে।';
+    
+    // Update plan cards
+    document.querySelectorAll('.plan-card').forEach(c => {
+      c.classList.remove('current', 'recommended');
+      const badge2 = c.querySelector('.plan-badge');
+      if (badge2) badge2.remove();
+      const btn = c.querySelector('.plan-btn');
+      btn.className = 'plan-btn secondary';
+      btn.textContent = 'এখনই শুরু করুন';
+    });
+    
+    const planNames = ['ফ্রি', 'প্রো', 'বিজনেস'];
+    const idx = planNames.indexOf(selectedPlan.name);
+    if (idx >= 0) {
+      const cards = document.querySelectorAll('.plan-card');
+      cards[idx].classList.add('current');
+      const newBadge = document.createElement('div');
+      newBadge.className = 'plan-badge current';
+      newBadge.textContent = 'Current';
+      cards[idx].appendChild(newBadge);
+      cards[idx].querySelector('.plan-btn').className = 'plan-btn current';
+      cards[idx].querySelector('.plan-btn').textContent = 'বর্তমান প্ল্যান';
+    }
+    
+    // Update stat cards
+    document.querySelectorAll('.stat-card')[0].querySelector('.sc-amount').textContent = '৳০';
+    document.querySelectorAll('.stat-card')[0].querySelector('.sc-change').textContent = selectedPlan.name + ' প্ল্যানে আছেন';
+  }
+  closeUpgradeModal();
+}
+
+// Invoice Download
+function downloadInvoice(id) {
+  showToast('ইনভয়েস #' + id + ' ডাউনলোড হচ্ছে...');
+}
+
+// Update Stats
+function updateStats() {
+  const cards = document.querySelectorAll('.pay-card');
+  document.querySelectorAll('.stat-card')[1].querySelector('.sc-amount').textContent = cards.length;
+}
+
+// Sidebar navigation
+function switchSection(section) {
+  document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  showToast(section + ' সিলেক্ট করা হয়েছে!');
 }
 </script>
 </body>
