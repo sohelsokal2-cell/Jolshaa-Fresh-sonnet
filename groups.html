@@ -307,6 +307,7 @@
       display: flex; align-items: center; justify-content: center; gap: 10px;
       box-shadow: 0 4px 16px rgba(27,107,90,0.28);
       transition: all 0.2s; margin-bottom: 18px;
+      text-decoration: none; text-decoration-line: none;
     }
     .sb-create-btn:hover {
       transform: translateY(-2px);
@@ -762,6 +763,206 @@
       align-items: center; justify-content: center;
       cursor: pointer; color: var(--text-mid); flex-shrink: 0;
     }
+
+    /* ═══════════════════════════════════════════════
+       CREATE GROUP MODAL
+    ═══════════════════════════════════════════════ */
+    .cg-overlay {
+      display: none; position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.55);
+      align-items: center; justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+    .cg-overlay.show { display: flex; }
+
+    .cg-modal {
+      width: 500px; max-width: 94vw; max-height: 90vh;
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      display: flex; flex-direction: column;
+      overflow: hidden; animation: cgSlideUp 0.3s ease;
+    }
+    @keyframes cgSlideUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .cg-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid var(--border-light);
+    }
+    .cg-header-title {
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark);
+    }
+    .cg-close {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--off-white); color: var(--text-mid); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; transition: all 0.15s;
+    }
+    .cg-close:hover { background: var(--coral-pale); color: var(--coral); }
+
+    .cg-body {
+      padding: 22px; overflow-y: auto; flex: 1;
+    }
+
+    .cg-step { display: none; }
+    .cg-step.active { display: block; }
+
+    .cg-step-label {
+      font-family: var(--font-en); font-size: 11px; font-weight: 600;
+      color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .cg-step-title {
+      font-family: var(--font-bn); font-size: 17px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 4px;
+    }
+    .cg-step-desc {
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .cg-field { margin-bottom: 16px; }
+    .cg-label {
+      display: block; font-family: var(--font-bn); font-size: 13px;
+      font-weight: 600; color: var(--text-dark); margin-bottom: 6px;
+    }
+    .cg-label-req { color: var(--coral); margin-left: 2px; }
+    .cg-input {
+      width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .cg-input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.1); }
+    .cg-input::placeholder { color: var(--text-xlight); }
+    .cg-char-count { font-family: var(--font-en); font-size: 11px; color: var(--text-light); text-align: right; margin-top: 3px; }
+
+    .cg-privacy-row { display: flex; flex-direction: column; gap: 8px; }
+    .cg-privacy-opt {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .cg-privacy-opt:hover { border-color: var(--teal); background: var(--teal-xpale); }
+    .cg-privacy-opt.selected { border-color: var(--teal); background: var(--teal-xpale); box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .cg-radio {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .cg-privacy-opt.selected .cg-radio { border-color: var(--teal); }
+    .cg-privacy-opt.selected .cg-radio::after {
+      content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--teal);
+    }
+    .cg-privacy-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .cg-pi-pub { background: linear-gradient(135deg, #E8F2EF, #d4ede5); }
+    .cg-pi-priv { background: linear-gradient(135deg, #fef6eb, #fdefd5); }
+    .cg-privacy-text { flex: 1; }
+    .cg-privacy-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .cg-privacy-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+
+    .cg-visibility { margin-top: 10px; }
+    .cg-vis-label { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); margin-bottom: 6px; }
+    .cg-vis-row { display: flex; gap: 8px; }
+    .cg-vis-opt {
+      flex: 1; padding: 8px 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      cursor: pointer; transition: all 0.2s; text-align: center;
+      font-family: var(--font-bn); font-size: 12px; font-weight: 500; color: var(--text-dark);
+    }
+    .cg-vis-opt:hover { border-color: var(--teal); }
+    .cg-vis-opt.selected { border-color: var(--teal); background: var(--teal-xpale); }
+
+    /* Invite friends */
+    .cg-search {
+      position: relative; margin-bottom: 14px;
+    }
+    .cg-search input {
+      width: 100%; padding: 10px 14px 10px 36px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .cg-search input:focus { border-color: var(--teal); background: white; }
+    .cg-search-icon {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+      color: var(--text-light); pointer-events: none;
+    }
+    .cg-friend-list { display: flex; flex-direction: column; gap: 4px; max-height: 200px; overflow-y: auto; }
+    .cg-friend {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: var(--radius-sm);
+      cursor: pointer; transition: background 0.15s;
+    }
+    .cg-friend:hover { background: var(--teal-xpale); }
+    .cg-friend-avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white;
+    }
+    .cg-friend-name { flex: 1; font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); }
+    .cg-friend-check {
+      width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .cg-friend.selected .cg-friend-check { border-color: var(--teal); background: var(--teal); }
+    .cg-friend.selected .cg-friend-check::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+
+    /* Success */
+    .cg-success { text-align: center; padding: 20px 0; }
+    .cg-success-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; box-shadow: 0 6px 20px rgba(34,197,94,0.3);
+    }
+    .cg-success-icon svg { color: white; }
+    .cg-success-title {
+      font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .cg-success-desc {
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-light);
+      max-width: 300px; margin: 0 auto;
+    }
+
+    .cg-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px; border-top: 1px solid var(--border-light);
+    }
+    .cg-footer-left {}
+    .cg-footer-right { display: flex; gap: 10px; }
+    .cg-btn {
+      padding: 9px 22px; border-radius: var(--radius-sm); border: none;
+      cursor: pointer; font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .cg-btn-back { background: var(--off-white); color: var(--text-mid); border: 1.5px solid var(--border); }
+    .cg-btn-back:hover { border-color: var(--text-light); color: var(--text-dark); }
+    .cg-btn-next { background: var(--teal); color: white; box-shadow: 0 3px 10px rgba(27,107,90,0.25); }
+    .cg-btn-next:hover { background: var(--teal-hover); transform: translateY(-1px); }
+    .cg-btn-create { background: linear-gradient(135deg, var(--teal), var(--teal-mid)); color: white; box-shadow: 0 3px 12px rgba(27,107,90,0.3); }
+    .cg-btn-create:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(27,107,90,0.35); }
+    .cg-btn-done { background: var(--teal); color: white; }
+    .cg-btn-done:hover { background: var(--teal-hover); }
+    .cg-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .cg-progress {
+      display: flex; gap: 4px; padding: 0 22px;
+    }
+    .cg-progress-dot {
+      flex: 1; height: 3px; border-radius: 2px; background: var(--border-light);
+      transition: background 0.3s;
+    }
+    .cg-progress-dot.active { background: var(--teal); }
+    .cg-progress-dot.done { background: var(--teal-light); }
   </style>
 </head>
 <body>
@@ -910,7 +1111,7 @@
     </nav>
 
     <!-- Create Group button -->
-    <a href="group-create.html" class="sb-create-btn" id="createGroupBtn" aria-label="নতুন গ্রুপ তৈরি করো — Create New Group">
+    <button class="sb-create-btn" id="createGroupBtn" onclick="openCreateGroupModal()" aria-label="নতুন গ্রুপ তৈরি করো — Create New Group">
       <div class="sb-create-plus" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </div>
@@ -918,7 +1119,7 @@
         <div class="sb-create-text-bn">নতুন গ্রুপ তৈরি করো</div>
         <div class="sb-create-text-en">Create New Group</div>
       </div>
-    </a>
+    </button>
 
     <!-- Joined Groups header -->
     <div class="sb-section-header">
@@ -1459,6 +1660,145 @@
 </div><!-- /page-body -->
 
 
+<!-- ═══════════════════════════════════════════════
+     CREATE GROUP MODAL
+══════════════════════════════════════════════ -->
+<div class="cg-overlay" id="createGroupModal" role="dialog" aria-modal="true" aria-labelledby="cgTitle">
+  <div class="cg-modal">
+
+    <!-- Header -->
+    <div class="cg-header">
+      <div class="cg-header-title" id="cgTitle">গ্রুপ তৈরি করো</div>
+      <button class="cg-close" onclick="closeCreateGroupModal()" aria-label="Close">✕</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="cg-progress">
+      <div class="cg-progress-dot active" id="cgDot1"></div>
+      <div class="cg-progress-dot" id="cgDot2"></div>
+      <div class="cg-progress-dot" id="cgDot3"></div>
+    </div>
+
+    <div class="cg-body">
+
+      <!-- STEP 1: Name & Privacy -->
+      <div class="cg-step active" data-step="1">
+        <div class="cg-step-label">Step 1</div>
+        <div class="cg-step-title">গ্রুপের বিস্তারিত</div>
+        <div class="cg-step-desc">নাম ও গোপনীয়তা সেট করো</div>
+
+        <div class="cg-field">
+          <label class="cg-label" for="cgName">গ্রুপের নাম <span class="cg-label-req">*</span></label>
+          <input class="cg-input" type="text" id="cgName" placeholder="যেমন: বাংলা ফুডিস লাভারস" maxlength="100" />
+          <div class="cg-char-count"><span id="cgNameCount">0</span>/100</div>
+        </div>
+
+        <div class="cg-field">
+          <label class="cg-label">গোপনীয়তা</label>
+          <div class="cg-privacy-row" role="radiogroup" aria-label="Group privacy">
+            <div class="cg-privacy-opt selected" role="radio" aria-checked="true" tabindex="0" data-privacy="public">
+              <div class="cg-radio"></div>
+              <div class="cg-privacy-icon cg-pi-pub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B6B5A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+              </div>
+              <div class="cg-privacy-text">
+                <div class="cg-privacy-bn">পাবলিক</div>
+                <div class="cg-privacy-en">সবাই গ্রুপ খুঁজে পেতে পারবে ও যোগ দিতে পারবে</div>
+              </div>
+            </div>
+            <div class="cg-privacy-opt" role="radio" aria-checked="false" tabindex="0" data-privacy="private">
+              <div class="cg-radio"></div>
+              <div class="cg-privacy-icon cg-pi-priv">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D4A04A" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </div>
+              <div class="cg-privacy-text">
+                <div class="cg-privacy-bn">প্রাইভেট</div>
+                <div class="cg-privacy-en">শুধু সদস্যরা পোস্ট দেখতে পারবে</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visibility sub-option (only for Private) -->
+          <div class="cg-visibility" id="cgVisibility" style="display:none;">
+            <div class="cg-vis-label">গ্রুপ কি দৃশ্যমান?</div>
+            <div class="cg-vis-row">
+              <div class="cg-vis-opt selected" data-vis="visible" tabindex="0">👁️ দৃশ্যমান — সার্চে পাওয়া যাবে</div>
+              <div class="cg-vis-opt" data-vis="hidden" tabindex="0">🙈 লুকানো — শুধু আমন্ত্রণে</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Invite People -->
+      <div class="cg-step" data-step="2">
+        <div class="cg-step-label">Step 2</div>
+        <div class="cg-step-title">মানুষদের আমন্ত্রণ জানাও</div>
+        <div class="cg-step-desc">বন্ধুদের গ্রুপে যোগ দিতে বলো (ঐচ্ছিক)</div>
+
+        <div class="cg-search">
+          <span class="cg-search-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </span>
+          <input type="text" id="cgSearchFriends" placeholder="বন্ধু খুঁজুন..." />
+        </div>
+
+        <div class="cg-friend-list" id="cgFriendList">
+          <div class="cg-friend" data-name="রাহেলা বেগম">
+            <div class="cg-friend-avatar" style="background:linear-gradient(135deg,#22d3ee,#0891b2);">র</div>
+            <div class="cg-friend-name">রাহেলা বেগম</div>
+            <div class="cg-friend-check"></div>
+          </div>
+          <div class="cg-friend" data-name="তানভীর আহমেদ">
+            <div class="cg-friend-avatar" style="background:linear-gradient(135deg,#fde68a,#f59e0b);">ত</div>
+            <div class="cg-friend-name">তানভীর আহমেদ</div>
+            <div class="cg-friend-check"></div>
+          </div>
+          <div class="cg-friend" data-name="নাফিসা আক্তার">
+            <div class="cg-friend-avatar" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed);">ন</div>
+            <div class="cg-friend-name">নাফিসা আক্তার</div>
+            <div class="cg-friend-check"></div>
+          </div>
+          <div class="cg-friend" data-name="সাইফুল ইসলাম">
+            <div class="cg-friend-avatar" style="background:linear-gradient(135deg,#bbf7d0,#16a34a);">স</div>
+            <div class="cg-friend-name">সাইফুল ইসলাম</div>
+            <div class="cg-friend-check"></div>
+          </div>
+          <div class="cg-friend" data-name="মাহমুদা পারভিন">
+            <div class="cg-friend-avatar" style="background:linear-gradient(135deg,#fecdd3,#f43f5e);">ম</div>
+            <div class="cg-friend-name">মাহমুদা পারভিন</div>
+            <div class="cg-friend-check"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 3: Success -->
+      <div class="cg-step" data-step="3">
+        <div class="cg-success">
+          <div class="cg-success-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="cg-success-title">গ্রুপ তৈরি হয়েছে!</div>
+          <div class="cg-success-desc">এখন কভার ফোটো, বিবরণ ও নিয়ম যোগ করতে পারো।</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="cg-footer" id="cgFooter">
+      <div class="cg-footer-left">
+        <button class="cg-btn cg-btn-back" id="cgBackBtn" onclick="cgPrevStep()" style="display:none;">← পেছনে</button>
+      </div>
+      <div class="cg-footer-right">
+        <button class="cg-btn cg-btn-next" id="cgNextBtn" onclick="cgNextStep()">পরবর্তী →</button>
+        <button class="cg-btn cg-btn-create" id="cgCreateBtn" onclick="cgCreateGroup()" style="display:none;">গ্রুপ তৈরি করো</button>
+        <button class="cg-btn cg-btn-done" id="cgDoneBtn" onclick="closeCreateGroupModal()" style="display:none;">ড্যাশবোর্ডে যাও</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
 <script>
   /* ── Mobile sidebar toggle ── */
   var mobileBtn = document.getElementById('mobileMenuBtn');
@@ -1529,10 +1869,153 @@
 
   /* ── Settings btn hover rotation is handled via CSS ── */
 
-  /* ── Search bar auto-focus group search on click ── */
-  document.getElementById('navSearchInput').addEventListener('focus', function() {
-    var grpSearch = document.getElementById('groupSearchInput');
-    // Don't redirect focus, just a UX note
+  /* ═══════════════════════════════════════════════
+     CREATE GROUP MODAL
+  ═══════════════════════════════════════════════ */
+  var cgCurrentStep = 1;
+  var cgTotalSteps = 3;
+
+  function openCreateGroupModal() {
+    document.getElementById('createGroupModal').classList.add('show');
+    document.body.style.overflow = 'hidden';
+    cgCurrentStep = 1;
+    cgUpdateUI();
+  }
+
+  function closeCreateGroupModal() {
+    document.getElementById('createGroupModal').classList.remove('show');
+    document.body.style.overflow = '';
+    cgCurrentStep = 1;
+    cgUpdateUI();
+    // Reset form
+    document.getElementById('cgName').value = '';
+    document.getElementById('cgNameCount').textContent = '0';
+    document.querySelectorAll('.cg-friend').forEach(function(f) { f.classList.remove('selected'); });
+    document.querySelectorAll('.cg-privacy-opt').forEach(function(p) { p.classList.remove('selected'); p.setAttribute('aria-checked','false'); });
+    document.querySelector('.cg-privacy-opt[data-privacy="public"]').classList.add('selected');
+    document.querySelector('.cg-privacy-opt[data-privacy="public"]').setAttribute('aria-checked','true');
+    document.getElementById('cgVisibility').style.display = 'none';
+  }
+
+  function cgUpdateUI() {
+    // Steps
+    document.querySelectorAll('.cg-step').forEach(function(s) { s.classList.remove('active'); });
+    document.querySelector('.cg-step[data-step="'+cgCurrentStep+'"]').classList.add('active');
+
+    // Progress dots
+    for (var i = 1; i <= cgTotalSteps; i++) {
+      var dot = document.getElementById('cgDot'+i);
+      dot.classList.remove('active','done');
+      if (i < cgCurrentStep) dot.classList.add('done');
+      if (i === cgCurrentStep) dot.classList.add('active');
+    }
+
+    // Buttons
+    var backBtn = document.getElementById('cgBackBtn');
+    var nextBtn = document.getElementById('cgNextBtn');
+    var createBtn = document.getElementById('cgCreateBtn');
+    var doneBtn = document.getElementById('cgDoneBtn');
+
+    backBtn.style.display = cgCurrentStep > 1 && cgCurrentStep < 3 ? '' : 'none';
+    nextBtn.style.display = cgCurrentStep < 2 ? '' : 'none';
+    createBtn.style.display = cgCurrentStep === 2 ? '' : 'none';
+    doneBtn.style.display = cgCurrentStep === 3 ? '' : 'none';
+
+    // Header title
+    var titles = { 1: 'গ্রুপের বিস্তারিত', 2: 'মানুষদের আমন্ত্রণ জানাও', 3: 'সম্পন্ন!' };
+    document.getElementById('cgTitle').textContent = titles[cgCurrentStep] || 'গ্রুপ তৈরি করো';
+  }
+
+  function cgNextStep() {
+    if (cgCurrentStep === 1) {
+      var name = document.getElementById('cgName').value.trim();
+      if (!name) {
+        document.getElementById('cgName').focus();
+        document.getElementById('cgName').style.borderColor = 'var(--coral)';
+        setTimeout(function() { document.getElementById('cgName').style.borderColor = ''; }, 2000);
+        return;
+      }
+    }
+    if (cgCurrentStep < cgTotalSteps) {
+      cgCurrentStep++;
+      cgUpdateUI();
+    }
+  }
+
+  function cgPrevStep() {
+    if (cgCurrentStep > 1) {
+      cgCurrentStep--;
+      cgUpdateUI();
+    }
+  }
+
+  function cgCreateGroup() {
+    cgCurrentStep = 3;
+    cgUpdateUI();
+  }
+
+  // Character counter
+  document.getElementById('cgName').addEventListener('input', function() {
+    document.getElementById('cgNameCount').textContent = this.value.length;
+  });
+
+  // Privacy selection
+  document.querySelectorAll('.cg-privacy-opt').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.cg-privacy-opt').forEach(function(o) {
+        o.classList.remove('selected');
+        o.setAttribute('aria-checked', 'false');
+      });
+      opt.classList.add('selected');
+      opt.setAttribute('aria-checked', 'true');
+      // Show/hide visibility for private
+      var vis = document.getElementById('cgVisibility');
+      if (opt.dataset.privacy === 'private') {
+        vis.style.display = '';
+      } else {
+        vis.style.display = 'none';
+      }
+    });
+    opt.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.click(); }
+    });
+  });
+
+  // Visibility selection
+  document.querySelectorAll('.cg-vis-opt').forEach(function(opt) {
+    opt.addEventListener('click', function() {
+      document.querySelectorAll('.cg-vis-opt').forEach(function(o) { o.classList.remove('selected'); });
+      opt.classList.add('selected');
+    });
+    opt.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opt.click(); }
+    });
+  });
+
+  // Friend selection
+  document.querySelectorAll('.cg-friend').forEach(function(f) {
+    f.addEventListener('click', function() { f.classList.toggle('selected'); });
+  });
+
+  // Friend search filter
+  document.getElementById('cgSearchFriends').addEventListener('input', function() {
+    var q = this.value.toLowerCase();
+    document.querySelectorAll('.cg-friend').forEach(function(f) {
+      var name = f.dataset.name.toLowerCase();
+      f.style.display = name.includes(q) ? '' : 'none';
+    });
+  });
+
+  // Close modal on overlay click
+  document.getElementById('createGroupModal').addEventListener('click', function(e) {
+    if (e.target === this) closeCreateGroupModal();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('createGroupModal').classList.contains('show')) {
+      closeCreateGroupModal();
+    }
   });
 </script>
 
