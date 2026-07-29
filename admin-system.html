@@ -48,30 +48,43 @@
     .si-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
     .sb-item.active .si-icon { background: rgba(27,107,90,0.35); }
     .sb-item:hover:not(.active) .si-icon { background: rgba(255,255,255,0.06); }
-    .si-label { font-family: var(--font-en); font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.82); line-height: 1.15; }
-    .sb-item.active .si-label { color: #fff; font-weight: 600; }
-    .si-bn { font-family: var(--font-bn); font-size: 10px; color: rgba(255,255,255,0.32); margin-top: 1px; line-height: 1.15; }
-    .sb-item.active .si-bn { color: rgba(255,255,255,0.55); }
-    .sb-spacer { flex: 1; }
-    .sb-divider { height: 1px; background: rgba(255,255,255,0.07); margin: 8px 14px; }
+    .si-label { font-family: var(--font-en); font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.55); }
+    .sb-item.active .si-label { color: white; font-weight: 600; }
+    .sb-item:hover .si-label { color: rgba(255,255,255,0.80); }
+    .si-bn { font-family: var(--font-bn); font-size: 10px; color: rgba(255,255,255,0.28); margin-top: 1px; }
+    .sb-item.active .si-bn { color: rgba(255,255,255,0.50); }
+    .si-badge { margin-left: auto; font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--coral); color: white; border-radius: 6px; padding: 1px 7px; flex-shrink: 0; }
+    .si-badge.amber { background: var(--amber); }
+    .si-badge.green { background: var(--green); }
+    .sb-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 14px; }
+    .sb-footer { margin-top: auto; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .sf-admin-row { display: flex; align-items: center; gap: 9px; }
+    .sf-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+    .sf-name { font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.75); }
+    .sf-role { font-family: var(--font-en); font-size: 9px; color: rgba(255,255,255,0.30); margin-top: 1px; }
 
     /* ═══════════ MAIN ═══════════ */
-    .main { margin-left: var(--sb-w); flex: 1; display: flex; flex-direction: column; min-height: 100vh; }
+    .main { margin-left: var(--sb-w); padding-top: var(--topbar-h); flex: 1; min-width: 0; }
 
     /* ═══════════ TOPBAR ═══════════ */
-    .topbar { height: var(--topbar-h); background: var(--topbar-bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; position: sticky; top: 0; z-index: 100; }
-    .tb-left { display: flex; align-items: center; gap: 14px; }
-    .tb-title { font-size: 16px; font-weight: 700; color: var(--text-dark); }
-    .tb-subtitle { font-size: 11px; color: var(--text-light); margin-top: 1px; }
-    .tb-right { display: flex; align-items: center; gap: 10px; }
-    .tb-badge { display: flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; background: var(--green-pale); color: var(--green); }
-    .tb-badge svg { width: 13px; height: 13px; }
-    .tb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: tbPulse 2s ease-in-out infinite; }
-    @keyframes tbPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
-    .tb-btn { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: white; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; position: relative; }
-    .tb-btn:hover { background: var(--bg); }
-    .tb-btn svg { width: 16px; height: 16px; color: var(--text-mid); }
-    .tb-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; }
+    .topbar { position: fixed; top: 0; left: var(--sb-w); right: 0; height: var(--topbar-h); z-index: 100; background: var(--topbar-bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 12px; box-shadow: var(--shadow-xs); }
+    .tb-breadcrumb { display: flex; align-items: center; gap: 6px; }
+    .tbc-root { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+    .tbc-sep { color: var(--text-xlight); font-size: 11px; }
+    .tbc-page { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .tb-spacer { flex: 1; }
+    .tb-search { position: relative; }
+    .tb-search input { padding: 7px 14px 7px 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); outline: none; width: 220px; transition: all 0.18s; }
+    .tb-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .tb-search input::placeholder { color: var(--text-xlight); }
+    .tb-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .tb-icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-light); transition: all 0.18s; position: relative; }
+    .tb-icon-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .tb-notif-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); border: 1.5px solid white; }
+    .tb-admin-chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); }
+    .tac-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .tac-text { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: white; }
 
     /* ═══════════ CONTENT ═══════════ */
     .content { padding: 24px; flex: 1; }
@@ -208,78 +221,183 @@
       </div>
     </div>
 
+    <!-- MAIN -->
     <div class="sb-section">Main</div>
-    <a href="admin.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
-      <div><div class="si-label">Dashboard</div><div class="si-bn">ড্যাশবোর্ড</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+        <div><div class="si-label">Dashboard</div><div class="si-bn">ড্যাশবোর্ড</div></div>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="si-label">User Management</div><div class="si-bn">ইউজার ব্যবস্থাপনা</div></div>
+      </button>
+    </div>
 
+    <!-- MODERATION -->
+    <div class="sb-divider"></div>
     <div class="sb-section">Moderation</div>
-    <a href="admin-moderation.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-      <div><div class="si-label">Content Moderation</div><div class="si-bn">কন্টেন্ট মডারেশন</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div><div class="si-label">Reports Queue</div><div class="si-bn">রিপোর্ট তালিকা</div></div>
+        <span class="si-badge">23</span>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="si-label">Content Moderation</div><div class="si-bn">কনটেন্ট মডারেশন</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div><div class="si-label">Brand Safety</div><div class="si-bn">ব্র্যান্ড নিরাপত্তা</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="si-label">Fact-Check Review</div><div class="si-bn">ফ্যাক্টচেক রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11" stroke-width="2.5"/></svg></div>
+        <div><div class="si-label">Rumor Review</div><div class="si-bn">গুজব রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+    </div>
 
+    <!-- PAGES & CREATORS -->
+    <div class="sb-divider"></div>
     <div class="sb-section">Pages & Creators</div>
-    <a href="admin-pages.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-      <div><div class="si-label">Pages</div><div class="si-bn">পেজ</div></div>
-    </a>
-    <a href="admin-creators.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
-      <div><div class="si-label">Creators</div><div class="si-bn">ক্রিয়েটর</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div><div class="si-label">Page Management</div><div class="si-bn">পেজ ব্যবস্থাপনা</div></div>
+        <span class="si-badge green">1.2K</span>
+      </a>
+      <a href="admin-creators.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="si-label">Creator Management</div><div class="si-bn">ক্রিয়েটর ব্যবস্থাপনা</div></div>
+      </a>
+    </div>
 
+    <!-- ADVERTISING -->
+    <div class="sb-divider"></div>
     <div class="sb-section">Advertising</div>
-    <a href="admin-ads.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
-      <div><div class="si-label">Ads</div><div class="si-bn">বিজ্ঞাপন</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Management</div><div class="si-bn">বিজ্ঞাপন ব্যবস্থাপনা</div></div>
+      </a>
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Review Queue</div><div class="si-bn">বিজ্ঞাপন রিভিউ</div></div>
+        <span class="si-badge">15</span>
+      </a>
+    </div>
 
+    <!-- PLATFORM -->
+    <div class="sb-divider"></div>
     <div class="sb-section">Platform</div>
-    <a href="admin-platform.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
-      <div><div class="si-label">Platform Health</div><div class="si-bn">প্ল্যাটফর্ম হেলথ</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Health</div><div class="si-bn">প্ল্যাটফর্ম স্বাস্থ্য</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg></div>
+        <div><div class="si-label">Live Monitoring</div><div class="si-bn">লাইভ মনিটরিং</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><div class="si-label">Emergency Response</div><div class="si-bn">জরুরি প্রতিক্রিয়া</div></div>
+      </a>
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><div class="si-label">Verification Queue</div><div class="si-bn">যাচাইকরণ তালিকা</div></div>
+        <span class="si-badge amber">34</span>
+      </a>
+    </div>
 
+    <!-- FINANCE -->
+    <div class="sb-divider"></div>
     <div class="sb-section">Finance</div>
-    <a href="admin-finance.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
-      <div><div class="si-label">Finance</div><div class="si-bn">অর্থায়ন</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-finance.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg></div>
+        <div><div class="si-label">Page Finance</div><div class="si-bn">পেজ আর্থিক</div></div>
+      </a>
+      <a href="admin-creators.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg></div>
+        <div><div class="si-label">Creator Payouts</div><div class="si-bn">ক্রিয়েটর পেমেন্ট</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Revenue</div><div class="si-bn">প্ল্যাটফর্ম আয়</div></div>
+      </a>
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="si-label">Ad Revenue</div><div class="si-bn">বিজ্ঞাপন আয়</div></div>
+      </a>
+    </div>
 
+    <!-- SYSTEM -->
+    <div class="sb-divider"></div>
     <div class="sb-section">System</div>
-    <a href="admin-system.html" class="sb-item active">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
-      <div><div class="si-label">System Settings</div><div class="si-bn">সিস্টেম সেটিংস</div></div>
-    </a>
-    <a href="security-audit.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
-      <div><div class="si-label">Security & Audit</div><div class="si-bn">নিরাপত্তা ও অডিট</div></div>
-    </a>
-    <a href="settings.html" class="sb-item">
-      <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
-      <div><div class="si-label">Admin Profile</div><div class="si-bn">অ্যাডমিন প্রোফাইল</div></div>
-    </a>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-system.html" class="sb-item active">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">System Settings</div><div class="si-bn">সিস্টেম সেটিংস</div></div>
+      </a>
+      <a href="security-audit.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><div class="si-label">Security & Audit</div><div class="si-bn">নিরাপত্তা ও অডিট</div></div>
+      </a>
+      <a href="settings.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">Settings</div><div class="si-bn">সেটিংস</div></div>
+      </a>
+    </div>
+
+    <!-- Sidebar footer -->
+    <div class="sb-footer">
+      <div class="sf-admin-row">
+        <div class="sf-av">আ</div>
+        <div>
+          <div class="sf-name">আরিফ হোসেন</div>
+          <div class="sf-role">Super Admin · v2.4.1</div>
+        </div>
+        <button style="margin-left:auto;background:rgba(255,255,255,0.07);border:none;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="showToast('লগআউট করা হচ্ছে...')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.40)" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
   </aside>
 
   <!-- ═══════════ MAIN ═══════════ -->
   <div class="main">
 
     <!-- ═══════════ TOPBAR ═══════════ -->
-    <header class="topbar">
-      <div class="tb-left">
-        <div>
-          <div class="tb-title">System Settings</div>
-          <div class="tb-subtitle">সিস্টেম সেটিংস — Platform configuration & controls</div>
-        </div>
+    <div class="topbar">
+      <div class="tb-breadcrumb">
+        <span class="tbc-root">Jolshaa Admin</span>
+        <span class="tbc-sep">›</span>
+        <span class="tbc-page">System Settings</span>
       </div>
-      <div class="tb-right">
-        <div class="tb-badge"><div class="tb-dot"></div> System Online</div>
-        <button class="tb-btn" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></button>
-        <div class="tb-avatar">A</div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="tb-search-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        <input type="text" placeholder="Search settings…" aria-label="Global search"/>
       </div>
-    </header>
+      <div class="tb-icon-btn" onclick="showToast('নোটিফিকেশন প্যানেল')" title="Notifications">
+        <div class="tb-notif-dot"></div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="tb-icon-btn" onclick="showToast('রিফ্রেশ হচ্ছে...')" title="Refresh">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+      </div>
+      <div class="tb-admin-chip">
+        <div class="tac-dot"></div>
+        <span class="tac-text">Live</span>
+      </div>
+    </div>
 
     <!-- ═══════════ CONTENT ═══════════ -->
     <div class="content">
@@ -807,6 +925,17 @@
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.getElementById('tab-' + id).classList.add('active');
       event.target.classList.add('active');
+    }
+    function setNav(el) {
+      document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+      el.classList.add('active');
+    }
+    function showToast(msg) {
+      var t = document.createElement('div');
+      t.textContent = msg || 'Action completed';
+      t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#111C1A;color:white;padding:12px 20px;border-radius:10px;font-size:13px;font-weight:600;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,0.25);animation:fadeInUp .3s ease';
+      document.body.appendChild(t);
+      setTimeout(function(){ t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(function(){ t.remove(); }, 300); }, 2500);
     }
   </script>
 </body>
