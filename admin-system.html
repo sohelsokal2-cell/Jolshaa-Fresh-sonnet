@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>System — Jolshaa Admin</title>
+  <meta name="description" content="Jolshaa admin panel — system settings, security, page roles, API access, and notifications."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #1B6B5A; --teal-hover: #165a4b; --teal-light: #2a9678; --teal-pale: #E8F2EF; --teal-xpale: #f2faf7;
+      --bg: #F0F2F5; --bg-dark: #E6E9EE;
+      --sidebar-bg: #111C1A; --sidebar-dark: #0d1614;
+      --card-bg: #FFFFFF; --topbar-bg: #FFFFFF;
+      --green: #16a34a; --green-pale: #DCFCE7;
+      --amber: #D97706; --amber-pale: #FEF3C7;
+      --coral: #E85C4A; --coral-pale: #FFE4E1;
+      --blue: #0ea5e9; --blue-pale: #E0F2FE;
+      --purple: #7c3aed; --purple-pale: #EDE9FE;
+      --red: #DC2626; --red-pale: #FEE2E2;
+      --gold: #D4A017; --gold-pale: #FDF6E3;
+      --text-dark: #1a1a1a; --text-mid: #4a4a4a; --text-light: #6b7280; --text-xlight: #9ca3af;
+      --border: #E5E7EB; --border-dark: #D1D5DB;
+      --shadow-xs: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08); --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+      --font-bn: 'Hind Siliguri', sans-serif; --font-en: 'Inter', sans-serif;
+      --sb-w: 240px; --topbar-h: 54px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-en); background: var(--bg); color: var(--text-dark); min-height: 100vh; display: flex; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+    /* ═══════════ SIDEBAR ═══════════ */
+    .sidebar { width: var(--sb-w); min-height: 100vh; background: var(--sidebar-bg); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 200; overflow-y: auto; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 16px 14px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .sb-brand-badge { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; background: linear-gradient(145deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.40); }
+    .sb-brand-title { font-family: var(--font-en); font-size: 13px; font-weight: 800; color: white; letter-spacing: 0.1px; }
+    .sb-brand-sub { font-family: var(--font-en); font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 1px; }
+    .sb-section { padding: 14px 14px 4px; font-family: var(--font-en); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.25); }
+    .sb-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 1px 8px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.18s; border: none; background: transparent; text-align: left; width: calc(100% - 16px); text-decoration: none; }
+    .sb-item:hover { background: rgba(255,255,255,0.07); }
+    .sb-item.active { background: linear-gradient(135deg,rgba(27,107,90,0.55),rgba(42,150,120,0.35)); border-left: 3px solid var(--teal-light); padding-left: 9px; }
+    .si-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .sb-item.active .si-icon { background: rgba(27,107,90,0.35); }
+    .sb-item:hover:not(.active) .si-icon { background: rgba(255,255,255,0.06); }
+    .si-label { font-family: var(--font-en); font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.55); }
+    .sb-item.active .si-label { color: white; font-weight: 600; }
+    .sb-item:hover .si-label { color: rgba(255,255,255,0.80); }
+    .si-bn { font-family: var(--font-bn); font-size: 10px; color: rgba(255,255,255,0.28); margin-top: 1px; }
+    .sb-item.active .si-bn { color: rgba(255,255,255,0.50); }
+    .si-badge { margin-left: auto; font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--coral); color: white; border-radius: 6px; padding: 1px 7px; flex-shrink: 0; }
+    .si-badge.amber { background: var(--amber); }
+    .si-badge.green { background: var(--green); }
+    .sb-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 14px; }
+    .sb-footer { margin-top: auto; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .sf-admin-row { display: flex; align-items: center; gap: 9px; }
+    .sf-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+    .sf-name { font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.75); }
+    .sf-role { font-family: var(--font-en); font-size: 9px; color: rgba(255,255,255,0.30); margin-top: 1px; }
+
+    /* ═══════════ TOP BAR ═══════════ */
+    .topbar { position: fixed; top: 0; left: var(--sb-w); right: 0; height: var(--topbar-h); z-index: 100; background: var(--topbar-bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 12px; box-shadow: var(--shadow-xs); }
+    .tb-breadcrumb { display: flex; align-items: center; gap: 6px; }
+    .tbc-root { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+    .tbc-sep { color: var(--text-xlight); font-size: 11px; }
+    .tbc-page { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .tb-spacer { flex: 1; }
+    .tb-search { position: relative; }
+    .tb-search input { padding: 7px 14px 7px 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); outline: none; width: 220px; transition: all 0.18s; }
+    .tb-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .tb-search input::placeholder { color: var(--text-xlight); }
+    .tb-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .tb-icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-light); transition: all 0.18s; position: relative; }
+    .tb-icon-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .tb-notif-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); border: 1.5px solid white; }
+    .tb-admin-chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); }
+    .tac-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .tac-text { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: white; }
+
+    /* ═══════════ MAIN AREA ═══════════ */
+    .main-area { margin-left: var(--sb-w); padding-top: var(--topbar-h); flex: 1; min-width: 0; }
+    .main-inner { display: flex; gap: 0; min-height: calc(100vh - var(--topbar-h)); }
+    .center-col { flex: 1; min-width: 0; padding: 20px 18px 40px; }
+    .right-col { width: 310px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--card-bg); padding: 20px 16px 40px; overflow-y: auto; max-height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); }
+
+    /* Overview Header */
+    .overview-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .oh-title { font-family: var(--font-en); font-size: 17px; font-weight: 800; color: var(--text-dark); }
+    .oh-sub { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
+    .oh-sub span { font-family: var(--font-bn); }
+    .oh-right { display: flex; gap: 7px; }
+    .btn-export { display: flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-dark); background: var(--card-bg); font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .btn-export:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-primary-sm { display: flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: var(--radius-sm); border: none; background: var(--teal); font-family: var(--font-en); font-size: 11.5px; font-weight: 700; color: white; cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .btn-primary-sm:hover { background: var(--teal-hover); }
+
+    /* Stat Cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 1000px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { background: var(--card-bg); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-xs); position: relative; overflow: hidden; transition: all 0.20s; }
+    .stat-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .stat-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:var(--radius-md) 0 0 var(--radius-md); }
+    .sc-security::before { background: var(--green); }
+    .sc-roles::before { background: var(--blue); }
+    .sc-api::before { background: var(--purple); }
+    .sc-notif::before { background: var(--amber); }
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+    .sc-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sci-security { background: var(--green-pale); }
+    .sci-roles { background: var(--blue-pale); }
+    .sci-api { background: var(--purple-pale); }
+    .sci-notif { background: var(--amber-pale); }
+    .sc-trend { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .sc-trend.up { background: var(--green-pale); color: var(--green); }
+    .sc-trend.warn { background: var(--amber-pale); color: var(--amber); }
+    .sc-trend.off { background: var(--red-pale); color: var(--red); }
+    .sc-label { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .sc-bn { font-family: var(--font-bn); font-size: 10.5px; color: var(--text-xlight); margin-bottom: 5px; }
+    .sc-value { font-family: var(--font-en); font-size: 26px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; line-height: 1; }
+    .sc-value .sc-unit { font-size: 14px; font-weight: 600; color: var(--text-light); margin-right: 2px; }
+    .sc-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 5px; }
+
+    /* Tab Bar */
+    .tab-bar { display: flex; gap: 3px; background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 4px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 8px 14px; border-radius: 8px; border: none; background: transparent; font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.18s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-btn:hover { color: var(--text-dark); background: var(--bg); }
+    .tab-btn.active { background: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .tab-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: white; }
+    .tab-btn:not(.active) .tab-badge { background: var(--bg-dark); color: var(--text-light); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Settings Card */
+    .settings-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); margin-bottom: 16px; overflow: hidden; }
+    .sc-header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .sc-header-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sc-header-title { font-family: var(--font-en); font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .sc-header-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .sc-body { padding: 16px; }
+
+    /* Setting Row */
+    .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .setting-row:last-child { border-bottom: none; }
+    .setting-info { flex: 1; min-width: 0; }
+    .setting-label { font-family: var(--font-en); font-size: 12.5px; font-weight: 600; color: var(--text-dark); }
+    .setting-label-bn { font-family: var(--font-bn); font-size: 10.5px; color: var(--text-xlight); margin-top: 1px; }
+    .setting-desc { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+
+    /* Toggle Switch */
+    .toggle { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+    .toggle input { opacity: 0; width: 0; height: 0; }
+    .toggle-slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--border-dark); border-radius: 11px; transition: 0.3s; }
+    .toggle-slider:before { content: ''; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+    .toggle input:checked + .toggle-slider { background: var(--teal); }
+    .toggle input:checked + .toggle-slider:before { transform: translateX(18px); }
+
+    /* Role Cards */
+    .role-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .role-grid { grid-template-columns: 1fr; } }
+    .role-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 16px; transition: all 0.18s; }
+    .role-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .role-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .role-av { width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white; }
+    .role-name { font-family: var(--font-en); font-size: 12.5px; font-weight: 700; color: var(--text-dark); }
+    .role-handle { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .role-tag { margin-left: auto; padding: 3px 8px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; flex-shrink: 0; }
+    .role-admin { background: var(--coral-pale); color: var(--coral); }
+    .role-mod { background: var(--blue-pale); color: var(--blue); }
+    .role-editor { background: var(--green-pale); color: var(--green); }
+    .role-analyst { background: var(--purple-pale); color: var(--purple); }
+    .role-perms { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
+    .role-perm { padding: 2px 7px; border-radius: 5px; font-family: var(--font-en); font-size: 9.5px; font-weight: 600; background: var(--bg); color: var(--text-light); }
+    .role-perm.granted { background: var(--green-pale); color: var(--green); }
+    .role-perm.denied { background: var(--red-pale); color: var(--red); }
+    .role-actions { display: flex; gap: 6px; }
+    .role-btn { padding: 5px 10px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: var(--font-en); font-size: 10px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.16s; }
+    .role-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .role-btn.danger:hover { border-color: var(--red); color: var(--red); }
+
+    /* Activity Table */
+    .data-table-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); overflow: hidden; margin-bottom: 16px; }
+    .dtc-header { display: flex; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .dtc-title { font-family: var(--font-en); font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .dtc-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .dtc-count { font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--teal-pale); color: var(--teal); padding: 2px 8px; border-radius: 6px; }
+    .dtc-spacer { flex: 1; }
+    .table-search { position: relative; }
+    .table-search input { padding: 6px 10px 6px 30px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12px; color: var(--text-dark); outline: none; width: 180px; transition: all 0.18s; }
+    .table-search input:focus { border-color: var(--teal); background: white; }
+    .table-search input::placeholder { color: var(--text-xlight); }
+    .ts-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .data-table th { padding: 9px 14px; text-align: left; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+    .data-table th:first-child { padding-left: 16px; }
+    .data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.14s; }
+    .data-table tbody tr:last-child { border-bottom: none; }
+    .data-table tbody tr:hover { background: rgba(27,107,90,0.03); }
+    .data-table tbody tr:nth-child(even) { background: rgba(245,247,250,0.60); }
+    .data-table tbody tr:nth-child(even):hover { background: rgba(27,107,90,0.04); }
+    .data-table td { padding: 10px 14px; vertical-align: middle; font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); }
+    .data-table td:first-child { padding-left: 16px; }
+
+    /* Status Badges */
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; }
+    .sb-active { background: var(--green-pale); color: var(--green); }
+    .sb-warn { background: var(--amber-pale); color: var(--amber); }
+    .sb-danger { background: var(--red-pale); color: var(--red); }
+    .sb-info { background: var(--blue-pale); color: var(--blue); }
+    .sb-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    /* Activity Log */
+    .activity-log { display: flex; flex-direction: column; }
+    .al-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); transition: background 0.14s; }
+    .al-item:hover { background: rgba(27,107,90,0.02); }
+    .al-item:last-child { border-bottom: none; }
+    .al-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+    .al-dot.green { background: var(--green); }
+    .al-dot.amber { background: var(--amber); }
+    .al-dot.red { background: var(--red); }
+    .al-dot.blue { background: var(--blue); }
+    .al-info { flex: 1; min-width: 0; }
+    .al-text { font-family: var(--font-en); font-size: 11.5px; color: var(--text-dark); line-height: 1.4; }
+    .al-text strong { font-weight: 700; }
+    .al-time { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 2px; }
+
+    /* Service Status */
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 900px) { .service-grid { grid-template-columns: 1fr; } }
+    .service-item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); transition: all 0.16s; }
+    .service-item:hover { border-color: rgba(27,107,90,0.30); box-shadow: var(--shadow-xs); }
+    .service-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .service-dot.online { background: var(--green); box-shadow: 0 0 6px rgba(22,163,74,0.4); animation: pulse 2s infinite; }
+    .service-dot.degraded { background: var(--amber); box-shadow: 0 0 6px rgba(217,119,6,0.4); }
+    .service-dot.offline { background: var(--red); box-shadow: 0 0 6px rgba(220,38,38,0.4); }
+    @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.6} }
+    .service-info { flex: 1; }
+    .service-name { font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-dark); }
+    .service-name-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); }
+    .service-uptime { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: var(--green); }
+
+    /* Right Panel */
+    .rp-section { margin-bottom: 20px; }
+    .rp-section-title { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+
+    /* Quick Stats */
+    .qs-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    .qs-row:last-child { border-bottom: none; }
+    .qs-label { font-family: var(--font-en); font-size: 11px; font-weight: 500; color: var(--text-light); }
+    .qs-value { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); }
+
+    /* Pagination */
+    .table-pagination { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--border); }
+    .tp-info { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); }
+    .tp-pages { display: flex; gap: 4px; }
+    .tp-page { width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.16s; display: flex; align-items: center; justify-content: center; }
+    .tp-page:hover, .tp-page.active { background: var(--teal); border-color: var(--teal); color: white; }
+
+    @media (max-width: 1100px) { .right-col { display: none; } }
+    @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════ SIDEBAR ════════════ -->
+  <aside class="sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sb-brand">
+      <div class="sb-brand-badge">জ</div>
+      <div>
+        <div class="sb-brand-title">Jolshaa Admin</div>
+        <div class="sb-brand-sub">Internal Dashboard</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="sb-section">Main</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div><div class="si-label">Overview</div><div class="si-bn">ওভারভিউ</div></div>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="si-label">User Management</div><div class="si-bn">ইউজার ব্যবস্থাপনা</div></div>
+      </button>
+    </div>
+
+    <!-- MODERATION -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Moderation</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div><div class="si-label">Reports Queue</div><div class="si-bn">রিপোর্ট তালিকা</div></div>
+        <span class="si-badge">23</span>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="si-label">Content Moderation</div><div class="si-bn">কনটেন্ট মডারেশন</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div><div class="si-label">Brand Safety</div><div class="si-bn">ব্র্যান্ড নিরাপত্তা</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="si-label">Fact-Check Review</div><div class="si-bn">ফ্যাক্টচেক রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11" stroke-width="2.5"/></svg></div>
+        <div><div class="si-label">Rumor Review</div><div class="si-bn">গুজব রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+    </div>
+
+    <!-- PAGES & CREATORS -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Pages & Creators</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div><div class="si-label">Page Management</div><div class="si-bn">পেজ ব্যবস্থাপনা</div></div>
+        <span class="si-badge green">1.2K</span>
+      </a>
+      <a href="admin-creators.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="si-label">Creator Management</div><div class="si-bn">ক্রিয়েটর ব্যবস্থাপনা</div></div>
+      </a>
+    </div>
+
+    <!-- ADVERTISING -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Advertising</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Management</div><div class="si-bn">বিজ্ঞাপন ব্যবস্থাপনা</div></div>
+      </a>
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Review Queue</div><div class="si-bn">বিজ্ঞাপন রিভিউ</div></div>
+        <span class="si-badge">15</span>
+      </a>
+    </div>
+
+    <!-- PLATFORM -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Platform</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Health</div><div class="si-bn">প্ল্যাটফর্ম স্বাস্থ্য</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg></div>
+        <div><div class="si-label">Live Monitoring</div><div class="si-bn">লাইভ মনিটরিং</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><div class="si-label">Emergency Response</div><div class="si-bn">জরুরি প্রতিক্রিয়া</div></div>
+      </a>
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><div class="si-label">Verification Queue</div><div class="si-bn">যাচাইকরণ তালিকা</div></div>
+        <span class="si-badge amber">34</span>
+      </a>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Finance</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-finance.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg></div>
+        <div><div class="si-label">Page Finance</div><div class="si-bn">পেজ আর্থিক</div></div>
+      </a>
+      <a href="admin-creators.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="si-label">Creator Payouts</div><div class="si-bn">ক্রিয়েটর পেমেন্ট</div></div>
+      </a>
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Revenue</div><div class="si-bn">প্ল্যাটফর্ম আয়</div></div>
+      </a>
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="si-label">Ad Revenue</div><div class="si-bn">বিজ্ঞাপন আয়</div></div>
+      </a>
+    </div>
+
+    <!-- SYSTEM -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">System</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-system.html" class="sb-item active">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">System Settings</div><div class="si-bn">সিস্টেম সেটিংস</div></div>
+      </a>
+      <a href="security-audit.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><div class="si-label">Security & Audit</div><div class="si-bn">নিরাপত্তা ও অডিট</div></div>
+      </a>
+      <a href="settings.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">Settings</div><div class="si-bn">সেটিংস</div></div>
+      </a>
+    </div>
+
+    <!-- Sidebar footer -->
+    <div class="sb-footer">
+      <div class="sf-admin-row">
+        <div class="sf-av">আ</div>
+        <div>
+          <div class="sf-name">আরিফ হোসেন</div>
+          <div class="sf-role">Super Admin · v2.4.1</div>
+        </div>
+        <button style="margin-left:auto;background:rgba(255,255,255,0.07);border:none;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="showToast('লগআউট করা হচ্ছে...')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.40)" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════ TOP BAR ════════════ -->
+  <header class="topbar">
+    <div class="tb-breadcrumb">
+      <span class="tbc-root">Admin</span>
+      <span class="tbc-sep">/</span>
+      <span class="tbc-page">System Settings</span>
+    </div>
+    <div class="tb-spacer"></div>
+    <div class="tb-search">
+      <svg class="tb-search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search settings..."/>
+    </div>
+    <button class="tb-icon-btn" title="Notifications">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      <div class="tb-notif-dot"></div>
+    </button>
+    <div class="tb-admin-chip">
+      <div class="tac-dot"></div>
+      <span class="tac-text">Admin</span>
+    </div>
+  </header>
+
+  <!-- ════════════ MAIN AREA ════════════ -->
+  <main class="main-area">
+    <div class="main-inner">
+
+      <!-- ═══ CENTER COLUMN ═══ -->
+      <div class="center-col">
+
+        <!-- Header -->
+        <div class="overview-hdr">
+          <div>
+            <div class="oh-title">System Settings</div>
+            <div class="oh-sub"><span>সিস্টেম সেটিংস — </span>Security, roles, API, notifications & system status</div>
+          </div>
+          <div class="oh-right">
+            <button class="btn-export" onclick="showToast('Exporting system config...')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Config
+            </button>
+            <button class="btn-primary-sm" onclick="showToast('Saving all settings...')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Save All
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card sc-security">
+            <div class="sc-top">
+              <div class="sc-icon sci-security">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+              <span class="sc-trend up">Secured</span>
+            </div>
+            <div class="sc-label">Security Score</div>
+            <div class="sc-bn">নিরাপত্তা স্কোর</div>
+            <div class="sc-value">92<span class="sc-unit">/100</span></div>
+            <div class="sc-sub">2FA enabled, audit clean</div>
+          </div>
+          <div class="stat-card sc-roles">
+            <div class="sc-top">
+              <div class="sc-icon sci-roles">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <span class="sc-trend up">+2 new</span>
+            </div>
+            <div class="sc-label">Team Members</div>
+            <div class="sc-bn">টিম মেম্বার</div>
+            <div class="sc-value">8</div>
+            <div class="sc-sub">3 admins, 3 mods, 2 editors</div>
+          </div>
+          <div class="stat-card sc-api">
+            <div class="sc-top">
+              <div class="sc-icon sci-api">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="sc-trend up">Active</span>
+            </div>
+            <div class="sc-label">API Keys</div>
+            <div class="sc-bn">এপিআই কী</div>
+            <div class="sc-value">3</div>
+            <div class="sc-sub">1 production, 2 test</div>
+          </div>
+          <div class="stat-card sc-notif">
+            <div class="sc-top">
+              <div class="sc-icon sci-notif">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              </div>
+              <span class="sc-trend warn">7 unread</span>
+            </div>
+            <div class="sc-label">Notifications</div>
+            <div class="sc-bn">নোটিফিকেশন</div>
+            <div class="sc-value">24</div>
+            <div class="sc-sub">12 email, 8 push, 4 in-app</div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="setTab(this,'tab-security')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            Security
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-roles')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            Page Roles
+            <span class="tab-badge">8</span>
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-api')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            API Access
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-notif')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg>
+            Notifications
+          </button>
+          <button class="tab-btn" onclick="setTab(this,'tab-data')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Data & Privacy
+          </button>
+        </div>
+
+        <!-- ═══ TAB: SECURITY ═══ -->
+        <div class="tab-panel active" id="tab-security">
+          <!-- 2FA Settings -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--green-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Two-Factor Authentication (2FA)</div>
+                <div class="sc-header-bn">দ্বি-উপাদান প্রমাণীকরণ</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Enable 2FA for all admins</div>
+                  <div class="setting-label-bn">সব অ্যাডমিনের জন্য 2FA সক্রিয় করুন</div>
+                  <div class="setting-desc">Requires verification code on every login from new device</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'2FA enabled for all admins':'2FA disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Require 2FA for moderators</div>
+                  <div class="setting-label-bn">মডারেটরদের জন্য 2FA প্রয়োজন</div>
+                  <div class="setting-desc">Enforce 2FA on all moderator accounts</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'2FA required for mods':'2FA optional for mods')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Backup codes</div>
+                  <div class="setting-label-bn">ব্যাকআপ কোড</div>
+                  <div class="setting-desc">8 backup codes generated, 6 remaining</div>
+                </div>
+                <button class="btn-export" onclick="showToast('Regenerating backup codes...')" style="font-size:10.5px;padding:5px 10px">Regenerate</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Login Activity -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--blue-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Login Activity</div>
+                <div class="sc-header-bn">লগইন কার্যক্রম</div>
+              </div>
+            </div>
+            <div class="sc-body" style="padding:0">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Device / ডিভাইস</th>
+                    <th>Location</th>
+                    <th>IP</th>
+                    <th>Last Active</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600">Chrome on Windows</td>
+                    <td>Dhaka, BD</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">103.28.**.142</td>
+                    <td style="color:var(--text-light)">Now</td>
+                    <td><span class="status-badge sb-active"><span class="sb-dot"></span> Current</span></td>
+                    <td><span style="font-size:10px;color:var(--text-xlight)">—</span></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Safari on iPhone</td>
+                    <td>Dhaka, BD</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">103.28.**.142</td>
+                    <td style="color:var(--text-light)">2 hours ago</td>
+                    <td><span class="status-badge sb-active"><span class="sb-dot"></span> Active</span></td>
+                    <td><button class="btn-export" style="font-size:9px;padding:3px 7px" onclick="showToast('Revoking session...')">Revoke</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Firefox on Linux</td>
+                    <td>Chittagong, BD</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">103.15.**.88</td>
+                    <td style="color:var(--text-light)">Yesterday</td>
+                    <td><span class="status-badge sb-warn"><span class="sb-dot"></span> Idle</span></td>
+                    <td><button class="btn-export" style="font-size:9px;padding:3px 7px" onclick="showToast('Revoking session...')">Revoke</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Chrome on Android</td>
+                    <td>Sylhet, BD</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">103.21.**.55</td>
+                    <td style="color:var(--text-light)">3 days ago</td>
+                    <td><span class="status-badge sb-danger"><span class="sb-dot"></span> Suspicious</span></td>
+                    <td><button class="btn-export" style="font-size:9px;padding:3px 7px;border-color:var(--red);color:var(--red)" onclick="showToast('Revoking all other sessions...')">Revoke All</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Password & Session -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--amber-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Password & Session</div>
+                <div class="sc-header-bn">পাসওয়ার্ড ও সেশন</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Last password change</div>
+                  <div class="setting-label-bn">শেষ পাসওয়ার্ড পরিবর্তন</div>
+                </div>
+                <span style="font-family:var(--font-en);font-size:12px;font-weight:600;color:var(--text-dark)">Jul 15, 2026</span>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Session timeout</div>
+                  <div class="setting-label-bn">সেশন টাইমআউট</div>
+                  <div class="setting-desc">Auto-logout after inactivity</div>
+                </div>
+                <select style="padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);font-family:var(--font-en);font-size:12px;color:var(--text-mid);outline:none;cursor:pointer">
+                  <option>30 minutes</option>
+                  <option selected>1 hour</option>
+                  <option>4 hours</option>
+                  <option>24 hours</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Force logout all other sessions</div>
+                  <div class="setting-label-bn">সব অন্যান্য সেশন লগআউট করুন</div>
+                </div>
+                <button class="btn-export" style="font-size:10.5px;padding:5px 10px;border-color:var(--red);color:var(--red)" onclick="showToast('Logging out all sessions...')">Logout All</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: PAGE ROLES ═══ -->
+        <div class="tab-panel" id="tab-roles">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div style="font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark)">Team Members / <span style="font-family:var(--font-bn);font-weight:500;color:var(--text-light);font-size:12px">টিম মেম্বার</span></div>
+            <button class="btn-primary-sm" onclick="showToast('Invite member dialog coming soon...')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Invite Member
+            </button>
+          </div>
+          <div class="role-grid">
+            <div class="role-card">
+              <div class="role-top">
+                <div class="role-av" style="background:linear-gradient(135deg,var(--coral),#c94030)">আ</div>
+                <div>
+                  <div class="role-name">আরিফ হোসেন</div>
+                  <div class="role-handle">@arif_admin</div>
+                </div>
+                <span class="role-tag role-admin">Admin</span>
+              </div>
+              <div class="role-perms">
+                <span class="role-perm granted">Full Access</span>
+                <span class="role-perm granted">Manage Roles</span>
+                <span class="role-perm granted">Billing</span>
+                <span class="role-perm granted">Delete Page</span>
+              </div>
+              <div class="role-actions">
+                <button class="role-btn" onclick="showToast('Edit role...')">Edit</button>
+                <button class="role-btn danger" onclick="showToast('Remove member...')">Remove</button>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-top">
+                <div class="role-av" style="background:linear-gradient(135deg,var(--blue),#0284c7)">র</div>
+                <div>
+                  <div class="role-name">রাকিব হাসান</div>
+                  <div class="role-handle">@rakib_mod</div>
+                </div>
+                <span class="role-tag role-mod">Moderator</span>
+              </div>
+              <div class="role-perms">
+                <span class="role-perm granted">Moderate</span>
+                <span class="role-perm granted">Edit Posts</span>
+                <span class="role-perm granted">View Insights</span>
+                <span class="role-perm denied">Manage Roles</span>
+                <span class="role-perm denied">Billing</span>
+              </div>
+              <div class="role-actions">
+                <button class="role-btn" onclick="showToast('Edit role...')">Edit</button>
+                <button class="role-btn danger" onclick="showToast('Remove member...')">Remove</button>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-top">
+                <div class="role-av" style="background:linear-gradient(135deg,var(--green),#15803d)">স</div>
+                <div>
+                  <div class="role-name">সুমাইয়া আক্তার</div>
+                  <div class="role-handle">@sumaiya_editor</div>
+                </div>
+                <span class="role-tag role-editor">Editor</span>
+              </div>
+              <div class="role-perms">
+                <span class="role-perm granted">Create Posts</span>
+                <span class="role-perm granted">Edit Posts</span>
+                <span class="role-perm granted">View Insights</span>
+                <span class="role-perm denied">Moderate</span>
+                <span class="role-perm denied">Manage Roles</span>
+              </div>
+              <div class="role-actions">
+                <button class="role-btn" onclick="showToast('Edit role...')">Edit</button>
+                <button class="role-btn danger" onclick="showToast('Remove member...')">Remove</button>
+              </div>
+            </div>
+            <div class="role-card">
+              <div class="role-top">
+                <div class="role-av" style="background:linear-gradient(135deg,var(--purple),#6d28d9)">ত</div>
+                <div>
+                  <div class="role-name">তানভীর আহমেদ</div>
+                  <div class="role-handle">@tanvir_analyst</div>
+                </div>
+                <span class="role-tag role-analyst">Analyst</span>
+              </div>
+              <div class="role-perms">
+                <span class="role-perm granted">View Insights</span>
+                <span class="role-perm granted">View Insights</span>
+                <span class="role-perm granted">Export Data</span>
+                <span class="role-perm denied">Edit Posts</span>
+                <span class="role-perm denied">Moderate</span>
+              </div>
+              <div class="role-actions">
+                <button class="role-btn" onclick="showToast('Edit role...')">Edit</button>
+                <button class="role-btn danger" onclick="showToast('Remove member...')">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Role Permissions Reference -->
+          <div class="settings-card" style="margin-top:16px">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--purple-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Role Permissions Reference</div>
+                <div class="sc-header-bn">ভূমিকা অনুমতি রেফারেন্স</div>
+              </div>
+            </div>
+            <div class="sc-body" style="padding:0">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Permission</th>
+                    <th>Admin</th>
+                    <th>Moderator</th>
+                    <th>Editor</th>
+                    <th>Analyst</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600">Create & edit posts</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Moderate comments & reports</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">View analytics & insights</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Manage page roles</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Manage billing & payouts</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Delete page</td>
+                    <td style="color:var(--green);font-weight:700">✓</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                    <td style="color:var(--red);font-weight:700">✗</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: API ACCESS ═══ -->
+        <div class="tab-panel" id="tab-api">
+          <!-- API Keys -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--purple-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">API Keys</div>
+                <div class="sc-header-bn">এপিআই কী</div>
+              </div>
+            </div>
+            <div class="sc-body" style="padding:0">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Key Name</th>
+                    <th>Key</th>
+                    <th>Scope</th>
+                    <th>Created</th>
+                    <th>Last Used</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="font-weight:600">Production Key</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">jls_prd_****...x8k2</td>
+                    <td><span class="status-badge sb-active"><span class="sb-dot"></span> Full</span></td>
+                    <td style="color:var(--text-light)">Jan 15, 2026</td>
+                    <td style="color:var(--text-light)">Now</td>
+                    <td><button class="btn-export" style="font-size:9px;padding:3px 7px" onclick="showToast('Regenerating key...')">Regenerate</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Test Key — Staging</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">jls_tst_****...m4p9</td>
+                    <td><span class="status-badge sb-info"><span class="sb-dot"></span> Read-only</span></td>
+                    <td style="color:var(--text-light)">Mar 22, 2026</td>
+                    <td style="color:var(--text-light)">2 hours ago</td>
+                    <td><button class="btn-export" style="font-size:9px;padding:3px 7px" onclick="showToast('Regenerating key...')">Regenerate</button></td>
+                  </tr>
+                  <tr>
+                    <td style="font-weight:600">Webhook Key</td>
+                    <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">jls_whk_****...q2n7</td>
+                    <td><span class="status-badge sb-warn"><span class="sb-dot"></span> Webhooks</span></td>
+                    <td style="color:var(--text-light)">May 10, 2026</td>
+                    <td style="color:var(--text-light)">Yesterday</td>
+                    <td><button class="btn-export" style="font-size:9px;padding:3px 7px" onclick="showToast('Regenerating key...')">Regenerate</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Webhooks -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--blue-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Webhook Endpoints</div>
+                <div class="sc-header-bn">ওয়েবহুক এন্ডপয়েন্ট</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Post Published</div>
+                  <div class="setting-desc">https://api.jolshaa.com/webhooks/post-published</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Webhook active':'Webhook paused')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Comment Flagged</div>
+                  <div class="setting-desc">https://api.jolshaa.com/webhooks/comment-flagged</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Webhook active':'Webhook paused')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Payout Completed</div>
+                  <div class="setting-desc">https://api.jolshaa.com/webhooks/payout-completed</div>
+                </div>
+                <label class="toggle"><input type="checkbox" onchange="showToast(this.checked?'Webhook active':'Webhook paused')"><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- API Usage -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--gold-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">API Usage (This Month)</div>
+                <div class="sc-header-bn">এপিআই ব্যবহার — এই মাস</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Total API Calls</div>
+                </div>
+                <span style="font-family:var(--font-en);font-size:14px;font-weight:800;color:var(--text-dark)">1,24,580</span>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Rate Limit Used</div>
+                  <div class="setting-desc">200K limit per hour</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px">
+                  <div style="width:100px;height:6px;border-radius:3px;background:var(--bg-dark);overflow:hidden">
+                    <div style="height:100%;width:62%;background:var(--teal);border-radius:3px"></div>
+                  </div>
+                  <span style="font-family:var(--font-en);font-size:11px;font-weight:700;color:var(--text-dark)">62%</span>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Failed Requests</div>
+                </div>
+                <span style="font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--red)">23 (0.02%)</span>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Avg Response Time</div>
+                </div>
+                <span style="font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--green)">142ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: NOTIFICATIONS ═══ -->
+        <div class="tab-panel" id="tab-notif">
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--amber-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Notification Preferences</div>
+                <div class="sc-header-bn">নোটিফিকেশন পছন্দ</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Email notifications</div>
+                  <div class="setting-label-bn">ইমেইল নোটিফিকেশন</div>
+                  <div class="setting-desc">Security alerts, payout confirmations, policy violations</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Email notifications enabled':'Email notifications disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Push notifications</div>
+                  <div class="setting-label-bn">পুশ নোটিফিকেশন</div>
+                  <div class="setting-desc">Real-time alerts for critical events</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Push notifications enabled':'Push notifications disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Security alerts</div>
+                  <div class="setting-label-bn">নিরাপত্তা সতর্কতা</div>
+                  <div class="setting-desc">Login attempts, password changes, 2FA updates</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Security alerts enabled':'Security alerts disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Content moderation alerts</div>
+                  <div class="setting-label-bn">কনটেন্ট মডারেশন সতর্কতা</div>
+                  <div class="setting-desc">Reported posts, flagged comments, community violations</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Moderation alerts enabled':'Moderation alerts disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Payout & revenue alerts</div>
+                  <div class="setting-label-bn">পরিশোধ ও আয় সতর্কতা</div>
+                  <div class="setting-desc">Monthly payout confirmations, revenue milestones</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Revenue alerts enabled':'Revenue alerts disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Weekly digest email</div>
+                  <div class="setting-label-bn">সাপ্তাহিক ডাইজেস্ট ইমেইল</div>
+                  <div class="setting-desc">Summary of page performance, revenue, and activity</div>
+                </div>
+                <label class="toggle"><input type="checkbox" onchange="showToast(this.checked?'Weekly digest enabled':'Weekly digest disabled')"><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: DATA & PRIVACY ═══ -->
+        <div class="tab-panel" id="tab-data">
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--blue-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Data Export</div>
+                <div class="sc-header-bn">ডেটা এক্সপোর্ট</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Export all page data</div>
+                  <div class="setting-label-bn">সব পেজ ডেটা এক্সপোর্ট করুন</div>
+                  <div class="setting-desc">Posts, comments, insights, messages — JSON/CSV format</div>
+                </div>
+                <button class="btn-primary-sm" style="font-size:10.5px;padding:6px 12px" onclick="showToast('Preparing data export...')">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export Now
+                </button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Export analytics data</div>
+                  <div class="setting-label-bn">অ্যানালিটিক্স ডেটা এক্সপোর্ট</div>
+                  <div class="setting-desc">Audience demographics, engagement metrics, revenue data</div>
+                </div>
+                <button class="btn-export" onclick="showToast('Exporting analytics...')">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export Analytics
+                </button>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Last export</div>
+                </div>
+                <span style="font-family:var(--font-en);font-size:12px;font-weight:600;color:var(--text-dark)">Jul 20, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Privacy Settings -->
+          <div class="settings-card">
+            <div class="sc-header">
+              <div class="sc-header-icon" style="background:var(--green-pale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title">Privacy Settings</div>
+                <div class="sc-header-bn">গোপনীয়তা সেটিংস</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Page visibility</div>
+                  <div class="setting-label-bn">পেজ দৃশ্যমানতা</div>
+                  <div class="setting-desc">Who can see your page</div>
+                </div>
+                <select style="padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);font-family:var(--font-en);font-size:12px;color:var(--text-mid);outline:none;cursor:pointer">
+                  <option selected>Public</option>
+                  <option>Only admins</option>
+                  <option>Unpublished</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Allow messaging</div>
+                  <div class="setting-label-bn">মেসেজিং অনুমতি দিন</div>
+                  <div class="setting-desc">Allow people to message your page</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Messaging enabled':'Messaging disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Show visitor posts</div>
+                  <div class="setting-label-bn">ভিজিটর পোস্ট দেখান</div>
+                  <div class="setting-desc">Allow visitors to post on your page timeline</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked onchange="showToast(this.checked?'Visitor posts enabled':'Visitor posts disabled')"><span class="toggle-slider"></span></label>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Profanity filter</div>
+                  <div class="setting-label-bn">অভদ্রতা ফিল্টার</div>
+                </div>
+                <select style="padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);font-family:var(--font-en);font-size:12px;color:var(--text-mid);outline:none;cursor:pointer">
+                  <option>Off</option>
+                  <option selected>Medium</option>
+                  <option>Strong</option>
+                </select>
+              </div>
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Age restriction</div>
+                  <div class="setting-label-bn">বয়স সীমাবদ্ধতা</div>
+                </div>
+                <select style="padding:6px 10px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);font-family:var(--font-en);font-size:12px;color:var(--text-mid);outline:none;cursor:pointer">
+                  <option selected>Public (13+)</option>
+                  <option>17+</option>
+                  <option>18+</option>
+                  <option>21+</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="settings-card" style="border-color:var(--red)">
+            <div class="sc-header" style="background:var(--red-pale)">
+              <div class="sc-header-icon" style="background:var(--red);border-radius:8px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <div class="sc-header-title" style="color:var(--red)">Danger Zone</div>
+                <div class="sc-header-bn">বিপজ্জনক এলাকা</div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="setting-row">
+                <div class="setting-info">
+                  <div class="setting-label">Delete this page</div>
+                  <div class="setting-label-bn">এই পেজ মুছুন</div>
+                  <div class="setting-desc">Permanently delete this page and all its data. This action cannot be undone.</div>
+                </div>
+                <button class="btn-export" style="font-size:10.5px;padding:6px 12px;border-color:var(--red);color:var(--red)" onclick="showToast('Delete confirmation required...')">Delete Page</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ═══ RIGHT COLUMN ═══ -->
+      <div class="right-col">
+
+        <!-- System Status -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            <span>System Status</span>
+            <span style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">সিস্টেম স্ট্যাটাস</span>
+          </div>
+          <div class="service-grid" style="grid-template-columns:1fr">
+            <div class="service-item">
+              <div class="service-dot online"></div>
+              <div class="service-info">
+                <div class="service-name">API Server</div>
+                <div class="service-name-bn">এপিআই সার্ভার</div>
+              </div>
+              <div class="service-uptime">99.9%</div>
+            </div>
+            <div class="service-item">
+              <div class="service-dot online"></div>
+              <div class="service-info">
+                <div class="service-name">Database</div>
+                <div class="service-name-bn">ডাটাবেস</div>
+              </div>
+              <div class="service-uptime">99.9%</div>
+            </div>
+            <div class="service-item">
+              <div class="service-dot online"></div>
+              <div class="service-info">
+                <div class="service-name">Auth Service</div>
+                <div class="service-name-bn">প্রমাণীকরণ</div>
+              </div>
+              <div class="service-uptime">100%</div>
+            </div>
+            <div class="service-item">
+              <div class="service-dot degraded"></div>
+              <div class="service-info">
+                <div class="service-name">CDN</div>
+                <div class="service-name-bn">সিডিএন</div>
+              </div>
+              <div class="service-uptime" style="color:var(--amber)">98.5%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            <span>Quick Stats</span>
+            <span style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">দ্রুত পরিসংখ্যান</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Uptime (30d)</span>
+            <span class="qs-value" style="color:var(--green)">99.8%</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Avg Response</span>
+            <span class="qs-value">142ms</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Error Rate</span>
+            <span class="qs-value" style="color:var(--green)">0.02%</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Active Sessions</span>
+            <span class="qs-value">4</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Last Deploy</span>
+            <span class="qs-value">2d ago</span>
+          </div>
+          <div class="qs-row">
+            <span class="qs-label">Platform Version</span>
+            <span class="qs-value">v2.4.1</span>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            <span>Recent Activity</span>
+            <span style="font-family:var(--font-bn);font-size:10px;color:var(--text-xlight)">সাম্প্রতিক কার্যক্রম</span>
+          </div>
+          <div class="activity-log">
+            <div class="al-item">
+              <div class="al-dot green"></div>
+              <div class="al-info">
+                <div class="al-text"><strong>আরিফ</strong> updated 2FA settings</div>
+                <div class="al-time">10 min ago</div>
+              </div>
+            </div>
+            <div class="al-item">
+              <div class="al-dot blue"></div>
+              <div class="al-info">
+                <div class="al-text"><strong>রাকিব</strong> revoked a session</div>
+                <div class="al-time">1 hour ago</div>
+              </div>
+            </div>
+            <div class="al-item">
+              <div class="al-dot amber"></div>
+              <div class="al-info">
+                <div class="al-text">Suspicious login detected from <strong>Sylhet</strong></div>
+                <div class="al-time">3 hours ago</div>
+              </div>
+            </div>
+            <div class="al-item">
+              <div class="al-dot green"></div>
+              <div class="al-info">
+                <div class="al-text"><strong>সুমাইয়া</strong> joined as Editor</div>
+                <div class="al-time">2 days ago</div>
+              </div>
+            </div>
+            <div class="al-item">
+              <div class="al-dot red"></div>
+              <div class="al-info">
+                <div class="al-text">API rate limit warning — <strong>62%</strong> used</div>
+                <div class="al-time">5 hours ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--sidebar-bg);color:white;padding:10px 18px;border-radius:10px;font-family:var(--font-en);font-size:12px;font-weight:600;box-shadow:var(--shadow-md);z-index:9999;display:none;animation:slideUp .3s"></div>
+
+  <script>
+    function setTab(btn, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      var panel = document.getElementById(tabId);
+      if (panel) panel.classList.add('active');
+    }
+
+    function setNav(el) {
+      document.querySelectorAll('.sb-item').forEach(function(b) { b.classList.remove('active'); });
+      el.classList.add('active');
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(function() { t.style.display = 'none'; }, 2500);
+    }
+  </script>
+</body>
+</html>
