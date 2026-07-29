@@ -251,8 +251,8 @@
     .modal-footer { display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid var(--border-light) }
     .btn-cancel { padding:9px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s }
     .btn-cancel:hover { background:var(--off-white) }
-    .btn-submit { padding:9px 20px;border-radius:10px;background:var(--coral);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(232,92,74,0.26);transition:all 0.2s }
-    .btn-submit:hover { background:var(--coral-deep);transform:translateY(-1px) }
+    .btn-submit { display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:11px;background:linear-gradient(135deg,var(--coral),var(--coral-rich));border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(232,92,74,0.30);transition:all 0.2s }
+    .btn-submit:hover { transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,92,74,0.40) }
 
     /* Toast */
     #toast { position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:var(--font-bn);font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap }
