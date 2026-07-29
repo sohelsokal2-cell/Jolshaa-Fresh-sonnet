@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>নিরাপত্তা ও অডিট লগ — জলশা | Jolshaa Security & Audit Logs</title>
+  <meta name="description" content="জলশা নিরাপত্তা ও অডিট লগ — লগইন কার্যক্রম, সেশন ব্যবস্থাপনা ও নিরাপত্তা সেটিংস।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ════════════════════ NAVBAR ════════════════════ */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px}
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ════════════════════ PAGE BODY ════════════════════ */
+    .page-body{display:flex;padding-top:var(--nav-h);min-height:100vh}
+
+    /* ════════════════════ LEFT SIDEBAR ════════════════════ */
+    .sidebar-left{width:var(--sidebar-l);position:fixed;top:var(--nav-h);left:0;bottom:0;overflow-y:auto;padding:16px 10px 40px;background:var(--card-bg);border-right:1px solid var(--border-light)}
+    .sb-section-lbl{font-family:var(--font-en);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-xlight);padding:4px 8px 6px}
+    .sb-nav{display:flex;flex-direction:column;gap:2px}
+    .sb-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;border:none;background:transparent;cursor:pointer;transition:all 0.18s;text-align:left;width:100%}
+    .sb-item:hover{background:var(--off-white)}
+    .sb-item.active{background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale));border-left:3px solid var(--teal);padding-left:7px}
+    .si-icon{width:32px;height:32px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .si-bn{font-family:var(--font-bn);font-size:12.5px;font-weight:600;color:var(--text-dark)}
+    .sb-item.active .si-bn{color:var(--teal)}
+    .si-en{font-family:var(--font-en);font-size:9.5px;color:var(--text-light);margin-top:1px}
+    .sb-divider{height:1px;background:var(--border-light);margin:10px 4px}
+
+    /* ════════════════════ MAIN CONTENT ════════════════════ */
+    .main{margin-left:var(--sb-w);flex:1;padding:24px 22px 60px;min-width:0}
+
+    /* Page Header */
+    .page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;padding:18px 22px;border-radius:var(--radius-lg);background:linear-gradient(135deg,#0d2b24 0%,var(--teal) 50%,#2a7a64 100%);border:1px solid rgba(212,160,23,0.15);box-shadow:var(--shadow-teal);position:relative;overflow:hidden}
+    .page-hdr::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,0.15),transparent 70%);pointer-events:none}
+    .ph-left{display:flex;align-items:center;gap:14px}
+    .ph-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));border:3px solid rgba(212,160,23,0.40);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px rgba(212,160,23,0.30);flex-shrink:0}
+    .ph-title-bn{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white}
+    .ph-title-en{font-family:var(--font-en);font-size:10.5px;font-weight:600;color:rgba(255,255,255,0.60);margin-top:2px}
+    .ph-right{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-primary{display:flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--gold),var(--gold-light));border:none;color:#1a1200;font-family:var(--font-bn);font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(212,160,23,0.40);transition:all 0.22s}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,160,23,0.55)}
+    .btn-secondary{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:white;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s;backdrop-filter:blur(4px)}
+    .btn-secondary:hover{background:rgba(255,255,255,0.20)}
+
+    /* Security Score Card */
+    .security-score-card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);padding:22px;margin-bottom:18px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    .ss-score-wrap{position:relative;width:100px;height:100px;flex-shrink:0}
+    .ss-score-circle{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--teal) 0% 85%,var(--border-light) 85% 100%);display:flex;align-items:center;justify-content:center}
+    .ss-score-inner{width:80px;height:80px;border-radius:50%;background:var(--card-bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ss-score-num{font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--teal);line-height:1}
+    .ss-score-label{font-family:var(--font-en);font-size:9px;color:var(--text-light);margin-top:2px}
+    .ss-info{flex:1;min-width:200px}
+    .ss-title{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+    .ss-desc{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);line-height:1.6}
+    .ss-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .ss-action-btn{padding:8px 14px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border-light);background:var(--card-bg);color:var(--text-dark);transition:all 0.18s;display:flex;align-items:center;gap:5px}
+    .ss-action-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-xpale)}
+
+    /* Stat Cards */
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+    @media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.stat-grid{grid-template-columns:1fr}}
+    .stat-card{border-radius:var(--radius-lg);padding:18px;position:relative;overflow:hidden;border:1px solid transparent;box-shadow:var(--shadow-sm);transition:all 0.22s;cursor:default}
+    .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .stat-card::before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .sc-teal{background:linear-gradient(145deg,#0d2b24,var(--teal));border-color:rgba(27,107,90,0.30)}
+    .sc-teal::before{background:linear-gradient(to right,var(--teal),var(--teal-light))}
+    .sc-gold{background:linear-gradient(145deg,var(--gold-pale),#fffef5);border-color:rgba(212,160,23,0.25)}
+    .sc-gold::before{background:linear-gradient(to right,var(--gold-deep),var(--gold))}
+    .sc-green{background:linear-gradient(145deg,var(--green-pale),#f0fdf4);border-color:rgba(22,163,74,0.15)}
+    .sc-green::before{background:linear-gradient(to right,var(--green),#22c55e)}
+    .sc-coral{background:linear-gradient(145deg,var(--coral-pale),#fff8f7);border-color:rgba(232,92,74,0.15)}
+    .sc-coral::before{background:linear-gradient(to right,var(--coral),#f87171)}
+    .sc-icon{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+    .sci-teal{background:rgba(255,255,255,0.12)}
+    .sci-gold{background:rgba(212,160,23,0.15)}
+    .sci-green{background:rgba(22,163,74,0.12)}
+    .sci-coral{background:rgba(232,92,74,0.12)}
+    .sc-label-bn{font-family:var(--font-bn);font-size:12px;font-weight:600;margin-bottom:1px}
+    .sc-teal .sc-label-bn{color:rgba(255,255,255,0.70)}
+    .sc-gold .sc-label-bn{color:var(--gold-deep)}
+    .sc-green .sc-label-bn{color:var(--green)}
+    .sc-coral .sc-label-bn{color:var(--coral)}
+    .sc-label-en{font-family:var(--font-en);font-size:9px;font-weight:600;margin-bottom:8px}
+    .sc-teal .sc-label-en{color:rgba(255,255,255,0.40)}
+    .sc-gold .sc-label-en{color:rgba(184,134,11,0.60)}
+    .sc-green .sc-label-en{color:rgba(22,163,74,0.50)}
+    .sc-coral .sc-label-en{color:rgba(232,92,74,0.50)}
+    .sc-amount{font-family:var(--font-en);font-size:26px;font-weight:800;letter-spacing:-0.5px;line-height:1;margin-bottom:6px}
+    .sc-teal .sc-amount{color:white}
+    .sc-gold .sc-amount{color:var(--gold-deep)}
+    .sc-green .sc-amount{color:var(--green)}
+    .sc-coral .sc-amount{color:var(--coral)}
+    .sc-change{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-family:var(--font-en);font-size:10.5px;font-weight:700}
+    .sc-change.up{background:rgba(22,163,74,0.12);color:#16a34a;border:1px solid rgba(22,163,74,0.20)}
+    .sc-change.down{background:rgba(220,38,38,0.10);color:#dc2626;border:1px solid rgba(220,38,38,0.18)}
+
+    /* Section Card */
+    .section-card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);margin-bottom:18px;overflow:hidden}
+    .sc-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border-light);flex-wrap:wrap;gap:10px}
+    .sc-header-left{display:flex;align-items:center;gap:12px}
+    .sc-header-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .sci-login{background:linear-gradient(135deg,var(--teal-pale),#d1fae5)}
+    .sci-session{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
+    .sci-alert{background:linear-gradient(135deg,var(--coral-pale),#fecdd3)}
+    .sci-audit{background:linear-gradient(135deg,var(--purple-pale),#ddd6fe)}
+    .sc-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark)}
+    .sc-title-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+    .sc-body{padding:18px 22px 22px}
+
+    /* Login Activity Table */
+    .login-table{width:100%;border-collapse:collapse}
+    .login-table th{text-align:left;font-family:var(--font-en);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-light);padding:10px 12px;border-bottom:2px solid var(--border-light)}
+    .login-table td{padding:12px;border-bottom:1px solid var(--border-light);font-family:var(--font-bn);font-size:13px;color:var(--text-mid);vertical-align:middle}
+    .login-table tr:last-child td{border-bottom:none}
+    .login-table tr:hover td{background:var(--off-white)}
+    .login-device{display:flex;align-items:center;gap:10px}
+    .login-device-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--teal-xpale)}
+    .login-device-name{font-weight:600;color:var(--text-dark)}
+    .login-device-detail{font-family:var(--font-en);font-size:10.5px;color:var(--text-light);margin-top:1px}
+    .login-status{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-family:var(--font-en);font-size:10.5px;font-weight:700}
+    .login-status.current{background:var(--teal-pale);color:var(--teal);border:1px solid rgba(27,107,90,0.20)}
+    .login-status.success{background:var(--green-pale);color:var(--green);border:1px solid rgba(22,163,74,0.20)}
+    .login-status.failed{background:var(--coral-pale);color:var(--coral);border:1px solid rgba(232,92,74,0.20)}
+    .login-time{font-family:var(--font-en);font-size:11.5px;color:var(--text-light)}
+    .login-location{font-family:var(--font-bn);font-size:12px;color:var(--text-mid)}
+
+    /* Session Cards */
+    .session-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:800px){.session-grid{grid-template-columns:1fr}}
+    .session-card{padding:16px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);transition:all 0.2s}
+    .session-card:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+    .session-card.current{border-color:var(--teal);background:var(--teal-xpale)}
+    .session-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .session-device{display:flex;align-items:center;gap:10px}
+    .session-device-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--teal-pale)}
+    .session-device-name{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .session-device-type{font-family:var(--font-en);font-size:10.5px;color:var(--text-light);margin-top:1px}
+    .session-current-badge{padding:3px 10px;border-radius:20px;font-family:var(--font-en);font-size:10px;font-weight:700;background:var(--teal);color:white}
+    .session-details{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+    .session-detail{display:flex;align-items:center;gap:8px;font-family:var(--font-en);font-size:11.5px;color:var(--text-mid)}
+    .session-detail-icon{width:16px;text-align:center;flex-shrink:0}
+    .session-actions{display:flex;gap:8px}
+    .session-btn{padding:6px 12px;border-radius:8px;font-family:var(--font-bn);font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--border-light);background:var(--card-bg);color:var(--text-dark);transition:all 0.18s}
+    .session-btn:hover{border-color:var(--teal);color:var(--teal)}
+    .session-btn.danger{border-color:var(--coral);color:var(--coral)}
+    .session-btn.danger:hover{background:var(--coral-pale)}
+
+    /* Security Settings */
+    .settings-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:800px){.settings-grid{grid-template-columns:1fr}}
+    .setting-card{padding:18px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);transition:all 0.2s}
+    .setting-card:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+    .setting-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+    .setting-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-bottom:10px}
+    .setting-title{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .setting-desc{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.5;margin-bottom:12px}
+    .setting-status{display:flex;align-items:center;gap:6px}
+    .toggle-switch{width:40px;height:22px;border-radius:11px;background:var(--border);position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0}
+    .toggle-switch.on{background:var(--teal)}
+    .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 4px rgba(0,0,0,0.15);transition:transform 0.2s}
+    .toggle-switch.on::after{transform:translateX(18px)}
+    .setting-status-text{font-family:var(--font-en);font-size:10.5px;font-weight:700}
+    .setting-status-text.on{color:var(--teal)}
+    .setting-status-text.off{color:var(--text-light)}
+
+    /* Audit Log Timeline */
+    .audit-timeline{position:relative;padding-left:28px}
+    .audit-timeline::before{content:'';position:absolute;left:10px;top:4px;bottom:4px;width:2px;background:var(--border);border-radius:2px}
+    .audit-item{position:relative;padding-bottom:18px}
+    .audit-item:last-child{padding-bottom:0}
+    .audit-dot{position:absolute;left:-22px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--teal);background:white}
+    .audit-dot.warning{border-color:var(--amber)}
+    .audit-dot.danger{border-color:var(--coral)}
+    .audit-dot.success{border-color:var(--green)}
+    .audit-content{padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white)}
+    .audit-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:6px}
+    .audit-action{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .audit-time{font-family:var(--font-en);font-size:10.5px;color:var(--text-xlight)}
+    .audit-desc{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.4}
+    .audit-meta{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+    .audit-meta-item{font-family:var(--font-en);font-size:10px;color:var(--text-xlight);display:flex;align-items:center;gap:4px}
+
+    /* Toast */
+    #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <div class="nav-wordmark">Jolshaa</div>
+  </a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search Jolshaa..." />
+  </div>
+  <div class="nav-center">
+    <button class="nav-icon-btn" onclick="window.location='newsfeed.html'" title="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='friends.html'" title="Friends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='watch.html'" title="Watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='marketplace.html'" title="Marketplace"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='groups.html'" title="Groups"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='messenger.html'" title="Messenger"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='notifications.html'" title="Notifications"><div class="nav-badge">৭</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+  </div>
+  <button class="nav-sahajjo" onclick="window.location='sahajjo.html'"><span class="nav-sahajjo-dot"></span>সাহায্য চাই</button>
+  <div class="nav-right"><div class="nav-avatar" onclick="window.location='profile.html'">আ</div></div>
+</nav>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sb-section-lbl">Security</div>
+    <div class="sb-nav">
+      <button class="sb-item active"><div class="si-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="si-bn">নিরাপত্তা সারসংক্ষেপ</div><div class="si-en">Security Overview</div></div></button>
+      <button class="sb-item"><div class="si-icon" style="background:var(--teal-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></div><div><div class="si-bn">লগইন কার্যক্রম</div><div class="si-en">Login Activity</div></div></button>
+      <button class="sb-item"><div class="si-icon" style="background:var(--blue-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><div class="si-bn">সক্রিয় সেশন</div><div class="si-en">Active Sessions</div></div></button>
+      <button class="sb-item"><div class="si-icon" style="background:var(--coral-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div><div class="si-bn">নিরাপত্তা সতর্কতা</div><div class="si-en">Security Alerts</div></div></button>
+      <button class="sb-item"><div class="si-icon" style="background:var(--purple-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="si-bn">অডিট লগ</div><div class="si-en">Audit Log</div></div></button>
+    </div>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section-lbl">Quick Links</div>
+    <div class="sb-nav">
+      <button class="sb-item" onclick="window.location='settings.html'"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div><div class="si-bn">সেটিংস</div><div class="si-en">Settings</div></div></button>
+      <button class="sb-item" onclick="window.location='privacy-center.html'"><div class="si-icon" style="background:#ede9fe"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="si-bn">গোপনীয়তা</div><div class="si-en">Privacy Center</div></div></button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- Page Header -->
+    <div class="page-hdr">
+      <div class="ph-left">
+        <div class="ph-av">🔐</div>
+        <div>
+          <div class="ph-title-bn">নিরাপত্তা ও অডিট লগ</div>
+          <div class="ph-title-en">Security & Audit Logs · Jolshaa</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <button class="btn-secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          রিপোর্ট
+        </button>
+        <button class="btn-primary" onclick="showToast('স্ক্যান শুরু হয়েছে!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          নিরাপত্তা স্ক্যান
+        </button>
+      </div>
+    </div>
+
+    <!-- Security Score -->
+    <div class="security-score-card">
+      <div class="ss-score-wrap">
+        <div class="ss-score-circle">
+          <div class="ss-score-inner">
+            <div class="ss-score-num">85</div>
+            <div class="ss-score-label">/ 100</div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-info">
+        <div class="ss-title">আপনার নিরাপত্তা স্কোর</div>
+        <div class="ss-desc">আপনার অ্যাকাউন্ট ভালো সুরক্ষিত আছে। দুটি-ফ্যাক্টর অথেনটিকেশন চালু করে আরও নিরাপদ করুন।</div>
+        <div class="ss-actions">
+          <button class="ss-action-btn" onclick="showToast('পাসওয়ার্ড পরিবর্তন ফর্ম খুলছে...')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            পাসওয়ার্ড পরিবর্তন
+          </button>
+          <button class="ss-action-btn" onclick="showToast('2FA সেটিংস খুলছে...')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            2FA চালু করুন
+          </button>
+          <button class="ss-action-btn" onclick="showToast('ট্রাস্টেড ডিভাইস দেখছে...')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            ট্রাস্টেড ডিভাইস
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stat-grid">
+      <div class="stat-card sc-teal">
+        <div class="sc-icon sci-teal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-light)" stroke-width="2.2" stroke-linecap="round"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg></div>
+        <div class="sc-label-bn">মোট লগইন</div>
+        <div class="sc-label-en">TOTAL LOGINS</div>
+        <div class="sc-amount">১,২৪৭</div>
+        <div class="sc-change up">+২৩ এই সপ্তাহে</div>
+      </div>
+      <div class="stat-card sc-green">
+        <div class="sc-icon sci-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="sc-label-bn">সফল লগইন</div>
+        <div class="sc-label-en">SUCCESSFUL LOGINS</div>
+        <div class="sc-amount">১,২১৮</div>
+        <div class="sc-change up">৯৭.৭% সফলতা</div>
+      </div>
+      <div class="stat-card sc-coral">
+        <div class="sc-icon sci-coral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg></div>
+        <div class="sc-label-bn">ব্যর্থ লগইন</div>
+        <div class="sc-label-en">FAILED LOGINS</div>
+        <div class="sc-amount">২৯</div>
+        <div class="sc-change down">+৫ এই সপ্তাহে</div>
+      </div>
+      <div class="stat-card sc-gold">
+        <div class="sc-icon sci-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <div class="sc-label-bn">সক্রিয় সেশন</div>
+        <div class="sc-label-en">ACTIVE SESSIONS</div>
+        <div class="sc-amount">৩</div>
+        <div class="sc-change up">সব স্বাভাবিক</div>
+      </div>
+    </div>
+
+    <!-- Login Activity -->
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-header-left">
+          <div class="sc-header-icon sci-login">📋</div>
+          <div>
+            <div class="sc-title">সাম্প্রতিক লগইন কার্যক্রম</div>
+            <div class="sc-title-en">Recent Login Activity</div>
+          </div>
+        </div>
+        <button class="ss-action-btn" onclick="showToast('সব লগইন দেখাচ্ছে...')">সব দেখুন</button>
+      </div>
+      <div class="sc-body" style="padding:0;overflow-x:auto">
+        <table class="login-table">
+          <thead>
+            <tr>
+              <th>ডিভাইস</th>
+              <th>অবস্থান</th>
+              <th>সময়</th>
+              <th>স্ট্যাটাস</th>
+              <th>আইপি</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="login-device">
+                  <div class="login-device-icon">💻</div>
+                  <div>
+                    <div class="login-device-name">Chrome on Windows</div>
+                    <div class="login-device-detail">Windows 11 · Dhaka</div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="login-location">ঢাকা, বাংলাদেশ</div></td>
+              <td><div class="login-time">আজ ২:৩০ PM</div></td>
+              <td><span class="login-status current">● Current</span></td>
+              <td><div class="login-time">103.28.12.45</div></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="login-device">
+                  <div class="login-device-icon">📱</div>
+                  <div>
+                    <div class="login-device-name">Safari on iPhone</div>
+                    <div class="login-device-detail">iOS 17.4 · Chattogram</div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="login-location">চট্টগ্রাম, বাংলাদেশ</div></td>
+              <td><div class="login-time">গতকাল ৮:১৫ PM</div></td>
+              <td><span class="login-status success">✓ Success</span></td>
+              <td><div class="login-time">103.28.15.89</div></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="login-device">
+                  <div class="login-device-icon">📱</div>
+                  <div>
+                    <div class="login-device-name">Chrome on Android</div>
+                    <div class="login-device-detail">Android 14 · Sylhet</div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="login-location">সিলেট, বাংলাদেশ</div></td>
+              <td><div class="login-time">২ দিন আগে ১১:৪৫ AM</div></td>
+              <td><span class="login-status success">✓ Success</span></td>
+              <td><div class="login-time">103.28.22.12</div></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="login-device">
+                  <div class="login-device-icon">💻</div>
+                  <div>
+                    <div class="login-device-name">Firefox on Windows</div>
+                    <div class="login-device-detail">Windows 10 · Unknown</div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="login-location">রাজশাহী, বাংলাদেশ</div></td>
+              <td><div class="login-time">৩ দিন আগে ৩:২০ AM</div></td>
+              <td><span class="login-status failed">✕ Failed</span></td>
+              <td><div class="login-time">103.28.31.67</div></td>
+            </tr>
+            <tr>
+              <td>
+                <div class="login-device">
+                  <div class="login-device-icon">📱</div>
+                  <div>
+                    <div class="login-device-name">Safari on iPhone</div>
+                    <div class="login-device-detail">iOS 17.3 · Dhaka</div>
+                  </div>
+                </div>
+              </td>
+              <td><div class="login-location">ঢাকা, বাংলাদেশ</div></td>
+              <td><div class="login-time">৫ দিন আগে ৬:৫০ PM</div></td>
+              <td><span class="login-status success">✓ Success</span></td>
+              <td><div class="login-time">103.28.18.34</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Active Sessions -->
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-header-left">
+          <div class="sc-header-icon sci-session">🖥️</div>
+          <div>
+            <div class="sc-title">সক্রিয় সেশন</div>
+            <div class="sc-title-en">Active Sessions</div>
+          </div>
+        </div>
+        <button class="ss-action-btn" style="border-color:var(--coral);color:var(--coral)" onclick="showToast('সব সেশন বন্ধ করা হয়েছে!')">সব বন্ধ করুন</button>
+      </div>
+      <div class="sc-body">
+        <div class="session-grid">
+          <div class="session-card current">
+            <div class="session-top">
+              <div class="session-device">
+                <div class="session-device-icon">💻</div>
+                <div>
+                  <div class="session-device-name">Chrome on Windows</div>
+                  <div class="session-device-type">Windows 11 · Dhaka</div>
+                </div>
+              </div>
+              <div class="session-current-badge">Current</div>
+            </div>
+            <div class="session-details">
+              <div class="session-detail"><span class="session-detail-icon">📍</span> ঢাকা, বাংলাদেশ</div>
+              <div class="session-detail"><span class="session-detail-icon">🌐</span> 103.28.12.45</div>
+              <div class="session-detail"><span class="session-detail-icon">🕐</span> সর্বশেষ: আজ ২:৩০ PM</div>
+            </div>
+            <div class="session-actions">
+              <button class="session-btn" onclick="showToast('সেশন রিফ্রেশ করা হয়েছে!')">রিফ্রেশ</button>
+            </div>
+          </div>
+          <div class="session-card">
+            <div class="session-top">
+              <div class="session-device">
+                <div class="session-device-icon">📱</div>
+                <div>
+                  <div class="session-device-name">Safari on iPhone</div>
+                  <div class="session-device-type">iOS 17.4 · Chattogram</div>
+                </div>
+              </div>
+            </div>
+            <div class="session-details">
+              <div class="session-detail"><span class="session-detail-icon">📍</span> চট্টগ্রাম, বাংলাদেশ</div>
+              <div class="session-detail"><span class="session-detail-icon">🌐</span> 103.28.15.89</div>
+              <div class="session-detail"><span class="session-detail-icon">🕐</span> সর্বশেষ: গতকাল ৮:১৫ PM</div>
+            </div>
+            <div class="session-actions">
+              <button class="session-btn danger" onclick="showToast('সেশন বন্ধ করা হয়েছে!')">বন্ধ করুন</button>
+            </div>
+          </div>
+          <div class="session-card">
+            <div class="session-top">
+              <div class="session-device">
+                <div class="session-device-icon">📱</div>
+                <div>
+                  <div class="session-device-name">Chrome on Android</div>
+                  <div class="session-device-type">Android 14 · Sylhet</div>
+                </div>
+              </div>
+            </div>
+            <div class="session-details">
+              <div class="session-detail"><span class="session-detail-icon">📍</span> সিলেট, বাংলাদেশ</div>
+              <div class="session-detail"><span class="session-detail-icon">🌐</span> 103.28.22.12</div>
+              <div class="session-detail"><span class="session-detail-icon">🕐</span> সর্বশেষ: ২ দিন আগে</div>
+            </div>
+            <div class="session-actions">
+              <button class="session-btn danger" onclick="showToast('সেশন বন্ধ করা হয়েছে!')">বন্ধ করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Security Settings -->
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-header-left">
+          <div class="sc-header-icon sci-alert">🛡️</div>
+          <div>
+            <div class="sc-title">নিরাপত্তা সেটিংস</div>
+            <div class="sc-title-en">Security Settings</div>
+          </div>
+        </div>
+      </div>
+      <div class="sc-body">
+        <div class="settings-grid">
+          <div class="setting-card">
+            <div class="setting-icon" style="background:var(--teal-pale)">🔐</div>
+            <div class="setting-title">দুই-ফ্যাক্টর অথেনটিকেশন</div>
+            <div class="setting-desc">আপনার অ্যাকাউন্টে অতিরিক্ত সুরক্ষা স্তর যোগ করুন। লগইন সময় ফোনে কোড পাঠানো হবে।</div>
+            <div class="setting-status">
+              <div class="toggle-switch" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'2FA চালু হয়েছে!':'2FA বন্ধ হয়েছে!')"></div>
+              <span class="setting-status-text off">Off</span>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-icon" style="background:var(--coral-pale)">🔔</div>
+            <div class="setting-title">লগইন সতর্কতা</div>
+            <div class="setting-desc">নতুন ডিভাইস থেকে লগইন হলে ইমেইল ও নোটিফিকেশনে জানানো হবে।</div>
+            <div class="setting-status">
+              <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'সতর্কতা চালু!':'সতর্কতা বন্ধ!')"></div>
+              <span class="setting-status-text on">On</span>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-icon" style="background:var(--purple-pale)">📍</div>
+            <div class="setting-title">অবস্থান ট্র্যাকিং</div>
+            <div class="setting-desc">লগইন অবস্থান সংরক্ষণ করুন যাতে সন্দেহজনক কার্যক্রম শনাক্ত করা যায়।</div>
+            <div class="setting-status">
+              <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'অবস্থান ট্র্যাকিং চালু!':'অবস্থান ট্র্যাকিং বন্ধ!')"></div>
+              <span class="setting-status-text on">On</span>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-icon" style="background:var(--gold-pale)">⏰</div>
+            <div class="setting-title">স্বয়ংক্রিয় লগআউট</div>
+            <div class="setting-desc">নিষ্ক্রিয় থাকলে নির্দিষ্ট সময় পর স্বয়ংক্রিয়ভাবে লগআউট হবে।</div>
+            <div class="setting-status">
+              <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'স্বয়ংক্রিয় লগআউট চালু!':'স্বয়ংক্রিয় লগআউট বন্ধ!')"></div>
+              <span class="setting-status-text on">On</span>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-icon" style="background:#e0f2fe">🔑</div>
+            <div class="setting-title">পাসকী সাপোর্ট</div>
+            <div class="setting-desc">পাসওয়ার্ড ছাড়াই বায়োমেট্রিক দিয়ে লগইন করুন।</div>
+            <div class="setting-status">
+              <div class="toggle-switch" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'পাসকী চালু!':'পাসকী বন্ধ!')"></div>
+              <span class="setting-status-text off">Off</span>
+            </div>
+          </div>
+          <div class="setting-card">
+            <div class="setting-icon" style="background:var(--green-pale)">✅</div>
+            <div class="setting-title">লগইন অনুমোদন</div>
+            <div class="setting-desc">নতুন ডিভাইস থেকে লগইনের জন্য আপনার অনুমোদন প্রয়োজন হবে।</div>
+            <div class="setting-status">
+              <div class="toggle-switch" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'লগইন অনুমোদন চালু!':'লগইন অনুমোদন বন্ধ!')"></div>
+              <span class="setting-status-text off">Off</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Audit Log -->
+    <div class="section-card">
+      <div class="sc-header">
+        <div class="sc-header-left">
+          <div class="sc-header-icon sci-audit">📜</div>
+          <div>
+            <div class="sc-title">নিরাপত্তা অডিট লগ</div>
+            <div class="sc-title-en">Security Audit Log</div>
+          </div>
+        </div>
+        <button class="ss-action-btn" onclick="showToast('লগ ফিল্টার খুলছে...')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          ফিল্টার
+        </button>
+      </div>
+      <div class="sc-body">
+        <div class="audit-timeline">
+          <div class="audit-item">
+            <div class="audit-dot success"></div>
+            <div class="audit-content">
+              <div class="audit-header">
+                <div class="audit-action">✅ সফল লগইন</div>
+                <div class="audit-time">আজ ২:৩০ PM</div>
+              </div>
+              <div class="audit-desc">Chrome on Windows থেকে সফলভাবে লগইন করা হয়েছে।</div>
+              <div class="audit-meta">
+                <div class="audit-meta-item">📍 ঢাকা, বাংলাদেশ</div>
+                <div class="audit-meta-item">🌐 103.28.12.45</div>
+                <div class="audit-meta-item">💻 Windows 11</div>
+              </div>
+            </div>
+          </div>
+          <div class="audit-item">
+            <div class="audit-dot warning"></div>
+            <div class="audit-content">
+              <div class="audit-header">
+                <div class="audit-action">⚠️ ব্যর্থ লগইন প্রচেষ্টা</div>
+                <div class="audit-time">৩ দিন আগে ৩:২০ AM</div>
+              </div>
+              <div class="audit-desc">Firefox on Windows থেকে ভুল পাসওয়ার্ড দিয়ে লগইনে চেষ্টা করা হয়েছে।</div>
+              <div class="audit-meta">
+                <div class="audit-meta-item">📍 রাজশাহী, বাংলাদেশ</div>
+                <div class="audit-meta-item">🌐 103.28.31.67</div>
+                <div class="audit-meta-item">❌ ভুল পাসওয়ার্ড</div>
+              </div>
+            </div>
+          </div>
+          <div class="audit-item">
+            <div class="audit-dot"></div>
+            <div class="audit-content">
+              <div class="audit-header">
+                <div class="audit-action">🔑 পাসওয়ার্ড পরিবর্তন</div>
+                <div class="audit-time">১ সপ্তাহ আগে ১০:১৫ AM</div>
+              </div>
+              <div class="audit-desc">আপনার পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে।</div>
+              <div class="audit-meta">
+                <div class="audit-meta-item">📍 ঢাকা, বাংলাদেশ</div>
+                <div class="audit-meta-item">✅ নিশ্চিতকরণ ইমেইল পাঠানো হয়েছে</div>
+              </div>
+            </div>
+          </div>
+          <div class="audit-item">
+            <div class="audit-dot success"></div>
+            <div class="audit-content">
+              <div class="audit-header">
+                <div class="audit-action">📱 নতুন ডিভাইস যোগ</div>
+                <div class="audit-time">২ সপ্তাহ আগে ৪:৪৫ PM</div>
+              </div>
+              <div class="audit-desc">Safari on iPhone (iOS 17.4) ট্রাস্টেড ডিভাইস হিসেবে যোগ করা হয়েছে।</div>
+              <div class="audit-meta">
+                <div class="audit-meta-item">📍 চট্টগ্রাম, বাংলাদেশ</div>
+                <div class="audit-meta-item">✅ অনুমোদিত</div>
+              </div>
+            </div>
+          </div>
+          <div class="audit-item">
+            <div class="audit-dot danger"></div>
+            <div class="audit-content">
+              <div class="audit-header">
+                <div class="audit-action">🚨 সন্দেহজনক কার্যক্রম</div>
+                <div class="audit-time">৩ সপ্তাহ আগে ২:১০ AM</div>
+              </div>
+              <div class="audit-desc">অস্বাভাবিক সময়ে একটি লগইন প্রচেষ্টা শনাক্ত করা হয়েছে। আপনার পাসওয়ার্ড পরিবর্তন করা হয়েছে।</div>
+              <div class="audit-meta">
+                <div class="audit-meta-item">📍 খুলনা, বাংলাদেশ</div>
+                <div class="audit-meta-item">🌐 103.28.45.92</div>
+                <div class="audit-meta-item">🔒 সুরক্ষিত</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2600);
+}
+</script>
+</body>
+</html>
