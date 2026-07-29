@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>রিপোর্ট সেন্টার — জলশা | Report Center</title>
+  <meta name="description" content="জলশা রিপোর্ট সেন্টার — অনুপযুক্ত কনটেন্ট রিপোর্ট করুন, আমরা দ্রুত ব্যবস্থা নেই।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* NAVBAR */
+    .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px; }
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* PAGE BODY */
+    .page-body { padding-top: var(--nav-h); }
+
+    /* FEATURE HERO */
+    .feature-hero { background: linear-gradient(160deg, #fef2f2 0%, #fef9ec 40%, #f5f0ff 70%, #f2f9f7 100%); border-bottom: 1px solid var(--border-light); padding: 32px 28px 28px; position: relative; overflow: hidden; }
+    .feature-hero::before { content:''; position:absolute; right:-60px; top:-60px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(232,92,74,0.07) 0%, transparent 65%); }
+    .feature-hero::after { content:''; position:absolute; left:5%; bottom:-80px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(27,107,90,0.05) 0%, transparent 65%); }
+    .fh-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .fh-icon { width: 76px; height: 76px; border-radius: 22px; flex-shrink: 0; background: white; border: 1.5px solid var(--border-light); box-shadow: 0 6px 24px rgba(232,92,74,0.12), 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; position: relative; }
+    .fh-icon::after { content:''; position:absolute; inset:-4px; border-radius:26px; background: linear-gradient(135deg, rgba(232,92,74,0.10), rgba(27,107,90,0.08), rgba(124,58,237,0.08)); z-index:-1; filter:blur(4px); }
+    .fh-text { flex: 1; min-width: 220px; }
+    .fh-title { font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+    .fh-title-en { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--coral); display: block; margin-top: 2px; margin-bottom: 7px; }
+    .fh-sub { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; max-width: 500px; }
+    .fh-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 10px; background: var(--coral-pale); border: 1.5px solid rgba(232,92,74,0.15); margin-left: auto; flex-shrink: 0; }
+    .fh-badge-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--coral); display: flex; align-items: center; justify-content: center; }
+    .fh-badge-text { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--coral); }
+    .fh-badge-sub { font-family: var(--font-en); font-size: 9px; color: var(--text-light); margin-top: 1px; }
+
+    /* CONTENT WRAP */
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* REPORT TABS */
+    .report-tabs { display:flex; gap:4px; margin-bottom:20px; background:var(--card-bg); border-radius:var(--radius-md); border:1px solid var(--border-light); padding:6px; overflow-x:auto; }
+    .report-tab { padding:10px 16px; border-radius:var(--radius-sm); border:none; background:transparent; font-family:var(--font-bn); font-size:13px; font-weight:600; color:var(--text-light); cursor:pointer; transition:all 0.2s; white-space:nowrap; }
+    .report-tab:hover { background:var(--off-white); color:var(--text-dark); }
+    .report-tab.active { background:var(--teal); color:white; box-shadow:0 2px 8px rgba(27,107,90,0.3); }
+
+    /* REPORT TYPE CARDS */
+    .report-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px; }
+    .report-type-card { background:var(--card-bg); border-radius:var(--radius-lg); border:1.5px solid var(--border-light); padding:24px 20px; cursor:pointer; transition:all 0.2s; text-align:center; }
+    .report-type-card:hover { border-color:var(--teal); transform:translateY(-3px); box-shadow:var(--shadow-md); }
+    .rtc-icon { width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:28px; margin:0 auto 14px; }
+    .rtc-title { font-family:var(--font-bn); font-size:16px; font-weight:700; color:var(--text-dark); margin-bottom:6px; }
+    .rtc-desc { font-family:var(--font-bn); font-size:12px; color:var(--text-light); line-height:1.5; margin-bottom:10px; }
+    .rtc-count { font-family:var(--font-en); font-size:11px; font-weight:600; color:var(--teal); }
+
+    /* SECTION CARD */
+    .section-card { background:var(--card-bg); border-radius:var(--radius-lg); border:1px solid var(--border-light); box-shadow:var(--shadow-sm); margin-bottom:20px; overflow:hidden; }
+    .sc-header { display:flex; align-items:center; gap:12px; padding:20px 22px 16px; border-bottom:1px solid var(--border-light); }
+    .sc-icon { width:44px; height:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+    .sc-title { font-family:var(--font-bn); font-size:17px; font-weight:700; color:var(--text-dark); }
+    .sc-title-en { font-family:var(--font-en); font-size:11px; color:var(--text-light); margin-top:2px; }
+    .sc-body { padding:18px 22px 22px; }
+
+    /* FILTER BAR */
+    .filter-bar { display:flex; align-items:center; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+    .filter-chips { display:flex; gap:6px; flex-wrap:wrap; }
+    .filter-chip { padding:7px 14px; border-radius:50px; border:1.5px solid var(--border); background:var(--card-bg); font-family:var(--font-bn); font-size:12px; font-weight:500; color:var(--text-mid); cursor:pointer; transition:all 0.18s; }
+    .filter-chip:hover { border-color:var(--teal); color:var(--teal); background:var(--teal-xpale); }
+    .filter-chip.active { background:var(--teal); border-color:var(--teal); color:white; }
+
+    /* REPORT ITEMS */
+    .report-list { display:flex; flex-direction:column; gap:10px; }
+    .report-item { display:flex; align-items:center; gap:14px; padding:16px; border-radius:var(--radius-md); border:1px solid var(--border-light); background:var(--off-white); transition:all 0.18s; }
+    .report-item:hover { border-color:var(--teal); }
+    .ri-icon { width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .ri-content { flex:1; }
+    .ri-title { font-family:var(--font-bn); font-size:14px; font-weight:600; color:var(--text-dark); }
+    .ri-meta { font-family:var(--font-en); font-size:11px; color:var(--text-light); margin-top:3px; }
+    .ri-severity { padding:4px 10px; border-radius:6px; font-family:var(--font-en); font-size:10px; font-weight:700; text-transform:uppercase; }
+    .ri-severity.high { background:var(--coral-pale); color:var(--coral); }
+    .ri-severity.medium { background:var(--amber-pale); color:var(--amber); }
+    .ri-severity.low { background:var(--teal-pale); color:var(--teal); }
+    .ri-status { padding:4px 10px; border-radius:6px; font-family:var(--font-bn); font-size:11px; font-weight:600; white-space:nowrap; }
+    .ri-status.pending { background:var(--amber-pale); color:var(--amber); }
+    .ri-status.reviewed { background:#e0f2fe; color:#0284c7; }
+    .ri-status.resolved { background:var(--teal-pale); color:var(--teal); }
+
+    /* REPORT WIZARD MODAL */
+    .report-modal { display:none; position:fixed; inset:0; z-index:500; background:rgba(0,0,0,0.5); backdrop-filter:blur(4px); align-items:center; justify-content:center; }
+    .report-modal.active { display:flex; }
+    .report-wizard { background:var(--card-bg); border-radius:var(--radius-lg); width:90%; max-width:520px; padding:28px; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.3); max-height:90vh; overflow-y:auto; }
+    .wizard-close { position:absolute; top:12px; right:12px; width:32px; height:32px; border-radius:50%; border:none; background:var(--off-white); cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; }
+    .wizard-progress { display:flex; gap:8px; margin-bottom:24px; }
+    .wizard-step { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-en); font-size:13px; font-weight:700; background:var(--off-white); color:var(--text-light); }
+    .wizard-step.active { background:var(--teal); color:white; }
+    .wizard-step.done { background:var(--teal-pale); color:var(--teal); }
+    .wizard-page { display:none; }
+    .wizard-page.active { display:block; }
+    .wizard-page h3 { font-family:var(--font-bn); font-size:18px; font-weight:700; margin-bottom:6px; }
+    .wizard-page p { font-family:var(--font-bn); font-size:13px; color:var(--text-mid); margin-bottom:16px; }
+    .wizard-options { display:flex; flex-direction:column; gap:8px; }
+    .wizard-option { display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:var(--radius-sm); border:1.5px solid var(--border-light); background:var(--off-white); cursor:pointer; transition:all 0.18s; font-family:var(--font-bn); font-size:14px; }
+    .wizard-option:hover { border-color:var(--teal); background:var(--teal-xpale); }
+    .wizard-option input { accent-color:var(--teal); }
+    .wizard-textarea { width:100%; padding:12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); font-family:var(--font-bn); font-size:13px; resize:vertical; min-height:100px; }
+    .wizard-textarea:focus { border-color:var(--teal); outline:none; box-shadow:0 0 0 3px rgba(27,107,90,0.1); }
+    .wizard-upload { margin-top:12px; }
+    .wizard-upload-btn { display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:var(--radius-sm); border:1.5px dashed var(--border); background:var(--off-white); font-family:var(--font-bn); font-size:13px; cursor:pointer; transition:all 0.18s; }
+    .wizard-upload-btn:hover { border-color:var(--teal); color:var(--teal); }
+    .wizard-upload-hint { font-family:var(--font-en); font-size:11px; color:var(--text-light); margin-top:6px; }
+    .wizard-confirm-icon { font-size:48px; text-align:center; margin-bottom:12px; }
+    .wizard-confirm-id { font-family:var(--font-en); font-size:14px; font-weight:700; color:var(--teal); text-align:center; margin-top:12px; padding:8px; background:var(--teal-pale); border-radius:var(--radius-sm); }
+    .wizard-severity-badge { text-align:center; margin-top:8px; font-family:var(--font-bn); font-size:13px; color:var(--text-mid); }
+    .wizard-severity-badge span { font-weight:700; color:var(--amber); }
+    .wizard-nav { display:flex; gap:10px; margin-top:20px; }
+    .wizard-nav button { flex:1; padding:12px; border-radius:var(--radius-sm); border:none; font-family:var(--font-bn); font-size:14px; font-weight:600; cursor:pointer; }
+    .wizard-prev { background:var(--off-white); color:var(--text-mid); }
+    .wizard-next { background:var(--teal); color:white; }
+
+    /* GUIDELINES LINK */
+    .guidelines-card { display:flex; align-items:center; gap:16px; padding:18px 22px; background:linear-gradient(135deg,var(--teal-xpale),#f0fdf4); border-radius:var(--radius-lg); border:1.5px solid rgba(27,107,90,0.15); margin-bottom:20px; cursor:pointer; transition:all 0.2s; text-decoration:none; color:inherit; }
+    .guidelines-card:hover { border-color:var(--teal); transform:translateY(-1px); box-shadow:var(--shadow-sm); }
+    .guidelines-icon { width:44px; height:44px; border-radius:12px; background:var(--teal-pale); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; }
+    .guidelines-text { flex:1; }
+    .guidelines-title { font-family:var(--font-bn); font-size:15px; font-weight:700; color:var(--text-dark); }
+    .guidelines-desc { font-family:var(--font-bn); font-size:12px; color:var(--text-light); margin-top:2px; }
+    .guidelines-arrow { font-size:18px; color:var(--text-light); }
+
+    /* FOOTER */
+    .page-footer { background:var(--card-bg); border-top:1px solid var(--border-light); padding:20px 28px; text-align:center; }
+    .pf-links { display:flex; justify-content:center; gap:16px; margin-bottom:10px; flex-wrap:wrap; }
+    .pf-link { font-family:var(--font-bn); font-size:12px; color:var(--text-light); text-decoration:none; transition:color 0.18s; }
+    .pf-link:hover { color:var(--teal); }
+    .pf-copy { font-family:var(--font-en); font-size:11px; color:var(--text-xlight); }
+
+    /* TOAST */
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
+    .toast.show{opacity:1;visibility:visible}
+
+    /* RESPONSIVE */
+    @media(max-width:860px){.report-grid{grid-template-columns:repeat(2,1fr)}.fh-inner{flex-direction:column;align-items:flex-start}.fh-badge{margin-left:0}}
+    @media(max-width:600px){.nav-search{display:none}.nav-center{display:none}.nav-sahajjo span:last-child{display:none}.nav-sahajjo{padding:8px 12px}.feature-hero{padding:24px 16px 20px}.fh-title{font-size:22px}.content-wrap{padding:20px 14px 40px}.report-grid{grid-template-columns:1fr}.report-item{flex-wrap:wrap}.ri-severity,.ri-status{margin-top:6px}.wizard-nav{flex-direction:column}.report-tabs{gap:2px;padding:4px}.report-tab{padding:8px 12px;font-size:12px}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="খুঁজুন..." />
+  </div>
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="friends.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-badge">3</span></a>
+    <a href="watch.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></a>
+    <a href="marketplace.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a href="groups.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></a>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span><span>সাহায্য চাই</span></a>
+  <div class="nav-right">
+    <a href="messenger.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-badge">2</span></a>
+    <a href="notifications.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-badge">5</span></a>
+    <div class="nav-avatar" onclick="window.location='profile.html'">র</div>
+  </div>
+</nav>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+<!-- FEATURE HERO -->
+<div class="feature-hero">
+  <div class="fh-inner">
+    <div class="fh-icon">🛡️</div>
+    <div class="fh-text">
+      <div class="fh-title">রিপোর্ট সেন্টার<div class="fh-title-en">Report Center</div></div>
+      <div class="fh-sub">অনুপযুক্ত কনটেন্ট রিপোর্ট করুন। আমরা ২৪ ঘণ্টার মধ্যে ব্যবস্থা নেই। আপনার অভিজ্ঞতা নিরাপদ রাখতে আমরা প্রতিশ্রুতিবদ্ধ।</div>
+    </div>
+    <div class="fh-badge">
+      <div class="fh-badge-icon">⏱️</div>
+      <div><div class="fh-badge-text">২৪ ঘণ্টায় সমাধান</div><div class="fh-badge-sub">Response within 24h</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- Report Tabs -->
+  <div class="report-tabs">
+    <button class="report-tab active" onclick="setTab('all',this)">🛡️ সব রিপোর্ট</button>
+    <button class="report-tab" onclick="setTab('post',this)">📝 পোস্ট</button>
+    <button class="report-tab" onclick="setTab('comment',this)">💬 কমেন্ট</button>
+    <button class="report-tab" onclick="setTab('message',this)">✉️ মেসেজ</button>
+    <button class="report-tab" onclick="setTab('profile',this)">👤 প্রোফাইল</button>
+    <button class="report-tab" onclick="setTab('group',this)">👥 গ্রুপ</button>
+    <button class="report-tab" onclick="setTab('page',this)">📄 পেজ</button>
+  </div>
+
+  <!-- Report Type Cards -->
+  <div class="report-grid">
+    <div class="report-type-card" onclick="openWizard('post')">
+      <div class="rtc-icon" style="background:var(--coral-pale)">📝</div>
+      <div class="rtc-title">পোস্ট রিপোর্ট</div>
+      <div class="rtc-desc">নগ্নতা, ঘৃণাস্পদ ভাষা, মিথ্যা তথ্য, স্প্যাম</div>
+      <div class="rtc-count">৪৫টি রিপোর্ট</div>
+    </div>
+    <div class="report-type-card" onclick="openWizard('comment')">
+      <div class="rtc-icon" style="background:var(--amber-pale)">💬</div>
+      <div class="rtc-title">কমেন্ট রিপোর্ট</div>
+      <div class="rtc-desc">হয়রানি, বুলিং, ঘৃণাস্পদ ভাষা</div>
+      <div class="rtc-count">২৮টি রিপোর্ট</div>
+    </div>
+    <div class="report-type-card" onclick="openWizard('message')">
+      <div class="rtc-icon" style="background:var(--purple-pale)">✉️</div>
+      <div class="rtc-title">মেসেজ রিপোর্ট</div>
+      <div class="rtc-desc">হয়রানি, হুমকি, স্প্যাম</div>
+      <div class="rtc-count">১২টি রিপোর্ট</div>
+    </div>
+    <div class="report-type-card" onclick="openWizard('profile')">
+      <div class="rtc-icon" style="background:#e0f2fe">👤</div>
+      <div class="rtc-title">প্রোফাইল রিপোর্ট</div>
+      <div class="rtc-desc">জাল অ্যাকাউন্ট, ছদ্মবেশ, হয়রানি</div>
+      <div class="rtc-count">১৮টি রিপোর্ট</div>
+    </div>
+    <div class="report-type-card" onclick="openWizard('group')">
+      <div class="rtc-icon" style="background:var(--teal-pale)">👥</div>
+      <div class="rtc-title">গ্রুপ রিপোর্ট</div>
+      <div class="rtc-desc">ক্ষতিকর কনটেন্ট, স্প্যাম, নীতি লঙ্ঘন</div>
+      <div class="rtc-count">৮টি রিপোর্ট</div>
+    </div>
+    <div class="report-type-card" onclick="openWizard('page')">
+      <div class="rtc-icon" style="background:var(--amber-pale)">📄</div>
+      <div class="rtc-title">পেজ রিপোর্ট</div>
+      <div class="rtc-desc">ছদ্মবেশ, প্রতারণা, বৌদ্ধিক সম্পত্তি</div>
+      <div class="rtc-count">৫টি রিপোর্ট</div>
+    </div>
+  </div>
+
+  <!-- Community Guidelines Link -->
+  <a href="content-hub.html" class="guidelines-card">
+    <div class="guidelines-icon">📋</div>
+    <div class="guidelines-text">
+      <div class="guidelines-title">কমিউনিটি গাইডলাইন পড়ুন</div>
+      <div class="guidelines-desc">জানুন কী কনটেন্ট অনুমোদিত এবং কী নয় — আমাদের নীতি মেনে চলুন</div>
+    </div>
+    <div class="guidelines-arrow">→</div>
+  </a>
+
+  <!-- My Reports Section -->
+  <div class="section-card" id="my-reports">
+    <div class="sc-header">
+      <div class="sc-icon" style="background:var(--teal-pale)">📋</div>
+      <div><div class="sc-title">আমার রিপোর্ট</div><div class="sc-title-en">My Reports</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="filter-bar">
+        <div class="filter-chips">
+          <button class="filter-chip active" onclick="filterReports('all',this)">সব</button>
+          <button class="filter-chip" onclick="filterReports('pending',this)">⏳ বিচারাধীন</button>
+          <button class="filter-chip" onclick="filterReports('reviewed',this)">🔍 পর্যালোচিত</button>
+          <button class="filter-chip" onclick="filterReports('resolved',this)">✅ সমাধান</button>
+        </div>
+      </div>
+      <div class="report-list">
+        <div class="report-item" data-type="post" data-status="pending">
+          <div class="ri-icon" style="background:var(--coral-pale)">📝</div>
+          <div class="ri-content">
+            <div class="ri-title">পোস্ট রিপোর্ট — ঘৃণাস্পদ ভাষা</div>
+            <div class="ri-meta">রিপোর্ট করেছেন: আজ ১৪:৩০ • ID: #RPT-001</div>
+          </div>
+          <div class="ri-severity high">High</div>
+          <div class="ri-status pending">বিচারাধীন</div>
+        </div>
+        <div class="report-item" data-type="profile" data-status="resolved">
+          <div class="ri-icon" style="background:#e0f2fe">👤</div>
+          <div class="ri-content">
+            <div class="ri-title">প্রোফাইল রিপোর্ট — জাল অ্যাকাউন্ট</div>
+            <div class="ri-meta">রিপোর্ট করেছেন: গতকাল ১০:১৫ • ID: #RPT-002</div>
+          </div>
+          <div class="ri-severity high">High</div>
+          <div class="ri-status resolved">সমাধান</div>
+        </div>
+        <div class="report-item" data-type="comment" data-status="reviewed">
+          <div class="ri-icon" style="background:var(--amber-pale)">💬</div>
+          <div class="ri-content">
+            <div class="ri-title">কমেন্ট রিপোর্ট — হয়রানি</div>
+            <div class="ri-meta">রিপোর্ট করেছেন: ৩ দিন আগে • ID: #RPT-003</div>
+          </div>
+          <div class="ri-severity medium">Medium</div>
+          <div class="ri-status reviewed">পর্যালোচিত</div>
+        </div>
+        <div class="report-item" data-type="message" data-status="pending">
+          <div class="ri-icon" style="background:var(--purple-pale)">✉️</div>
+          <div class="ri-content">
+            <div class="ri-title">মেসেজ রিপোর্ট — হুমকি</div>
+            <div class="ri-meta">রিপোর্ট করেছেন: ৫ দিন আগে • ID: #RPT-004</div>
+          </div>
+          <div class="ri-severity high">High</div>
+          <div class="ri-status pending">বিচারাধীন</div>
+        </div>
+        <div class="report-item" data-type="group" data-status="resolved">
+          <div class="ri-icon" style="background:var(--teal-pale)">👥</div>
+          <div class="ri-content">
+            <div class="ri-title">গ্রুপ রিপোর্ট — স্প্যাম</div>
+            <div class="ri-meta">রিপোর্ট করেছেন: ১ সপ্তাহ আগে • ID: #RPT-005</div>
+          </div>
+          <div class="ri-severity low">Low</div>
+          <div class="ri-status resolved">সমাধান</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="pf-links">
+    <a href="privacy-center.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="content-hub.html" class="pf-link">কনটেন্ট নীতি</a>
+    <a href="help-support.html" class="pf-link">সাহায্য কেন্দ্র</a>
+    <a href="report-center.html" class="pf-link">রিপোর্ট সেন্টার</a>
+    <a href="newsfeed.html" class="pf-link">হোম</a>
+  </div>
+  <div class="pf-copy">© ২০২৫ জলশা | Jolshaa — বাংলাদেশের সোশ্যাল মিডিয়া</div>
+</div>
+
+<!-- REPORT WIZARD MODAL -->
+<div class="report-modal" id="reportModal">
+  <div class="report-wizard">
+    <button class="wizard-close" onclick="closeWizard()">✕</button>
+    
+    <div class="wizard-progress">
+      <div class="wizard-step active">1</div>
+      <div class="wizard-step">2</div>
+      <div class="wizard-step">3</div>
+      <div class="wizard-step">4</div>
+    </div>
+
+    <!-- Step 1: Content Type -->
+    <div class="wizard-page active" data-step="1">
+      <h3>কী রিপোর্ট করতে চান?</h3>
+      <p>কনটেন্টের ধরন নির্বাচন করুন</p>
+      <div class="wizard-options">
+        <label class="wizard-option"><input type="radio" name="reportType" value="post" checked /> 📝 পোস্ট</label>
+        <label class="wizard-option"><input type="radio" name="reportType" value="comment" /> 💬 কমেন্ট</label>
+        <label class="wizard-option"><input type="radio" name="reportType" value="message" /> ✉️ মেসেজ</label>
+        <label class="wizard-option"><input type="radio" name="reportType" value="profile" /> 👤 প্রোফাইল</label>
+        <label class="wizard-option"><input type="radio" name="reportType" value="group" /> 👥 গ্রুপ</label>
+        <label class="wizard-option"><input type="radio" name="reportType" value="page" /> 📄 পেজ</label>
+      </div>
+    </div>
+
+    <!-- Step 2: Reason -->
+    <div class="wizard-page" data-step="2">
+      <h3>কেন রিপোর্ট করছেন?</h3>
+      <p>কারণ নির্বাচন করুন</p>
+      <div class="wizard-options">
+        <label class="wizard-option"><input type="radio" name="reportReason" value="nudity" /> 🚫 নগ্নতা বা যৌন কনটেন্ট</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="hate" /> 😡 ঘৃণাস্পদ ভাষা বা বৈষম্য</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="harassment" /> 😨 হয়রানি বা বুলিং</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="fake" /> 🎭 জাল অ্যাকাউন্ট বা ছদ্মবেশ</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="spam" /> 📢 স্প্যাম বা ক্লিকবেইট</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="violence" /> ⚠️ সহিংসতা বা হুমকি</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="misinfo" /> 📰 মিথ্যা তথ্য বা গুজব</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="ip" /> 💼 বৌদ্ধিক সম্পত্তি লঙ্ঘন</label>
+        <label class="wizard-option"><input type="radio" name="reportReason" value="other" /> 📌 অন্যান্য</label>
+      </div>
+    </div>
+
+    <!-- Step 3: Details + Evidence -->
+    <div class="wizard-page" data-step="3">
+      <h3>বিস্তারিত লিখুন</h3>
+      <p>ঐচ্ছিক — আপনার রিপোর্টে বেশি তথ্য দিলে আমরা দ্রুত ব্যবস্থা নিতে পারব</p>
+      <textarea class="wizard-textarea" placeholder="বিস্তারিত লিখুন... (ঐচ্ছিক)"></textarea>
+      <div class="wizard-upload">
+        <label class="wizard-upload-btn">
+          📎 প্রমাণ সংযুক্ত করুন (ঐচ্ছিক)
+          <input type="file" multiple accept="image/*,.pdf" style="display:none" />
+        </label>
+        <div class="wizard-upload-hint">ছবি বা PDF ফাইল — সর্বোচ্চ ৫MB</div>
+      </div>
+    </div>
+
+    <!-- Step 4: Confirmation -->
+    <div class="wizard-page" data-step="4">
+      <div class="wizard-confirm-icon">✅</div>
+      <h3>রিপোর্ট জমা হয়েছে!</h3>
+      <p>আপনার রিপোর্ট আমাদের কাছে পৌঁছেছে। আমরা ২৪ ঘণ্টার মধ্যে পর্যালোচনা করব এবং প্রয়োজনে ব্যবস্থা নেব।</p>
+      <div class="wizard-confirm-id">ID: #RPT-006</div>
+      <div class="wizard-severity-badge">Severity: <span>Medium</span></div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="wizard-nav">
+      <button class="wizard-prev" onclick="prevStep()">পূর্ববর্তী</button>
+      <button class="wizard-next" onclick="nextStep()">পরবর্তী</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  // Tab switching
+  function setTab(tab, btn) {
+    document.querySelectorAll('.report-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.report-item').forEach(item => {
+      if (tab === 'all' || item.dataset.type === tab) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Filter reports by status
+  function filterReports(status, btn) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.report-item').forEach(item => {
+      if (status === 'all' || item.dataset.status === status) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  // Report Wizard
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  function openWizard(type) {
+    document.getElementById('reportModal').classList.add('active');
+    currentStep = 1;
+    // Pre-select type radio
+    const radio = document.querySelector('input[name="reportType"][value="' + type + '"]');
+    if (radio) radio.checked = true;
+    updateWizardUI();
+  }
+
+  function closeWizard() {
+    document.getElementById('reportModal').classList.remove('active');
+  }
+
+  function nextStep() {
+    if (currentStep < totalSteps) {
+      currentStep++;
+      updateWizardUI();
+    } else {
+      showToast('রিপোর্ট জমা হয়েছে! ধন্যবাদ।');
+      closeWizard();
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateWizardUI();
+    }
+  }
+
+  function updateWizardUI() {
+    document.querySelectorAll('.wizard-step').forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i + 1 === currentStep) s.classList.add('active');
+      else if (i + 1 < currentStep) s.classList.add('done');
+    });
+    document.querySelectorAll('.wizard-page').forEach(p => p.classList.remove('active'));
+    document.querySelector('.wizard-page[data-step="' + currentStep + '"]').classList.add('active');
+    // Update button text
+    const nextBtn = document.querySelector('.wizard-next');
+    if (currentStep === totalSteps) {
+      nextBtn.textContent = 'শেষ';
+    } else if (currentStep === totalSteps - 1) {
+      nextBtn.textContent = 'জমা দিন';
+    } else {
+      nextBtn.textContent = 'পরবর্তী';
+    }
+  }
+</script>
+
+</body>
+</html>

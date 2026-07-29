@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Sohel — সেকশন পরিচালনা | Manage Sections — Jolshaa Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-bn);background:var(--off-white);color:var(--text-dark);min-height:100vh}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
+    a{color:inherit;text-decoration:none}
+
+    /* ═══════════════════ NAVBAR ═══════════════════ */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:rgba(255,255,255,0.92);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
+    .nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{position:relative;flex:1;max-width:280px}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light)}
+    .nav-search input{width:100%;padding:9px 16px 9px 36px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light);font-family:var(--font-en);font-size:13px}
+    .nav-center{display:flex;align-items:center;gap:4px}
+    .nav-icon-btn{position:relative;width:42px;height:42px;border-radius:10px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-light);transition:all 0.2s}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-icon-btn.active{background:var(--teal-pale);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 2px 12px rgba(232,92,74,0.3);animation:sahajjoPulse 3s ease-in-out infinite}
+    .nav-sahajjo-dot{width:6px;height:6px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes sahajjoPulse{0%,100%{box-shadow:0 2px 12px rgba(232,92,74,0.3)}50%{box-shadow:0 2px 20px rgba(232,92,74,0.55)}}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+    .nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal-light),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:14px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ═══════════════════ PAGE BODY ═══════════════════ */
+    .page-body{padding-top:var(--nav-h)}
+
+    /* ═══════════════════ PROFILE HEADER ═══════════════════ */
+    .profile-header-wrap{background:var(--card-bg);box-shadow:var(--shadow-sm);margin-bottom:16px}
+    .cover-photo-wrap{position:relative;width:100%;height:340px;overflow:hidden;background:linear-gradient(135deg,#1a3828,#2d5a3d,#d4a04a,#1B6B5A)}
+    .cover-photo-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease}
+    .cover-photo-wrap:hover .cover-photo-img{transform:scale(1.01)}
+    .cover-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(to top,rgba(0,0,0,0.22),transparent);pointer-events:none}
+    .edit-cover-btn{position:absolute;bottom:14px;right:16px;display:flex;align-items:center;gap:7px;padding:9px 16px;background:rgba(10,10,10,0.52);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.25);border-radius:12px;color:white;cursor:pointer;transition:all 0.2s;font-family:var(--font-bn);font-size:13px;font-weight:500}
+    .edit-cover-btn:hover{background:rgba(27,107,90,0.55);border-color:rgba(27,107,90,0.5)}
+    .edit-cover-btn-en{font-family:var(--font-en);font-size:10px;color:rgba(255,255,255,0.7);display:block;margin-top:1px}
+    .profile-info-bar{padding:16px 20px 14px;position:relative;background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);margin:12px 28px;box-shadow:var(--shadow-sm)}
+    .profile-av-row{display:flex;align-items:flex-end;gap:16px;margin-bottom:10px}
+    .profile-av-wrap{position:relative;flex-shrink:0}
+    .profile-av{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,var(--teal-light),#4ECDC4);display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:50px;font-weight:700;color:white;border:4px solid var(--card-bg);outline:4px solid var(--teal-ring);box-shadow:0 0 0 8px var(--card-bg),0 0 0 11px var(--teal-ring),0 8px 32px rgba(0,0,0,0.2);transition:transform 0.2s;cursor:pointer}
+    .profile-av:hover{transform:scale(1.02)}
+    .profile-av-edit{position:absolute;bottom:6px;right:6px;width:32px;height:32px;border-radius:50%;background:var(--card-bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.2s;box-shadow:var(--shadow-sm)}
+    .profile-av-edit:hover{background:var(--teal);color:white;border-color:var(--teal)}
+    .profile-name-actions{flex:1;display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:6px;min-width:0}
+    .profile-name-group{min-width:0}
+    .profile-name{font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--text-dark);letter-spacing:-0.5px;line-height:1.1}
+    .profile-name-bn{font-family:var(--font-bn);font-size:15px;font-weight:500;color:var(--text-mid);margin-top:3px}
+    .creator-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--teal-xpale),var(--teal-pale));border:1px solid rgba(27,107,90,0.2);border-radius:8px;padding:4px 10px;margin-top:6px;font-family:var(--font-en);font-size:11px;font-weight:600;color:var(--teal)}
+    .creator-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-light)}
+    .profile-bio{font-family:var(--font-bn);font-size:13px;font-style:italic;color:var(--text-mid);margin-top:6px;max-width:450px;line-height:1.4}
+    .stat-chips{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .stat-chip{display:flex;align-items:center;gap:0;padding:4px 10px;background:var(--off-white);border:1.5px solid var(--border);border-radius:50px;cursor:pointer;transition:all 0.2s;text-decoration:none}
+    .stat-chip:hover{background:var(--teal-pale);border-color:var(--teal);transform:translateY(-1px);box-shadow:var(--shadow-xs)}
+    .stat-chip-num{font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark)}
+    .stat-chip-label-bn{font-family:var(--font-bn);font-size:12px;color:var(--text-mid);margin-left:5px}
+    .stat-divider{width:4px;height:4px;border-radius:50%;background:var(--border)}
+    .profile-meta{display:flex;align-items:center;gap:14px;margin-top:9px;flex-wrap:wrap}
+    .profile-meta-item{display:flex;align-items:center;gap:5px}
+    .meta-icon{color:var(--teal);flex-shrink:0}
+    .meta-text-bn{font-family:var(--font-bn);font-size:13px;color:var(--text-mid)}
+    .profile-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-top:auto}
+    .btn-primary{display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(135deg,var(--teal),var(--teal-light));border:none;border-radius:11px;color:white;cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(27,107,90,0.28);transition:all 0.2s}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(27,107,90,0.38)}
+    .btn-primary-en{font-family:var(--font-en);font-size:10px;font-weight:400;opacity:0.85;display:block;margin-top:1px}
+    .btn-secondary{display:flex;align-items:center;gap:7px;padding:9px 16px;background:var(--card-bg);border:1.5px solid var(--teal);border-radius:11px;color:var(--teal);cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:600;transition:all 0.2s}
+    .btn-secondary:hover{background:var(--teal-pale);transform:translateY(-1px)}
+    .btn-secondary-en{font-family:var(--font-en);font-size:10px;font-weight:400;display:block;margin-top:1px;color:var(--teal-light)}
+    .btn-ghost{width:40px;height:40px;border-radius:10px;background:var(--off-white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.2s}
+    .btn-ghost:hover{background:var(--border-light);border-color:var(--text-light);color:var(--text-dark)}
+
+    /* ═══════════════════ TAB ROW ═══════════════════ */
+    .tab-row-wrap{border-top:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:relative}
+    .tabs{display:flex;align-items:center;gap:4px;padding:8px 0}
+    .tab-btn{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:all 0.2s;position:relative;text-decoration:none}
+    .tab-btn:hover{background:var(--off-white)}
+    .tab-btn.active{background:var(--teal-pale);box-shadow:inset 0 0 0 1.5px rgba(27,107,90,0.2)}
+    .tab-bn{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-light);line-height:1.1}
+    .tab-en{font-family:var(--font-en);font-size:9px;color:var(--text-xlight);margin-top:1px}
+    .tab-btn.active .tab-bn{color:var(--teal)}
+    .tab-btn.active .tab-en{color:rgba(27,107,90,0.65)}
+    .tab-more{position:relative}
+    .tab-more-btn{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:all 0.2s}
+    .tab-more-btn:hover,.tab-more-btn.open{background:var(--off-white)}
+    .tab-more-chevron{display:flex;align-items:center;gap:3px}
+    .tab-dropdown{position:absolute;top:calc(100% + 4px);left:0;z-index:200;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:6px;display:block}
+    .dropdown-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);cursor:pointer;transition:background 0.15s;text-decoration:none}
+    .dropdown-item:hover{background:var(--off-white)}
+    .dropdown-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .di-teal{background:var(--teal-pale);color:var(--teal)}
+    .di-gold{background:var(--gold-pale);color:var(--gold)}
+    .di-grey{background:var(--off-white);color:var(--text-mid)}
+    .di-red{background:var(--coral-pale);color:var(--coral)}
+    .dropdown-text-bn{font-family:var(--font-bn);font-size:13px;font-weight:500;color:var(--text-dark)}
+    .dropdown-text-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+    .tab-row-more{width:34px;height:34px;border-radius:8px;border:none;background:var(--off-white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-light);flex-shrink:0;transition:all 0.15s}
+    .tab-row-more:hover{background:var(--border-light);color:var(--text-dark)}
+
+    /* ═══════════════════ MAIN CONTENT ═══════════════════ */
+    .pf-content{max-width:800px;margin:0 auto;padding:20px 16px 60px}
+
+    /* Manage Sections Header */
+    .pf-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+    .pf-hdr-title{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark)}
+    .pf-hdr-desc{font-family:var(--font-bn);font-size:13px;color:var(--text-light);margin-top:2px}
+    .pf-hdr-right{display:flex;align-items:center;gap:8px}
+    .btn-reset{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-sm);background:var(--off-white);border:1.5px solid var(--border);color:var(--text-mid);cursor:pointer;font-family:var(--font-bn);font-size:12px;font-weight:600;transition:all 0.18s}
+    .btn-reset:hover{background:var(--border-light);border-color:var(--text-light);color:var(--text-dark)}
+    .btn-save{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-sm);background:var(--teal);border:none;color:white;cursor:pointer;font-family:var(--font-bn);font-size:12px;font-weight:600;transition:all 0.18s;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .btn-save:hover{background:var(--teal-hover);transform:translateY(-1px)}
+
+    /* ═══════════════════ SECTIONS LIST ═══════════════════ */
+    .ps-list{display:flex;flex-direction:column;gap:10px}
+
+    /* Section Card */
+    .ps-card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);overflow:hidden;transition:all 0.24s;animation:psFadeUp 0.4s ease both;display:flex;align-items:center;gap:14px;padding:16px}
+    .ps-card:hover{box-shadow:var(--shadow-md)}
+    @keyframes psFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .ps-card:nth-child(2){animation-delay:.03s}
+    .ps-card:nth-child(3){animation-delay:.06s}
+    .ps-card:nth-child(4){animation-delay:.09s}
+    .ps-card:nth-child(5){animation-delay:.12s}
+    .ps-card:nth-child(6){animation-delay:.15s}
+    .ps-card:nth-child(7){animation-delay:.18s}
+    .ps-card:nth-child(8){animation-delay:.21s}
+    .ps-card:nth-child(9){animation-delay:.24s}
+
+    /* Section Icon */
+    .ps-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .ps-icon-teal{background:var(--teal-pale);color:var(--teal)}
+    .ps-icon-gold{background:var(--gold-pale);color:var(--gold)}
+    .ps-icon-coral{background:var(--coral-pale);color:var(--coral)}
+    .ps-icon-grey{background:var(--off-white);color:var(--text-mid)}
+
+    /* Section Info */
+    .ps-info{flex:1;min-width:0}
+    .ps-name{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:2px}
+    .ps-desc{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.4}
+
+    /* Toggle Switch */
+    .ps-toggle{position:relative;width:44px;height:24px;flex-shrink:0}
+    .ps-toggle input{opacity:0;width:0;height:0}
+    .ps-toggle-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:var(--border);border-radius:24px;transition:all 0.3s}
+    .ps-toggle-slider:before{position:absolute;content:"";height:18px;width:18px;left:3px;bottom:3px;background:white;border-radius:50%;transition:all 0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.15)}
+    .ps-toggle input:checked + .ps-toggle-slider{background:var(--teal)}
+    .ps-toggle input:checked + .ps-toggle-slider:before{transform:translateX(20px)}
+
+    /* Status Text */
+    .ps-status{font-family:var(--font-en);font-size:10px;font-weight:600;color:var(--text-light);min-width:36px;text-align:right}
+    .ps-status.on{color:var(--teal)}
+    .ps-status.off{color:var(--coral)}
+
+    /* Info Box */
+    .ps-info-box{background:var(--teal-xpale);border:1px solid rgba(27,107,90,0.15);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px;display:flex;align-items:flex-start;gap:10px}
+    .ps-info-icon{color:var(--teal);flex-shrink:0;margin-top:1px}
+    .ps-info-text{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);line-height:1.5}
+
+    /* Toast */
+    .ps-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--teal);color:white;padding:12px 24px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:var(--shadow-md);z-index:3000;opacity:0;transition:opacity 0.3s;pointer-events:none}
+    .ps-toast.show{opacity:1}
+
+    /* ═══════════════════ RESPONSIVE ═══════════════════ */
+    @media(max-width:860px){
+      .tab-row-wrap{padding:0 12px;overflow-x:auto}
+      .tabs{gap:0}
+      .tab-btn{padding:8px 10px}
+    }
+    @media(max-width:600px){
+      .nav-wordmark{display:none}
+      .nav-search{max-width:140px}
+      .cover-photo-wrap{height:200px}
+      .profile-info-bar{margin:8px 12px;padding:12px 14px 10px}
+      .profile-av{width:100px;height:100px;font-size:40px}
+      .profile-name{font-size:22px}
+      .profile-actions{flex-wrap:wrap;gap:6px}
+      .btn-primary,.btn-secondary{padding:8px 12px;font-size:12px}
+      .btn-ghost{width:34px;height:34px}
+      .stat-chips{gap:5px}
+      .stat-chip{padding:3px 8px}
+      .pf-content{padding:16px 12px 60px}
+      .ps-card{padding:12px;gap:10px}
+      .ps-icon{width:36px;height:36px;border-radius:10px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </a>
+  <div class="nav-search">
+    <span class="nav-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+    <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search" onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'"/>
+  </div>
+  <div class="nav-center">
+    <button class="nav-icon-btn" title="হোম / Home" onclick="window.location='newsfeed.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
+    <button class="nav-icon-btn" title="গ্রুপ / Groups" onclick="window.location='groups.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></button>
+    <button class="nav-icon-btn" title="ভিডিও / Watch" onclick="window.location='watch.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn" title="ইভেন্ট / Events" onclick="window.location='events.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+    <button class="nav-icon-btn" title="রিলস / Reels" onclick="window.location='reels.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><rect x="19" y="3" width="2" height="18" rx="1"/></svg></button>
+    <button class="nav-icon-btn" title="বার্তা / Messages" onclick="window.location='messenger.html'"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg></button>
+    <button class="nav-icon-btn" title="প্রোফাইল / Profile" onclick="window.location='profile.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+  </div>
+  <button class="nav-sahajjo" onclick="window.location='sahajjo.html'">
+    <span class="nav-sahajjo-dot"></span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>সাহায্য চাই</span>
+  </button>
+  <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল" style="cursor:pointer">স</div>
+</nav>
+
+<!-- ═══════════════════ PAGE BODY ═══════════════════ -->
+<div class="page-body">
+
+  <!-- ═══════════════════ PROFILE HEADER ═══════════════════ -->
+  <div class="profile-header-wrap">
+    <div class="cover-photo-wrap">
+      <img src="profile_cover_photo_1783610015722.png" class="cover-photo-img" alt="Cover photo" onerror="this.style.display='none'" />
+      <div class="cover-bottom-fade"></div>
+      <button class="edit-cover-btn" title="কভার ছবি পরিবর্তন করুন / Edit cover photo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <div><span>কভার ফটো</span><span class="edit-cover-btn-en">Cover photo</span></div>
+      </button>
+    </div>
+    <div class="profile-info-bar">
+      <div class="profile-av-row">
+        <div class="profile-av-wrap">
+          <div class="profile-av">স</div>
+          <div class="profile-av-edit" title="প্রোফাইল ছবি পরিবর্তন / Edit profile picture">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </div>
+        <div class="profile-name-actions">
+          <div class="profile-name-group">
+            <div class="profile-name">Md Sohel</div>
+            <div class="profile-name-bn">মোঃ সোহেল</div>
+            <div class="creator-badge"><span class="creator-badge-dot"></span>Digital Creator<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="profile-bio">ফটোগ্রাফি আমার শখ। প্রকৃতির সৌন্দর্য ধরা আমার প্যাশন।</div>
+            <div class="stat-chips">
+              <div class="stat-chip"><span class="stat-chip-num">502</span><span class="stat-chip-label-bn">বন্ধু</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-num">366</span><span class="stat-chip-label-bn">ফলোয়ার</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-label-bn">Digital Creator</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-label-bn">Verified Profile</span></div>
+            </div>
+            <div class="profile-meta">
+              <div class="profile-meta-item"><span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span class="meta-text-bn">Joined May 2025</span></div>
+              <div class="profile-meta-item"><span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-text-bn">Lives in <strong>Dhaka, Bangladesh</strong></span></div>
+              <div class="profile-meta-item"><span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span><span class="meta-text-bn">Followed by <strong>366 people</strong></span></div>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div><span>বন্ধু হন</span><span class="btn-primary-en">Add Friend</span></div></button>
+            <button class="btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><div><span>বার্তা</span><span class="btn-secondary-en">Message</span></div></button>
+            <button class="btn-ghost" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-row-wrap">
+      <div class="tabs">
+        <button class="tab-btn" onclick="window.location='profile.html'"><span class="tab-bn">সব</span><span class="tab-en">All</span></button>
+        <button class="tab-btn" onclick="window.location='about.html'"><span class="tab-bn">সম্পর্কে</span><span class="tab-en">About</span></button>
+        <button class="tab-btn" onclick="window.location='profile-reels.html'"><span class="tab-bn">রিলস</span><span class="tab-en">Reels</span></button>
+        <button class="tab-btn" onclick="window.location='profile-photos.html'"><span class="tab-bn">ছবি</span><span class="tab-en">Photos</span></button>
+        <button class="tab-btn" onclick="window.location='profile-friends.html'"><span class="tab-bn">বন্ধু</span><span class="tab-en">Friends</span></button>
+        <div class="tab-more">
+          <button class="tab-more-btn" id="profileMoreBtn" onclick="toggleProfileMore()">
+            <div class="tab-more-chevron"><span class="tab-bn">আরও</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <span class="tab-en">More</span>
+          </button>
+          <div class="tab-dropdown" id="profileMoreDropdown" style="display:none">
+            <a class="dropdown-item" href="about.html"><div class="dropdown-icon di-teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div><div><div class="dropdown-text-bn">সম্পর্কে</div><div class="dropdown-text-en">About</div></div></a>
+            <a class="dropdown-item" href="profile-groups.html"><div class="dropdown-icon di-teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></div><div><div class="dropdown-text-bn">গ্রুপ</div><div class="dropdown-text-en">Groups</div></div></a>
+            <a class="dropdown-item" href="profile-events.html"><div class="dropdown-icon di-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="dropdown-text-bn">ইভেন্ট</div><div class="dropdown-text-en">Events</div></div></a>
+            <a class="dropdown-item" href="#"><div class="dropdown-icon di-grey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="dropdown-text-bn">চেক-ইন</div><div class="dropdown-text-en">Check-ins</div></div></a>
+            <a class="dropdown-item" href="profile-reviews.html"><div class="dropdown-icon di-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="dropdown-text-bn">প্রদত্ত রিভিউ</div><div class="dropdown-text-en">Reviews Given</div></div></a>
+            <a class="dropdown-item" href="profile-manage-sections.html"><div class="dropdown-icon di-grey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div><div class="dropdown-text-bn">সেকশন পরিচালনা</div><div class="dropdown-text-en">Manage Sections</div></div></a>
+            <a class="dropdown-item" href="profile-lock.html"><div class="dropdown-icon di-red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="dropdown-text-bn">প্রোফাইল লক করুন</div><div class="dropdown-text-en">Lock Profile</div></div></a>
+          </div>
+        </div>
+      </div>
+      <button class="tab-row-more" aria-label="Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ MANAGE SECTIONS CONTENT ═══════════════════ -->
+  <div class="pf-content">
+
+    <div class="pf-hdr">
+      <div>
+        <div class="pf-hdr-title">সেকশন পরিচালনা</div>
+        <div class="pf-hdr-desc">আপনার প্রোফাইলে কোন সেকশন দেখানো হবে তা নিয়ন্ত্রণ করুন।</div>
+      </div>
+      <div class="pf-hdr-right">
+        <button class="btn-reset" onclick="resetSections()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          রিসেট
+        </button>
+        <button class="btn-save" onclick="saveSections()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          সেভ করুন
+        </button>
+      </div>
+    </div>
+
+    <!-- Info Box -->
+    <div class="ps-info-box">
+      <svg class="ps-info-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <div class="ps-info-text">টগল ব্যবহার করে আপনার প্রোফাইলের সেকশনগুলো দেখানো বা লুকানো যাবে। লুকানো সেকশন শুধুমাত্র আপনি দেখতে পাবেন।</div>
+    </div>
+
+    <!-- Sections List -->
+    <div class="ps-list" id="psList">
+
+      <!-- About -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-teal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">সম্পর্কে / About</div>
+          <div class="ps-desc">আপনার ব্যক্তিগত তথ্য, যোগাযোগ এবং পরিচয়মূলক তথ্য।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" checked data-section="about" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status on">ON</span>
+      </div>
+
+      <!-- Photos -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">ছবি / Photos</div>
+          <div class="ps-desc">আপনার আপলোড করা সকল ছবি এবং অ্যালবাম।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" checked data-section="photos" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status on">ON</span>
+      </div>
+
+      <!-- Friends -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-teal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">বন্ধু / Friends</div>
+          <div class="ps-desc">আপনার বন্ধু তালিকা এবং সম্পর্কিত তথ্য।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" checked data-section="friends" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status on">ON</span>
+      </div>
+
+      <!-- Reels -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-coral">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><rect x="19" y="3" width="2" height="18" rx="1"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">রিলস / Reels</div>
+          <div class="ps-desc">আপনার তৈরি বা শেয়ার করা ভিডিও রিলস।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" checked data-section="reels" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status on">ON</span>
+      </div>
+
+      <!-- Groups -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-teal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">গ্রুপ / Groups</div>
+          <div class="ps-desc">আপনি যে গ্রুপগুলোতে যোগদান করেছেন।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" checked data-section="groups" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status on">ON</span>
+      </div>
+
+      <!-- Events -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">ইভেন্ট / Events</div>
+          <div class="ps-desc">আপনি যে ইভেন্টগুলোতে যোগদান করেছেন বা আগ্রহী।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" checked data-section="events" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status on">ON</span>
+      </div>
+
+      <!-- Reviews -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">প্রদত্ত রিভিউ / Reviews</div>
+          <div class="ps-desc">আপনি যেসব ব্যবসায়ের রিভিউ দিয়েছেন।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" data-section="reviews" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status off">OFF</span>
+      </div>
+
+      <!-- Check-ins -->
+      <div class="ps-card">
+        <div class="ps-icon ps-icon-grey">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="ps-info">
+          <div class="ps-name">চেক-ইন / Check-ins</div>
+          <div class="ps-desc">আপনার সাম্প্রতিক চেক-ইন লোকেশনগুলো।</div>
+        </div>
+        <label class="ps-toggle">
+          <input type="checkbox" data-section="checkins" onchange="updateStatus(this)">
+          <span class="ps-toggle-slider"></span>
+        </label>
+        <span class="ps-status off">OFF</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="ps-toast" id="psToast"></div>
+
+<script>
+// Update status text
+function updateStatus(input) {
+  var card = input.closest('.ps-card');
+  var status = card.querySelector('.ps-status');
+  if (input.checked) {
+    status.textContent = 'ON';
+    status.className = 'ps-status on';
+  } else {
+    status.textContent = 'OFF';
+    status.className = 'ps-status off';
+  }
+}
+
+// Reset to defaults
+function resetSections() {
+  var defaults = {
+    about: true,
+    photos: true,
+    friends: true,
+    reels: true,
+    groups: true,
+    events: true,
+    reviews: false,
+    checkins: false
+  };
+  document.querySelectorAll('.ps-toggle input').forEach(function(input) {
+    var section = input.getAttribute('data-section');
+    input.checked = defaults[section] || false;
+    updateStatus(input);
+  });
+  showToast('ডিফল্ট সেটিংসে রিসেট হয়েছে');
+}
+
+// Save sections
+function saveSections() {
+  var sections = {};
+  document.querySelectorAll('.ps-toggle input').forEach(function(input) {
+    sections[input.getAttribute('data-section')] = input.checked;
+  });
+  console.log('Saved sections:', sections);
+  showToast('সেটিংস সেভ হয়েছে!');
+}
+
+// Profile More dropdown
+function toggleProfileMore() {
+  var dd = document.getElementById('profileMoreDropdown');
+  var btn = document.getElementById('profileMoreBtn');
+  var open = dd.style.display !== 'none';
+  dd.style.display = open ? 'none' : 'block';
+  btn.classList.toggle('open', !open);
+}
+document.addEventListener('click', function(e) {
+  var wrap = document.querySelector('.tab-more');
+  if (wrap && !wrap.contains(e.target)) {
+    var dd = document.getElementById('profileMoreDropdown');
+    var btn = document.getElementById('profileMoreBtn');
+    if (dd) dd.style.display = 'none';
+    if (btn) btn.classList.remove('open');
+  }
+});
+
+// Toast
+function showToast(msg) {
+  var t = document.getElementById('psToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2500);
+}
+</script>
+
+</body>
+</html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8"/>
@@ -8,41 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="variables.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --teal:         #1B6B5A;
-      --teal-hover:   #165a4b;
-      --teal-light:   #2a9678;
-      --teal-pale:    #E8F2EF;
-      --teal-xpale:   #f2faf7;
-      --off-white:    #F5F0E8;
-      --card-bg:      #FFFFFF;
-      --coral:        #E85C4A;
-      --coral-pale:   #fff2f0;
-      --amber:        #D97706;
-      --amber-pale:   #fffbeb;
-      --purple:       #7c3aed;
-      --purple-pale:  #f5f3ff;
-      --text-dark:    #1a1a1a;
-      --text-mid:     #4a4a4a;
-      --text-light:   #888;
-      --text-xlight:  #bbb;
-      --border:       #E8E2DA;
-      --border-light: #F0EBE3;
-      --shadow-xs:    0 1px 4px rgba(0,0,0,0.05);
-      --shadow-sm:    0 2px 12px rgba(0,0,0,0.08);
-      --shadow-md:    0 6px 26px rgba(0,0,0,0.10);
-      --shadow-teal:  0 6px 28px rgba(27,107,90,0.18);
-      --radius-sm:    10px;
-      --radius-md:    14px;
-      --radius-lg:    18px;
-      --radius-xl:    24px;
-      --font-bn:      'Hind Siliguri', sans-serif;
-      --font-en:      'Inter', sans-serif;
-      --nav-h:        58px;
-      --sb-left-w:    248px;
-    }
     html { scroll-behavior: smooth; }
     body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
     ::-webkit-scrollbar { width: 5px; }
@@ -80,7 +48,7 @@
 
     /* ═══════════════════ LEFT SIDEBAR ═══════════════════ */
     .sidebar-left {
-      width: var(--sb-left-w); position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+      width: var(--sidebar-w); position: fixed; top: var(--nav-h); left: 0; bottom: 0;
       overflow-y: auto; padding: 16px 10px 40px; background: var(--card-bg);
       border-right: 1px solid var(--border-light);
     }
@@ -151,9 +119,9 @@
     .ur-title { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--text-dark); line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
     /* ═══════════════════ MAIN + DETAIL LAYOUT ═══════════════════ */
-    .content-area { margin-left: var(--sb-left-w); flex: 1; display: flex; gap: 0; min-width: 0; }
+    .content-area { margin-left: var(--sidebar-w); margin-right: 360px; flex: 1; display: flex; gap: 0; min-width: 0; }
     .feed-col { flex: 1; min-width: 0; padding: 22px 18px 60px; }
-    .detail-col { width: 360px; flex-shrink: 0; border-left: 1px solid var(--border-light); background: var(--card-bg); position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); overflow-y: auto; }
+    .detail-col { width: 360px; flex-shrink: 0; border-left: 1px solid var(--border-light); background: var(--card-bg); position: fixed; right: 0; top: var(--nav-h); bottom: 0; overflow-y: auto; }
 
     /* ─── Feed header strip ─── */
     .feed-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
@@ -171,10 +139,38 @@
 
     /* ═══════════════════ EVENT CARDS ═══════════════════ */
     .events-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    @media (max-width: 1100px) { .detail-col { display: none; } }
-    @media (max-width: 800px)  { .events-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 700px)  { .content-area { margin-left: 0; } .sidebar-left { transform: translateX(-100%); } }
+    @media (max-width: 1100px) { .detail-col { display: none; } .content-area { margin-right: 0; } }
+    @media (max-width: 800px)  { .events-grid { grid-template-columns: 1fr; } .event-card.ec-wide { grid-column: span 1; } .event-card.ec-wide .ec-cover { aspect-ratio: 16/9; } .event-card.ec-wide .ec-body-row { display: block; } .event-card.ec-wide .ec-right { width: 100%; padding: 0 15px 14px; } }
+    @media (max-width: 700px) {
+      .content-area { margin-left: 0; }
+      .sidebar-left { transform: translateX(-100%); transition: transform 0.3s ease; z-index: 260; }
+      .sidebar-left.open { transform: translateX(0); }
+      .mobile-menu-btn { display: flex !important; }
+      .organizer-wrap { padding: 16px 12px 60px; }
+    }
+    .mobile-menu-btn {
+      display: none; width: 36px; height: 36px; border-radius: 9px;
+      border: 1.5px solid var(--border); background: var(--card-bg);
+      align-items: center; justify-content: center; cursor: pointer;
+      color: var(--text-mid); flex-shrink: 0;
+    }
+    .mobile-menu-btn:hover { background: var(--off-white); }
+    .sidebar-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.35);
+      z-index: 259; cursor: pointer;
+    }
+    .sidebar-overlay.active { display: block; }
     @media (max-width: 500px)  { .nav-wordmark { display: none; } }
+    @media (max-width: 600px) {
+      .checkin-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .org-stats-row { grid-template-columns: 1fr !important; }
+      .ticket-grid, .sp-mgmt-grid, .team-grid { grid-template-columns: 1fr !important; }
+      .sponsor-grid { grid-template-columns: 1fr !important; }
+      .org-sub-tabs { overflow-x: auto; }
+    }
+
+    /* Event cards keyboard focus */
+    .event-card:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
     .event-card {
       background: var(--card-bg); border-radius: var(--radius-lg);
@@ -357,12 +353,345 @@
     .btn-det-rsvp:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(27,107,90,0.40); }
     .btn-det-share { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px; border-radius: var(--radius-md); background: var(--off-white); border: 1.5px solid var(--border); color: var(--text-mid); font-family: var(--font-bn); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all 0.18s; }
     .btn-det-share:hover { background: var(--teal-xpale); border-color: var(--teal); color: var(--teal); }
+
+    /* ═══════════════════ ORGANIZER DASHBOARD ═══════════════════ */
+    .organizer-wrap { display: none; flex: 1; min-width: 0; padding: 22px 18px 60px; flex-direction: column; overflow-x: hidden; }
+    .organizer-wrap.show { display: flex; }
+    .feed-col.hidden, .detail-col.hidden { display: none !important; }
+
+    /* Event status badge */
+    .ev-status-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 12px; border-radius: 20px;
+      font-family: var(--font-en); font-size: 11px; font-weight: 700; text-transform: uppercase;
+    }
+    .ev-status-published { background: #dcfce7; color: #16a34a; }
+    .ev-status-draft { background: #fef9c3; color: #ca8a04; }
+    .ev-status-archived { background: #f3f4f6; color: #6b7280; }
+    .ev-status-dot { width: 7px; height: 7px; border-radius: 50%; }
+    .ev-status-published .ev-status-dot { background: #16a34a; }
+    .ev-status-draft .ev-status-dot { background: #ca8a04; }
+    .ev-status-archived .ev-status-dot { background: #6b7280; }
+
+    /* Organizer header strip */
+    .org-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .org-hdr-left { display: flex; align-items: center; gap: 12px; }
+    .org-event-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+    .org-event-title { font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark); }
+    .org-event-sub { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .org-hdr-actions { display: flex; gap: 8px; }
+    .org-btn {
+      display: flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 10px;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s; border: none;
+    }
+    .org-btn-primary { background: linear-gradient(135deg,var(--teal),var(--teal-light)); color: white; box-shadow: 0 3px 12px rgba(27,107,90,0.28); }
+    .org-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(27,107,90,0.38); }
+    .org-btn-outline { background: var(--card-bg); border: 1.5px solid var(--border); color: var(--text-mid); }
+    .org-btn-outline:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+
+    /* Organizer sub-tabs */
+    .org-sub-tabs { display: flex; gap: 4px; background: var(--card-bg); border-radius: 14px; padding: 4px; border: 1px solid var(--border-light); margin-bottom: 18px; overflow-x: auto; width: 100%; flex-wrap: nowrap; }
+    .org-tab {
+      flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 9px 14px; border-radius: 10px;
+      border: none; background: transparent; font-family: var(--font-bn); font-size: 12.5px; font-weight: 600;
+      color: var(--text-light); cursor: pointer; transition: all 0.18s; white-space: nowrap;
+    }
+    .org-tab:hover { background: var(--off-white); color: var(--text-mid); }
+    .org-tab.active { background: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.22); }
+    .org-tab-en { font-family: var(--font-en); font-size: 9.5px; opacity: 0.7; }
+
+    /* Stat cards row */
+    .org-stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 900px) { .org-stats-row { grid-template-columns: repeat(2, 1fr); } }
+    .org-stat-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 14px 16px;
+      border: 1px solid var(--border-light); transition: all 0.18s;
+    }
+    .org-stat-card:hover { border-color: var(--teal-pale); box-shadow: var(--shadow-xs); }
+    .osc-label { font-family: var(--font-bn); font-size: 11.5px; color: var(--text-light); font-weight: 500; margin-bottom: 6px; }
+    .osc-value { font-family: var(--font-en); font-size: 24px; font-weight: 800; color: var(--text-dark); line-height: 1; }
+    .osc-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 4px; }
+    .osc-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+
+    /* Organizer content sections */
+    .org-section { display: none; }
+    .org-section.active { display: block; }
+    .org-section-title { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .org-section-title span { font-family: var(--font-en); font-size: 10px; color: var(--text-light); font-weight: 400; }
+
+    /* Ticket type cards */
+    .ticket-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .ticket-grid { grid-template-columns: 1fr; } }
+    .ticket-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border-light);
+      transition: all 0.2s; position: relative; overflow: hidden;
+    }
+    .ticket-card:hover { border-color: var(--teal); box-shadow: var(--shadow-xs); }
+    .tc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .tc-type { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .tc-price { font-family: var(--font-en); font-size: 18px; font-weight: 800; color: var(--teal); }
+    .tc-price-free { color: #16a34a; }
+    .tc-desc { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); line-height: 1.5; margin-bottom: 10px; }
+    .tc-bar { height: 6px; background: var(--off-white); border-radius: 3px; margin-bottom: 8px; overflow: hidden; }
+    .tc-bar-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+    .tc-meta { display: flex; justify-content: space-between; font-family: var(--font-en); font-size: 10.5px; color: var(--text-light); }
+    .tc-meta strong { color: var(--text-dark); font-weight: 700; }
+    .tc-qr { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 8px 10px; border-radius: 8px; background: var(--off-white); border: 1px dashed var(--border); }
+    .tc-qr-icon { width: 32px; height: 32px; border-radius: 6px; background: var(--card-bg); display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-light); }
+    .tc-qr-text { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .tc-qr-id { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: var(--text-dark); }
+    .tc-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .tc-action-btn {
+      flex: 1; padding: 7px 8px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card-bg); font-family: var(--font-bn); font-size: 11px; font-weight: 600;
+      color: var(--text-mid); cursor: pointer; transition: all 0.15s; text-align: center;
+    }
+    .tc-action-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .tc-action-btn.danger:hover { border-color: var(--coral); color: var(--coral); background: var(--coral-pale); }
+
+    /* Promo code section */
+    .promo-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .promo-input {
+      flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--card-bg); font-family: var(--font-en); font-size: 13px; color: var(--text-dark); outline: none;
+    }
+    .promo-input:focus { border-color: var(--teal); }
+
+    /* Speaker management cards */
+    .sp-mgmt-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .sp-mgmt-grid { grid-template-columns: 1fr; } }
+    .sp-mgmt-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 14px; border: 1px solid var(--border-light);
+      transition: all 0.2s;
+    }
+    .sp-mgmt-card:hover { border-color: var(--teal); box-shadow: var(--shadow-xs); }
+    .smc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .smc-av { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; }
+    .smc-name { font-family: var(--font-bn); font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .smc-role { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 1px; }
+    .smc-time { font-family: var(--font-en); font-size: 10.5px; font-weight: 700; color: var(--teal); background: var(--teal-xpale); padding: 3px 8px; border-radius: 6px; margin-top: 6px; display: inline-block; }
+    .smc-status { margin-left: auto; }
+    .sp-status-badge { padding: 3px 8px; border-radius: 6px; font-family: var(--font-en); font-size: 9.5px; font-weight: 700; }
+    .sp-confirmed { background: #dcfce7; color: #16a34a; }
+    .sp-pending { background: #fef9c3; color: #ca8a04; }
+    .sp-declined { background: #fee2e2; color: #dc2626; }
+    .smc-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .smc-btn {
+      flex: 1; padding: 6px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--card-bg); font-family: var(--font-bn); font-size: 10.5px; font-weight: 600;
+      color: var(--text-mid); cursor: pointer; transition: all 0.15s; text-align: center;
+    }
+    .smc-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+
+    /* Venue card */
+    .venue-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border-light); margin-bottom: 14px;
+    }
+    .vc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .vc-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--coral-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .vc-name { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .vc-address { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+    .vc-map { width: 100%; height: 160px; border-radius: 10px; background: linear-gradient(135deg,#e8f5e9,#c8e6c9); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; border: 1px solid var(--border-light); position: relative; overflow: hidden; }
+    .vc-map-pin { font-size: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+    .vc-map-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px); background-size: 20px 20px; }
+    .vc-details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .vcd-item { text-align: center; padding: 10px 8px; border-radius: 10px; background: var(--off-white); }
+    .vcd-icon { font-size: 18px; margin-bottom: 4px; }
+    .vcd-label { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); }
+    .vcd-value { font-family: var(--font-bn); font-size: 12.5px; font-weight: 700; color: var(--text-dark); margin-top: 2px; }
+
+    /* Check-in list */
+    .checkin-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .checkin-table th {
+      padding: 10px 12px; text-align: left; font-family: var(--font-en); font-size: 10.5px;
+      font-weight: 700; text-transform: uppercase; color: var(--text-light); background: var(--off-white);
+      border-bottom: 1.5px solid var(--border-light);
+    }
+    .checkin-table td {
+      padding: 10px 12px; font-family: var(--font-bn); font-size: 12.5px; color: var(--text-dark);
+      border-bottom: 1px solid var(--border-light);
+    }
+    .checkin-table tr:hover td { background: var(--teal-xpale); }
+    .ci-check { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--border); cursor: pointer; accent-color: var(--teal); }
+    .ci-badge { padding: 2px 8px; border-radius: 5px; font-family: var(--font-en); font-size: 9.5px; font-weight: 700; }
+    .ci-in { background: #dcfce7; color: #16a34a; }
+    .ci-out { background: #f3f4f6; color: #6b7280; }
+
+    /* Team/co-host cards */
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 700px) { .team-grid { grid-template-columns: 1fr; } }
+    .team-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 14px; border: 1px solid var(--border-light);
+      display: flex; align-items: center; gap: 12px; transition: all 0.2s;
+    }
+    .team-card:hover { border-color: var(--teal); box-shadow: var(--shadow-xs); }
+    .tc-av { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white; flex-shrink: 0; }
+    .tc-info { flex: 1; }
+    .tc-name { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .tc-role-tag { font-family: var(--font-en); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-top: 3px; display: inline-block; }
+    .tc-role-owner { background: #ede9fe; color: #7c3aed; }
+    .tc-role-admin { background: var(--teal-xpale); color: var(--teal); }
+    .tc-role-editor { background: #dbeafe; color: #2563eb; }
+
+    /* Event updates feed */
+    .update-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 14px 16px;
+      border: 1px solid var(--border-light); margin-bottom: 10px;
+    }
+    .uc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .uc-av { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+    .uc-name { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); }
+    .uc-time { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .uc-text { font-family: var(--font-bn); font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+    .uc-reach { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+
+    /* Sponsor cards */
+    .sponsor-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 800px) { .sponsor-grid { grid-template-columns: repeat(2, 1fr); } }
+    .sponsor-card {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border-light);
+      text-align: center; transition: all 0.2s;
+    }
+    .sponsor-card:hover { border-color: var(--amber); box-shadow: var(--shadow-xs); }
+    .spon-logo { width: 56px; height: 56px; border-radius: 12px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; }
+    .spon-name { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .spon-tier { font-family: var(--font-en); font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-top: 4px; display: inline-block; }
+    .spon-gold { background: #fef3c7; color: #d97706; }
+    .spon-silver { background: #f3f4f6; color: #6b7280; }
+    .spon-bronze { background: #fed7aa; color: #c2410c; }
+
+    /* Empty state */
+    .org-empty {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px 20px; text-align: center; background: var(--off-white); border-radius: var(--radius-md);
+      border: 1.5px dashed var(--border);
+    }
+    .org-empty-icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+    .org-empty-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-light); font-weight: 500; }
+
+    /* Mini wizard modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 500;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: var(--card-bg); border-radius: var(--radius-lg); width: 100%; max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3); overflow: hidden; animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn { from{opacity:0;transform:translateY(20px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border-bottom: 1px solid var(--border-light);
+    }
+    .modal-title { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 8px; border: none; background: var(--off-white);
+      color: var(--text-mid); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+    }
+    .modal-close:hover { background: var(--coral-pale); color: var(--coral); }
+    .modal-body { padding: 20px; }
+    .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border-light); display: flex; justify-content: flex-end; gap: 8px; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-family: var(--font-bn); font-size: 12.5px; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
+    .form-input {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--off-white); font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); outline: none; transition: border 0.18s;
+    }
+    .form-input:focus { border-color: var(--teal); background: white; }
+    .form-input::placeholder { color: var(--text-xlight); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Analytics chart placeholder */
+    .analytics-chart {
+      background: var(--card-bg); border-radius: var(--radius-md); padding: 20px; border: 1px solid var(--border-light); margin-bottom: 14px;
+    }
+    .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .chart-title { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; }
+    .chart-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .chart-bar { width: 100%; border-radius: 4px 4px 0 0; transition: height 0.6s ease; }
+    .chart-bar-label { font-family: var(--font-en); font-size: 9px; color: var(--text-light); }
+    .chart-bar-val { font-family: var(--font-en); font-size: 9px; font-weight: 700; color: var(--text-mid); }
+
+    /* Search/checkin input */
+    .checkin-search { display: flex; gap: 8px; margin-bottom: 14px; }
+    .checkin-search input {
+      flex: 1; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--card-bg); font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); outline: none;
+    }
+    .checkin-search input:focus { border-color: var(--teal); }
+
+    /* ═══════════════════ CREATE EVENT WIZARD ═══════════════════ */
+    .wizard-overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 600;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .wizard-overlay.show { display: flex; }
+    .wizard-box {
+      background: var(--card-bg); border-radius: var(--radius-xl); width: 100%; max-width: 560px;
+      max-height: calc(100vh - 40px); overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 20px 70px rgba(0,0,0,0.35); animation: modalIn 0.25s ease;
+    }
+    .wizard-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid var(--border-light); flex-shrink: 0;
+    }
+    .wizard-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .wizard-steps { display: flex; gap: 4px; padding: 14px 22px; border-bottom: 1px solid var(--border-light); flex-shrink: 0; }
+    .wstep {
+      flex: 1; text-align: center; font-family: var(--font-en); font-size: 10px; font-weight: 700;
+      padding: 6px 2px; border-radius: 6px; color: var(--text-light); background: var(--off-white); transition: all 0.2s;
+    }
+    .wstep.active { background: var(--teal); color: white; }
+    .wstep.completed { background: var(--teal-xpale); color: var(--teal); }
+    .wizard-body { flex: 1; overflow-y: auto; padding: 22px; }
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; }
+    .wizard-step-title { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); margin-bottom: 14px; }
+    .wizard-desc { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin-bottom: 18px; line-height: 1.5; }
+
+    .cover-upload {
+      width: 100%; aspect-ratio: 21/9; border-radius: var(--radius-md); border: 2px dashed var(--border);
+      background: var(--off-white); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s; margin-bottom: 16px;
+    }
+    .cover-upload:hover { border-color: var(--teal); background: var(--teal-xpale); }
+    .cover-upload-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--teal-xpale); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; color: var(--teal); }
+    .cover-upload-text { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--text-mid); }
+    .cover-upload-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+
+    .radio-row { display: flex; gap: 8px; margin-bottom: 16px; }
+    .radio-btn {
+      flex: 1; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-bg);
+      font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--text-mid); cursor: pointer;
+      transition: all 0.18s; text-align: center;
+    }
+    .radio-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .radio-btn.active { border-color: var(--teal); background: var(--teal-xpale); color: var(--teal); }
+
+    .wizard-footer { padding: 14px 22px; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; gap: 8px; flex-shrink: 0; }
+    .wiz-btn { display: flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 10px; font-family: var(--font-bn); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s; border: none; }
+    .wiz-btn-primary { background: linear-gradient(135deg,var(--teal),var(--teal-light)); color: white; }
+    .wiz-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27,107,90,0.30); }
+    .wiz-btn-outline { background: var(--off-white); border: 1.5px solid var(--border); color: var(--text-mid); }
+    .wiz-btn-outline:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .wiz-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+    .success-box { text-align: center; padding: 30px 20px; }
+    .success-icon { width: 70px; height: 70px; border-radius: 50%; background: var(--teal-xpale); color: var(--teal); display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 16px; }
+    .success-title { font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .success-desc { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); margin-bottom: 20px; }
   </style>
 </head>
 <body>
 
 <!-- ════════════ NAVBAR ════════════ -->
 <nav class="navbar" role="navigation" aria-label="Jolshaa navigation">
+  <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open events menu" onclick="toggleEventsSidebar()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
   <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম">
     <div class="nav-logo-badge"><span>জ</span></div>
     <span class="nav-wordmark">Jolshaa</span>
@@ -387,6 +716,7 @@
 </nav>
 
 <div class="page-body">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleEventsSidebar()"></div>
 
   <!-- ════════════ LEFT SIDEBAR ════════════ -->
   <aside class="sidebar-left" aria-label="Events navigation">
@@ -400,7 +730,7 @@
       </div>
     </div>
 
-    <button class="btn-create-event">
+    <button class="btn-create-event" onclick="openCreateEvent()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       ইভেন্ট তৈরি করো
       <span style="font-family:var(--font-en);font-size:10px;opacity:0.8">/ Create Event</span>
@@ -529,7 +859,7 @@
       <div class="events-grid">
 
         <!-- CARD 1 — Wide featured, Music -->
-        <div class="event-card ec-wide" id="ecard1" style="animation-delay:0.04s" onclick="selectEvent(1)">
+        <div class="event-card ec-wide" id="ecard1" style="animation-delay:0.04s" onclick="selectEvent(1)" tabindex="0" role="button" aria-label="ঢাকা লোকসংগীত উৎসব ২০২৫">
           <div class="ec-cover">
             <div class="ec-cover-bg" style="background:linear-gradient(140deg,#1a0f2e,#3b1a5e,#5c2d8a)">
               <div class="ec-cover-overlay"></div>
@@ -581,7 +911,7 @@
         </div>
 
         <!-- CARD 2 — Sports -->
-        <div class="event-card" id="ecard2" style="animation-delay:0.09s" onclick="selectEvent(2)">
+        <div class="event-card" id="ecard2" style="animation-delay:0.09s" onclick="selectEvent(2)" tabindex="0" role="button" aria-label="জলশা ফুটবল টুর্নামেন্ট">
           <div class="ec-cover">
             <div class="ec-cover-bg" style="background:linear-gradient(140deg,#052e16,#14532d,#1e7c3c)">
               <div class="ec-cover-overlay"></div>
@@ -628,7 +958,7 @@
         </div>
 
         <!-- CARD 3 — Online Event, Community -->
-        <div class="event-card" id="ecard3" style="animation-delay:0.13s" onclick="selectEvent(3)">
+        <div class="event-card" id="ecard3" style="animation-delay:0.13s" onclick="selectEvent(3)" tabindex="0" role="button" aria-label="ওয়েব ডিজাইন ওয়ার্কশপ">
           <div class="ec-cover">
             <div class="ec-cover-bg" style="background:linear-gradient(140deg,#0c1a2e,#1a3a5e,#0a2a4a)">
               <div class="ec-cover-overlay"></div>
@@ -680,7 +1010,7 @@
         </div>
 
         <!-- CARD 4 — Arts, in person -->
-        <div class="event-card" id="ecard4" style="animation-delay:0.17s" onclick="selectEvent(4)">
+        <div class="event-card" id="ecard4" style="animation-delay:0.17s" onclick="selectEvent(4)" tabindex="0" role="button" aria-label="চিত্রকলা প্রদর্শনী">
           <div class="ec-cover">
             <div class="ec-cover-bg" style="background:linear-gradient(140deg,#2e0a1e,#5a1a3a,#8a2d5a)">
               <div class="ec-cover-overlay"></div>
@@ -726,6 +1056,565 @@
         </div>
 
       </div><!-- /events-grid -->
+
+    <!-- ═══════════════════ ORGANIZER DASHBOARD ═══════════════════ -->
+    <div class="organizer-wrap" id="organizerWrap">
+
+      <!-- Org Header -->
+      <div class="org-hdr">
+        <div class="org-hdr-left">
+          <div class="org-event-icon" style="background:linear-gradient(140deg,#1a0f2e,#3b1a5e)">🎸</div>
+          <div>
+            <div class="org-event-title">ঢাকা লোকসংগীত উৎসব ২০২৫</div>
+            <div class="org-event-sub">
+              <span class="ev-status-badge ev-status-published"><span class="ev-status-dot"></span> Published</span>
+              · Last edited 2 hours ago
+            </div>
+          </div>
+        </div>
+        <div class="org-hdr-actions">
+          <button class="org-btn org-btn-outline" onclick="showToast('Event preview opened')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            Preview
+          </button>
+          <button class="org-btn org-btn-primary" onclick="showToast('Event settings opened')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+            Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Org Sub-tabs -->
+      <div class="org-sub-tabs">
+        <button class="org-tab active" onclick="switchOrgTab(this,'overview')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          ওভারভিউ <span class="org-tab-en">Overview</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'tickets')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 9a3 3 0 000 6v2a2 2 0 002 2h16a2 2 0 002-2v-2a3 3 0 000-6V7a2 2 0 00-2-2H4a2 2 0 00-2 2v2z"/></svg>
+          টিকেট <span class="org-tab-en">Tickets</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'speakers')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+          শিল্পী <span class="org-tab-en">Speakers</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'venue')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          ভেন্যু <span class="org-tab-en">Venue</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'checkin')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          চেক-ইন <span class="org-tab-en">Check-in</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'team')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          টিম <span class="org-tab-en">Team</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'updates')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          আপডেট <span class="org-tab-en">Updates</span>
+        </button>
+        <button class="org-tab" onclick="switchOrgTab(this,'sponsors')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          স্পনসর <span class="org-tab-en">Sponsors</span>
+        </button>
+      </div>
+
+      <!-- ═══ OVERVIEW ═══ -->
+      <div class="org-section active" id="orgOverview">
+        <!-- Stats row -->
+        <div class="org-stats-row">
+          <div class="org-stat-card">
+            <div class="osc-icon" style="background:var(--teal-xpale)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+            </div>
+            <div class="osc-label">মোট অংশগ্রহণকারী</div>
+            <div class="osc-value">237</div>
+            <div class="osc-sub">91 going · 145 interested</div>
+          </div>
+          <div class="org-stat-card">
+            <div class="osc-icon" style="background:var(--amber-pale)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><path d="M2 9a3 3 0 000 6v2a2 2 0 002 2h16a2 2 0 002-2v-2a3 3 0 000-6V7a2 2 0 00-2-2H4a2 2 0 00-2 2v2z"/></svg>
+            </div>
+            <div class="osc-label">টিকেট বিক্রি</div>
+            <div class="osc-value">৳38,400</div>
+            <div class="osc-sub">192 tickets sold</div>
+          </div>
+          <div class="org-stat-card">
+            <div class="osc-icon" style="background:var(--purple-pale)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <div class="osc-label">পেজ ভিউ</div>
+            <div class="osc-value">4.2K</div>
+            <div class="osc-sub">↑ 23% from last week</div>
+          </div>
+          <div class="org-stat-card">
+            <div class="osc-icon" style="background:var(--coral-pale)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+            </div>
+            <div class="osc-label">এনগেজমেন্ট রেট</div>
+            <div class="osc-value">68%</div>
+            <div class="osc-sub">↑ 12% vs similar events</div>
+          </div>
+        </div>
+
+        <!-- Ticket sales chart -->
+        <div class="analytics-chart">
+          <div class="chart-header">
+            <div class="chart-title">📊 সাম্প্রতিক টিকেট বিক্রি / Recent Ticket Sales</div>
+            <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">Last 7 days</span>
+          </div>
+          <div class="chart-bars" id="salesChart">
+            <div class="chart-bar-col"><div class="chart-bar-val">18</div><div class="chart-bar" style="height:45%;background:var(--teal)"></div><div class="chart-bar-label">Mon</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">32</div><div class="chart-bar" style="height:80%;background:var(--teal)"></div><div class="chart-bar-label">Tue</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">24</div><div class="chart-bar" style="height:60%;background:var(--teal)"></div><div class="chart-bar-label">Wed</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">40</div><div class="chart-bar" style="height:100%;background:var(--teal-light)"></div><div class="chart-bar-label">Thu</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">28</div><div class="chart-bar" style="height:70%;background:var(--teal)"></div><div class="chart-bar-label">Fri</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">35</div><div class="chart-bar" style="height:88%;background:var(--teal)"></div><div class="chart-bar-label">Sat</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">15</div><div class="chart-bar" style="height:38%;background:var(--amber)"></div><div class="chart-bar-label">Sun</div></div>
+          </div>
+        </div>
+
+        <!-- RSVP engagement chart -->
+        <div class="analytics-chart">
+          <div class="chart-header">
+            <div class="chart-title">📈 আসন সংখ্যা / RSVP Engagement</div>
+          </div>
+          <div class="chart-bars">
+            <div class="chart-bar-col"><div class="chart-bar-val">91</div><div class="chart-bar" style="height:65%;background:var(--teal)"></div><div class="chart-bar-label">Going</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">145</div><div class="chart-bar" style="height:100%;background:var(--amber)"></div><div class="chart-bar-label">Interested</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">12</div><div class="chart-bar" style="height:8%;background:#6b7280"></div><div class="chart-bar-label">Can't go</div></div>
+            <div class="chart-bar-col"><div class="chart-bar-val">47</div><div class="chart-bar" style="height:32%;background:var(--purple)"></div><div class="chart-bar-label">Invited</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ TICKETS ═══ -->
+      <div class="org-section" id="orgTickets">
+        <div class="org-section-title">🎫 টিকেট ধরন / Ticket Types <span>— 4 types configured</span></div>
+        <div class="ticket-grid">
+          <!-- Free -->
+          <div class="ticket-card">
+            <div class="tc-header">
+              <div class="tc-type">ফ্রি / Free</div>
+              <div class="tc-price tc-price-free">Free</div>
+            </div>
+            <div class="tc-desc">সীমিত সংখ্যক ফ্রি টিকেট — প্রথম ৫০ জনের জন্য</div>
+            <div class="tc-bar"><div class="tc-bar-fill" style="width:100%;background:#16a34a"></div></div>
+            <div class="tc-meta"><span><strong>50</strong> / 50 sold</span><span>৳0</span></div>
+            <div class="tc-qr">
+              <div class="tc-qr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg></div>
+              <div><div class="tc-qr-text">QR Code ID</div><div class="tc-qr-id">JOL-FREE-2025</div></div>
+            </div>
+            <div class="tc-actions">
+              <button class="tc-action-btn" onclick="showToast('Edit ticket type')">Edit</button>
+              <button class="tc-action-btn" onclick="showToast('Ticket link copied!')">Copy Link</button>
+            </div>
+          </div>
+
+          <!-- Early Bird -->
+          <div class="ticket-card">
+            <div class="tc-header">
+              <div class="tc-type">⚡ আর্লি বার্ড / Early Bird</div>
+              <div class="tc-price">৳150</div>
+            </div>
+            <div class="tc-desc">সীমিত সময়ের জন্য বিশেষ ছাড় — শুধু প্রথম ১০০ জন</div>
+            <div class="tc-bar"><div class="tc-bar-fill" style="width:78%;background:var(--amber)"></div></div>
+            <div class="tc-meta"><span><strong>78</strong> / 100 sold</span><span>৳11,700</span></div>
+            <div class="tc-qr">
+              <div class="tc-qr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg></div>
+              <div><div class="tc-qr-text">QR Code ID</div><div class="tc-qr-id">JOL-EBIRD-2025</div></div>
+            </div>
+            <div class="tc-actions">
+              <button class="tc-action-btn" onclick="showToast('Edit ticket type')">Edit</button>
+              <button class="tc-action-btn" onclick="showToast('Ticket link copied!')">Copy Link</button>
+              <button class="tc-action-btn danger" onclick="showToast('Sold out!')">Sold Out</button>
+            </div>
+          </div>
+
+          <!-- Regular -->
+          <div class="ticket-card">
+            <div class="tc-header">
+              <div class="tc-type">🎟️ রেগুলার / Regular</div>
+              <div class="tc-price">৳200</div>
+            </div>
+            <div class="tc-desc">স্ট্যান্ডার্ড টিকেট — অনলাইন ও গেটে কেনা যাবে</div>
+            <div class="tc-bar"><div class="tc-bar-fill" style="width:45%;background:var(--teal)"></div></div>
+            <div class="tc-meta"><span><strong>45</strong> / 100 sold</span><span>৳9,000</span></div>
+            <div class="tc-qr">
+              <div class="tc-qr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg></div>
+              <div><div class="tc-qr-text">QR Code ID</div><div class="tc-qr-id">JOL-REG-2025</div></div>
+            </div>
+            <div class="tc-actions">
+              <button class="tc-action-btn" onclick="showToast('Edit ticket type')">Edit</button>
+              <button class="tc-action-btn" onclick="showToast('Ticket link copied!')">Copy Link</button>
+            </div>
+          </div>
+
+          <!-- VIP -->
+          <div class="ticket-card">
+            <div class="tc-header">
+              <div class="tc-type">👑 VIP</div>
+              <div class="tc-price">৳500</div>
+            </div>
+            <div class="tc-desc">ফ্রন্ট রো সিট + শিল্পীদের সাথে সাক্ষাৎ + ফ্রি খাবার</div>
+            <div class="tc-bar"><div class="tc-bar-fill" style="width:25%;background:var(--purple)"></div></div>
+            <div class="tc-meta"><span><strong>19</strong> / 75 sold</span><span>৳9,500</span></div>
+            <div class="tc-qr">
+              <div class="tc-qr-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg></div>
+              <div><div class="tc-qr-text">QR Code ID</div><div class="tc-qr-id">JOL-VIP-2025</div></div>
+            </div>
+            <div class="tc-actions">
+              <button class="tc-action-btn" onclick="showToast('Edit ticket type')">Edit</button>
+              <button class="tc-action-btn" onclick="showToast('Ticket link copied!')">Copy Link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Create ticket type button -->
+        <button class="org-btn org-btn-primary" style="margin-bottom:16px" onclick="openModal('ticketModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          নতুন টিকেট তৈরি করো
+        </button>
+
+        <!-- Promo code -->
+        <div class="org-section-title">🏷️ প্রোমো কোড / Promo Codes</div>
+        <div class="promo-row">
+          <input type="text" class="promo-input" placeholder="Enter promo code (e.g. BANGLA2025)"/>
+          <button class="org-btn org-btn-primary" onclick="showToast('Promo code created!')">Create</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--off-white);border:1px solid var(--border-light)">
+            <span style="font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--teal)">BANGLA10</span>
+            <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">10% off · Used 23x</span>
+            <button style="background:none;border:none;cursor:pointer;color:var(--coral);font-size:12px" onclick="showToast('Promo code removed')">✕</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;background:var(--off-white);border:1px solid var(--border-light)">
+            <span style="font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--amber)">STUDENT50</span>
+            <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">50৳ off · Used 15x</span>
+            <button style="background:none;border:none;cursor:pointer;color:var(--coral);font-size:12px" onclick="showToast('Promo code removed')">✕</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SPEAKERS ═══ -->
+      <div class="org-section" id="orgSpeakers">
+        <div class="org-section-title">🎤 শিল্পী ম্যানেজমেন্ট / Speaker Management <span>— 6 speakers</span></div>
+        <div class="sp-mgmt-grid">
+          <div class="sp-mgmt-card">
+            <div class="smc-top">
+              <div class="smc-av" style="background:linear-gradient(135deg,#e17055,#d63031)">শ</div>
+              <div>
+                <div class="smc-name">শাহ আব্দুর রউফ</div>
+                <div class="smc-role">বাউল গায়ক · লালন শাগির</div>
+              </div>
+              <div class="smc-status"><span class="sp-status-badge sp-confirmed">Confirmed</span></div>
+            </div>
+            <div class="smc-time">⏰ 8:00 PM – 8:40 PM</div>
+            <div class="smc-actions">
+              <button class="smc-btn" onclick="showToast('Edit speaker')">Edit</button>
+              <button class="smc-btn" onclick="showToast('Message sent')">Message</button>
+              <button class="smc-btn" onclick="showToast('Speaker removed')" style="color:var(--coral)">Remove</button>
+            </div>
+          </div>
+          <div class="sp-mgmt-card">
+            <div class="smc-top">
+              <div class="smc-av" style="background:linear-gradient(135deg,#0984e3,#74b9ff)">ছ</div>
+              <div>
+                <div class="smc-name">ছাদনাতলা ব্যান্ড</div>
+                <div class="smc-role">ফোক রক ব্যান্ড · ঢাকা</div>
+              </div>
+              <div class="smc-status"><span class="sp-status-badge sp-confirmed">Confirmed</span></div>
+            </div>
+            <div class="smc-time">⏰ 8:45 PM – 9:15 PM</div>
+            <div class="smc-actions">
+              <button class="smc-btn" onclick="showToast('Edit speaker')">Edit</button>
+              <button class="smc-btn" onclick="showToast('Message sent')">Message</button>
+              <button class="smc-btn" onclick="showToast('Speaker removed')" style="color:var(--coral)">Remove</button>
+            </div>
+          </div>
+          <div class="sp-mgmt-card">
+            <div class="smc-top">
+              <div class="smc-av" style="background:linear-gradient(135deg,#a29bfe,#6c5ce7)">র</div>
+              <div>
+                <div class="smc-name">রুমানা মাহমুদ</div>
+                <div class="smc-role">ভাটিয়ালি গায়িকা · বরিশাল</div>
+              </div>
+              <div class="smc-status"><span class="sp-status-badge sp-pending">Pending</span></div>
+            </div>
+            <div class="smc-time">⏰ 9:15 PM – 9:45 PM</div>
+            <div class="smc-actions">
+              <button class="smc-btn" onclick="showToast('Edit speaker')">Edit</button>
+              <button class="smc-btn" onclick="showToast('Message sent')">Message</button>
+              <button class="smc-btn" onclick="showToast('Speaker removed')" style="color:var(--coral)">Remove</button>
+            </div>
+          </div>
+          <div class="sp-mgmt-card">
+            <div class="smc-top">
+              <div class="smc-av" style="background:linear-gradient(135deg,#00b894,#55efc4)">ক</div>
+              <div>
+                <div class="smc-name">কৌশিক সাহা</div>
+                <div class="smc-role">মুর্শিদি গায়ক · ফরিদপুর</div>
+              </div>
+              <div class="smc-status"><span class="sp-status-badge sp-confirmed">Confirmed</span></div>
+            </div>
+            <div class="smc-time">⏰ 9:45 PM – 10:15 PM</div>
+            <div class="smc-actions">
+              <button class="smc-btn" onclick="showToast('Edit speaker')">Edit</button>
+              <button class="smc-btn" onclick="showToast('Message sent')">Message</button>
+              <button class="smc-btn" onclick="showToast('Speaker removed')" style="color:var(--coral)">Remove</button>
+            </div>
+          </div>
+          <div class="sp-mgmt-card">
+            <div class="smc-top">
+              <div class="smc-av" style="background:linear-gradient(135deg,#fd79a8,#e84393)">ন</div>
+              <div>
+                <div class="smc-name">নাদিয়া আক্তার</div>
+                <div class="smc-role">লোকসংগীত গায়িকা · ময়মনসিংহ</div>
+              </div>
+              <div class="smc-status"><span class="sp-status-badge sp-declined">Declined</span></div>
+            </div>
+            <div class="smc-time">⏰ 10:15 PM – 10:45 PM</div>
+            <div class="smc-actions">
+              <button class="smc-btn" onclick="showToast('Edit speaker')">Edit</button>
+              <button class="smc-btn" onclick="showToast('Message sent')">Message</button>
+              <button class="smc-btn" onclick="showToast('Speaker removed')" style="color:var(--coral)">Remove</button>
+            </div>
+          </div>
+          <div class="sp-mgmt-card">
+            <div class="smc-top">
+              <div class="smc-av" style="background:linear-gradient(135deg,#d63031,#ff7675)">ত</div>
+              <div>
+                <div class="smc-name">তানভীর আহমেদ</div>
+                <div class="smc-role">সুরকার · ব্যান্ড লিডার</div>
+              </div>
+              <div class="smc-status"><span class="sp-status-badge sp-confirmed">Confirmed</span></div>
+            </div>
+            <div class="smc-time">⏰ 10:45 PM – 11:15 PM</div>
+            <div class="smc-actions">
+              <button class="smc-btn" onclick="showToast('Edit speaker')">Edit</button>
+              <button class="smc-btn" onclick="showToast('Message sent')">Message</button>
+              <button class="smc-btn" onclick="showToast('Speaker removed')" style="color:var(--coral)">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="org-btn org-btn-primary" onclick="openModal('speakerModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          নতুন শিল্পী যোগ করো
+        </button>
+      </div>
+
+      <!-- ═══ VENUE ═══ -->
+      <div class="org-section" id="orgVenue">
+        <div class="org-section-title">🏟️ ভেন্যো তথ্য / Venue Details</div>
+        <div class="venue-card">
+          <div class="vc-header">
+            <div class="vc-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="vc-name">বাংলাদেশ শিল্পকলা একাডেমি</div>
+              <div class="vc-address">সেগুনবাগিচা, ঢাকা 1000, বাংলাদেশ</div>
+            </div>
+            <button class="org-btn org-btn-outline" style="margin-left:auto" onclick="showToast('Edit venue')">Edit</button>
+          </div>
+          <div class="vc-map">
+            <div class="vc-map-grid"></div>
+            <div class="vc-map-pin">📍</div>
+          </div>
+          <div class="vc-details">
+            <div class="vcd-item">
+              <div class="vcd-icon">👥</div>
+              <div class="vcd-label">ধারণক্ষমতা</div>
+              <div class="vcd-value">৫,০০০</div>
+            </div>
+            <div class="vcd-item">
+              <div class="vcd-icon">🅿️</div>
+              <div class="vcd-label">পার্কিং</div>
+              <div class="vcd-value">২০০ সিট</div>
+            </div>
+            <div class="vcd-item">
+              <div class="vcd-icon">♿</div>
+              <div class="vcd-label">Wheelchair</div>
+              <div class="vcd-value">Available</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="org-section-title" style="margin-top:8px">📊 ইভেন্ট অ্যানালিটিক্স / Event Analytics</div>
+        <div class="org-stats-row" style="grid-template-columns:repeat(3,1fr)">
+          <div class="org-stat-card">
+            <div class="osc-label">সোশ্যাল শেয়ার</div>
+            <div class="osc-value">312</div>
+            <div class="osc-sub">Facebook · Messenger</div>
+          </div>
+          <div class="org-stat-card">
+            <div class="osc-label">ইমেইল পাঠানো হয়েছে</div>
+            <div class="osc-value">1,247</div>
+            <div class="osc-sub">Open rate: 62%</div>
+          </div>
+          <div class="org-stat-card">
+            <div class="osc-label">ফিরে আসার হার</div>
+            <div class="osc-value">73%</div>
+            <div class="osc-sub">Repeat attendees</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ CHECK-IN ═══ -->
+      <div class="org-section" id="orgCheckin">
+        <div class="org-section-title">✅ চেক-ইন / Attendee Check-in <span>— 192 checked in</span></div>
+
+        <div class="checkin-search">
+          <input type="text" placeholder="নাম বা টিকেট আইডি দিয়ে খুঁজুন... / Search by name or ticket ID..." id="checkinSearchInput" oninput="filterCheckin()"/>
+          <button class="org-btn org-btn-primary" onclick="showToast('QR Scanner opened')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            QR Scan
+          </button>
+          <button class="org-btn org-btn-outline" onclick="showToast('Check-in list exported')">Export</button>
+        </div>
+
+        <div class="checkin-table-wrap">
+        <table class="checkin-table" id="checkinTable">
+          <thead>
+            <tr>
+              <th style="width:40px"><input type="checkbox" class="ci-check" onclick="toggleAllCheckin(this)"/></th>
+              <th>নাম / Name</th>
+              <th>টিকেট</th>
+              <th>স্ট্যাটাস</th>
+              <th>সময়</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>আরিফ হোসেন</td><td style="font-family:var(--font-en);font-size:11px">JOL-REG-042</td><td><span class="ci-badge ci-in">Checked In</span></td><td style="font-family:var(--font-en);font-size:11px">5:42 PM</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>নাহিদ হাসান</td><td style="font-family:var(--font-en);font-size:11px">JOL-VIP-008</td><td><span class="ci-badge ci-in">Checked In</span></td><td style="font-family:var(--font-en);font-size:11px">5:38 PM</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>মিতা চৌধুরী</td><td style="font-family:var(--font-en);font-size:11px">JOL-EBIRD-023</td><td><span class="ci-badge ci-out">Not Yet</span></td><td style="font-family:var(--font-en);font-size:11px">—</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>রাফি আহমেদ</td><td style="font-family:var(--font-en);font-size:11px">JOL-REG-071</td><td><span class="ci-badge ci-in">Checked In</span></td><td style="font-family:var(--font-en);font-size:11px">5:55 PM</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>সাদিয়া ইসলাম</td><td style="font-family:var(--font-en);font-size:11px">JOL-FREE-015</td><td><span class="ci-badge ci-out">Not Yet</span></td><td style="font-family:var(--font-en);font-size:11px">—</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>তাসনিম আক্তার</td><td style="font-family:var(--font-en);font-size:11px">JOL-EBIRD-045</td><td><span class="ci-badge ci-in">Checked In</span></td><td style="font-family:var(--font-en);font-size:11px">6:02 PM</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>কামরুল হাসান</td><td style="font-family:var(--font-en);font-size:11px">JOL-REG-089</td><td><span class="ci-badge ci-out">Not Yet</span></td><td style="font-family:var(--font-en);font-size:11px">—</td></tr>
+            <tr><td><input type="checkbox" class="ci-check"/></td><td>পারিসা তাহের</td><td style="font-family:var(--font-en);font-size:11px">JOL-VIP-012</td><td><span class="ci-badge ci-in">Checked In</span></td><td style="font-family:var(--font-en);font-size:11px">5:30 PM</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+
+      <!-- ═══ TEAM ═══ -->
+      <div class="org-section" id="orgTeam">
+        <div class="org-section-title">👥 টিম ম্যানেজমেন্ট / Team &amp; Co-hosts <span>— 4 members</span></div>
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="tc-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">জ</div>
+            <div class="tc-info">
+              <div class="tc-name">জলশা মিউজিক কমিউনিটি</div>
+              <span class="tc-role-tag tc-role-owner">Owner</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="tc-av" style="background:linear-gradient(135deg,var(--teal),var(--teal-light))">আ</div>
+            <div class="tc-info">
+              <div class="tc-name">আরিফ হোসেন</div>
+              <span class="tc-role-tag tc-role-admin">Admin</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="tc-av" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">ন</div>
+            <div class="tc-info">
+              <div class="tc-name">নাহিদ হাসান</div>
+              <span class="tc-role-tag tc-role-editor">Editor</span>
+            </div>
+          </div>
+          <div class="team-card">
+            <div class="tc-av" style="background:linear-gradient(135deg,#d97706,#fbbf24)">র</div>
+            <div class="tc-info">
+              <div class="tc-name">রাফি আহমেদ</div>
+              <span class="tc-role-tag tc-role-editor">Editor</span>
+            </div>
+          </div>
+        </div>
+
+        <button class="org-btn org-btn-primary" onclick="openModal('teamModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          সদস্য যোগ করো / Add Member
+        </button>
+      </div>
+
+      <!-- ═══ UPDATES ═══ -->
+      <div class="org-section" id="orgUpdates">
+        <div class="org-section-title">📢 ইভেন্ট আপডেট / Event Updates <span>— 2 posted</span></div>
+
+        <div class="update-card">
+          <div class="uc-header">
+            <div class="uc-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">জ</div>
+            <div>
+              <div class="uc-name">জলশা মিউজিক কমিউনিটি</div>
+              <div class="uc-time">2 hours ago</div>
+            </div>
+          </div>
+          <div class="uc-text">🎵 আপনার সবার জন্য একটি বিশেষ খবর! এবারের উৎসবে ছাদনাতলা ব্যান্ড তাদের নতুন অ্যালবাম থেকে গান পারফর্ম করবে। অনেকদিন পর তাদের লাইভে শোনার সুযোগ পাচ্ছেন!</div>
+          </div>
+          <div class="uc-reach">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            1,847 reached · 124 reactions
+          </div>
+        </div>
+
+        <div class="update-card">
+          <div class="uc-header">
+            <div class="uc-av" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">জ</div>
+            <div>
+              <div class="uc-name">জলশা মিউজিক কমিউনিটি</div>
+              <div class="uc-time">5 hours ago</div>
+            </div>
+          </div>
+          <div class="uc-text">📍 ভেন্যো ম্যাপ আপডেট: শিল্পকলা একাডেমির মূল প্রবেশদ্বার থেকে মঞ্চ পর্যন্ত সাইনবোর্ড সেট করা হয়েছে। পার্কিং এরিয়া বাইরের গেটের ডান পাশে। গুগল ম্যাপে "Shilpakala Academy" সার্চ করুন!</div>
+          </div>
+          <div class="uc-reach">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            1,203 reached · 89 reactions
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="org-section-title" style="font-size:13px">✍️ নতুন আপডেট লিখো</div>
+          <textarea style="width:100%;min-height:80px;padding:12px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;resize:vertical" placeholder="আপনার অংশগ্রহণকারীদের কি জানাতে চান? / What would you like to tell your attendees?"></textarea>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="org-btn org-btn-primary" onclick="showToast('Update posted to all attendees!')">📢 Post Update</button>
+            <button class="org-btn org-btn-outline" onclick="showToast('Update saved as draft')">Save Draft</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ SPONSORS ═══ -->
+      <div class="org-section" id="orgSponsors">
+        <div class="org-section-title">⭐ স্পনসর ম্যানেজমেন্ট / Sponsor Management <span>— 3 sponsors</span></div>
+        <div class="sponsor-grid">
+          <div class="sponsor-card">
+            <div class="spon-logo" style="background:linear-gradient(135deg,#fef3c7,#fde68a);color:#d97706">📱</div>
+            <div class="spon-name">বাংলালিংক</div>
+            <span class="spon-tier spon-gold">🥇 Gold</span>
+          </div>
+          <div class="sponsor-card">
+            <div class="spon-logo" style="background:linear-gradient(135deg,#f3f4f6,#e5e7eb);color:#6b7280">🏦</div>
+            <div class="spon-name">ডাচ-বাংলা ব্যাংক</div>
+            <span class="spon-tier spon-silver">🥈 Silver</span>
+          </div>
+          <div class="sponsor-card">
+            <div class="spon-logo" style="background:linear-gradient(135deg,#fed7aa,#fdba74);color:#c2410c">🥤</div>
+            <div class="spon-name">প্রাণ রসাইন</div>
+            <span class="spon-tier spon-bronze">🥉 Bronze</span>
+          </div>
+        </div>
+
+        <button class="org-btn org-btn-primary" onclick="openModal('sponsorModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          স্পনসর যোগ করো / Add Sponsor
+        </button>
+      </div>
+
+    </div><!-- /organizer-wrap -->
     </div><!-- /feed-col -->
 
     <!-- ─── DETAIL PANEL ─── -->
@@ -916,11 +1805,17 @@
 </div><!-- /page-body -->
 
 <script>
-  /* ─── Sidebar tabs ─── */
-  function setTab(el) {
-    document.querySelectorAll('.sb-tab').forEach(t => t.classList.remove('active'));
-    el.classList.add('active');
-  }
+  /* ─── Event cards keyboard support ─── */
+  document.querySelectorAll('.event-card').forEach(card => {
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+  /* ─── Sidebar category filter ─── */
   function setCatFilter(el) {
     document.querySelectorAll('.cat-filter-item').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
@@ -1001,8 +1896,516 @@
     d.style.display = expanded ? '-webkit-box' : 'block';
   }
 
+  /* ─── Toast ─── */
+  function showToast(msg) {
+    let t = document.getElementById('toast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'toast';
+      t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#1B6B5A;color:#fff;padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;z-index:9999;opacity:0;transition:opacity 0.3s;box-shadow:0 4px 16px rgba(0,0,0,0.2);pointer-events:none;';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.style.opacity = '1';
+    setTimeout(() => { t.style.opacity = '0'; }, 2500);
+  }
+
   /* ─── Share ─── */
-  function handleShare() { alert('ইভেন্ট লিংক কপি হয়েছে! / Event link copied!'); }
+  function handleShare() { showToast('ইভেন্ট লিংক কপি হয়েছে! / Event link copied!'); }
+
+  /* ═══════════════════ ORGANIZER DASHBOARD ═══════════════════ */
+
+  /* ─── Tab switching: Discover vs Hosting ─── */
+  const organizerWrap = document.getElementById('organizerWrap');
+  const feedCol = document.querySelector('.feed-col');
+  const detailCol = document.querySelector('.detail-col');
+  let isHostingView = false;
+
+  function setTab(el) {
+    document.querySelectorAll('.sb-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    const tabText = el.querySelector('.st-bn')?.textContent || '';
+    if (tabText.includes('আয়োজন') || tabText.includes('Hosting')) {
+      isHostingView = true;
+      organizerWrap.classList.add('show');
+      feedCol.classList.add('hidden');
+      detailCol.classList.add('hidden');
+    } else {
+      isHostingView = false;
+      organizerWrap.classList.remove('show');
+      feedCol.classList.remove('hidden');
+      detailCol.classList.remove('hidden');
+    }
+  }
+
+  /* ─── Organizer sub-tab switching ─── */
+  function switchOrgTab(el, tabId) {
+    document.querySelectorAll('.org-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.org-section').forEach(s => s.classList.remove('active'));
+    const section = document.getElementById('org' + tabId.charAt(0).toUpperCase() + tabId.slice(1));
+    if (section) section.classList.add('active');
+  }
+
+  /* ─── Check-in table filter ─── */
+  function filterCheckin() {
+    const query = document.getElementById('checkinSearchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('#checkinTable tbody tr');
+    rows.forEach(row => {
+      const name = row.children[1]?.textContent.toLowerCase() || '';
+      const ticket = row.children[2]?.textContent.toLowerCase() || '';
+      row.style.display = (name.includes(query) || ticket.includes(query)) ? '' : 'none';
+    });
+  }
+  function toggleAllCheckin(el) {
+    document.querySelectorAll('#checkinTable tbody tr').forEach(row => {
+      if (row.style.display !== 'none') {
+        const cb = row.querySelector('.ci-check');
+        if (cb) cb.checked = el.checked;
+      }
+    });
+  }
+
+  /* ─── Modal open/close ─── */
+  function openModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.classList.add('show');
+  }
+  function closeModal(id) {
+    const m = document.getElementById(id);
+    if (m) m.classList.remove('show');
+  }
+
+  /* ─── Modal form submissions ─── */
+  function submitTicket(e) {
+    e.preventDefault();
+    closeModal('ticketModal');
+    showToast('New ticket type created successfully!');
+  }
+  function submitSpeaker(e) {
+    e.preventDefault();
+    closeModal('speakerModal');
+    showToast('Speaker added successfully!');
+  }
+  function submitTeam(e) {
+    e.preventDefault();
+    closeModal('teamModal');
+    showToast('Team member invited!');
+  }
+  function submitSponsor(e) {
+    e.preventDefault();
+    closeModal('sponsorModal');
+    showToast('Sponsor added successfully!');
+  }
+
+  /* ─── Mobile sidebar toggle ─── */
+  function toggleEventsSidebar() {
+    var sidebar = document.querySelector('.sidebar-left');
+    var overlay = document.getElementById('sidebarOverlay');
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('active');
+  }
+
+  /* ─── Escape key closes modals + wizard ─── */
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
+      const wiz = document.getElementById('createEventModal');
+      if (wiz && wiz.classList.contains('show')) closeCreateEvent();
+    }
+  });
+
+  /* ─── Click overlay to close modals + wizard (deferred until DOM ready) ─── */
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === overlay) overlay.classList.remove('show');
+      });
+    });
+    const wizOverlay = document.querySelector('.wizard-overlay');
+    if (wizOverlay) {
+      wizOverlay.addEventListener('click', function(e) {
+        if (e.target === wizOverlay) closeCreateEvent();
+      });
+    }
+  });
+
+  /* ═══════════════════ CREATE EVENT WIZARD ═══════════════════ */
+  let ceStep = 1;
+  let ceTotalSteps = 4;
+  function openCreateEvent() {
+    ceStep = 1;
+    document.getElementById('createEventModal').classList.add('show');
+    updateCeWizard();
+  }
+  function closeCreateEvent() {
+    document.getElementById('createEventModal').classList.remove('show');
+    // Reset after close animation
+    setTimeout(() => {
+      ceStep = 1;
+      updateCeWizard();
+    }, 300);
+  }
+  function updateCeWizard() {
+    // Step indicators
+    document.querySelectorAll('.wstep').forEach(s => {
+      const step = parseInt(s.dataset.step);
+      s.classList.remove('active', 'completed');
+      if (step === ceStep) s.classList.add('active');
+      else if (step < ceStep) s.classList.add('completed');
+    });
+    // Step panels
+    document.querySelectorAll('.wizard-step').forEach(s => {
+      s.classList.remove('active');
+      if (parseInt(s.dataset.step) === ceStep) s.classList.add('active');
+    });
+    // Buttons
+    const prevBtn = document.getElementById('cePrev');
+    const nextBtn = document.getElementById('ceNext');
+    const footer = document.getElementById('ceFooter');
+    if (!prevBtn || !nextBtn || !footer) return;
+
+    if (ceStep === 5) {
+      footer.style.display = 'none';
+    } else {
+      footer.style.display = 'flex';
+      prevBtn.disabled = ceStep === 1;
+      nextBtn.textContent = ceStep === ceTotalSteps ? 'Publish ✓' : 'Next →';
+    }
+  }
+  function nextStep() {
+    if (ceStep < ceTotalSteps) {
+      ceStep++;
+      updateCeWizard();
+    } else if (ceStep === ceTotalSteps) {
+      // Publish
+      ceStep = 5;
+      updateCeWizard();
+      showToast('ইভেন্ট প্রকাশিত হয়েছে! / Event published!');
+    }
+  }
+  function prevStep() {
+    if (ceStep > 1) {
+      ceStep--;
+      updateCeWizard();
+    }
+  }
+  function setCeLocation(type, btn) {
+    document.querySelectorAll('#ceLocationType .radio-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('ceVenueGroup').style.display = type === 'in-person' ? 'block' : 'none';
+    document.getElementById('ceOnlineGroup').style.display = type === 'online' ? 'block' : 'none';
+  }
+  function setCeTicket(type, btn) {
+    document.querySelectorAll('#ceTicketType .radio-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cePriceGroup').style.display = type === 'paid' ? 'block' : 'none';
+  }
+
+
 </script>
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+
+<!-- Create Ticket Type Modal -->
+<div class="modal-overlay" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketModalTitle">
+  <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="ticketModalTitle">🎫 নতুন টিকেট তৈরি করো</div>
+      <button class="modal-close" onclick="closeModal('ticketModal')">✕</button>
+    </div>
+    <form onsubmit="submitTicket(event)">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="ticketName">টিকেটের নাম / Ticket Name</label>
+          <input type="text" class="form-input" id="ticketName" placeholder="e.g. Early Bird, VIP, Group"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ticketPrice">মূল্য / Price (BDT)</label>
+            <input type="number" class="form-input" id="ticketPrice" placeholder="0 for free"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ticketQty">পরিমাণ / Quantity</label>
+            <input type="number" class="form-input" id="ticketQty" placeholder="e.g. 100"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ticketDesc">বিবরণ / Description</label>
+          <input type="text" class="form-input" id="ticketDesc" placeholder="Brief description of this ticket type"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ticketStart">বিক্রি শুরু / Sale Starts</label>
+            <input type="date" class="form-input" id="ticketStart"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ticketEnd">বিক্রি শেষ / Sale Ends</label>
+            <input type="date" class="form-input" id="ticketEnd"/>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="org-btn org-btn-outline" onclick="closeModal('ticketModal')">Cancel</button>
+        <button type="submit" class="org-btn org-btn-primary">Create Ticket</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Speaker Modal -->
+<div class="modal-overlay" id="speakerModal" role="dialog" aria-modal="true" aria-labelledby="speakerModalTitle">
+  <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="speakerModalTitle">🎤 শিল্পী যোগ করো</div>
+      <button class="modal-close" onclick="closeModal('speakerModal')">✕</button>
+    </div>
+    <form onsubmit="submitSpeaker(event)">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="speakerName">শিল্পীর নাম / Speaker Name</label>
+          <input type="text" class="form-input" id="speakerName" placeholder="e.g. শাহ আব্দুর রউফ"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="speakerRole">পেশা / Role</label>
+          <input type="text" class="form-input" id="speakerRole" placeholder="e.g. বাউল গায়ক"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="speakerStart">শুরু / Start Time</label>
+            <input type="time" class="form-input" id="speakerStart"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="speakerEnd">শেষ / End Time</label>
+            <input type="time" class="form-input" id="speakerEnd"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="speakerContact">যোগাযোগ / Contact</label>
+          <input type="text" class="form-input" id="speakerContact" placeholder="Phone or email"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="org-btn org-btn-outline" onclick="closeModal('speakerModal')">Cancel</button>
+        <button type="submit" class="org-btn org-btn-primary">Add Speaker</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Team Member Modal -->
+<div class="modal-overlay" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+  <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="teamModalTitle">👥 টিম সদস্য যোগ করো</div>
+      <button class="modal-close" onclick="closeModal('teamModal')">✕</button>
+    </div>
+    <form onsubmit="submitTeam(event)">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="teamEmail">ইমেইল বা ফোন / Email or Phone</label>
+          <input type="text" class="form-input" id="teamEmail" placeholder="Search by name, email, or phone"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="teamRole">ভূমিকা / Role</label>
+          <select class="form-input" id="teamRole" style="cursor:pointer">
+            <option>Admin — সবকিছু পারবেন</option>
+            <option>Editor — ইভেন্ট এডিট করতে পারবেন</option>
+            <option>Moderator — মন্তব্য মডারেট করবেন</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="org-btn org-btn-outline" onclick="closeModal('teamModal')">Cancel</button>
+        <button type="submit" class="org-btn org-btn-primary">Send Invite</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Add Sponsor Modal -->
+<div class="modal-overlay" id="sponsorModal" role="dialog" aria-modal="true" aria-labelledby="sponsorModalTitle">
+  <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title" id="sponsorModalTitle">⭐ স্পনসর যোগ করো</div>
+      <button class="modal-close" onclick="closeModal('sponsorModal')">✕</button>
+    </div>
+    <form onsubmit="submitSponsor(event)">
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="sponsorName">স্পনসরের নাম / Sponsor Name</label>
+          <input type="text" class="form-input" id="sponsorName" placeholder="e.g. বাংলালিংক"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sponsorTier">টায়ার / Tier</label>
+          <select class="form-input" id="sponsorTier" style="cursor:pointer">
+            <option>🥇 Gold — সবচেয়ে বড় লোগো প্লেসমেন্ট</option>
+            <option>🥈 Silver — মাঝারি লোগো প্লেসমেন্ট</option>
+            <option>🥉 Bronze — ছোট লোগো প্লেসমেন্ট</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sponsorUrl">ওয়েবসাইট / Website</label>
+          <input type="url" class="form-input" id="sponsorUrl" placeholder="https://example.com"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="sponsorContact">যোগাযোগ / Contact Person</label>
+          <input type="text" class="form-input" id="sponsorContact" placeholder="Name, email, or phone"/>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="org-btn org-btn-outline" onclick="closeModal('sponsorModal')">Cancel</button>
+        <button type="submit" class="org-btn org-btn-primary">Add Sponsor</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════════ CREATE EVENT WIZARD MODAL ═══════════════════ -->
+<div class="wizard-overlay" id="createEventModal" role="dialog" aria-modal="true" aria-labelledby="createEventTitle">
+  <div class="wizard-box">
+    <div class="wizard-header">
+      <div class="wizard-title" id="createEventTitle">ইভেন্ট তৈরি করো / Create Event</div>
+      <button class="modal-close" onclick="closeCreateEvent()">✕</button>
+    </div>
+
+    <div class="wizard-steps">
+      <div class="wstep active" data-step="1">১. Details</div>
+      <div class="wstep" data-step="2">২. Location</div>
+      <div class="wstep" data-step="3">৩. Tickets</div>
+      <div class="wstep" data-step="4">৪. Review</div>
+    </div>
+
+    <div class="wizard-body">
+      <!-- Step 1: Details -->
+      <div class="wizard-step active" data-step="1">
+        <div class="wizard-step-title">ইভেন্টের বিস্তারিত / Event Details</div>
+        <div class="wizard-desc">তোমার ইভেন্টের নাম, ধরন, তারিখ ও সময় বলো।</div>
+
+        <div class="form-group">
+          <label class="form-label" for="ceTitle">ইভেন্টের নাম / Event Name *</label>
+          <input type="text" class="form-input" id="ceTitle" placeholder="e.g. ঢাকা লোকসংগীত উৎসব ২০২৫"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ceCategory">বিভাগ / Category</label>
+          <select class="form-input" id="ceCategory" style="cursor:pointer">
+            <option>🎵 সংগীত / Music</option>
+            <option>⚽ খেলাধুলা / Sports</option>
+            <option>🤝 সম্প্রদায় / Community</option>
+            <option>📚 শিক্ষা / Education</option>
+            <option>🎨 শিল্পকলা / Arts</option>
+            <option>💻 টেক / Tech</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ceDate">তারিখ / Date *</label>
+            <input type="date" class="form-input" id="ceDate"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ceTime">সময় / Time</label>
+            <input type="time" class="form-input" id="ceTime"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="ceEndDate">শেষ তারিখ / End Date</label>
+            <input type="date" class="form-input" id="ceEndDate"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ceEndTime">শেষ সময় / End Time</label>
+            <input type="time" class="form-input" id="ceEndTime"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ceDesc">বিবরণ / Description</label>
+          <textarea class="form-input" id="ceDesc" rows="3" placeholder="অতিথিদের জন্য ইভেন্ট সম্পর্কে লিখো..."></textarea>
+        </div>
+      </div>
+
+      <!-- Step 2: Location -->
+      <div class="wizard-step" data-step="2">
+        <div class="wizard-step-title">স্থান / Location</div>
+        <div class="wizard-desc">ইভেন্ট কোথায় হবে?</div>
+
+        <div class="radio-row" id="ceLocationType">
+          <button type="button" class="radio-btn active" data-val="in-person" onclick="setCeLocation('in-person',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            ব্যক্তিগত
+          </button>
+          <button type="button" class="radio-btn" data-val="online" onclick="setCeLocation('online',this)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+            অনলাইন
+          </button>
+        </div>
+        <div class="form-group" id="ceVenueGroup">
+          <label class="form-label" for="ceVenue">ভেন্যুর নাম ও ঠিকানা / Venue</label>
+          <input type="text" class="form-input" id="ceVenue" placeholder="e.g. বাংলাদেশ শিল্পকলা একাডেমি, ঢাকা"/>
+        </div>
+        <div class="form-group" id="ceOnlineGroup" style="display:none">
+          <label class="form-label" for="ceOnlineLink">অনলাইন লিংক / Online Link</label>
+          <input type="url" class="form-input" id="ceOnlineLink" placeholder="https://meet.jit.si/your-event"/>
+        </div>
+      </div>
+
+      <!-- Step 3: Tickets -->
+      <div class="wizard-step" data-step="3">
+        <div class="wizard-step-title">টিকেট / Tickets</div>
+        <div class="wizard-desc">ইভেন্ট ফ্রি নাকি পেইড?</div>
+
+        <div class="radio-row" id="ceTicketType">
+          <button type="button" class="radio-btn active" data-val="free" onclick="setCeTicket('free',this)">🎟️ ফ্রি / Free</button>
+          <button type="button" class="radio-btn" data-val="paid" onclick="setCeTicket('paid',this)">💰 পেইড / Paid</button>
+        </div>
+        <div class="form-group" id="cePriceGroup" style="display:none">
+          <label class="form-label" for="cePrice">টিকেট মূল্য / Ticket Price (BDT)</label>
+          <input type="number" class="form-input" id="cePrice" placeholder="e.g. 200"/>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ceCapacity">অতিথি সংখ্যা / Capacity</label>
+          <input type="number" class="form-input" id="ceCapacity" placeholder="e.g. 500"/>
+        </div>
+      </div>
+
+      <!-- Step 4: Review -->
+      <div class="wizard-step" data-step="4">
+        <div class="wizard-step-title">পর্যালোচনা / Review</div>
+        <div class="wizard-desc">কভার ফোটো যোগ করো এবং সবকিছু চেক করো।</div>
+
+        <div class="cover-upload" onclick="showToast('Photo upload coming soon')">
+          <div class="cover-upload-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <div class="cover-upload-text">কভার ফোটো যোগ করো</div>
+          <div class="cover-upload-sub">Drag & drop or click to upload</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="cePrivacy">গোপনীয়তা / Privacy</label>
+          <select class="form-input" id="cePrivacy" style="cursor:pointer">
+            <option>🌐 পাবলিক / Public — সবাই দেখতে পারবে</option>
+            <option>👥 ফ্রেন্ডস / Friends — শুধু বন্ধুরা দেখবে</option>
+            <option>🔒 প্রাইভেট / Private — শুধু আমন্ত্রিতরা</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Step 5: Success -->
+      <div class="wizard-step" data-step="5">
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <div class="success-title">ইভেন্ট তৈরি হয়েছে!</div>
+          <div class="success-desc">তোমার ইভেন্ট এখন লাইভ। অতিথিদের আমন্ত্রণ জানাও এবং টিকেট বিক্রি শুরু করো।</div>
+          <button class="wiz-btn wiz-btn-primary" onclick="closeCreateEvent()">Dashboard-এ যাও</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wizard-footer" id="ceFooter">
+      <button class="wiz-btn wiz-btn-outline" id="cePrev" onclick="prevStep()" disabled>← Back</button>
+      <button class="wiz-btn wiz-btn-primary" id="ceNext" onclick="nextStep()">Next →</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

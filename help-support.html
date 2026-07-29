@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সাহায্য ও সাপোর্ট — জলশা | Jolshaa Help & Support</title>
+  <meta name="description" content="জলশা সাহায্য ও সাপোর্ট কেন্দ্র — আপনার প্রশ্নের উত্তর খুঁজুন, সাপোর্ট টিমের সাথে যোগাযোগ করুন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ════════════════════ NAVBAR ════════════════════ */
+    .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px; }
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ════════════════════ PAGE BODY ════════════════════ */
+    .page-body { padding-top: var(--nav-h); }
+
+    /* ════════════════════ BREADCRUMBS ════════════════════ */
+    .breadcrumbs { padding: 10px 20px; max-width: 1000px; }
+    .breadcrumbs a { font-family: var(--font-bn); font-size: 12px; color: var(--teal); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .breadcrumbs span { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin: 0 6px; }
+
+    /* ════════════════════ HERO ════════════════════ */
+    .help-hero {
+      background: linear-gradient(160deg, #f0fdf4 0%, #e0f2fe 30%, #f5f0ff 60%, #fef9ec 100%);
+      border-bottom: 1px solid var(--border-light); padding: 36px 28px 32px;
+      position: relative; overflow: hidden;
+    }
+    .help-hero::before { content:''; position:absolute; right:-50px; top:-50px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(27,107,90,0.07) 0%, transparent 65%); }
+    .help-hero::after  { content:''; position:absolute; left:8%; bottom:-70px; width:200px; height:200px; border-radius:50%; background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%); }
+    .hero-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+    .hero-icon {
+      width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 18px;
+      background: white; border: 1.5px solid var(--border-light);
+      box-shadow: 0 6px 24px rgba(27,107,90,0.12);
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+    }
+    .hero-title { font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
+    .hero-title-en { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--teal); display: block; margin-bottom: 10px; }
+    .hero-sub { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; margin-bottom: 20px; }
+
+    /* Search box */
+    .hero-search { max-width: 520px; margin: 0 auto; position: relative; }
+    .hero-search input {
+      width: 100%; padding: 14px 20px 14px 48px; border-radius: 16px;
+      border: 2px solid var(--border); background: white; font-family: var(--font-bn);
+      font-size: 15px; color: var(--text-dark); outline: none; transition: all 0.2s;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-search input:focus { border-color: var(--teal); box-shadow: 0 0 0 4px rgba(27,107,90,0.1), var(--shadow-md); }
+    .hero-search input::placeholder { color: var(--text-light); }
+    .hero-search-icon { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+
+    /* ════════════════════ AI CHATBOT ════════════════════ */
+    .ai-chatbot-trigger {
+      position: fixed; bottom: 24px; right: 24px; z-index: 500;
+      width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--teal), #0d9488);
+      color: white; box-shadow: 0 6px 24px rgba(27,107,90,0.4);
+      display: flex; align-items: center; justify-content: center; font-size: 26px;
+      transition: all 0.3s; animation: chatbotPulse 2s ease-in-out infinite;
+    }
+    .ai-chatbot-trigger:hover { transform: scale(1.08); }
+    @keyframes chatbotPulse { 0%,100%{box-shadow:0 6px 24px rgba(27,107,90,0.4)} 50%{box-shadow:0 6px 32px rgba(27,107,90,0.6)} }
+    .ai-chatbot-panel {
+      position: fixed; bottom: 96px; right: 24px; z-index: 501;
+      width: 380px; max-height: 520px; border-radius: 20px; overflow: hidden;
+      background: white; border: 1px solid var(--border-light);
+      box-shadow: 0 12px 48px rgba(0,0,0,0.18);
+      display: none; flex-direction: column;
+    }
+    .ai-chatbot-panel.open { display: flex; }
+    .ai-chat-header {
+      padding: 16px 18px; background: linear-gradient(135deg, var(--teal), #0d9488);
+      color: white; display: flex; align-items: center; gap: 12px;
+    }
+    .ai-chat-header-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .ai-chat-header-text h3 { font-family: var(--font-bn); font-size: 15px; font-weight: 700; }
+    .ai-chat-header-text p { font-family: var(--font-bn); font-size: 11px; opacity: 0.85; }
+    .ai-chat-close { margin-left: auto; background: rgba(255,255,255,0.2); border: none; color: white; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; }
+    .ai-chat-body { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; max-height: 340px; }
+    .ai-msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-family: var(--font-bn); font-size: 13px; line-height: 1.6; }
+    .ai-msg.bot { background: var(--off-white); color: var(--text-dark); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .ai-msg.user { background: var(--teal); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .ai-msg a { color: var(--teal); font-weight: 600; }
+    .ai-quick-replies { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+    .ai-quick-btn { padding: 7px 14px; border-radius: 50px; border: 1.5px solid var(--teal); background: white; color: var(--teal); font-family: var(--font-bn); font-size: 12px; cursor: pointer; transition: all 0.2s; }
+    .ai-quick-btn:hover { background: var(--teal); color: white; }
+    .ai-chat-input { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border-light); }
+    .ai-chat-input input { flex: 1; padding: 10px 14px; border-radius: 50px; border: 1.5px solid var(--border); font-family: var(--font-bn); font-size: 13px; outline: none; }
+    .ai-chat-input input:focus { border-color: var(--teal); }
+    .ai-chat-send { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--teal); color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    /* ════════════════════ POPULAR TOPICS ════════════════════ */
+    .popular-section { margin-bottom: 28px; }
+    .popular-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .popular-badge { padding: 4px 12px; border-radius: 50px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: white; font-family: var(--font-bn); font-size: 11px; font-weight: 700; }
+    .popular-title { font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark); }
+    .popular-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .popular-card {
+      background: white; border-radius: 14px; border: 1.5px solid var(--border-light);
+      padding: 16px; cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .popular-card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .popular-card-icon { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .popular-card-text { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .popular-card-count { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+
+    /* ════════════════════ CONTENT ════════════════════ */
+    .content-wrap { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* Category cards */
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
+    .cat-card {
+      background: var(--card-bg); border-radius: var(--radius-lg); border: 1.5px solid var(--border-light);
+      padding: 20px 16px; text-align: center; cursor: pointer; transition: all 0.2s;
+      box-shadow: var(--shadow-xs); text-decoration: none; color: inherit;
+    }
+    .cat-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .cat-icon {
+      width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .cat-name { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .cat-desc { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); line-height: 1.5; }
+
+    /* Section card */
+    .section-card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+    .section-header { display: flex; align-items: center; gap: 10px; padding: 18px 20px; border-bottom: 1px solid var(--border-light); }
+    .section-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .section-title { font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: var(--text-dark); }
+    .section-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); display: block; margin-top: 1px; }
+
+    /* FAQ items */
+    .faq-item { border-bottom: 1px solid var(--border-light); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; cursor: pointer; transition: background 0.15s;
+      gap: 12px;
+    }
+    .faq-question:hover { background: var(--off-white); }
+    .faq-q-text { font-family: var(--font-bn); font-size: 14px; font-weight: 500; color: var(--text-dark); flex: 1; }
+    .faq-arrow {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--off-white);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .faq-item.open .faq-arrow { background: var(--teal-pale); transform: rotate(180deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 500px; }
+    .faq-a-inner {
+      padding: 0 20px 16px 20px;
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.7;
+    }
+
+    /* Was this helpful */
+    .faq-helpful {
+      padding: 10px 20px 14px; display: flex; align-items: center; gap: 10px;
+      border-top: 1px solid var(--border-light);
+    }
+    .faq-helpful-text { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); }
+    .faq-helpful-btn {
+      padding: 5px 14px; border-radius: 50px; border: 1.5px solid var(--border);
+      background: white; font-family: var(--font-bn); font-size: 11px; cursor: pointer;
+      transition: all 0.2s; display: flex; align-items: center; gap: 5px;
+    }
+    .faq-helpful-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .faq-helpful-btn.voted { background: var(--teal-pale); border-color: var(--teal); color: var(--teal); }
+
+    /* Related articles */
+    .faq-related {
+      padding: 0 20px 14px; display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .faq-related-tag {
+      padding: 4px 10px; border-radius: 50px; background: var(--off-white);
+      font-family: var(--font-bn); font-size: 11px; color: var(--text-mid);
+      text-decoration: none; transition: all 0.15s;
+    }
+    .faq-related-tag:hover { background: var(--teal-pale); color: var(--teal); }
+
+    /* Contact cards */
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; }
+    .contact-card {
+      background: var(--off-white); border-radius: var(--radius-md); padding: 18px 14px;
+      text-align: center; cursor: pointer; transition: all 0.2s;
+    }
+    .contact-card:hover { background: var(--teal-xpale); transform: translateY(-2px); }
+    .contact-icon { width: 44px; height: 44px; border-radius: 12px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .contact-label { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 3px; }
+    .contact-desc { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); }
+
+    /* Links */
+    .help-links { padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .help-link {
+      display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+      border-radius: var(--radius-sm); background: var(--off-white); border: 1px solid var(--border-light);
+      text-decoration: none; font-family: var(--font-bn); font-size: 13px; font-weight: 500;
+      color: var(--text-mid); transition: all 0.18s;
+    }
+    .help-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .help-link-icon { font-size: 16px; }
+
+    /* ════════════════════ SYSTEM STATUS ════════════════════ */
+    .status-card {
+      background: white; border-radius: 16px; border: 1px solid var(--border-light);
+      padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+    }
+    .status-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .status-title { font-family: var(--font-bn); font-size: 16px; font-weight: 700; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #22c55e; animation: statusPulse 2s infinite; }
+    @keyframes statusPulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+    .status-items { display: flex; flex-direction: column; gap: 10px; }
+    .status-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: var(--off-white); border-radius: 10px; }
+    .status-item-name { font-family: var(--font-bn); font-size: 13px; font-weight: 500; }
+    .status-item-badge { padding: 3px 10px; border-radius: 50px; font-family: var(--font-en); font-size: 11px; font-weight: 600; }
+    .status-ok { background: #dcfce7; color: #16a34a; }
+    .status-warn { background: #fef3c7; color: #d97706; }
+
+    /* ════════════════════ VIDEO TUTORIALS ════════════════════ */
+    .video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 20px; }
+    .video-card {
+      border-radius: 14px; overflow: hidden; background: var(--off-white);
+      cursor: pointer; transition: all 0.2s; border: 1px solid var(--border-light);
+    }
+    .video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .video-thumb {
+      width: 100%; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--teal-pale), #e0f2fe);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .video-play { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; font-size: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .video-duration { position: absolute; bottom: 6px; right: 6px; padding: 2px 8px; border-radius: 4px; background: rgba(0,0,0,0.7); color: white; font-family: var(--font-en); font-size: 10px; }
+    .video-info { padding: 12px; }
+    .video-title { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px; }
+    .video-views { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+
+    /* ════════════════════ COMMUNITY FORUM ════════════════════ */
+    .forum-card {
+      background: linear-gradient(135deg, #f0fdf4, #e0f2fe);
+      border-radius: 16px; padding: 24px; margin-bottom: 20px;
+      border: 1px solid var(--border-light); display: flex; align-items: center; gap: 20px;
+    }
+    .forum-icon { width: 60px; height: 60px; border-radius: 16px; background: white; display: flex; align-items: center; justify-content: center; font-size: 28px; box-shadow: var(--shadow-sm); flex-shrink: 0; }
+    .forum-text { flex: 1; }
+    .forum-title { font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .forum-desc { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .forum-btn {
+      padding: 10px 24px; border-radius: 50px; background: var(--teal); color: white;
+      border: none; cursor: pointer; font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      transition: all 0.2s; flex-shrink: 0;
+    }
+    .forum-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(27,107,90,0.3); }
+
+    /* ════════════════════ FEEDBACK FORM ════════════════════ */
+    .feedback-card {
+      background: white; border-radius: 16px; border: 1px solid var(--border-light);
+      padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+    }
+    .feedback-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .feedback-title { font-family: var(--font-bn); font-size: 16px; font-weight: 700; }
+    .feedback-form { display: flex; flex-direction: column; gap: 12px; }
+    .feedback-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .feedback-input, .feedback-select, .feedback-textarea {
+      width: 100%; padding: 11px 14px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-family: var(--font-bn); font-size: 13px; outline: none; transition: border 0.2s;
+      background: var(--off-white);
+    }
+    .feedback-input:focus, .feedback-select:focus, .feedback-textarea:focus { border-color: var(--teal); background: white; }
+    .feedback-textarea { min-height: 100px; resize: vertical; }
+    .feedback-submit {
+      padding: 12px 28px; border-radius: 50px; background: var(--teal); color: white;
+      border: none; cursor: pointer; font-family: var(--font-bn); font-size: 14px; font-weight: 600;
+      transition: all 0.2s; align-self: flex-start;
+    }
+    .feedback-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(27,107,90,0.3); }
+
+    /* ════════════════════ ACCESSIBILITY ════════════════════ */
+    .access-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 20px; }
+    .access-card {
+      background: var(--off-white); border-radius: 12px; padding: 16px;
+      display: flex; align-items: flex-start; gap: 12px; transition: all 0.2s;
+    }
+    .access-card:hover { background: var(--teal-xpale); }
+    .access-icon { width: 38px; height: 38px; border-radius: 10px; background: white; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; box-shadow: var(--shadow-xs); }
+    .access-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); line-height: 1.5; }
+    .access-text strong { display: block; margin-bottom: 2px; }
+
+    /* ════════════════════ RECENTLY VIEWED ════════════════════ */
+    .recent-card {
+      background: white; border-radius: 16px; border: 1px solid var(--border-light);
+      padding: 18px; margin-bottom: 20px; box-shadow: var(--shadow-sm);
+    }
+    .recent-title { font-family: var(--font-bn); font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .recent-list { display: flex; flex-direction: column; gap: 8px; }
+    .recent-item {
+      padding: 8px 12px; border-radius: 8px; background: var(--off-white);
+      font-family: var(--font-bn); font-size: 12px; color: var(--text-mid);
+      cursor: pointer; transition: all 0.15s; text-decoration: none;
+    }
+    .recent-item:hover { background: var(--teal-pale); color: var(--teal); }
+
+    /* ════════════════════ TOAST ════════════════════ */
+    .toast { position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
+    .toast.show { opacity:1; visibility:visible; }
+
+    /* ════════════════════ RESPONSIVE ════════════════════ */
+    @media(max-width:768px) {
+      .cat-grid, .popular-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-grid, .video-grid { grid-template-columns: 1fr 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
+      .feedback-row { grid-template-columns: 1fr; }
+      .forum-card { flex-direction: column; text-align: center; }
+      .ai-chatbot-panel { width: calc(100vw - 32px); right: 16px; bottom: 88px; }
+    }
+    @media(max-width:600px) {
+      .nav-search { display:none; }
+      .nav-center { display:none; }
+      .cat-grid, .popular-grid { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search..." />
+  </div>
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="friends.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-badge">3</span></a>
+    <a href="watch.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></a>
+    <a href="marketplace.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a href="groups.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></a>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span><span>সাহায্য চাই</span></a>
+  <div class="nav-right">
+    <a href="messenger.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-badge">2</span></a>
+    <a href="notifications.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-badge">5</span></a>
+    <div class="nav-avatar" onclick="window.location='profile.html'">আ</div>
+  </div>
+</nav>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- BREADCRUMBS -->
+  <div class="breadcrumbs">
+    <a href="newsfeed.html">হোম</a><span>›</span>
+    <span style="color:var(--text-mid)">সাহায্য ও সাপোর্ট</span>
+  </div>
+
+  <!-- HERO -->
+  <div class="help-hero">
+    <div class="hero-inner">
+      <div class="hero-icon">💡</div>
+      <h1 class="hero-title">সাহায্য ও সাপোর্ট কেন্দ্র<span class="hero-title-en">Help & Support Center</span></h1>
+      <p class="hero-sub">আপনার প্রশ্নের উত্তর খুঁজুন, সাধারণ সমস্যার সমাধান জানুন, অথবা আমাদের সাপোর্ট টিমের সাথে যোগাযোগ করুন।</p>
+      <div class="hero-search">
+        <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="helpSearch" placeholder="আপনার প্রশ্ন লিখুন... / Type your question..." oninput="filterFAQ(this.value)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content-wrap">
+
+    <!-- Popular Topics -->
+    <div class="popular-section">
+      <div class="popular-header">
+        <div class="popular-badge">🔥 জনপ্রিয়</div>
+        <div class="popular-title">জনপ্রিয় বিষয়সমূহ</div>
+      </div>
+      <div class="popular-grid">
+        <a href="#account" class="popular-card">
+          <div class="popular-card-icon" style="background:var(--coral-pale)">🔑</div>
+          <div><div class="popular-card-text">পাসওয়ার্ড রিসেট</div><div class="popular-card-count">২,৪৫০ জন দেখেছেন</div></div>
+        </a>
+        <a href="#privacy" class="popular-card">
+          <div class="popular-card-icon" style="background:var(--purple-pale)">🔒</div>
+          <div><div class="popular-card-text">গোপনীয়তা সেটিংস</div><div class="popular-card-count">১,৮৯০ জন দেখেছেন</div></div>
+        </a>
+        <a href="#content" class="popular-card">
+          <div class="popular-card-icon" style="background:var(--amber-pale)">🎥</div>
+          <div><div class="popular-card-text">ভিডিও আপলোড</div><div class="popular-card-count">১,৫৬০ জন দেখেছেন</div></div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Categories -->
+    <div class="cat-grid">
+      <a href="#getting-started" class="cat-card">
+        <div class="cat-icon" style="background:var(--teal-pale)">🚀</div>
+        <div class="cat-name">শুরু করুন</div>
+        <div class="cat-desc">অ্যাকাউন্ট তৈরি, প্রোফাইল সেটআপ</div>
+      </a>
+      <a href="#account" class="cat-card">
+        <div class="cat-icon" style="background:var(--coral-pale)">👤</div>
+        <div class="cat-name">অ্যাকাউন্ট</div>
+        <div class="cat-desc">পাসওয়ার্ড, নিরাপত্তা, প্রোফাইল</div>
+      </a>
+      <a href="#privacy" class="cat-card">
+        <div class="cat-icon" style="background:var(--purple-pale)">🔒</div>
+        <div class="cat-name">গোপনীয়তা</div>
+        <div class="cat-desc">সেটিংস, ব্লক, ডেটা ডাউনলোড</div>
+      </a>
+      <a href="#content" class="cat-card">
+        <div class="cat-icon" style="background:var(--amber-pale)">📝</div>
+        <div class="cat-name">কনটেন্ট</div>
+        <div class="cat-desc">পোস্ট, ভিডিও, স্টোরি, রিলস</div>
+      </a>
+      <a href="#messaging" class="cat-card">
+        <div class="cat-icon" style="background:#e0f2fe">💬</div>
+        <div class="cat-name">বার্তা ও কল</div>
+        <div class="cat-desc">মেসেঞ্জার, ভিডিও কল, গ্রুপ চ্যাট</div>
+      </a>
+      <a href="#monetization" class="cat-card">
+        <div class="cat-icon" style="background:#dcfce7">💰</div>
+        <div class="cat-name">আয় ও বিজ্ঞাপন</div>
+        <div class="cat-desc">অ্যাড সেন্টার, পেমেন্ট, ক্রিয়েটর</div>
+      </a>
+      <a href="#groups" class="cat-card">
+        <div class="cat-icon" style="background:#fef3c7">👥</div>
+        <div class="cat-name">গ্রুপ</div>
+        <div class="cat-desc">গ্রুপ তৈরি, মডারেশন, মেম্বার</div>
+      </a>
+      <a href="#marketplace" class="cat-card">
+        <div class="cat-icon" style="background:#fce7f3">🛒</div>
+        <div class="cat-name">মার্কেটপ্লেস</div>
+        <div class="cat-desc">কিনুন, বিক্রি করুন, অর্ডার</div>
+      </a>
+      <a href="#accessibility" class="cat-card">
+        <div class="cat-icon" style="background:#e0e7ff">♿</div>
+        <div class="cat-name">অ্যাক্সেসিবিলিটি</div>
+        <div class="cat-desc">স্ক্রিন রিডার, ফন্ট, কালার</div>
+      </a>
+    </div>
+
+    <!-- FAQ: Getting Started -->
+    <div class="section-card" id="getting-started">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--teal-pale)">🚀</div>
+        <div><div class="section-title">শুরু করুন</div><div class="section-title-en">Getting Started</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">জলশায় কীভাবে অ্যাকাউন্ট তৈরি করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">জলশায় অ্যাকাউন্ট তৈরি করতে আমাদের ওয়েবসাইটে যান এবং "নিবন্ধন" বাটনে ক্লিক করুন। আপনার নাম, ইমেইল/ফোন নম্বর এবং একটি পাসওয়ার্ড দিন। যাচাইকরণ কোড ব্যবহার করে আপনার অ্যাকাউন্ট সক্রিয় করুন।</div>
+        <div class="faq-related"><a href="#account" class="faq-related-tag">অ্যাকাউন্ট সেটআপ</a><a href="#privacy" class="faq-related-tag">গোপনীয়তা</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">প্রোফাইল ছবি এবং কভার ফটো কীভাবে পরিবর্তন করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">আপনার প্রোফাইল পেজে যান। প্রোফাইল ছবির উপর "ক্যামেরা" আইকনে ক্লিক করে নতুন ছবি আপলোড করুন। কভার ফটোর জন্য কভার এলাকায় ক্লিক করুন। ছবি ক্রপ করে "সংরক্ষণ" ক্লিক করুন।</div>
+        <div class="faq-related"><a href="#getting-started" class="faq-related-tag">প্রোফাইল</a><a href="#content" class="faq-related-tag">ছবি আপলোড</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">জলশা কি সম্পূর্ণ বিনামূল্যে?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">হ্যাঁ, জলশা ব্যবহার সম্পূর্ণ বিনামূল্যে। পোস্ট করা, বন্ধু যোগ করা, বার্তা পাঠানো — সব ফ্রি। ক্রিয়েটরদের জন্য বিশেষ ফিচার এবং বিজ্ঞাপনের মাধ্যমে আয়ের সুযোগ রয়েছে।</div>
+        <div class="faq-related"><a href="#monetization" class="faq-related-tag">আয় ও বিজ্ঞাপন</a><a href="#getting-started" class="faq-related-tag">শুরু করুন</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Account -->
+    <div class="section-card" id="account">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--coral-pale)">👤</div>
+        <div><div class="section-title">অ্যাকাউন্ট ও নিরাপত্তা</div><div class="section-title-en">Account & Security</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">পাসওয়ার্ড ভুলে গেছি, কী করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">লগইন পেজে "পাসওয়ার্ড ভুলে গেছেন?" লিংকে ক্লিক করুন। আপনার ইমেইল বা ফোন নম্বর দিন। আমরা আপনাকে একটি রিসেট লিংক পাঠাবো। লিংকে ক্লিক করে নতুন পাসওয়ার্ড সেট করুন।</div>
+        <div class="faq-related"><a href="#account" class="faq-related-tag">2FA সেটআপ</a><a href="#privacy" class="faq-related-tag">নিরাপত্তা</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">দুই-ফ্যাক্টর অথেনটিকেশন (2FA) কীভাবে চালু করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">সেটিংস > নিরাপত্তা > দুই-ফ্যাক্টর অথেনটিকেশন-এ যান। আপনার মোবাইলে Google Authenticator অ্যাপ ইনস্টল করুন। QR কোড স্ক্যান করে সেটআপ সম্পন্ন করুন। এরপর প্রতিবার লগইনে অ্যাপের কোড ব্যবহার করতে হবে।</div>
+        <div class="faq-related"><a href="#account" class="faq-related-tag">পাসওয়ার্ড</a><a href="#privacy-center" class="faq-related-tag">নিরাপত্তা কেন্দ্র</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">অ্যাকাউন্ট ডিলিট করলে কী হয়?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">অ্যাকাউন্ট ডিলিট করলে আপনার সমস্ত ডেটা স্থায়ীভাবে মুছে যাবে — পোস্ট, ছবি, বার্তা, বন্ধু তালিকা সব। এটি পূরণযোগ্য নয়। ডিলিটের আগে সেটিংস > ডেটা ডাউনলোড থেকে আপনার ডেটা সংরক্ষণ করুন।</div>
+        <div class="faq-related"><a href="#privacy" class="faq-related-tag">ডেটা ডাউনলোড</a><a href="#settings" class="faq-related-tag">সেটিংস</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Privacy -->
+    <div class="section-card" id="privacy">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--purple-pale)">🔒</div>
+        <div><div class="section-title">গোপনীয়তা ও সেটিংস</div><div class="section-title-en">Privacy & Settings</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">কে আমার পোস্ট দেখতে পাবে সেটা কীভাবে কন্ট্রোল করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">পোস্ট তৈরি করার সময় "সেয়ারিং" অপশন থেকে দর্শক নির্বাচন করুন — সবাই, শুধু বন্ধু, শুধু আমি, অথবা কাস্টম লিস্ট। সেটিংস > গোপনীয়তা থেকে ডিফল্ট সেটিংস পরিবর্তন করা যায়।</div>
+        <div class="faq-related"><a href="#privacy-center" class="faq-related-tag">গোপনীয়তা কেন্দ্র</a><a href="#settings" class="faq-related-tag">সেটিংস</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">কাকে ব্লক করবো এবং ব্লক করলে কী হয়?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">ব্লক করতে ব্যবহারকারীর প্রোফাইলে যান > "..." মেনু > "ব্লক করুন"। ব্লক করলে সে আপনাকে খুঁজে পাবে না, বার্তা পাঠাতে পারবে না, আপনার পোস্ট দেখতে পাবে না। সেটিংস > ব্লক লিস্ট থেকে যেকোনো সময় আনব্লক করা যায়।</div>
+        <div class="faq-related"><a href="#privacy" class="faq-related-tag">ব্লক লিস্ট</a><a href="#safety" class="faq-related-tag">নিরাপত্তা</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Content -->
+    <div class="section-card" id="content">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--amber-pale)">📝</div>
+        <div><div class="section-title">কনটেন্ট ও পোস্ট</div><div class="section-title-en">Content & Posts</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">ভিডিও কীভাবে আপলোড করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">নিউজ ফিডে "কি ভাবছেন?" এ ক্লিক করুন > ভিডিও আইকন বাছাই করুন > আপনার ভিডিও ফাইল সিলেক্ট করুন। শিরোনাম ও বর্ণনা লিখে "পোস্ট" ক্লিক করুন। সর্বোচ্চ ১০ মিনিট পর্যন্ত ভিডিও আপলোড করা যায়।</div>
+        <div class="faq-related"><a href="#content" class="faq-related-tag">রিলস</a><a href="#content" class="faq-related-tag">স্টোরি</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">পোস্ট কি ডিলিট করা যায়?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">হ্যাঁ, আপনার পোস্টের ডান পাশে "..." মেনুতে ক্লিক করে "ডিলিট" বাছাই করুন। ডিলিট করলে পোস্টটি স্থায়ীভাবে মুছে যাবে। শুধুমাত্র আপনার নিজের পোস্ট ডিলিট করা যায়।</div>
+        <div class="faq-related"><a href="#content" class="faq-related-tag">পোস্ট এডিট</a><a href="#content" class="faq-related-tag">আর্কাইভ</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">রিলস কীভাবে তৈরি করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">রিলস পেজে যান > "নতুন রিলস" বাটনে ক্লিক করুন। আপনার ক্যামেরা থেকে ভিডিও রেকর্ড করুন বা গ্যালারি থেকে আপলোড করুন। ফিল্টার, টেক্সট, সাউন্ড যোগ করুন এবং পোস্ট করুন। সর্বোচ্চ ৬০ সেকেন্ড পর্যন্ত রিলস তৈরি করা যায়।</div>
+        <div class="faq-related"><a href="#content" class="faq-related-tag">ভিডিও</a><a href="#monetization" class="faq-related-tag">ক্রিয়েটর</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Messaging -->
+    <div class="section-card" id="messaging">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e0f2fe">💬</div>
+        <div><div class="section-title">বার্তা ও কল</div><div class="section-title-en">Messaging & Calls</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">ভিডিও কল কীভাবে করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">মেসেঞ্জারে যান > বন্ধুর চ্যাট খুঁজুন > ভিডিও ক্যামেরা আইকনে ক্লিক করুন। গ্রুপ ভিডিও কলের জন্য গ্রুপ চ্যাটে "ভিডিও কল" বাটন ব্যবহার করুন। সর্বোচ্চ ৮ জন পর্যন্ত গ্রুপ ভিডিও কল করা যায়।</div>
+        <div class="faq-related"><a href="#messaging" class="faq-related-tag">গ্রুপ চ্যাট</a><a href="#messaging" class="faq-related-tag">ভয়েস কল</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">বার্তা ডিলিট করা যায়?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">হ্যাঁ, বার্তার উপর ক্লিক করে "ডিলিট" বাছাই করুন। "আমার পক্ষ থেকে ডিলিট" সিলেক্ট করলে শুধু আপনার কাছ থেকে মুছে যাবে, "সবার জন্য ডিলিট" সিলেক্ট করলে উভয় পক্ষ থেকে মুছে যাবে।</div>
+        <div class="faq-related"><a href="#messaging" class="faq-related-tag">আনসেন্ড</a><a href="#privacy" class="faq-related-tag">গোপনীয়তা</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Monetization -->
+    <div class="section-card" id="monetization">
+      <div class="section-header">
+        <div class="section-icon" style="background:#dcfce7">💰</div>
+        <div><div class="section-title">আয় ও বিজ্ঞাপন</div><div class="section-title-en">Monetization & Ads</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">জলশায় কীভাবে আয় করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">ক্রিয়েটর হাবে যোগ দিন। ভিডিও কনটেন্ট, স্পন্সর্ড পোস্ট, এবং অ্যাফিলিয়েট মার্কেটিংয়ের মাধ্যমে আয় করা যায়। অ্যাড সেন্টারে গিয়ে আপনার ক্যাম্পেইন তৈরি করুন এবং আয় ট্র্যাক করুন।</div>
+        <div class="faq-related"><a href="#ad-center" class="faq-related-tag">অ্যাড সেন্টার</a><a href="#creator" class="faq-related-tag">ক্রিয়েটর হাব</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">পেমেন্ট কীভাবে পাবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">বিকাশ, নগদ, রকেট, ব্যাংক ট্রান্সফার, অথবা কার্ডের মাধ্যমে পেমেন্ট নেওয়া যায়। সেটিংস > পেমেন্ট তথ্য এ আপনার পেমেন্ট মেথড সিলেক্ট করুন। মাসিক ভিত্তিতে পেমেন্ট প্রসেস হয়।</div>
+        <div class="faq-related"><a href="#monetization" class="faq-related-tag">বিকাশ</a><a href="#monetization" class="faq-related-tag">নগদ</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Groups -->
+    <div class="section-card" id="groups">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fef3c7">👥</div>
+        <div><div class="section-title">গ্রুপ</div><div class="section-title-en">Groups</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">গ্রুপ কীভাবে তৈরি করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">গ্রুপ পেজে যান > "নতুন গ্রুপ" বাটনে ক্লিক করুন। গ্রুপের নাম, বর্ণনা এবং গোপনীয়তা সেটিংস নির্বাচন করুন। প্রাইভেট বা পাবলিক — আপনার পছন্দমতো বাছাই করুন।</div>
+        <div class="faq-related"><a href="#groups" class="faq-related-tag">গ্রুপ মডারেশন</a><a href="#groups" class="faq-related-tag">মেম্বার যোগ</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAQ: Marketplace -->
+    <div class="section-card" id="marketplace">
+      <div class="section-header">
+        <div class="section-icon" style="background:#fce7f3">🛒</div>
+        <div><div class="section-title">মার্কেটপ্লেস</div><div class="section-title-en">Marketplace</div></div>
+      </div>
+      <div class="faq-item" onclick="toggleFAQ(this)">
+        <div class="faq-question">
+          <div class="faq-q-text">মার্কেটপ্লেসে কীভাবে বিক্রি করবো?</div>
+          <div class="faq-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </div>
+        <div class="faq-answer"><div class="faq-a-inner">মার্কেটপ্লেসে যান > "বিক্রি করুন" বাটনে ক্লিক করুন। পণ্যের ছবি, নাম, মূল্য এবং বিবরণ দিন। লোকেশন সেট করুন এবং "পোস্ট করুন" ক্লিক করুন।</div>
+        <div class="faq-related"><a href="#marketplace" class="faq-related-tag">কিনুন</a><a href="#marketplace" class="faq-related-tag">অর্ডার</a></div>
+        <div class="faq-helpful" onclick="event.stopPropagation()"><span class="faq-helpful-text">এই উত্তরটি কি সাহায্য করেছে?</span><button class="faq-helpful-btn" onclick="voteHelpful(this,'yes')">👍 হ্যাঁ</button><button class="faq-helpful-btn" onclick="voteHelpful(this,'no')">👎 না</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- System Status -->
+    <div class="status-card">
+      <div class="status-header">
+        <div class="status-dot"></div>
+        <div class="status-title">সিস্টেম স্ট্যাটাস</div>
+        <span style="font-family:var(--font-en);font-size:11px;color:#16a34a;margin-left:auto">সব স্বাভাবিক</span>
+      </div>
+      <div class="status-items">
+        <div class="status-item"><span class="status-item-name">ওয়েবসাইট</span><span class="status-item-badge status-ok">Operational</span></div>
+        <div class="status-item"><span class="status-item-name">মেসেঞ্জার</span><span class="status-item-badge status-ok">Operational</span></div>
+        <div class="status-item"><span class="status-item-name">মার্কেটপ্লেস</span><span class="status-item-badge status-ok">Operational</span></div>
+        <div class="status-item"><span class="status-item-name">ভিডিও কল</span><span class="status-item-badge status-warn">Degraded</span></div>
+      </div>
+    </div>
+
+    <!-- Video Tutorials -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--coral-pale)">🎬</div>
+        <div><div class="section-title">ভিডিও টিউটোরিয়াল</div><div class="section-title-en">Video Tutorials</div></div>
+      </div>
+      <div class="video-grid">
+        <div class="video-card" onclick="showToast('ভিডিও চলছে...')">
+          <div class="video-thumb"><div class="video-play">▶</div><span class="video-duration">২:৩০</span></div>
+          <div class="video-info"><div class="video-title">অ্যাকাউন্ট তৈরির গাইড</div><div class="video-views">১২,৫০০ ভিউ</div></div>
+        </div>
+        <div class="video-card" onclick="showToast('ভিডিও চলছে...')">
+          <div class="video-thumb"><div class="video-play">▶</div><span class="video-duration">৪:১৫</span></div>
+          <div class="video-info"><div class="video-title">প্রোফাইল কাস্টমাইজ</div><div class="video-views">৮,২০০ ভিউ</div></div>
+        </div>
+        <div class="video-card" onclick="showToast('ভিডিও চলছে...')">
+          <div class="video-thumb"><div class="video-play">▶</div><span class="video-duration">৩:৪৫</span></div>
+          <div class="video-info"><div class="video-title">গোপনীয়তা সেটিংস</div><div class="video-views">৬,৮০০ ভিউ</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Community Forum -->
+    <div class="forum-card">
+      <div class="forum-icon">👥</div>
+      <div class="forum-text">
+        <div class="forum-title">কমিউনিটি ফোরামে যোগ দিন</div>
+        <div class="forum-desc">অন্যান্য ব্যবহারকারীদের সাথে কথা বলুন, প্রশ্ন করুন, এবং সমাধান খুঁজুন। আমাদের সক্রিয় কমিউনিটি আপনাকে সাহায্য করবে।</div>
+      </div>
+      <button class="forum-btn" onclick="showToast('ফোরামে যোগ দিচ্ছেন...')">ফোরামে যান</button>
+    </div>
+
+    <!-- Contact Support -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--teal-pale)">📞</div>
+        <div><div class="section-title">যোগাযোগ করুন</div><div class="section-title-en">Contact Support</div></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card" onclick="showToast('লাইভ চ্যাট শুরু হচ্ছে...')">
+          <div class="contact-icon" style="background:var(--teal-pale)">💬</div>
+          <div class="contact-label">লাইভ চ্যাট</div>
+          <div class="contact-desc">সরাসরি চ্যাটে কথা বলুন</div>
+        </div>
+        <div class="contact-card" onclick="showToast('ইমেইল পাঠানো হচ্ছে...')">
+          <div class="contact-icon" style="background:var(--coral-pale)">📧</div>
+          <div class="contact-label">ইমেইল</div>
+          <div class="contact-desc">support@jolshaa.com</div>
+        </div>
+        <div class="contact-card" onclick="showToast('ফোন নম্বর কপি হয়েছে')">
+          <div class="contact-icon" style="background:var(--amber-pale)">📱</div>
+          <div class="contact-label">ফোন</div>
+          <div class="contact-desc">০৯৬০১-০০০০০০</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="feedback-card">
+      <div class="feedback-header">
+        <div style="font-size:20px">📝</div>
+        <div class="feedback-title">সমস্যা জানান</div>
+      </div>
+      <div class="feedback-form">
+        <div class="feedback-row">
+          <input class="feedback-input" type="text" placeholder="আপনার নাম" />
+          <input class="feedback-input" type="email" placeholder="ইমেইল" />
+        </div>
+        <select class="feedback-select">
+          <option value="">বিষয় নির্বাচন করুন...</option>
+          <option>অ্যাকাউন্ট সমস্যা</option>
+          <option>গোপনীয়তা</option>
+          <option>কনটেন্ট রিপোর্ট</option>
+          <option>বার্তা সমস্যা</option>
+          <option>পেমেন্ট</option>
+          <option>অন্যান্য</option>
+        </select>
+        <textarea class="feedback-textarea" placeholder="আপনার সমস্যার বিস্তারিত লিখুন..."></textarea>
+        <button class="feedback-submit" onclick="showToast('আপনার ফিডব্যাক জমা হয়েছে! ধন্যবাদ।')">জমা দিন</button>
+      </div>
+    </div>
+
+    <!-- Accessibility -->
+    <div class="section-card" id="accessibility">
+      <div class="section-header">
+        <div class="section-icon" style="background:#e0e7ff">♿</div>
+        <div><div class="section-title">অ্যাক্সেসিবিলিটি</div><div class="section-title-en">Accessibility</div></div>
+      </div>
+      <div class="access-grid">
+        <div class="access-card">
+          <div class="access-icon">🔍</div>
+          <div class="access-text"><strong>স্ক্রিন রিডার সাপোর্ট</strong>জলশা সমস্ত স্ক্রিন রিডারের সাথে সামঞ্জস্যপূর্ণ। ARIA লেবেল এবং কীবোর্ড নেভিগেশন সমর্থিত।</div>
+        </div>
+        <div class="access-card">
+          <div class="access-icon">🎨</div>
+          <div class="access-text"><strong>হাই কন্ট্রাস্ট মোড</strong>সেটিংস > অ্যাক্সেসিবিলিটি > হাই কন্ট্রাস্ট চালু করুন। এটি কম দৃষ্টিশক্তি ব্যবহারকারীদের জন্য উপকারী।</div>
+        </div>
+        <div class="access-card">
+          <div class="access-icon">⌨️</div>
+          <div class="access-text"><strong>কীবোর্ড শর্টকাট</strong>Tab দিয়ে নেভিগেট করুন, Enter দিয়ে সিলেক্ট করুন, Esc দিয়ে বন্ধ করুন। সম্পূর্ণ কীবোর্ড সাপোর্ট আছে।</div>
+        </div>
+        <div class="access-card">
+          <div class="access-icon">🔤</div>
+          <div class="access-text"><strong>ফন্ট সাইজ কাস্টমাইজ</strong>সেটিংস > অ্যাক্সেসিবিলিটি > ফন্ট সাইজ। ছোট, মাঝারি, বড় — আপনার পছন্দমতো বাছাই করুন।</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-icon" style="background:var(--off-white)">🔗</div>
+        <div><div class="section-title">দ্রুত লিংক</div><div class="section-title-en">Quick Links</div></div>
+      </div>
+      <div class="help-links">
+        <a href="privacy-center.html" class="help-link"><span class="help-link-icon">🔒</span> গোপনীয়তা কেন্দ্র</a>
+        <a href="settings.html" class="help-link"><span class="help-link-icon">⚙️</span> সেটিংস</a>
+        <a href="sahajjo.html" class="help-link"><span class="help-link-icon">🚨</span> জরুরি সাহায্য</a>
+        <a href="content-hub.html" class="help-link"><span class="help-link-icon">🛡️</span> কনটেন্ট নীতি</a>
+        <a href="community-guidelines.html" class="help-link"><span class="help-link-icon">📋</span> কমিউনিটি গাইডলাইন</a>
+        <a href="groups.html" class="help-link"><span class="help-link-icon">👥</span> গ্রুপ সাহায্য</a>
+        <a href="marketplace.html" class="help-link"><span class="help-link-icon">🛒</span> মার্কেটপ্লেস গাইড</a>
+        <a href="report-center.html" class="help-link"><span class="help-link-icon">🛡️</span> রিপোর্ট সেন্টার</a>
+        <a href="ad-center.html" class="help-link"><span class="help-link-icon">📢</span> অ্যাড সেন্টার</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- AI CHATBOT TRIGGER -->
+<button class="ai-chatbot-trigger" onclick="toggleChatbot()" title="জলশা সাপোর্ট এআই">🤖</button>
+
+<!-- AI CHATBOT PANEL -->
+<div class="ai-chatbot-panel" id="aiChatbot">
+  <div class="ai-chat-header">
+    <div class="ai-chat-header-icon">🤖</div>
+    <div class="ai-chat-header-text">
+      <h3>জলশা সাপোর্ট এআই</h3>
+      <p>আমি আপনাকে সাহায্য করতে পারি</p>
+    </div>
+    <button class="ai-chat-close" onclick="toggleChatbot()">✕</button>
+  </div>
+  <div class="ai-chat-body" id="aiChatBody">
+    <div class="ai-msg bot">আসসালামু আলাইকুম! 👋 আমি জলশা সাপোর্ট এআই। আমি কীভাবে আপনাকে সাহায্য করতে পারি?</div>
+  </div>
+  <div class="ai-quick-replies">
+    <button class="ai-quick-btn" onclick="aiQuickReply('পাসওয়ার্ড রিসেট')">পাসওয়ার্ড রিসেট</button>
+    <button class="ai-quick-btn" onclick="aiQuickReply('অ্যাকাউন্ট ডিলিট')">অ্যাকাউন্ট ডিলিট</button>
+    <button class="ai-quick-btn" onclick="aiQuickReply('গোপনীয়তা')">গোপনীয়তা</button>
+    <button class="ai-quick-btn" onclick="aiQuickReply('বার্তা সমস্যা')">বার্তা সমস্যা</button>
+  </div>
+  <div class="ai-chat-input">
+    <input type="text" id="aiInput" placeholder="আপনার প্রশ্ন লিখুন..." onkeypress="if(event.key==='Enter')sendAiMsg()" />
+    <button class="ai-chat-send" onclick="sendAiMsg()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  function toggleFAQ(item) {
+    const wasOpen = item.classList.contains('open');
+    item.closest('.section-card').querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  function filterFAQ(query) {
+    const q = query.toLowerCase();
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const text = item.textContent.toLowerCase();
+      item.style.display = text.includes(q) ? 'block' : 'none';
+    });
+    document.querySelectorAll('.section-card').forEach(card => {
+      const visible = card.querySelectorAll('.faq-item[style*="display: block"], .faq-item:not([style*="display: none"])');
+      card.style.display = visible.length > 0 ? 'block' : 'none';
+    });
+  }
+
+  function voteHelpful(btn, type) {
+    const container = btn.closest('.faq-helpful');
+    container.querySelectorAll('.faq-helpful-btn').forEach(b => b.classList.remove('voted'));
+    btn.classList.add('voted');
+    if (type === 'yes') {
+      showToast('ধন্যবাদ! আপনার মতামত আমাদের কাছে গুরুত্বপূর্ণ।');
+    } else {
+      showToast('আমরা দুঃখিত। আমরা এই উত্তরটি উন্নত করার চেষ্টা করব।');
+    }
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  /* AI Chatbot */
+  let chatOpen = false;
+  const aiResponses = {
+    'পাসওয়ার্ড রিসেট': 'পাসওয়ার্ড রিসেট করতে লগইন পেজে "পাসওয়ার্ড ভুলে গেছেন?" এ ক্লিক করুন। আপনার ইমেইল বা ফোন দিন। রিসেট লিংক পাঠানো হবে। <a href="#account">বিস্তারিত</a>',
+    'অ্যাকাউন্ট ডিলিট': 'অ্যাকাউন্ট ডিলিট করতে সেটিংস > অ্যাকাউন্ট > ডিলিট এ যান। মনে রাখবেন — এটি পূরণযোগ্য নয়। ডিলিটের আগে ডেটা ডাউনলোড করুন। <a href="#account">বিস্তারিত</a>',
+    'গোপনীয়তা': 'গোপনীয়তা সেটিংস পরিবর্তন করতে সেটিংস > গোপনীয়তা-এ যান। কে আপনার পোস্ট দেখতে পাবে তা কন্ট্রোল করুন। <a href="#privacy">বিস্তারিত</a>',
+    'বার্তা সমস্যা': 'বার্তা সমস্যার জন্য মেসেঞ্জার রিফ্রেশ করুন। সমস্যা থাকলে অ্যাপ আপডেট করুন। <a href="#messaging">বিস্তারিত</a>',
+    'default': 'আমি আপনাকে সাহায্য করতে চাই! নিচের বিষয়গুলোর মধ্যে কোনোটি নির্বাচন করুন অথবা আপনার প্রশ্ন লিখুন।'
+  };
+
+  function toggleChatbot() {
+    chatOpen = !chatOpen;
+    document.getElementById('aiChatbot').classList.toggle('open', chatOpen);
+  }
+
+  function aiQuickReply(text) {
+    addAiMsg(text, 'user');
+    setTimeout(() => {
+      const response = aiResponses[text] || aiResponses['default'];
+      addAiMsg(response, 'bot');
+    }, 600);
+  }
+
+  function sendAiMsg() {
+    const input = document.getElementById('aiInput');
+    const text = input.value.trim();
+    if (!text) return;
+    addAiMsg(text, 'user');
+    input.value = '';
+    setTimeout(() => {
+      let response = aiResponses['default'];
+      for (const key in aiResponses) {
+        if (text.includes(key)) { response = aiResponses[key]; break; }
+      }
+      addAiMsg(response, 'bot');
+    }, 800);
+  }
+
+  function addAiMsg(text, type) {
+    const body = document.getElementById('aiChatBody');
+    const msg = document.createElement('div');
+    msg.className = 'ai-msg ' + type;
+    msg.innerHTML = text;
+    body.appendChild(msg);
+    body.scrollTop = body.scrollHeight;
+  }
+</script>
+
+</body>
+</html>

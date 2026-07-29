@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -8,28 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-    :root{
-      --teal:#1B6B5A;--teal-hover:#165a4b;--teal-mid:#217a68;--teal-light:#2a9678;
-      --teal-pale:#E8F2EF;--teal-xpale:#f2faf7;
-      --off-white:#F5F0E8;--warm-white:#FDFAF5;--card-bg:#FFFFFF;
-      --coral:#E85C4A;--coral-pale:#fef3f1;--coral-dark:#c94030;
-      --gold:#D4A04A;--gold-pale:#fdf6eb;
-      --amber:#D97706;--amber-pale:#fffbeb;
-      --purple:#7c3aed;--purple-pale:#f5f3ff;
-      --blue:#3b82f6;--blue-pale:#eff6ff;
-      --green:#16a34a;--green-pale:#f0fdf4;
-      --text-dark:#1a1a1a;--text-mid:#4a4a4a;--text-light:#888;--text-xlight:#b0a89e;
-      --border:#E8E2DA;--border-light:#F0EBE3;
-      --shadow-xs:0 1px 4px rgba(0,0,0,0.06);--shadow-sm:0 2px 10px rgba(0,0,0,0.07);
-      --shadow-md:0 5px 20px rgba(0,0,0,0.10);--shadow-lg:0 10px 36px rgba(0,0,0,0.13);
-      --shadow-teal:0 6px 28px rgba(27,107,90,0.18);
-      --radius-xs:8px;--radius-sm:11px;--radius-md:15px;--radius-lg:20px;--radius-xl:24px;
-      --nav-h:58px;--sidebar-w:288px;
-      --font-bn:'Hind Siliguri',sans-serif;--font-en:'Inter',sans-serif;
-    }
 
     html{scroll-behavior:smooth}
     body{font-family:var(--font-bn);background:var(--off-white);color:var(--text-dark);min-height:100vh;overflow-x:hidden}
@@ -350,7 +331,6 @@
   </div>
 </nav>
 
-
 <!-- ═══════════════════ PAGE BODY ═══════════════════ -->
 <div class="page-body">
 
@@ -423,7 +403,6 @@
       <div class="stat-row"><span class="stat-label">অপেক্ষমান অনুরোধ</span><span class="stat-val">৫</span></div>
     </div>
   </aside>
-
 
   <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
   <div class="content-area">
@@ -808,6 +787,307 @@
 
       </div>
 
+      <!-- ═══════════════ BIRTHDAYS ═══════════════ -->
+      <div id="birthdaysSection" style="display:none">
+        <div class="section-hdr">
+          <div>
+            <div class="section-title-bn">🎂 আজকের জন্মদিন / Today's Birthdays</div>
+            <div class="section-title-en">3 friends have birthdays today</div>
+          </div>
+        </div>
+        <div class="friends-grid">
+
+          <!-- Birthday 1 -->
+          <div class="friend-card" style="animation-delay:0.04s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge" style="background:rgba(124,58,237,0.85)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> 🎂 আজকে জন্মদিন</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">ন</div>
+              <div class="fc-online-dot"></div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">নুসরাত জাহান</div>
+              <div class="fc-username">@nusrat_jahan</div>
+              <div class="fc-bio">ফ্যাশন ডিজাইনার। হাতে বোনা জিনিসপত্র তৈরি করি।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>সিলেট</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-accept" onclick="wishBirthday(this)" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> শুভেচ্ছা পাঠাও</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Birthday 2 -->
+          <div class="friend-card" style="animation-delay:0.10s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge" style="background:rgba(22,163,74,0.85)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> 🎂 আজকে জন্মদিন</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,var(--teal),var(--teal-light))">র</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">রাহেলা বেগম</div>
+              <div class="fc-username">@rahela_begum</div>
+              <div class="fc-bio">শিক্ষিকা। বাংলা সাহিত্য পড়তে ভালোবাসি।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>ঢাকা</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-accept" onclick="wishBirthday(this)" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> শুভেচ্ছা পাঠাও</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Birthday 3 -->
+          <div class="friend-card" style="animation-delay:0.16s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge" style="background:rgba(99,102,241,0.85)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> 🎂 আজকে জন্মদিন</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">ম</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">মোহিত চৌধুরী</div>
+              <div class="fc-username">@mohit_chowdhury</div>
+              <div class="fc-bio">গ্রাফিক ডিজাইনার। Photoshop & Illustrator।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>চট্টগ্রাম</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-accept" onclick="wishBirthday(this)" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> শুভেচ্ছা পাঠাও</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Upcoming Birthdays -->
+        <div class="section-hdr" style="margin-top:20px">
+          <div>
+            <div class="section-title-bn">📅 আসন্ন জন্মদিন / Upcoming Birthdays</div>
+            <div class="section-title-en">Friends with birthdays this month</div>
+          </div>
+        </div>
+        <div class="friends-grid">
+
+          <!-- Upcoming 1 -->
+          <div class="friend-card" style="animation-delay:0.04s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge" style="background:rgba(217,119,6,0.85)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg> জুলাই ২০</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">ত</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">তানভীর আহমেদ</div>
+              <div class="fc-username">@tanvir_ahmed</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>রাজশাহী</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-add" onclick="addFriend(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> শুভেচ্ছা পাঠাও</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Upcoming 2 -->
+          <div class="friend-card" style="animation-delay:0.10s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#ffe4e6,#fecdd3)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge" style="background:rgba(225,29,72,0.85)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg> জুলাই ২৫</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#e11d48,#be123c)">ফ</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">ফারহানা রহমান</div>
+              <div class="fc-username">@farhana_rahman</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>চট্টগ্রাম</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-add" onclick="addFriend(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> শুভেচ্ছা পাঠাও</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══════════════ SENT REQUESTS ═══════════════ -->
+      <div id="sentSection" style="display:none">
+        <div class="section-hdr">
+          <div>
+            <div class="section-title-bn">📤 পাঠানো অনুরোধ / Sent Requests</div>
+            <div class="section-title-en">3 requests awaiting response</div>
+          </div>
+        </div>
+        <div class="friends-grid">
+
+          <!-- Sent 1 -->
+          <div class="friend-card" style="animation-delay:0.04s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#e0f2fe,#7dd3fc)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-suggestion-badge" style="background:var(--blue)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> অপেক্ষমান</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">ই</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">ইমরান হোসেন</div>
+              <div class="fc-username">@imran_hossain</div>
+              <div class="fc-bio">ইউনিভার্সিটি ছাত্র। প্রোগ্রামিং ও নতুন টেকনোলজি।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>ঢাকা</strong> · বুয়েট</span></div>
+              <div class="fc-actions">
+                <button class="btn-decline" onclick="cancelSentRequest(this)" style="flex:1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> অনুরোধ বাতিল করো</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sent 2 -->
+          <div class="friend-card" style="animation-delay:0.10s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#fef9c3,#fde047)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-suggestion-badge" style="background:var(--blue)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> অপেক্ষমান</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">আ</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">আরিফুজ্জামান চৌধুরী</div>
+              <div class="fc-username">@arif_chowdhury</div>
+              <div class="fc-bio">উদ্যোক্তা। নতুন কিছু তৈরি করতে ভালোবাসি।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>সিলেট</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-decline" onclick="cancelSentRequest(this)" style="flex:1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> অনুরোধ বাতিল করো</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sent 3 -->
+          <div class="friend-card" style="animation-delay:0.16s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#ede9fe,#c4b5fd)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-suggestion-badge" style="background:var(--blue)"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> অপেক্ষমান</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">স</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">সাইফুল ইসলাম</div>
+              <div class="fc-username">@saiful_islam</div>
+              <div class="fc-bio">সফটওয়্যার ইঞ্জিনিয়ার। Google-এ কাজ করেন।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="fc-info-text"><strong>ঢাকা</strong> · Google</span></div>
+              <div class="fc-actions">
+                <button class="btn-decline" onclick="cancelSentRequest(this)" style="flex:1"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> অনুরোধ বাতিল করো</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ═══════════════ FOLLOWERS ═══════════════ -->
+      <div id="followersSection" style="display:none">
+        <div class="section-hdr">
+          <div>
+            <div class="section-title-bn">❤️ অনুসারী / Followers</div>
+            <div class="section-title-en">892 people follow you</div>
+          </div>
+        </div>
+        <div class="friends-grid">
+
+          <!-- Follower 1 -->
+          <div class="friend-card" style="animation-delay:0.04s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> অনুসারী</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">প</div>
+              <div class="fc-online-dot"></div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">প্রিয়াঙ্কা রায়</div>
+              <div class="fc-username">@priyanka_ray</div>
+              <div class="fc-bio">ফটোগ্রাফার। প্রকৃতির ছবি তুলতে ভালোবাসি।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>রংপুর</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-add" onclick="followBack(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> ফলো ব্যাক</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follower 2 -->
+          <div class="friend-card" style="animation-delay:0.10s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#e0e7ff,#a5b4fc)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> অনুসারী</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#6366f1,#818cf8)">ব</div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">বিপ্লব দাস</div>
+              <div class="fc-username">@biplob_das</div>
+              <div class="fc-bio">ওয়েব ডেভেলপার। React enthusiast।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg><span class="fc-info-text"><strong>ঢাকা</strong> · চাকরি করেন</span></div>
+              <div class="fc-actions">
+                <button class="btn-add" onclick="followBack(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> ফলো ব্যাক</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Follower 3 -->
+          <div class="friend-card" style="animation-delay:0.16s">
+            <div class="fc-cover">
+              <div class="fc-cover-bg" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">
+                <div class="fc-cover-overlay"></div>
+              </div>
+              <div class="fc-mutual-badge"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> অনুসারী</div>
+            </div>
+            <div class="fc-avatar-wrap">
+              <div class="fc-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">র</div>
+              <div class="fc-online-dot"></div>
+            </div>
+            <div class="fc-body">
+              <div class="fc-name">রাকিবুল হাসান</div>
+              <div class="fc-username">@rakibul_hasan</div>
+              <div class="fc-bio">UI/UX ডিজাইনার। Figma lover।</div>
+              <div class="fc-info-row"><svg class="fc-info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="fc-info-text"><strong>খুলনা</strong></span></div>
+              <div class="fc-actions">
+                <button class="btn-add" onclick="followBack(this)"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg> ফলো ব্যাক</button>
+                <button class="btn-message" onclick="window.location='messenger.html'"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
       <!-- ═══════════════ CUSTOM LISTS ═══════════════ -->
       <div id="customlistsSection" style="display:none">
 
@@ -1017,6 +1297,38 @@ function removeFriend(btn){
   setTimeout(function(){card.remove()}, 300);
 }
 
+// Wish birthday
+function wishBirthday(btn){
+  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> শুভেচ্ছা পাঠানো হয়েছে!';
+  btn.style.background = 'var(--off-white)';
+  btn.style.color = 'var(--text-light)';
+  btn.style.boxShadow = 'none';
+  btn.style.border = '1.5px solid var(--border)';
+  btn.style.cursor = 'default';
+  btn.onclick = null;
+}
+
+// Cancel sent request
+function cancelSentRequest(btn){
+  var card = btn.closest('.friend-card');
+  card.style.opacity = '0';
+  card.style.transform = 'scale(0.95)';
+  card.style.transition = 'all 0.3s ease';
+  setTimeout(function(){card.remove()}, 300);
+  showToast('অনুরোধ বাতিল করা হয়েছে');
+}
+
+// Follow back
+function followBack(btn){
+  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg> ফলো করা হয়েছে';
+  btn.style.background = 'var(--off-white)';
+  btn.style.color = 'var(--text-light)';
+  btn.style.boxShadow = 'none';
+  btn.style.border = '1.5px solid var(--border)';
+  btn.style.cursor = 'default';
+  btn.onclick = null;
+}
+
 // Mobile sidebar toggle
 document.getElementById('mobileMenuBtn').addEventListener('click',function(){
   document.getElementById('friendsSidebar').classList.toggle('open');
@@ -1085,7 +1397,7 @@ var listData = {
 
 // Show/hide sections
 function showSection(tab){
-  var sections = ['requestsSection','suggestionsSection','allFriendsSection','customlistsSection'];
+  var sections = ['requestsSection','suggestionsSection','allFriendsSection','customlistsSection','birthdaysSection','sentSection','followersSection'];
   var grids = ['requestsGrid','suggestionsGrid','allFriendsGrid'];
   sections.forEach(function(id){
     var el = document.getElementById(id);
@@ -1108,6 +1420,12 @@ function showSection(tab){
   } else if(tab === 'suggestions'){
     document.getElementById('suggestionsSection').style.display = '';
     document.getElementById('suggestionsGrid').style.display = '';
+  } else if(tab === 'bday'){
+    document.getElementById('birthdaysSection').style.display = '';
+  } else if(tab === 'sent'){
+    document.getElementById('sentSection').style.display = '';
+  } else if(tab === 'followers'){
+    document.getElementById('followersSection').style.display = '';
   }
 }
 

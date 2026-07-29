@@ -1,0 +1,1225 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Sohel — সম্পর্কে | About — Jolshaa</title>
+  <meta name="description" content="Md Sohel-এর সম্পর্কে জানুন — কর্মজীবন, শিক্ষা, যোগাযোগ, সম্পর্ক এবং আরও অনেক কিছু।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: transparent; } ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: var(--nav-h); background: var(--card-bg);
+      border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-xs);
+      display: flex; align-items: center; padding: 0 18px; gap: 10px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(27,107,90,0.28); flex-shrink: 0;
+    }
+    .nav-logo-badge span { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; line-height: 1; }
+    .nav-wordmark { font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.3px; }
+    .nav-search { flex: 1; max-width: 260px; position: relative; margin-left: 4px; }
+    .nav-search input {
+      width: 100%; padding: 9px 16px 9px 36px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-en); font-size: 13px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .nav-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.1); }
+    .nav-search input::placeholder { color: var(--text-light); }
+    .nav-search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-light); }
+    .nav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-icon-btn {
+      position: relative; width: 50px; height: 44px; border-radius: var(--radius-sm);
+      border: none; background: transparent; cursor: pointer; color: var(--text-light);
+      display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .nav-icon-btn:hover { background: var(--off-white); color: var(--teal); }
+    .nav-icon-btn.active { color: var(--teal); }
+    .nav-icon-btn.active::after {
+      content: ''; position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
+      width: 30px; height: 3px; background: var(--teal); border-radius: 2px 2px 0 0;
+    }
+    .nav-badge {
+      position: absolute; top: 5px; right: 7px; background: var(--coral); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 700;
+      min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px;
+      display: flex; align-items: center; justify-content: center; border: 2px solid white;
+    }
+    .nav-sahajjo {
+      display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 50px;
+      background: var(--coral); color: white; border: none; cursor: pointer; flex-shrink: 0;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      box-shadow: 0 2px 12px rgba(232,92,74,0.3); animation: sahajjoPulse 3s ease-in-out infinite;
+    }
+    .nav-sahajjo:hover { background: #c94030; }
+    .nav-sahajjo-dot { width: 6px; height: 6px; border-radius: 50%; background: white; animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes sahajjoPulse { 0%,100%{box-shadow:0 2px 12px rgba(232,92,74,0.3)}50%{box-shadow:0 2px 20px rgba(232,92,74,0.55)} }
+    @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)} }
+    .nav-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white;
+      cursor: pointer; border: 2px solid var(--teal-pale);
+    }
+
+    /* ===================== PAGE BODY ===================== */
+    .page-body { padding-top: var(--nav-h); }
+
+    /* ===================== PROFILE HEADER (compact) ===================== */
+    .profile-header-wrap { background: var(--card-bg); box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+    .cover-photo-wrap { position: relative; width: 100%; height: 340px; overflow: hidden; background: linear-gradient(135deg, #1a3828, #2d5a3d, #d4a04a, #1B6B5A); }
+    .cover-photo-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .cover-photo-wrap:hover .cover-photo-img { transform: scale(1.01); }
+    .cover-bottom-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: linear-gradient(to top, rgba(0,0,0,0.22), transparent); pointer-events: none; }
+    .edit-cover-btn { position: absolute; bottom: 14px; right: 16px; display: flex; align-items: center; gap: 7px; padding: 9px 16px; background: rgba(10,10,10,0.52); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.25); border-radius: 12px; color: white; cursor: pointer; transition: all 0.2s; font-family: var(--font-bn); font-size: 13px; font-weight: 500; }
+    .edit-cover-btn:hover { background: rgba(27,107,90,0.55); border-color: rgba(27,107,90,0.5); }
+    .edit-cover-btn-en { font-family: var(--font-en); font-size: 10px; color: rgba(255,255,255,0.7); display: block; margin-top: 1px; }
+    .profile-info-bar { padding: 16px 20px 14px; position: relative; background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); margin: 12px 28px; box-shadow: var(--shadow-sm); }
+    .profile-av-row { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 10px; }
+    .profile-av-wrap { position: relative; flex-shrink: 0; }
+    .profile-av { width: 130px; height: 130px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-light), #4ECDC4); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 50px; font-weight: 700; color: white; border: 4px solid var(--card-bg); outline: 4px solid var(--teal-ring); box-shadow: 0 0 0 8px var(--card-bg), 0 0 0 11px var(--teal-ring), 0 8px 32px rgba(0,0,0,0.2); transition: transform 0.2s; cursor: pointer; }
+    .profile-av:hover { transform: scale(1.02); }
+    .profile-av-edit { position: absolute; bottom: 6px; right: 6px; width: 32px; height: 32px; border-radius: 50%; background: var(--card-bg); border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-mid); transition: all 0.2s; box-shadow: var(--shadow-sm); }
+    .profile-av-edit:hover { background: var(--teal); color: white; border-color: var(--teal); }
+    .profile-name-actions { flex: 1; display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 6px; min-width: 0; }
+    .profile-name-group { min-width: 0; }
+    .profile-name { font-family: var(--font-en); font-size: 28px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; line-height: 1.1; }
+    .profile-name-bn { font-family: var(--font-bn); font-size: 15px; font-weight: 500; color: var(--text-mid); margin-top: 3px; }
+    .creator-badge { display: inline-flex; align-items: center; gap: 5px; background: linear-gradient(135deg, var(--teal-xpale), var(--teal-pale)); border: 1px solid rgba(27,107,90,0.2); border-radius: 8px; padding: 4px 10px; margin-top: 6px; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--teal); }
+    .creator-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); }
+    .profile-bio { font-family: var(--font-bn); font-size: 13px; font-style: italic; color: var(--text-mid); margin-top: 6px; max-width: 450px; line-height: 1.4; }
+    .stat-chips { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .stat-chip { display: flex; align-items: center; gap: 0; padding: 4px 10px; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 50px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .stat-chip:hover { background: var(--teal-pale); border-color: var(--teal); transform: translateY(-1px); box-shadow: var(--shadow-xs); }
+    .stat-chip-num { font-family: var(--font-en); font-size: 14px; font-weight: 700; color: var(--text-dark); }
+    .stat-chip-label-bn { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); margin-left: 5px; }
+    .stat-chip-label-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-left: 4px; }
+    .stat-divider { width: 4px; height: 4px; border-radius: 50%; background: var(--border); }
+    .profile-meta { display: flex; align-items: center; gap: 14px; margin-top: 9px; flex-wrap: wrap; }
+    .profile-meta-item { display: flex; align-items: center; gap: 5px; }
+    .meta-icon { color: var(--teal); flex-shrink: 0; }
+    .meta-text-bn { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); }
+    .meta-text-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-left: 3px; }
+    .profile-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; margin-top: auto; }
+    .btn-primary { display: flex; align-items: center; gap: 7px; padding: 9px 18px; background: linear-gradient(135deg, var(--teal), var(--teal-light)); border: none; border-radius: 11px; color: white; cursor: pointer; font-family: var(--font-bn); font-size: 13px; font-weight: 700; box-shadow: 0 3px 12px rgba(27,107,90,0.28); transition: all 0.2s; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 18px rgba(27,107,90,0.38); }
+    .btn-primary-en { font-family: var(--font-en); font-size: 10px; font-weight: 400; opacity: 0.85; display: block; margin-top: 1px; }
+    .btn-secondary { display: flex; align-items: center; gap: 7px; padding: 9px 16px; background: var(--card-bg); border: 1.5px solid var(--teal); border-radius: 11px; color: var(--teal); cursor: pointer; font-family: var(--font-bn); font-size: 13px; font-weight: 600; transition: all 0.2s; }
+    .btn-secondary:hover { background: var(--teal-pale); transform: translateY(-1px); }
+    .btn-secondary-en { font-family: var(--font-en); font-size: 10px; font-weight: 400; display: block; margin-top: 1px; color: var(--teal-light); }
+    .btn-ghost { width: 40px; height: 40px; border-radius: 10px; background: var(--off-white); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-mid); transition: all 0.2s; }
+    .btn-ghost:hover { background: var(--border-light); border-color: var(--text-light); color: var(--text-dark); }
+
+    /* ===================== TAB ROW ===================== */
+    .tab-row-wrap {
+      border-top: 1px solid var(--border-light);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; background: var(--card-bg);
+    }
+    .tabs { display: flex; align-items: center; gap: 4px; padding: 8px 0; }
+    .tab-btn {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 8px 14px; border-radius: 10px; border: none; background: transparent;
+      cursor: pointer; transition: all 0.2s; position: relative; text-decoration: none;
+    }
+    .tab-btn:hover { background: var(--off-white); }
+    .tab-btn.active { background: var(--teal-pale); box-shadow: inset 0 0 0 1.5px rgba(27,107,90,0.2); }
+    .tab-bn { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-light); line-height: 1.1; }
+    .tab-en { font-family: var(--font-en); font-size: 9px; color: var(--text-xlight); margin-top: 1px; }
+    .tab-btn.active .tab-bn { color: var(--teal); }
+    .tab-btn.active .tab-en { color: rgba(27,107,90,0.65); }
+    .tab-row-more {
+      width: 34px; height: 34px; border-radius: 8px; border: none;
+      background: var(--off-white); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-light); flex-shrink: 0; transition: all 0.15s;
+    }
+    .tab-row-more:hover { background: var(--border-light); color: var(--text-dark); }
+    .tab-more { position: relative; }
+    .tab-more-btn {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 8px 14px; border-radius: 10px; border: none; background: transparent;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-more-btn:hover, .tab-more-btn.open { background: var(--off-white); }
+    .tab-more-chevron { display: flex; align-items: center; gap: 3px; }
+    .tab-dropdown {
+      position: absolute; top: calc(100% + 4px); left: 0; z-index: 200;
+      min-width: 200px; background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-lg); padding: 6px;
+      display: block;
+    }
+    .dropdown-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+      border-radius: var(--radius-sm); cursor: pointer; transition: background 0.15s;
+      text-decoration: none;
+    }
+    .dropdown-item:hover { background: var(--off-white); }
+    .dropdown-icon {
+      width: 28px; height: 28px; border-radius: 8px; display: flex;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .di-teal { background: var(--teal-pale); color: var(--teal); }
+    .di-gold { background: var(--gold-pale); color: var(--gold); }
+    .di-grey { background: var(--off-white); color: var(--text-mid); }
+    .di-red { background: var(--coral-pale); color: var(--coral); }
+    .dropdown-text-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); }
+    .dropdown-text-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    /* ===================== ABOUT PAGE LAYOUT ===================== */
+    .about-page-wrap {
+      max-width: 1100px; margin: 0 auto; padding: 20px 16px 60px;
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+
+    /* Left sidebar — section nav */
+    .about-sidebar {
+      width: 280px; flex-shrink: 0; position: sticky; top: calc(var(--nav-h) + 20px);
+    }
+    .about-sidebar-card {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .about-sidebar-title {
+      padding: 18px 18px 12px;
+      font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark);
+    }
+    .about-sidebar-title-en {
+      font-family: var(--font-en); font-size: 10px; color: var(--text-xlight);
+      text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; display: block;
+    }
+    .about-nav-list { padding: 0 8px 10px; }
+    .about-nav-item {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: var(--radius-sm); cursor: pointer; transition: all 0.2s;
+      text-decoration: none; border: none; background: transparent; width: 100%;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 500; color: var(--text-mid);
+    }
+    .about-nav-item:hover { background: var(--off-white); color: var(--text-dark); }
+    .about-nav-item.active {
+      background: var(--teal-pale); color: var(--teal); font-weight: 600;
+    }
+    .about-nav-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; transition: background 0.2s;
+    }
+    .ani-default { background: var(--off-white); }
+    .about-nav-item.active .ani-default,
+    .about-nav-item:hover .ani-default { background: var(--teal-pale); }
+    .about-nav-label { flex: 1; text-align: left; }
+    .about-nav-label-en { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); display: block; margin-top: 1px; }
+    .about-nav-item.active .about-nav-label-en { color: rgba(27,107,90,0.55); }
+
+    /* Right main content */
+    .about-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+
+    /* ===================== ABOUT SECTION PANEL ===================== */
+    .about-section-panel {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      overflow: hidden; display: none;
+    }
+    .about-section-panel.active { display: block; }
+
+    .about-panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid var(--border-light);
+    }
+    .about-panel-title { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark); }
+    .about-panel-title-en { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; display: block; }
+    .about-panel-edit {
+      display: flex; align-items: center; gap: 6px; padding: 7px 14px;
+      background: var(--teal-pale); border: none; border-radius: var(--radius-sm);
+      font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--teal);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .about-panel-edit:hover { background: var(--teal); color: white; }
+
+    /* Sub-section label */
+    .about-sub-label {
+      font-family: var(--font-en); font-size: 10px; font-weight: 700;
+      color: var(--text-xlight); text-transform: uppercase; letter-spacing: 0.07em;
+      padding: 14px 22px 6px;
+    }
+
+    /* About row items */
+    .about-row {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 14px 22px; border-bottom: 1px solid var(--border-light);
+      transition: background 0.15s; cursor: pointer;
+    }
+    .about-row:last-child { border-bottom: none; }
+    .about-row:hover { background: var(--off-white); }
+    .about-row-icon {
+      width: 42px; height: 42px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 19px;
+    }
+    .ari-teal { background: var(--teal-pale); }
+    .ari-gold { background: var(--gold-pale); }
+    .ari-blue { background: #eff6ff; }
+    .ari-coral { background: var(--coral-pale); }
+    .ari-purple { background: #f3e8ff; }
+    .ari-green { background: #d1fae5; }
+    .about-row-content { flex: 1; min-width: 0; }
+    .about-row-title { font-family: var(--font-bn); font-size: 15px; font-weight: 600; color: var(--text-dark); line-height: 1.4; }
+    .about-row-sub { font-family: var(--font-en); font-size: 12px; color: var(--text-mid); margin-top: 3px; }
+    .about-row-date { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); margin-top: 3px; }
+    .about-row-badge {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px;
+      border-radius: 5px; font-family: var(--font-en); font-size: 10px; font-weight: 600;
+      margin-top: 5px;
+    }
+    .badge-current { background: var(--teal-pale); color: var(--teal); }
+    .badge-past { background: var(--off-white); color: var(--text-light); }
+    .about-row-edit {
+      width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--off-white); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-light); flex-shrink: 0; transition: all 0.2s;
+      margin-top: 4px;
+    }
+    .about-row-edit:hover { background: var(--teal-pale); color: var(--teal); border-color: rgba(27,107,90,0.3); }
+
+    /* Contact links */
+    .contact-link-row {
+      display: flex; align-items: center; gap: 12px; padding: 13px 22px;
+      border-bottom: 1px solid var(--border-light); text-decoration: none;
+      transition: background 0.15s; cursor: pointer;
+    }
+    .contact-link-row:last-child { border-bottom: none; }
+    .contact-link-row:hover { background: var(--off-white); }
+    .contact-icon-box {
+      width: 38px; height: 38px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--teal-pale); flex-shrink: 0;
+    }
+    .contact-text { font-family: var(--font-en); font-size: 14px; color: var(--teal); font-weight: 500; }
+    .contact-label { font-family: var(--font-bn); font-size: 11px; color: var(--text-xlight); margin-top: 2px; }
+
+    /* Life events */
+    .life-event-row {
+      display: flex; gap: 14px; padding: 16px 22px;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .life-event-row:last-child { border-bottom: none; }
+    .life-event-icon {
+      width: 50px; height: 50px; border-radius: 13px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .life-event-content { flex: 1; }
+    .life-event-title { font-family: var(--font-bn); font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    .life-event-date { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); margin-top: 3px; }
+    .life-event-desc { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); margin-top: 5px; line-height: 1.5; }
+
+    /* Family members */
+    .family-member-row {
+      display: flex; align-items: center; gap: 14px; padding: 13px 22px;
+      border-bottom: 1px solid var(--border-light); transition: background 0.15s;
+    }
+    .family-member-row:last-child { border-bottom: none; }
+    .family-member-row:hover { background: var(--off-white); }
+    .family-avatar {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: white;
+    }
+    .fam-1 { background: linear-gradient(135deg, #f472b6, #ec4899); }
+    .fam-2 { background: linear-gradient(135deg, #60a5fa, #3b82f6); }
+    .fam-3 { background: linear-gradient(135deg, #34d399, #10b981); }
+    .family-info { flex: 1; }
+    .family-name { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); }
+    .family-relation { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin-top: 2px; }
+    .family-relation-en { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); }
+
+    /* Relationship status */
+    .relationship-display {
+      display: flex; align-items: center; gap: 16px; padding: 18px 22px;
+    }
+    .rel-icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 28px;
+      background: var(--coral-pale); flex-shrink: 0;
+    }
+    .rel-info { flex: 1; }
+    .rel-status { font-family: var(--font-bn); font-size: 16px; font-weight: 600; color: var(--text-dark); }
+    .rel-status-en { font-family: var(--font-en); font-size: 12px; color: var(--text-mid); margin-top: 2px; }
+
+    /* Interest items */
+    .interests-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding: 16px 22px;
+    }
+    .interest-card {
+      border-radius: var(--radius-md); overflow: hidden;
+      border: 1px solid var(--border-light); cursor: pointer; transition: all 0.2s;
+      background: var(--card-bg);
+    }
+    .interest-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .interest-icon-wrap {
+      width: 100%; aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+    }
+    .int-1 { background: linear-gradient(135deg, #dbeafe, #bfdbfe); }
+    .int-2 { background: linear-gradient(135deg, #d1fae5, #a7f3d0); }
+    .int-3 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .int-4 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+    .int-5 { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
+    .int-6 { background: linear-gradient(135deg, #ccfbf1, #99f6e4); }
+    .interest-label { padding: 10px; text-align: center; }
+    .interest-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .interest-type { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 2px; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .about-page-wrap { flex-direction: column; }
+      .about-sidebar { width: 100%; position: static; }
+      .about-nav-list { display: flex; overflow-x: auto; gap: 4px; padding: 0 8px 10px; scrollbar-width: none; }
+      .about-nav-list::-webkit-scrollbar { display: none; }
+      .about-nav-item { white-space: nowrap; flex-shrink: 0; padding: 8px 14px; font-size: 13px; }
+      .about-nav-label-en { display: none; }
+      .friends-grid-about { grid-template-columns: repeat(2, 1fr); }
+      .photos-grid-about { grid-template-columns: repeat(3, 1fr); }
+      .interests-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav-wordmark { display: none; }
+      .nav-search { max-width: 140px; }
+      .cover-photo-wrap { height: 200px; }
+      .profile-info-bar { margin: 8px 12px; padding: 12px 14px 10px; }
+      .profile-av { width: 100px; height: 100px; font-size: 40px; }
+      .profile-name { font-size: 22px; }
+      .profile-actions { flex-wrap: wrap; gap: 6px; }
+      .btn-primary, .btn-secondary { padding: 8px 12px; font-size: 12px; }
+      .btn-ghost { width: 34px; height: 34px; }
+      .stat-chips { gap: 5px; }
+      .stat-chip { padding: 3px 8px; }
+      .tab-row-wrap { padding: 0 12px; overflow-x: auto; }
+      .tabs { gap: 0; }
+      .tab-btn { padding: 8px 10px; }
+      .interests-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ========================= NAVBAR ========================= -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম — Jolshaa Home">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </a>
+  <div class="nav-search">
+    <span class="nav-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+    <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search"
+      onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'" />
+  </div>
+  <div class="nav-center">
+    <button class="nav-icon-btn" title="হোম / Home" aria-label="Home" onclick="window.location='newsfeed.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="গ্রুপ / Groups" aria-label="Groups" onclick="window.location='groups.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="ভিডিও / Watch" aria-label="Watch" onclick="window.location='watch.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="ইভেন্ট / Events" aria-label="Events" onclick="window.location='events.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/><circle cx="16" cy="15" r="1.5" fill="currentColor"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="রিলস / Reels" aria-label="Reels" onclick="window.location='reels.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><rect x="19" y="3" width="2" height="18" rx="1"/></svg>
+    </button>
+    <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="window.location='messenger.html'">
+      <div class="nav-badge">5</div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
+    </button>
+    <button class="nav-icon-btn active" title="প্রোফাইল / Profile" aria-label="Profile" onclick="window.location='profile.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    </button>
+  </div>
+  <button class="nav-sahajjo" aria-label="সাহায্য চাই" onclick="window.location='sahajjo.html'">
+    <span class="nav-sahajjo-dot"></span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>সাহায্য চাই</span>
+  </button>
+  <div class="nav-avatar" title="প্রোফাইল / Profile" tabindex="0" role="button" aria-label="My Profile" onclick="window.location='profile.html'" style="cursor:pointer">স</div>
+</nav>
+
+<!-- ========================= PAGE BODY ========================= -->
+<div class="page-body">
+
+  <!-- ========================= PROFILE HEADER (compact) ========================= -->
+  <div class="profile-header-wrap">
+    <div class="cover-photo-wrap">
+      <img src="profile_cover_photo_1783610015722.png" class="cover-photo-img" alt="Cover photo" onerror="this.style.display='none'" />
+      <div class="cover-bottom-fade"></div>
+      <button class="edit-cover-btn" title="কভার ছবি পরিবর্তন করুন / Edit cover photo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <div>
+          <span>কভার ফটো</span>
+          <span class="edit-cover-btn-en">Cover photo</span>
+        </div>
+      </button>
+    </div>
+
+    <div class="profile-info-bar">
+      <div class="profile-av-row">
+        <div class="profile-av-wrap">
+          <div class="profile-av">স</div>
+          <div class="profile-av-edit" title="প্রোফাইল ছবি পরিবর্তন / Edit profile picture">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </div>
+        <div class="profile-name-actions">
+          <div class="profile-name-group">
+            <div class="profile-name">Md Sohel</div>
+            <div class="profile-name-bn">মোঃ সোহেল</div>
+            <div class="creator-badge">
+              <span class="creator-badge-dot"></span>
+              Digital Creator
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="profile-bio">ফটোগ্রাফি আমার শখ। প্রকৃতির সৌন্দর্য ধরা আমার প্যাশন।</div>
+            <div class="stat-chips">
+              <div class="stat-chip"><span class="stat-chip-num">502</span><span class="stat-chip-label-bn">বন্ধু</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-num">366</span><span class="stat-chip-label-bn">ফলোয়ার</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-label-bn">Digital Creator</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-label-bn">Verified Profile</span></div>
+            </div>
+            <div class="profile-meta">
+              <div class="profile-meta-item">
+                <span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                <span class="meta-text-bn">Joined May 2025</span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+                <span class="meta-text-bn">Lives in <strong>Dhaka, Bangladesh</strong></span>
+              </div>
+              <div class="profile-meta-item">
+                <span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span>
+                <span class="meta-text-bn">Followed by <strong>366 people</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <div><span>বন্ধু হন</span><span class="btn-primary-en">Add Friend</span></div>
+            </button>
+            <button class="btn-secondary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              <div><span>বার্তা</span><span class="btn-secondary-en">Message</span></div>
+            </button>
+            <button class="btn-ghost" title="Search">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB ROW -->
+    <div class="tab-row-wrap" role="navigation" aria-label="Profile tabs">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" role="tab" onclick="window.location='profile.html'">
+          <span class="tab-bn">সব</span>
+          <span class="tab-en">All</span>
+        </button>
+        <button class="tab-btn active" role="tab" aria-selected="true">
+          <span class="tab-bn">সম্পর্কে</span>
+          <span class="tab-en">About</span>
+        </button>
+        <button class="tab-btn" role="tab" onclick="window.location='profile-reels.html'">
+          <span class="tab-bn">রিলস</span>
+          <span class="tab-en">Reels</span>
+        </button>
+        <button class="tab-btn" role="tab" onclick="window.location='profile-photos.html'">
+          <span class="tab-bn">ছবি</span>
+          <span class="tab-en">Photos</span>
+        </button>
+        <button class="tab-btn" role="tab" onclick="window.location='profile-friends.html'">
+          <span class="tab-bn">বন্ধু</span>
+          <span class="tab-en">Friends</span>
+        </button>
+        <div class="tab-more">
+          <button class="tab-more-btn" id="profileMoreBtn" onclick="toggleProfileMore()">
+            <div class="tab-more-chevron">
+              <span class="tab-bn">আরও</span>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+            </div>
+            <span class="tab-en">More</span>
+          </button>
+          <div class="tab-dropdown" id="profileMoreDropdown" style="display:none">
+            <a href="about.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div>
+              <div><div class="dropdown-text-bn">সম্পর্কে</div><div class="dropdown-text-en">About</div></div>
+            </a>
+            <a href="#" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></div>
+              <div><div class="dropdown-text-bn">গ্রুপ</div><div class="dropdown-text-en">Groups</div></div>
+            </a>
+            <a href="#" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div><div class="dropdown-text-bn">ইভেন্ট</div><div class="dropdown-text-en">Events</div></div>
+            </a>
+            <a href="#" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-grey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div class="dropdown-text-bn">চেক-ইন</div><div class="dropdown-text-en">Check-ins</div></div>
+            </a>
+            <a href="profile-reviews.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+              <div><div class="dropdown-text-bn">প্রদত্ত রিভিউ</div><div class="dropdown-text-en">Reviews Given</div></div>
+            </a>
+            <a href="profile-manage-sections.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-grey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+              <div><div class="dropdown-text-bn">সেকশন পরিচালনা</div><div class="dropdown-text-en">Manage Sections</div></div>
+            </a>
+            <a href="profile-lock.html" class="dropdown-item" role="menuitem">
+              <div class="dropdown-icon di-red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+              <div><div class="dropdown-text-bn">প্রোফাইল লক করুন</div><div class="dropdown-text-en">Lock Profile</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <button class="tab-row-more" aria-label="পেইজ বিকল্প / Page options">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================= ABOUT PAGE CONTENT ========================= -->
+  <div class="about-page-wrap">
+
+    <!-- LEFT SIDEBAR — Section Navigation -->
+    <aside class="about-sidebar">
+      <div class="about-sidebar-card">
+        <div class="about-sidebar-title">
+          সম্পর্কে
+          <span class="about-sidebar-title-en">About</span>
+        </div>
+        <nav class="about-nav-list" aria-label="About sections">
+          <button class="about-nav-item active" data-section="overview" onclick="showSection('overview')">
+            <div class="about-nav-icon ani-default">📋</div>
+            <div class="about-nav-label">
+              সংক্ষিপ্ত পরিচয়
+              <span class="about-nav-label-en">Overview</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="work-edu" onclick="showSection('work-edu')">
+            <div class="about-nav-icon ani-default">💼</div>
+            <div class="about-nav-label">
+              কর্মস্থল ও শিক্ষা
+              <span class="about-nav-label-en">Work and Education</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="places" onclick="showSection('places')">
+            <div class="about-nav-icon ani-default">📍</div>
+            <div class="about-nav-label">
+              বসবাসের স্থান
+              <span class="about-nav-label-en">Places Lived</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="contact" onclick="showSection('contact')">
+            <div class="about-nav-icon ani-default">📞</div>
+            <div class="about-nav-label">
+              যোগাযোগ ও বৈশিষ্ট্য
+              <span class="about-nav-label-en">Contact and Basic Info</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="details" onclick="showSection('details')">
+            <div class="about-nav-icon ani-default">✍️</div>
+            <div class="about-nav-label">
+              আপনার সম্পর্কে
+              <span class="about-nav-label-en">Details About You</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="family" onclick="showSection('family')">
+            <div class="about-nav-icon ani-default">👨‍👩‍👧</div>
+            <div class="about-nav-label">
+              পরিবার ও সম্পর্ক
+              <span class="about-nav-label-en">Family and Relationships</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="life-events" onclick="showSection('life-events')">
+            <div class="about-nav-icon ani-default">🎉</div>
+            <div class="about-nav-label">
+              জীবনের ঘটনা
+              <span class="about-nav-label-en">Life Events</span>
+            </div>
+          </button>
+          <button class="about-nav-item" data-section="interests" onclick="showSection('interests')">
+            <div class="about-nav-icon ani-default">⭐</div>
+            <div class="about-nav-label">
+              পছন্দ
+              <span class="about-nav-label-en">Interests</span>
+            </div>
+          </button>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- RIGHT MAIN CONTENT — Section Panels -->
+    <main class="about-main">
+
+      <!-- ====== OVERVIEW ====== -->
+      <div class="about-section-panel active" id="section-overview">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">সংক্ষিপ্ত পরিচয়</h2>
+            <span class="about-panel-title-en">Overview</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            সম্পাদনা · Edit
+          </button>
+        </div>
+
+        <!-- Work -->
+        <div class="about-sub-label">কর্মস্থল · WORK</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-teal">💼</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Content Creator at Freelance Digital Media</div>
+            <div class="about-row-date">Jan 2023 — Present · ৩ বছর+</div>
+            <span class="about-row-badge badge-current">বর্তমান · Current</span>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="about-sub-label">শিক্ষা · EDUCATION</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-blue">🎓</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Studied BSc Computer Science at Khulna University</div>
+            <div class="about-row-date">2017 — 2021</div>
+          </div>
+        </div>
+
+        <!-- Current city -->
+        <div class="about-sub-label">বসবাসের স্থান · PLACES LIVED</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-gold">🏠</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Lives in <strong style="color:var(--teal)">মাগুরা, খুলনা</strong></div>
+            <div class="about-row-sub">Magura, Khulna Division</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-coral">📍</div>
+          <div class="about-row-content">
+            <div class="about-row-title">From <strong style="color:var(--gold)">খুলনা, বাংলাদেশ</strong></div>
+            <div class="about-row-sub">Khulna, Bangladesh</div>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="about-sub-label">যোগাযোগ · CONTACT INFO</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-teal">🌐</div>
+          <div class="about-row-content">
+            <div class="about-row-title" style="color:var(--teal)">sohel.dev.bd</div>
+            <div class="about-row-sub">ওয়েবসাইট · Website</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-blue">📧</div>
+          <div class="about-row-content">
+            <div class="about-row-title" style="color:var(--teal)">sohel@jolshaa.com</div>
+            <div class="about-row-sub">ইমেইল · Email</div>
+          </div>
+        </div>
+
+        <!-- Basic Info -->
+        <div class="about-sub-label">মৌলিক তথ্য · BASIC INFO</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-purple">🎂</div>
+          <div class="about-row-content">
+            <div class="about-row-title">জন্ম ১৪ই জুলাই</div>
+            <div class="about-row-sub">Birthday: July 14th</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-coral">❤️</div>
+          <div class="about-row-content">
+            <div class="about-row-title">সম্পর্কের অবস্থা: একক</div>
+            <div class="about-row-sub">Relationship Status: Single</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-green">⏰</div>
+          <div class="about-row-content">
+            <div class="about-row-title">যোগ দিয়েছেন জানুয়ারি ২০২৫</div>
+            <div class="about-row-sub">Joined Jolshaa: January 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== WORK AND EDUCATION ====== -->
+      <div class="about-section-panel" id="section-work-edu">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">কর্মস্থল ও শিক্ষা</h2>
+            <span class="about-panel-title-en">Work and Education</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            যোগ করুন · Add
+          </button>
+        </div>
+
+        <div class="about-sub-label">কর্মস্থল · WORK</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-teal">💼</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Content Creator</div>
+            <div class="about-row-sub">Freelance Digital Media</div>
+            <div class="about-row-date">Jan 2023 — Present · ৩ বছর+</div>
+            <span class="about-row-badge badge-current">বর্তমান · Current</span>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-gold">🏢</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Web Developer</div>
+            <div class="about-row-sub">TechBD Solutions, Dhaka</div>
+            <div class="about-row-date">Jun 2021 — Dec 2022 · ১ বছর ৭ মাস</div>
+            <span class="about-row-badge badge-past">অতীত · Past</span>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+
+        <div class="about-sub-label">শিক্ষা · EDUCATION</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-blue">🎓</div>
+          <div class="about-row-content">
+            <div class="about-row-title">BSc Computer Science</div>
+            <div class="about-row-sub">Khulna University</div>
+            <div class="about-row-date">2017 — 2021</div>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-blue">🏫</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Higher Secondary Certificate (HSC)</div>
+            <div class="about-row-sub">Magura Govt. College</div>
+            <div class="about-row-date">2015 — 2017</div>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-blue">📚</div>
+          <div class="about-row-content">
+            <div class="about-row-title">Secondary School Certificate (SSC)</div>
+            <div class="about-row-sub">Magura Zila School</div>
+            <div class="about-row-date">2013 — 2015</div>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ====== PLACES LIVED ====== -->
+      <div class="about-section-panel" id="section-places">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">বসবাসের স্থান</h2>
+            <span class="about-panel-title-en">Places Lived</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            যোগ করুন · Add
+          </button>
+        </div>
+        <div class="about-sub-label">বর্তমান বাসস্থান · CURRENT CITY</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-gold">🏠</div>
+          <div class="about-row-content">
+            <div class="about-row-title">মাগুরা, খুলনা বিভাগ</div>
+            <div class="about-row-sub">Magura, Khulna Division, Bangladesh</div>
+            <div class="about-row-date">২০২১ — বর্তমান · Since 2021</div>
+            <span class="about-row-badge badge-current">বর্তমান · Current City</span>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <div class="about-sub-label">মূল বাড়ি · HOMETOWN</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-coral">📍</div>
+          <div class="about-row-content">
+            <div class="about-row-title">খুলনা, বাংলাদেশ</div>
+            <div class="about-row-sub">Khulna, Bangladesh</div>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+        <div class="about-sub-label">পূর্ববর্তী বাসস্থান · PREVIOUS CITIES</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-teal">🏙️</div>
+          <div class="about-row-content">
+            <div class="about-row-title">ঢাকা, বাংলাদেশ</div>
+            <div class="about-row-sub">Dhaka, Bangladesh</div>
+            <div class="about-row-date">২০১৭ — ২০২১ · University period</div>
+            <span class="about-row-badge badge-past">অতীত · Past</span>
+          </div>
+          <button class="about-row-edit" aria-label="সম্পাদনা">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- ====== CONTACT AND BASIC INFO ====== -->
+      <div class="about-section-panel" id="section-contact">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">যোগাযোগ ও বৈশিষ্ট্য</h2>
+            <span class="about-panel-title-en">Contact and Basic Info</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            সম্পাদনা · Edit
+          </button>
+        </div>
+
+        <div class="about-sub-label">যোগাযোগ · CONTACT INFO</div>
+        <a href="#" class="contact-link-row">
+          <div class="contact-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10A15.3 15.3 0 018 12a15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <div>
+            <div class="contact-text">sohel.dev.bd</div>
+            <div class="contact-label">ওয়েবসাইট · Website</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link-row">
+          <div class="contact-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-text">sohel@jolshaa.com</div>
+            <div class="contact-label">ইমেইল · Email</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link-row">
+          <div class="contact-icon-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 013.08 9.81 19.79 19.79 0 01.11 1.18 2 2 0 012.11 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-text">+880 1XXX-XXXXXX</div>
+            <div class="contact-label">ফোন · Phone</div>
+          </div>
+        </a>
+
+        <div class="about-sub-label">সামাজিক লিঙ্ক · SOCIAL LINKS</div>
+        <a href="#" class="contact-link-row">
+          <div class="contact-icon-box" style="background:#eff6ff">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </div>
+          <div>
+            <div class="contact-text" style="color:#2563eb">facebook.com/sohel.bd</div>
+            <div class="contact-label">ফেসবুক · Facebook</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link-row">
+          <div class="contact-icon-box" style="background:#fce7f3">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#db2777" stroke-width="2.5" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div class="contact-text" style="color:#db2777">@sohel.bd</div>
+            <div class="contact-label">ইনস্টাগ্রাম · Instagram</div>
+          </div>
+        </a>
+
+        <div class="about-sub-label">মৌলিক তথ্য · BASIC INFO</div>
+        <div class="about-row">
+          <div class="about-row-icon ari-purple">🎂</div>
+          <div class="about-row-content">
+            <div class="about-row-title">জন্ম: ১৪ই জুলাই</div>
+            <div class="about-row-sub">Birthday: July 14</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-coral">♂️</div>
+          <div class="about-row-content">
+            <div class="about-row-title">পুরুষ</div>
+            <div class="about-row-sub">Male</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-teal">⏰</div>
+          <div class="about-row-content">
+            <div class="about-row-title">যোগ দিয়েছেন জানুয়ারি ২০২৫</div>
+            <div class="about-row-sub">Joined: January 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== DETAILS ABOUT YOU ====== -->
+      <div class="about-section-panel" id="section-details">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">আপনার সম্পর্কে</h2>
+            <span class="about-panel-title-en">Details About You</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            সম্পাদনা · Edit
+          </button>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-teal">✍️</div>
+          <div class="about-row-content">
+            <div class="about-row-title">আমার সম্পর্কে</div>
+            <div class="about-row-sub" style="font-family:var(--font-bn);font-size:13px;color:var(--text-mid);line-height:1.6;margin-top:6px;">
+              স্বপ্ন দেখি, তৈরি করি, ভাগ করি — জীবনের রঙিন মুহূর্তগুলো। Digital Creator হিসেবে কাজ করি। প্রোগ্রামিং, ডিজাইন এবং সৃজনশীল কাজের প্রতি ভীষণ আগ্রহী।
+            </div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-gold">other</div>
+          <div class="about-row-content">
+            <div class="about-row-title">অন্য নাম</div>
+            <div class="about-row-sub">Sohel, সোহেল</div>
+          </div>
+        </div>
+        <div class="about-row">
+          <div class="about-row-icon ari-blue">🌐</div>
+          <div class="about-row-content">
+            <div class="about-row-title">ভাষা</div>
+            <div class="about-row-sub">বাংলা · English</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== FAMILY AND RELATIONSHIPS ====== -->
+      <div class="about-section-panel" id="section-family">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">পরিবার ও সম্পর্ক</h2>
+            <span class="about-panel-title-en">Family and Relationships</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            যোগ করুন · Add
+          </button>
+        </div>
+
+        <div class="about-sub-label">সম্পর্ক · RELATIONSHIP</div>
+        <div class="relationship-display">
+          <div class="rel-icon">❤️</div>
+          <div class="rel-info">
+            <div class="rel-status">একক</div>
+            <div class="rel-status-en">Single</div>
+          </div>
+        </div>
+
+        <div class="about-sub-label">পরিবার · FAMILY MEMBERS</div>
+        <div class="family-member-row">
+          <div class="family-avatar fam-1">মা</div>
+          <div class="family-info">
+            <div class="family-name">ফাতেমা বেগম</div>
+            <div class="family-relation">মা · Mother</div>
+          </div>
+        </div>
+        <div class="family-member-row">
+          <div class="family-avatar fam-2">বাবা</div>
+          <div class="family-info">
+            <div class="family-name">আব্দুল করিম</div>
+            <div class="family-relation">বাবা · Father</div>
+          </div>
+        </div>
+        <div class="family-member-row">
+          <div class="family-avatar fam-3">বোন</div>
+          <div class="family-info">
+            <div class="family-name">রাইসা আক্তার</div>
+            <div class="family-relation">বোন · Sister</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== LIFE EVENTS ====== -->
+      <div class="about-section-panel" id="section-life-events">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">জীবনের ঘটনাবলী</h2>
+            <span class="about-panel-title-en">Life Events</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            যোগ করুন · Add
+          </button>
+        </div>
+        <div class="life-event-row">
+          <div class="life-event-icon ari-teal">🎉</div>
+          <div class="life-event-content">
+            <div class="life-event-title">জলশায় যোগদান করেছেন</div>
+            <div class="life-event-date">March 15, 2025</div>
+            <div class="life-event-desc">নতুন প্ল্যাটফর্মে যাত্রা শুরু!</div>
+          </div>
+        </div>
+        <div class="life-event-row">
+          <div class="life-event-icon ari-gold">💼</div>
+          <div class="life-event-content">
+            <div class="life-event-title">নতুন চাকরি শুরু — Content Creator</div>
+            <div class="life-event-date">January 2023</div>
+            <div class="life-event-desc">Freelance Digital Media-তে Content Creator হিসেবে যোগদান।</div>
+          </div>
+        </div>
+        <div class="life-event-row">
+          <div class="life-event-icon ari-blue">🎓</div>
+          <div class="life-event-content">
+            <div class="life-event-title">স্নাতক ডিগ্রি অর্জন</div>
+            <div class="life-event-date">2021</div>
+            <div class="life-event-desc">Khulna University থেকে BSc Computer Science সম্পন্ন।</div>
+          </div>
+        </div>
+        <div class="life-event-row">
+          <div class="life-event-icon ari-purple">🏠</div>
+          <div class="life-event-content">
+            <div class="life-event-title">মাগুরায় চলে এসেছেন</div>
+            <div class="life-event-date">2021</div>
+            <div class="life-event-desc">পড়ালেখা শেষে মাগুরায় ফিরে এসেছেন।</div>
+          </div>
+        </div>
+        <div class="life-event-row">
+          <div class="life-event-icon ari-coral">🎂</div>
+          <div class="life-event-content">
+            <div class="life-event-title">জন্মদিন</div>
+            <div class="life-event-date">July 14, 1999</div>
+            <div class="life-event-desc">খুলনায় জন্মগ্রহণ।</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== PHOTOS ====== -->
+
+      <!-- ====== INTERESTS ====== -->
+      <div class="about-section-panel" id="section-interests">
+        <div class="about-panel-header">
+          <div>
+            <h2 class="about-panel-title">পছন্দ</h2>
+            <span class="about-panel-title-en">Interests</span>
+          </div>
+          <button class="about-panel-edit">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            যোগ করুন · Add
+          </button>
+        </div>
+        <div class="about-sub-label">পছন্দের পেইজ · FAVORITE PAGES</div>
+        <div class="interests-grid">
+          <div class="interest-card">
+            <div class="interest-icon-wrap int-1">💻</div>
+            <div class="interest-label">
+              <div class="interest-name">Programming Bangladesh</div>
+              <div class="interest-type">Technology</div>
+            </div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-icon-wrap int-2">📸</div>
+            <div class="interest-label">
+              <div class="interest-name">Photography BD</div>
+              <div class="interest-type">Photography</div>
+            </div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-icon-wrap int-3">🎵</div>
+            <div class="interest-label">
+              <div class="interest-name">বাংলা সংগীত</div>
+              <div class="interest-type">Music</div>
+            </div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-icon-wrap int-4">🎮</div>
+            <div class="interest-label">
+              <div class="interest-name">Gaming BD</div>
+              <div class="interest-type">Gaming</div>
+            </div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-icon-wrap int-5">📖</div>
+            <div class="interest-label">
+              <div class="interest-name">বইমেলা</div>
+              <div class="interest-type">Books</div>
+            </div>
+          </div>
+          <div class="interest-card">
+            <div class="interest-icon-wrap int-6">✈️</div>
+            <div class="interest-label">
+              <div class="interest-name">Travel Bangladesh</div>
+              <div class="interest-type">Travel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+</div><!-- /page-body -->
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.about-section-panel').forEach(function(panel) {
+    panel.classList.remove('active');
+  });
+  document.querySelectorAll('.about-nav-item').forEach(function(btn) {
+    btn.classList.remove('active');
+  });
+  var target = document.getElementById('section-' + sectionId);
+  if (target) target.classList.add('active');
+  var navBtn = document.querySelector('[data-section="' + sectionId + '"]');
+  if (navBtn) navBtn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleProfileMore() {
+  var dd = document.getElementById('profileMoreDropdown');
+  var btn = document.getElementById('profileMoreBtn');
+  var open = dd.style.display !== 'none';
+  dd.style.display = open ? 'none' : 'block';
+  btn.classList.toggle('open', !open);
+}
+document.addEventListener('click', function(e) {
+  var wrap = document.querySelector('.tab-more');
+  if (wrap && !wrap.contains(e.target)) {
+    var dd = document.getElementById('profileMoreDropdown');
+    var btn = document.getElementById('profileMoreBtn');
+    if (dd) dd.style.display = 'none';
+    if (btn) btn.classList.remove('open');
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,649 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Sohel — ইভেন্ট | Events — Jolshaa Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--font-bn);background:var(--off-white);color:var(--text-dark);min-height:100vh}
+    ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:#ccc;border-radius:4px}
+    a{color:inherit;text-decoration:none}
+
+    /* ═══════════════════ NAVBAR ═══════════════════ */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:rgba(255,255,255,0.92);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 20px;gap:12px}
+    .nav-logo{display:flex;align-items:center;gap:8px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{position:relative;flex:1;max-width:280px}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light)}
+    .nav-search input{width:100%;padding:9px 16px 9px 36px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light);font-family:var(--font-en);font-size:13px}
+    .nav-center{display:flex;align-items:center;gap:4px}
+    .nav-icon-btn{position:relative;width:42px;height:42px;border-radius:10px;border:none;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-light);transition:all 0.2s}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-icon-btn.active{background:var(--teal-pale);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 2px 12px rgba(232,92,74,0.3);animation:sahajjoPulse 3s ease-in-out infinite}
+    .nav-sahajjo-dot{width:6px;height:6px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes sahajjoPulse{0%,100%{box-shadow:0 2px 12px rgba(232,92,74,0.3)}50%{box-shadow:0 2px 20px rgba(232,92,74,0.55)}}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.7)}}
+    .nav-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal-light),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:14px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ═══════════════════ PAGE BODY ═══════════════════ */
+    .page-body{padding-top:var(--nav-h)}
+
+    /* ═══════════════════ PROFILE HEADER ═══════════════════ */
+    .profile-header-wrap{background:var(--card-bg);box-shadow:var(--shadow-sm);margin-bottom:16px}
+    .cover-photo-wrap{position:relative;width:100%;height:340px;overflow:hidden;background:linear-gradient(135deg,#1a3828,#2d5a3d,#d4a04a,#1B6B5A)}
+    .cover-photo-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s ease}
+    .cover-photo-wrap:hover .cover-photo-img{transform:scale(1.01)}
+    .cover-bottom-fade{position:absolute;bottom:0;left:0;right:0;height:100px;background:linear-gradient(to top,rgba(0,0,0,0.22),transparent);pointer-events:none}
+    .edit-cover-btn{position:absolute;bottom:14px;right:16px;display:flex;align-items:center;gap:7px;padding:9px 16px;background:rgba(10,10,10,0.52);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.25);border-radius:12px;color:white;cursor:pointer;transition:all 0.2s;font-family:var(--font-bn);font-size:13px;font-weight:500}
+    .edit-cover-btn:hover{background:rgba(27,107,90,0.55);border-color:rgba(27,107,90,0.5)}
+    .edit-cover-btn-en{font-family:var(--font-en);font-size:10px;color:rgba(255,255,255,0.7);display:block;margin-top:1px}
+    .profile-info-bar{padding:16px 20px 14px;position:relative;background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);margin:12px 28px;box-shadow:var(--shadow-sm)}
+    .profile-av-row{display:flex;align-items:flex-end;gap:16px;margin-bottom:10px}
+    .profile-av-wrap{position:relative;flex-shrink:0}
+    .profile-av{width:130px;height:130px;border-radius:50%;background:linear-gradient(135deg,var(--teal-light),#4ECDC4);display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:50px;font-weight:700;color:white;border:4px solid var(--card-bg);outline:4px solid var(--teal-ring);box-shadow:0 0 0 8px var(--card-bg),0 0 0 11px var(--teal-ring),0 8px 32px rgba(0,0,0,0.2);transition:transform 0.2s;cursor:pointer}
+    .profile-av:hover{transform:scale(1.02)}
+    .profile-av-edit{position:absolute;bottom:6px;right:6px;width:32px;height:32px;border-radius:50%;background:var(--card-bg);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.2s;box-shadow:var(--shadow-sm)}
+    .profile-av-edit:hover{background:var(--teal);color:white;border-color:var(--teal)}
+    .profile-name-actions{flex:1;display:flex;align-items:flex-start;justify-content:space-between;padding-bottom:6px;min-width:0}
+    .profile-name-group{min-width:0}
+    .profile-name{font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--text-dark);letter-spacing:-0.5px;line-height:1.1}
+    .profile-name-bn{font-family:var(--font-bn);font-size:15px;font-weight:500;color:var(--text-mid);margin-top:3px}
+    .creator-badge{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--teal-xpale),var(--teal-pale));border:1px solid rgba(27,107,90,0.2);border-radius:8px;padding:4px 10px;margin-top:6px;font-family:var(--font-en);font-size:11px;font-weight:600;color:var(--teal)}
+    .creator-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--teal-light)}
+    .profile-bio{font-family:var(--font-bn);font-size:13px;font-style:italic;color:var(--text-mid);margin-top:6px;max-width:450px;line-height:1.4}
+    .stat-chips{display:flex;align-items:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .stat-chip{display:flex;align-items:center;gap:0;padding:4px 10px;background:var(--off-white);border:1.5px solid var(--border);border-radius:50px;cursor:pointer;transition:all 0.2s;text-decoration:none}
+    .stat-chip:hover{background:var(--teal-pale);border-color:var(--teal);transform:translateY(-1px);box-shadow:var(--shadow-xs)}
+    .stat-chip-num{font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark)}
+    .stat-chip-label-bn{font-family:var(--font-bn);font-size:12px;color:var(--text-mid);margin-left:5px}
+    .stat-divider{width:4px;height:4px;border-radius:50%;background:var(--border)}
+    .profile-meta{display:flex;align-items:center;gap:14px;margin-top:9px;flex-wrap:wrap}
+    .profile-meta-item{display:flex;align-items:center;gap:5px}
+    .meta-icon{color:var(--teal);flex-shrink:0}
+    .meta-text-bn{font-family:var(--font-bn);font-size:13px;color:var(--text-mid)}
+    .profile-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-top:auto}
+    .btn-primary{display:flex;align-items:center;gap:7px;padding:9px 18px;background:linear-gradient(135deg,var(--teal),var(--teal-light));border:none;border-radius:11px;color:white;cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:700;box-shadow:0 3px 12px rgba(27,107,90,0.28);transition:all 0.2s}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(27,107,90,0.38)}
+    .btn-primary-en{font-family:var(--font-en);font-size:10px;font-weight:400;opacity:0.85;display:block;margin-top:1px}
+    .btn-secondary{display:flex;align-items:center;gap:7px;padding:9px 16px;background:var(--card-bg);border:1.5px solid var(--teal);border-radius:11px;color:var(--teal);cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:600;transition:all 0.2s}
+    .btn-secondary:hover{background:var(--teal-pale);transform:translateY(-1px)}
+    .btn-secondary-en{font-family:var(--font-en);font-size:10px;font-weight:400;display:block;margin-top:1px;color:var(--teal-light)}
+    .btn-ghost{width:40px;height:40px;border-radius:10px;background:var(--off-white);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.2s}
+    .btn-ghost:hover{background:var(--border-light);border-color:var(--text-light);color:var(--text-dark)}
+
+    /* ═══════════════════ TAB ROW ═══════════════════ */
+    .tab-row-wrap{border-top:1px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;padding:0 28px;position:relative}
+    .tabs{display:flex;align-items:center;gap:4px;padding:8px 0}
+    .tab-btn{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:all 0.2s;position:relative;text-decoration:none}
+    .tab-btn:hover{background:var(--off-white)}
+    .tab-btn.active{background:var(--teal-pale);box-shadow:inset 0 0 0 1.5px rgba(27,107,90,0.2)}
+    .tab-bn{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-light);line-height:1.1}
+    .tab-en{font-family:var(--font-en);font-size:9px;color:var(--text-xlight);margin-top:1px}
+    .tab-btn.active .tab-bn{color:var(--teal)}
+    .tab-btn.active .tab-en{color:rgba(27,107,90,0.65)}
+    .tab-more{position:relative}
+    .tab-more-btn{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:10px;border:none;background:transparent;cursor:pointer;transition:all 0.2s}
+    .tab-more-btn:hover,.tab-more-btn.open{background:var(--off-white)}
+    .tab-more-chevron{display:flex;align-items:center;gap:3px}
+    .tab-dropdown{position:absolute;top:calc(100% + 4px);left:0;z-index:200;min-width:200px;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:6px;display:block}
+    .dropdown-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--radius-sm);cursor:pointer;transition:background 0.15s;text-decoration:none}
+    .dropdown-item:hover{background:var(--off-white)}
+    .dropdown-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .di-teal{background:var(--teal-pale);color:var(--teal)}
+    .di-gold{background:var(--gold-pale);color:var(--gold)}
+    .di-grey{background:var(--off-white);color:var(--text-mid)}
+    .di-red{background:var(--coral-pale);color:var(--coral)}
+    .dropdown-text-bn{font-family:var(--font-bn);font-size:13px;font-weight:500;color:var(--text-dark)}
+    .dropdown-text-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+    .tab-row-more{width:34px;height:34px;border-radius:8px;border:none;background:var(--off-white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-light);flex-shrink:0;transition:all 0.15s}
+    .tab-row-more:hover{background:var(--border-light);color:var(--text-dark)}
+
+    /* ═══════════════════ MAIN CONTENT ═══════════════════ */
+    .pf-content{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+
+    /* Events Header */
+    .pf-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+    .pf-hdr-title{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark)}
+    .pf-hdr-count{font-family:var(--font-en);font-size:12px;color:var(--text-light);margin-top:2px}
+    .pf-hdr-right{display:flex;align-items:center;gap:8px}
+    .pf-search{position:relative;max-width:320px}
+    .pf-search input{width:100%;padding:10px 16px 10px 40px;border-radius:var(--radius-md);border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:14px;color:var(--text-dark);outline:none;transition:all 0.2s;box-shadow:var(--shadow-xs)}
+    .pf-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .pf-search input::placeholder{color:var(--text-light)}
+    .pf-search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+
+    /* ═══════════════════ EVENTS GRID ═══════════════════ */
+    .pe-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:700px){.pe-grid{grid-template-columns:1fr}}
+
+    /* Event Card */
+    .pe-card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);overflow:hidden;transition:all 0.24s;animation:peFadeUp 0.4s ease both;cursor:pointer}
+    .pe-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+    @keyframes peFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .pe-card:nth-child(2){animation-delay:.05s}
+    .pe-card:nth-child(3){animation-delay:.10s}
+    .pe-card:nth-child(4){animation-delay:.15s}
+    .pe-card:nth-child(5){animation-delay:.20s}
+    .pe-card:nth-child(6){animation-delay:.25s}
+
+    /* Cover */
+    .pe-cover{position:relative;height:120px;overflow:hidden}
+    .pe-cover-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:40px}
+    .pe-cover-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,0.02) 0%,rgba(0,0,0,0.2) 100%)}
+    .pe-date-badge{position:absolute;top:10px;right:10px;background:var(--card-bg);border-radius:10px;padding:6px 10px;text-align:center;box-shadow:var(--shadow-sm);z-index:5}
+    .pe-db-day{font-family:var(--font-en);font-size:18px;font-weight:800;color:var(--text-dark);line-height:1}
+    .pe-db-mon{font-family:var(--font-en);font-size:10px;font-weight:600;color:var(--coral);text-transform:uppercase;line-height:1.2}
+    .pe-db-dow{font-family:var(--font-bn);font-size:9px;color:var(--text-light);line-height:1.2}
+    .pe-going-badge{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:4px;background:var(--teal);color:white;padding:4px 10px;border-radius:20px;font-family:var(--font-bn);font-size:10px;font-weight:700;z-index:5}
+
+    /* Body */
+    .pe-body{padding:14px 16px 16px}
+    .pe-category{display:inline-flex;align-items:center;gap:4px;margin-bottom:6px;padding:3px 8px;border-radius:6px;font-family:var(--font-en);font-size:10px;font-weight:600}
+    .pe-cat-music{background:#f5f3ff;color:#7c3aed;border:1px solid #ddd6fe}
+    .pe-cat-sports{background:#f0fdf4;color:#16a34a;border:1px solid #bbf7d0}
+    .pe-cat-food{background:#fef3c7;color:#d97706;border:1px solid #fde68a}
+    .pe-cat-tech{background:#e0e7ff;color:#6366f1;border:1px solid #c7d2fe}
+    .pe-title{font-family:var(--font-bn);font-size:15px;font-weight:700;color:var(--text-dark);margin-bottom:6px;line-height:1.3}
+    .pe-when{display:flex;align-items:flex-start;gap:6px;margin-bottom:4px}
+    .pe-when-icon{color:var(--text-light);flex-shrink:0;margin-top:2px}
+    .pe-when-bn{font-family:var(--font-bn);font-size:12px;color:var(--text-mid)}
+    .pe-when-en{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .pe-where{display:flex;align-items:flex-start;gap:6px;margin-bottom:8px}
+    .pe-where-icon{color:var(--text-light);flex-shrink:0;margin-top:2px}
+    .pe-where-bn{font-family:var(--font-bn);font-size:12px;color:var(--text-mid)}
+    .pe-where-en{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .pe-going{display:flex;align-items:center;gap:8px}
+    .pe-going-text{font-family:var(--font-bn);font-size:12px;color:var(--text-mid)}
+    .pe-going-en{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .pe-going-avatars{display:flex;align-items:center}
+    .pe-going-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:10px;font-weight:700;color:white;border:2px solid var(--card-bg);margin-left:-6px}
+    .pe-going-avatar:first-child{margin-left:0}
+    .pe-going-more{width:24px;height:24px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:8px;font-weight:700;color:var(--text-mid);margin-left:-6px}
+
+    /* RSVP */
+    .pe-rsvp{display:flex;gap:6px;margin-top:10px}
+    .pe-rsvp-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--off-white);color:var(--text-mid);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600;transition:all 0.18s}
+    .pe-rsvp-btn:hover{background:var(--border-light);border-color:var(--text-light);color:var(--text-dark)}
+    .pe-rsvp-btn.selected{background:var(--teal);color:white;border-color:var(--teal)}
+    .pe-rsvp-btn.selected:hover{background:var(--teal-hover)}
+
+    /* Empty state */
+    .pe-empty{display:none;text-align:center;padding:60px 20px}
+    .pe-empty.show{display:block}
+    .pe-empty-icon{font-size:48px;margin-bottom:12px}
+    .pe-empty-title{font-family:var(--font-bn);font-size:16px;font-weight:600;color:var(--text-dark);margin-bottom:4px}
+    .pe-empty-sub{font-family:var(--font-bn);font-size:13px;color:var(--text-light)}
+
+    /* Toast */
+    .pe-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--teal);color:white;padding:12px 24px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:var(--shadow-md);z-index:3000;opacity:0;transition:opacity 0.3s;pointer-events:none}
+    .pe-toast.show{opacity:1}
+
+    /* ═══════════════════ RESPONSIVE ═══════════════════ */
+    @media(max-width:860px){
+      .tab-row-wrap{padding:0 12px;overflow-x:auto}
+      .tabs{gap:0}
+      .tab-btn{padding:8px 10px}
+    }
+    @media(max-width:600px){
+      .nav-wordmark{display:none}
+      .nav-search{max-width:140px}
+      .cover-photo-wrap{height:200px}
+      .profile-info-bar{margin:8px 12px;padding:12px 14px 10px}
+      .profile-av{width:100px;height:100px;font-size:40px}
+      .profile-name{font-size:22px}
+      .profile-actions{flex-wrap:wrap;gap:6px}
+      .btn-primary,.btn-secondary{padding:8px 12px;font-size:12px}
+      .btn-ghost{width:34px;height:34px}
+      .stat-chips{gap:5px}
+      .stat-chip{padding:3px 8px}
+      .pf-content{padding:16px 12px 60px}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <span class="nav-wordmark">Jolshaa</span>
+  </a>
+  <div class="nav-search">
+    <span class="nav-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+    <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search" onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'"/>
+  </div>
+  <div class="nav-center">
+    <button class="nav-icon-btn" title="হোম / Home" onclick="window.location='newsfeed.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
+    <button class="nav-icon-btn" title="গ্রুপ / Groups" onclick="window.location='groups.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></button>
+    <button class="nav-icon-btn" title="ভিডিও / Watch" onclick="window.location='watch.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn active" title="ইভেন্ট / Events" onclick="window.location='events.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+    <button class="nav-icon-btn" title="রিলস / Reels" onclick="window.location='reels.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><rect x="19" y="3" width="2" height="18" rx="1"/></svg></button>
+    <button class="nav-icon-btn" title="বার্তা / Messages" onclick="window.location='messenger.html'"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg></button>
+    <button class="nav-icon-btn" title="প্রোফাইল / Profile" onclick="window.location='profile.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></button>
+  </div>
+  <button class="nav-sahajjo" onclick="window.location='sahajjo.html'">
+    <span class="nav-sahajjo-dot"></span>
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+    <span>সাহায্য চাই</span>
+  </button>
+  <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল" style="cursor:pointer">স</div>
+</nav>
+
+<!-- ═══════════════════ PAGE BODY ═══════════════════ -->
+<div class="page-body">
+
+  <!-- ═══════════════════ PROFILE HEADER ═══════════════════ -->
+  <div class="profile-header-wrap">
+    <div class="cover-photo-wrap">
+      <img src="profile_cover_photo_1783610015722.png" class="cover-photo-img" alt="Cover photo" onerror="this.style.display='none'" />
+      <div class="cover-bottom-fade"></div>
+      <button class="edit-cover-btn" title="কভার ছবি পরিবর্তন করুন / Edit cover photo">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <div><span>কভার ফটো</span><span class="edit-cover-btn-en">Cover photo</span></div>
+      </button>
+    </div>
+    <div class="profile-info-bar">
+      <div class="profile-av-row">
+        <div class="profile-av-wrap">
+          <div class="profile-av">স</div>
+          <div class="profile-av-edit" title="প্রোফাইল ছবি পরিবর্তন / Edit profile picture">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </div>
+        <div class="profile-name-actions">
+          <div class="profile-name-group">
+            <div class="profile-name">Md Sohel</div>
+            <div class="profile-name-bn">মোঃ সোহেল</div>
+            <div class="creator-badge"><span class="creator-badge-dot"></span>Digital Creator<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+            <div class="profile-bio">ফটোগ্রাফি আমার শখ। প্রকৃতির সৌন্দর্য ধরা আমার প্যাশন।</div>
+            <div class="stat-chips">
+              <div class="stat-chip"><span class="stat-chip-num">502</span><span class="stat-chip-label-bn">বন্ধু</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-num">366</span><span class="stat-chip-label-bn">ফলোয়ার</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-label-bn">Digital Creator</span></div>
+              <div class="stat-divider"></div>
+              <div class="stat-chip"><span class="stat-chip-label-bn">Verified Profile</span></div>
+            </div>
+            <div class="profile-meta">
+              <div class="profile-meta-item"><span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span><span class="meta-text-bn">Joined May 2025</span></div>
+              <div class="profile-meta-item"><span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span><span class="meta-text-bn">Lives in <strong>Dhaka, Bangladesh</strong></span></div>
+              <div class="profile-meta-item"><span class="meta-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></span><span class="meta-text-bn">Followed by <strong>366 people</strong></span></div>
+            </div>
+          </div>
+          <div class="profile-actions">
+            <button class="btn-primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div><span>বন্ধু হন</span><span class="btn-primary-en">Add Friend</span></div></button>
+            <button class="btn-secondary"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><div><span>বার্তা</span><span class="btn-secondary-en">Message</span></div></button>
+            <button class="btn-ghost" title="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-row-wrap">
+      <div class="tabs">
+        <button class="tab-btn" onclick="window.location='profile.html'"><span class="tab-bn">সব</span><span class="tab-en">All</span></button>
+        <button class="tab-btn" onclick="window.location='about.html'"><span class="tab-bn">সম্পর্কে</span><span class="tab-en">About</span></button>
+        <button class="tab-btn" onclick="window.location='profile-reels.html'"><span class="tab-bn">রিলস</span><span class="tab-en">Reels</span></button>
+        <button class="tab-btn" onclick="window.location='profile-photos.html'"><span class="tab-bn">ছবি</span><span class="tab-en">Photos</span></button>
+        <button class="tab-btn" onclick="window.location='profile-friends.html'"><span class="tab-bn">বন্ধু</span><span class="tab-en">Friends</span></button>
+        <div class="tab-more">
+          <button class="tab-more-btn" id="profileMoreBtn" onclick="toggleProfileMore()">
+            <div class="tab-more-chevron"><span class="tab-bn">আরও</span><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></div>
+            <span class="tab-en">More</span>
+          </button>
+          <div class="tab-dropdown" id="profileMoreDropdown" style="display:none">
+            <a class="dropdown-item" href="about.html"><div class="dropdown-icon di-teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></div><div><div class="dropdown-text-bn">সম্পর্কে</div><div class="dropdown-text-en">About</div></div></a>
+            <a class="dropdown-item" href="profile-groups.html"><div class="dropdown-icon di-teal"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></div><div><div class="dropdown-text-bn">গ্রুপ</div><div class="dropdown-text-en">Groups</div></div></a>
+            <a class="dropdown-item" href="profile-events.html"><div class="dropdown-icon di-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="dropdown-text-bn">ইভেন্ট</div><div class="dropdown-text-en">Events</div></div></a>
+            <a class="dropdown-item" href="#"><div class="dropdown-icon di-grey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="dropdown-text-bn">চেক-ইন</div><div class="dropdown-text-en">Check-ins</div></div></a>
+            <a class="dropdown-item" href="profile-reviews.html"><div class="dropdown-icon di-gold"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div><div class="dropdown-text-bn">প্রদত্ত রিভিউ</div><div class="dropdown-text-en">Reviews Given</div></div></a>
+            <a class="dropdown-item" href="profile-manage-sections.html"><div class="dropdown-icon di-grey"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div><div class="dropdown-text-bn">সেকশন পরিচালনা</div><div class="dropdown-text-en">Manage Sections</div></div></a>
+            <a class="dropdown-item" href="profile-lock.html"><div class="dropdown-icon di-red"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="dropdown-text-bn">প্রোফাইল লক করুন</div><div class="dropdown-text-en">Lock Profile</div></div></a>
+          </div>
+        </div>
+      </div>
+      <button class="tab-row-more" aria-label="Settings"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════ EVENTS CONTENT ═══════════════════ -->
+  <div class="pf-content">
+
+    <div class="pf-hdr">
+      <div>
+        <div class="pf-hdr-title">ইভেন্ট</div>
+        <div class="pf-hdr-count">6 Events</div>
+      </div>
+      <div class="pf-hdr-right">
+        <div class="pf-search">
+          <span class="pf-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+          <input type="text" id="peSearchInput" placeholder="ইভেন্ট খুঁজুন..." />
+        </div>
+      </div>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="pe-grid" id="peGrid">
+
+      <!-- Event 1 — Music -->
+      <div class="pe-card" data-name="ঢাকা লোকসংগীত উৎসব ২০২৫">
+        <div class="pe-cover">
+          <div class="pe-cover-bg" style="background:linear-gradient(140deg,#1a0f2e,#3b1a5e,#5c2d8a)">🎸</div>
+          <div class="pe-cover-overlay"></div>
+          <div class="pe-date-badge">
+            <div class="pe-db-day">১৫</div>
+            <div class="pe-db-mon">Aug</div>
+            <div class="pe-db-dow">শনিবার</div>
+          </div>
+          <div class="pe-going-badge">✓ যাচ্ছি</div>
+        </div>
+        <div class="pe-body">
+          <div class="pe-category pe-cat-music">🎵 সংগীত / Music</div>
+          <div class="pe-title">ঢাকা লোকসংগীত উৎসব ২০২৫ — বাউল থেকে ব্যান্ড একই মঞ্চে</div>
+          <div class="pe-when">
+            <span class="pe-when-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="pe-when-bn">শনি, ১৫ আগস্ট · সন্ধ্যা ৬টা</div><div class="pe-when-en">Sat, Aug 15 · 6:00 PM</div></div>
+          </div>
+          <div class="pe-where">
+            <span class="pe-where-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="pe-where-bn">বাংলাদেশ শিল্পকলা একাডেমি, ঢাকা</div><div class="pe-where-en">Shilpakala Academy · Dhaka</div></div>
+          </div>
+          <div class="pe-going">
+            <div class="pe-going-avatars">
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">ন</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#1B6B5A,#4ECDC4)">আ</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">ম</div>
+              <div class="pe-going-more">+৮৭</div>
+            </div>
+            <div><div class="pe-going-text">৯১ জন যাচ্ছে</div><div class="pe-going-en">91 going · 145 interested</div></div>
+          </div>
+          <div class="pe-rsvp">
+            <button class="pe-rsvp-btn selected" onclick="setRsvp(this)">✓ যাচ্ছি</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">♡ আগ্রহী</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✕ পারব না</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 2 — Sports -->
+      <div class="pe-card" data-name="জলশা ফুটবল টুর্নামেন্ট">
+        <div class="pe-cover">
+          <div class="pe-cover-bg" style="background:linear-gradient(140deg,#052e16,#14532d,#1e7c3c)">⚽</div>
+          <div class="pe-cover-overlay"></div>
+          <div class="pe-date-badge">
+            <div class="pe-db-day">২২</div>
+            <div class="pe-db-mon">Aug</div>
+            <div class="pe-db-dow">শুক্রবার</div>
+          </div>
+          <div class="pe-going-badge">♡ আগ্রহী</div>
+        </div>
+        <div class="pe-body">
+          <div class="pe-category pe-cat-sports">⚽ খেলাধুলা / Sports</div>
+          <div class="pe-title">জলশা ফুটবল টুর্নামেন্ট — কমিউনিটি কাপ ২০২৫</div>
+          <div class="pe-when">
+            <span class="pe-when-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="pe-when-bn">শুক্র, ২২ আগস্ট · সকাল ৯টা</div><div class="pe-when-en">Fri, Aug 22 · 9:00 AM</div></div>
+          </div>
+          <div class="pe-where">
+            <span class="pe-where-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="pe-where-bn">বঙ্গবন্ধু জাতীয় স্টেডিয়াম, ঢাকা</div><div class="pe-where-en">National Stadium · Dhaka</div></div>
+          </div>
+          <div class="pe-going">
+            <div class="pe-going-avatars">
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#16a34a,#4ade80)">ক</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">স</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">ত</div>
+              <div class="pe-going-more">+৪২</div>
+            </div>
+            <div><div class="pe-going-text">৪৫ জন যাচ্ছে</div><div class="pe-going-en">45 going · 78 interested</div></div>
+          </div>
+          <div class="pe-rsvp">
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✓ যাচ্ছি</button>
+            <button class="pe-rsvp-btn selected" onclick="setRsvp(this)">♡ আগ্রহী</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✕ পারব না</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 3 — Food -->
+      <div class="pe-card" data-name="ঢাকা ফুডি ফেস্ট">
+        <div class="pe-cover">
+          <div class="pe-cover-bg" style="background:linear-gradient(140deg,#78350f,#b45309,#d97706)">🍛</div>
+          <div class="pe-cover-overlay"></div>
+          <div class="pe-date-badge">
+            <div class="pe-db-day">২৮</div>
+            <div class="pe-db-mon">Aug</div>
+            <div class="pe-db-dow">শনিবার</div>
+          </div>
+          <div class="pe-going-badge">✓ যাচ্ছি</div>
+        </div>
+        <div class="pe-body">
+          <div class="pe-category pe-cat-food">🍽️ খাদ্য / Food</div>
+          <div class="pe-title">ঢাকা ফুডি ফেস্ট ২০২৫ — স্ট্রিট ফুড থেকে ফাইন ডাইনিং</div>
+          <div class="pe-when">
+            <span class="pe-when-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="pe-when-bn">শনি, ২৮ আগস্ট · দুপুর ১২টা</div><div class="pe-when-en">Sat, Aug 28 · 12:00 PM</div></div>
+          </div>
+          <div class="pe-where">
+            <span class="pe-where-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="pe-where-bn">বঙ্গবন্ধু কনভেনশন সেন্টার, ঢাকা</div><div class="pe-where-en">Bangabandhu Convention Center · Dhaka</div></div>
+          </div>
+          <div class="pe-going">
+            <div class="pe-going-avatars">
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">র</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#ec4899,#f472b6)">স</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#16a34a,#4ade80)">আ</div>
+              <div class="pe-going-more">+৫৮</div>
+            </div>
+            <div><div class="pe-going-text">৬১ জন যাচ্ছে</div><div class="pe-going-en">61 going · 92 interested</div></div>
+          </div>
+          <div class="pe-rsvp">
+            <button class="pe-rsvp-btn selected" onclick="setRsvp(this)">✓ যাচ্ছি</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">♡ আগ্রহী</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✕ পারব না</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 4 — Tech -->
+      <div class="pe-card" data-name="বাংলাদেশ টেক সামিট">
+        <div class="pe-cover">
+          <div class="pe-cover-bg" style="background:linear-gradient(140deg,#1e1b4b,#3730a3,#6366f1)">💻</div>
+          <div class="pe-cover-overlay"></div>
+          <div class="pe-date-badge">
+            <div class="pe-db-day">০৫</div>
+            <div class="pe-db-mon">Sep</div>
+            <div class="pe-db-dow">শুক্রবার</div>
+          </div>
+          <div class="pe-going-badge">✓ যাচ্ছি</div>
+        </div>
+        <div class="pe-body">
+          <div class="pe-category pe-cat-tech">💻 প্রযুক্তি / Tech</div>
+          <div class="pe-title">বাংলাদেশ টেক সামিট ২০২৫ — ফিউচার অব টেক</div>
+          <div class="pe-when">
+            <span class="pe-when-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="pe-when-bn">শুক্র, ০৫ সেপ্টেম্বর · সকাল ১০টা</div><div class="pe-when-en">Fri, Sep 5 · 10:00 AM</div></div>
+          </div>
+          <div class="pe-where">
+            <span class="pe-where-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="pe-where-bn">ইন্টারকন্টিনেন্টাল, ঢাকা</div><div class="pe-where-en">InterContinental · Dhaka</div></div>
+          </div>
+          <div class="pe-going">
+            <div class="pe-going-avatars">
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#6366f1,#818cf8)">ক</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">ত</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">ম</div>
+              <div class="pe-going-more">+১২০</div>
+            </div>
+            <div><div class="pe-going-text">১২৩ জন যাচ্ছে</div><div class="pe-going-en">123 going · 210 interested</div></div>
+          </div>
+          <div class="pe-rsvp">
+            <button class="pe-rsvp-btn selected" onclick="setRsvp(this)">✓ যাচ্ছি</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">♡ আগ্রহী</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✕ পারব না</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 5 — Music -->
+      <div class="pe-card" data-name="চৈত্র সংগীত সন্ধ্যা">
+        <div class="pe-cover">
+          <div class="pe-cover-bg" style="background:linear-gradient(140deg,#831843,#be185d,#ec4899)">🎵</div>
+          <div class="pe-cover-overlay"></div>
+          <div class="pe-date-badge">
+            <div class="pe-db-day">১২</div>
+            <div class="pe-db-mon">Sep</div>
+            <div class="pe-db-dow">শনিবার</div>
+          </div>
+          <div class="pe-going-badge">♡ আগ্রহী</div>
+        </div>
+        <div class="pe-body">
+          <div class="pe-category pe-cat-music">🎵 সংগীত / Music</div>
+          <div class="pe-title">চৈত্র সংগীত সন্ধ্যা — রবীন্দ্রসংগীতে সন্ধ্যা</div>
+          <div class="pe-when">
+            <span class="pe-when-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="pe-when-bn">শনি, ১২ সেপ্টেম্বর · সন্ধ্যা ৭টা</div><div class="pe-when-en">Sat, Sep 12 · 7:00 PM</div></div>
+          </div>
+          <div class="pe-where">
+            <span class="pe-where-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="pe-where-bn">রবীন্দ্র সদন, ঢাকা</div><div class="pe-where-en">Rabindra Sadan · Dhaka</div></div>
+          </div>
+          <div class="pe-going">
+            <div class="pe-going-avatars">
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">ম</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#1B6B5A,#4ECDC4)">স</div>
+              <div class="pe-going-more">+৩৪</div>
+            </div>
+            <div><div class="pe-going-text">৩৬ জন যাচ্ছে</div><div class="pe-going-en">36 going · 52 interested</div></div>
+          </div>
+          <div class="pe-rsvp">
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✓ যাচ্ছি</button>
+            <button class="pe-rsvp-btn selected" onclick="setRsvp(this)">♡ আগ্রহী</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✕ পারব না</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event 6 — Sports -->
+      <div class="pe-card" data-name="ক্রিকেট ওয়াচ পার্টি">
+        <div class="pe-cover">
+          <div class="pe-cover-bg" style="background:linear-gradient(140deg,#064e3b,#047857,#10b981)">🏏</div>
+          <div class="pe-cover-overlay"></div>
+          <div class="pe-date-badge">
+            <div class="pe-db-day">২০</div>
+            <div class="pe-db-mon">Sep</div>
+            <div class="pe-db-dow">শুক্রবার</div>
+          </div>
+          <div class="pe-going-badge">✓ যাচ্ছি</div>
+        </div>
+        <div class="pe-body">
+          <div class="pe-category pe-cat-sports">🏏 খেলাধুলা / Sports</div>
+          <div class="pe-title">ক্রিকেট ওয়াচ পার্টি — বাংলাদেশ বনাম ভারত</div>
+          <div class="pe-when">
+            <span class="pe-when-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+            <div><div class="pe-when-bn">শুক্র, ২০ সেপ্টেম্বর · বিকেল ৩টা</div><div class="pe-when-en">Fri, Sep 20 · 3:00 PM</div></div>
+          </div>
+          <div class="pe-where">
+            <span class="pe-where-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><div class="pe-where-bn">শের-এ-বাংলা স্টেডিয়াম, ঢাকা</div><div class="pe-where-en">Sher-e-Bangla Stadium · Dhaka</div></div>
+          </div>
+          <div class="pe-going">
+            <div class="pe-going-avatars">
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">ক</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">স</div>
+              <div class="pe-going-avatar" style="background:linear-gradient(135deg,#d97706,#fbbf24)">র</div>
+              <div class="pe-going-more">+৭৮</div>
+            </div>
+            <div><div class="pe-going-text">৮১ জন যাচ্ছে</div><div class="pe-going-en">81 going · 120 interested</div></div>
+          </div>
+          <div class="pe-rsvp">
+            <button class="pe-rsvp-btn selected" onclick="setRsvp(this)">✓ যাচ্ছি</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">♡ আগ্রহী</button>
+            <button class="pe-rsvp-btn" onclick="setRsvp(this)">✕ পারব না</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Empty State -->
+    <div class="pe-empty" id="peEmpty">
+      <div class="pe-empty-icon">📅</div>
+      <div class="pe-empty-title">কোনো ইভেন্ট পাওয়া যায়নি</div>
+      <div class="pe-empty-sub">আপনি এখনো কোনো ইভেন্টে যোগদান করেননি।</div>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="pe-toast" id="peToast"></div>
+
+<script>
+// Search events
+document.getElementById('peSearchInput').addEventListener('input', function() {
+  var query = this.value.toLowerCase();
+  var cards = document.querySelectorAll('.pe-card');
+  var visible = 0;
+  cards.forEach(function(card) {
+    var name = card.getAttribute('data-name').toLowerCase();
+    if (name.indexOf(query) > -1) {
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.getElementById('peEmpty').classList.toggle('show', visible === 0);
+});
+
+// RSVP toggle
+function setRsvp(btn) {
+  var row = btn.parentElement;
+  row.querySelectorAll('.pe-rsvp-btn').forEach(function(b) { b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  showToast(btn.textContent.trim() + ' — আপনার বিকল্প সেভ হয়েছে');
+}
+
+// Profile More dropdown
+function toggleProfileMore() {
+  var dd = document.getElementById('profileMoreDropdown');
+  var btn = document.getElementById('profileMoreBtn');
+  var open = dd.style.display !== 'none';
+  dd.style.display = open ? 'none' : 'block';
+  btn.classList.toggle('open', !open);
+}
+document.addEventListener('click', function(e) {
+  var wrap = document.querySelector('.tab-more');
+  if (wrap && !wrap.contains(e.target)) {
+    var dd = document.getElementById('profileMoreDropdown');
+    var btn = document.getElementById('profileMoreBtn');
+    if (dd) dd.style.display = 'none';
+    if (btn) btn.classList.remove('open');
+  }
+});
+
+// Toast
+function showToast(msg) {
+  var t = document.getElementById('peToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2500);
+}
+</script>
+
+</body>
+</html>

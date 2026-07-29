@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -8,47 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --teal:       #1B6B5A;
-      --teal-hover: #165a4b;
-      --teal-light: #2a9678;
-      --teal-pale:  #E8F2EF;
-      --teal-xpale: #f2faf7;
-      --off-white:  #F5F0E8;
-      --warm-white: #FDFAF5;
-      --card-bg:    #FFFFFF;
-      --coral:      #E85C4A;
-      --coral-pale: #fef3f1;
-      --coral-dark: #c94030;
-      --gold:       #D4A04A;
-      --fact-green: #15803d;
-      --fact-green-bg: #f0fdf4;
-      --fact-red:   #dc2626;
-      --fact-red-bg: #fef2f2;
-      --fact-amber: #b45309;
-      --fact-amber-bg: #fffbeb;
-      --fact-grey:  #6b7280;
-      --text-dark:  #1a1a1a;
-      --text-mid:   #4a4a4a;
-      --text-light: #888;
-      --text-xlight:#aaa;
-      --border:     #E8E2DA;
-      --border-light: #F0EBE3;
-      --shadow-sm:  0 1px 6px rgba(0,0,0,0.07);
-      --shadow-md:  0 4px 16px rgba(0,0,0,0.09);
-      --shadow-lg:  0 8px 32px rgba(0,0,0,0.12);
-      --radius-sm:  10px;
-      --radius-md:  14px;
-      --radius-lg:  18px;
-      --font-bn:    'Hind Siliguri', sans-serif;
-      --font-en:    'Inter', sans-serif;
-      --nav-h:      58px;
-      --sidebar-l:  275px;
-      --sidebar-r:  310px;
-    }
 
     html { scroll-behavior: smooth; }
     body {
@@ -178,6 +140,139 @@
       transition: all 0.2s;
     }
     .nav-avatar:hover { border-color: var(--teal); }
+
+    /* NOTIFICATION PANEL */
+    .nav-notif-wrap { position: relative; }
+    .notif-panel {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      width: 380px; max-height: 520px;
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      z-index: 500; display: none; flex-direction: column; overflow: hidden;
+    }
+    .notif-panel.open { display: flex; }
+    .notif-panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px 12px; border-bottom: 1px solid var(--border-light);
+    }
+    .notif-panel-title {
+      font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark);
+    }
+    .notif-mark-read {
+      font-family: var(--font-bn); font-size: 12px; color: var(--teal);
+      background: none; border: none; cursor: pointer; font-weight: 600;
+    }
+    .notif-mark-read:hover { text-decoration: underline; }
+    .notif-list { flex: 1; overflow-y: auto; }
+    .notif-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 18px; cursor: pointer; transition: background 0.15s;
+      position: relative;
+    }
+    .notif-item:hover { background: var(--off-white); }
+    .notif-item.unread { background: var(--teal-xpale); }
+    .notif-item.unread:hover { background: rgba(27,107,90,0.12); }
+    .notif-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white;
+    }
+    .notif-content { flex: 1; min-width: 0; }
+    .notif-text {
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
+      line-height: 1.5;
+    }
+    .notif-text b { font-weight: 700; }
+    .notif-time {
+      font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 3px;
+    }
+    .notif-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--teal);
+      flex-shrink: 0; margin-top: 6px;
+    }
+    .notif-panel-footer {
+      display: block; text-align: center; padding: 12px;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      color: var(--teal); text-decoration: none;
+      border-top: 1px solid var(--border-light); background: var(--off-white);
+    }
+    .notif-panel-footer:hover { background: var(--teal-xpale); }
+
+    /* MESSENGER PANEL */
+    .nav-msg-wrap { position: relative; }
+    .msg-panel {
+      position: absolute; top: calc(100% + 8px); right: 0;
+      width: 360px; max-height: 520px;
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      z-index: 500; display: none; flex-direction: column; overflow: hidden;
+    }
+    .msg-panel.open { display: flex; }
+    .msg-panel-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px 12px; border-bottom: 1px solid var(--border-light);
+    }
+    .msg-panel-title {
+      font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark);
+    }
+    .msg-panel-actions { display: flex; gap: 6px; }
+    .msg-action-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--off-white); color: var(--text-mid); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .msg-action-btn:hover { background: var(--teal-xpale); color: var(--teal); }
+    .msg-search {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 18px; border-bottom: 1px solid var(--border-light);
+    }
+    .msg-search svg { color: var(--text-light); flex-shrink: 0; }
+    .msg-search input {
+      flex: 1; border: none; background: transparent; outline: none;
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
+    }
+    .msg-search input::placeholder { color: var(--text-light); }
+    .msg-list { flex: 1; overflow-y: auto; }
+    .msg-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 18px; cursor: pointer; transition: background 0.15s;
+    }
+    .msg-item:hover { background: var(--off-white); }
+    .msg-item.unread { background: var(--teal-xpale); }
+    .msg-item.unread:hover { background: rgba(27,107,90,0.12); }
+    .msg-avatar {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white;
+    }
+    .msg-info { flex: 1; min-width: 0; }
+    .msg-name {
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark);
+    }
+    .msg-item.unread .msg-name { font-weight: 700; }
+    .msg-preview {
+      font-family: var(--font-bn); font-size: 12px; color: var(--text-light);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+    }
+    .msg-item.unread .msg-preview { color: var(--text-mid); font-weight: 500; }
+    .msg-meta { text-align: right; flex-shrink: 0; }
+    .msg-time {
+      font-family: var(--font-en); font-size: 11px; color: var(--text-light);
+    }
+    .msg-unread-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--teal);
+      margin-left: auto; margin-top: 4px;
+    }
+    .msg-panel-footer {
+      display: block; text-align: center; padding: 12px;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      color: var(--teal); text-decoration: none;
+      border-top: 1px solid var(--border-light); background: var(--off-white);
+    }
+    .msg-panel-footer:hover { background: var(--teal-xpale); }
 
     /* ===================== PAGE BODY ===================== */
     .page-body {
@@ -751,7 +846,6 @@
     .post-card:nth-child(2) { animation-delay: 0.1s; }
     .post-card:nth-child(3) { animation-delay: 0.2s; }
 
-
     /* Utility */
     .flex-center { display: flex; align-items: center; }
     .text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -759,22 +853,18 @@
     /* ===================== RESPONSIVE AUTO-ADJUST ===================== */
     /* 1280px — shrink both sidebars slightly */
     @media (max-width: 1280px) {
-      :root { --sidebar-l: 240px; --sidebar-r: 270px; }
-    }
+      }
     /* 1100px — hide right sidebar, center gets full breathing room */
     @media (max-width: 1100px) {
-      :root { --sidebar-r: 0px; }
       .sidebar-right { display: none; }
       .feed-center { margin-right: 0; }
       .feed-inner { max-width: 680px; }
     }
     /* 960px — shrink left sidebar */
     @media (max-width: 960px) {
-      :root { --sidebar-l: 210px; }
-    }
+      }
     /* 860px — collapse left sidebar, full-width feed */
     @media (max-width: 860px) {
-      :root { --sidebar-l: 0px; }
       .sidebar-left { transform: translateX(-100%); transition: transform 0.3s ease; }
       .sidebar-left.open { transform: translateX(0); }
       .feed-center { margin-left: 0 !important; }
@@ -834,21 +924,166 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/><circle cx="16" cy="15" r="1.5" fill="currentColor"/></svg>
     </button>
     <!-- Messages -->
-    <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="window.location='messenger.html'">
-      <div class="nav-badge">5</div>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-        <circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/>
-      </svg>
-    </button>
+    <div class="nav-msg-wrap" id="msgWrap">
+      <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="toggleMsgPanel(event)">
+        <div class="nav-badge">5</div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+          <circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/>
+        </svg>
+      </button>
+      <!-- Messenger Dropdown Panel -->
+      <div class="msg-panel" id="msgPanel">
+        <div class="msg-panel-header">
+          <div class="msg-panel-title">বার্তা</div>
+          <div class="msg-panel-actions">
+            <button class="msg-action-btn" title="নতুন বার্তা" onclick="showToast('নতুন বার্তা...')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+          </div>
+        </div>
+        <div class="msg-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" placeholder="বার্তা খুঁজুন..." />
+        </div>
+        <div class="msg-list">
+          <div class="msg-item unread">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
+            <div class="msg-info">
+              <div class="msg-name">রহিম উদ্দিন</div>
+              <div class="msg-preview">তুমি কেমন আছো? 🎉</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">৫ মিনিট</div>
+              <div class="msg-unread-dot"></div>
+            </div>
+          </div>
+          <div class="msg-item unread">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#f472b6,var(--coral))">স</div>
+            <div class="msg-info">
+              <div class="msg-name">সাবরিনা</div>
+              <div class="msg-preview">আগামীকাল কি আসতে পারবে?</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">১৫ মিনিট</div>
+              <div class="msg-unread-dot"></div>
+            </div>
+          </div>
+          <div class="msg-item unread">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#a78bfa,var(--purple))">ক</div>
+            <div class="msg-info">
+              <div class="msg-name">করিম সাহেব</div>
+              <div class="msg-preview">ফাইলটা পাঠাইছি দেখো</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">৩০ মিনিট</div>
+              <div class="msg-unread-dot"></div>
+            </div>
+          </div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ন</div>
+            <div class="msg-info">
+              <div class="msg-name">নাদিম</div>
+              <div class="msg-preview">ওকে ঠিক আছে 👍</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">১ ঘণ্টা</div>
+            </div>
+          </div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ত</div>
+            <div class="msg-info">
+              <div class="msg-name">তানিয়া</div>
+              <div class="msg-preview">ফটোগুলো পাঠাইছি</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">৩ ঘণ্টা</div>
+            </div>
+          </div>
+          <div class="msg-item">
+            <div class="msg-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">জ</div>
+            <div class="msg-info">
+              <div class="msg-name">জাহিদ</div>
+              <div class="msg-preview">মিটিং কবে?</div>
+            </div>
+            <div class="msg-meta">
+              <div class="msg-time">গতকাল</div>
+            </div>
+          </div>
+        </div>
+        <a href="messenger.html" class="msg-panel-footer">সব বার্তা দেখুন</a>
+      </div>
+    </div>
     <!-- Notifications -->
-    <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" aria-label="Notifications" onclick="window.location='notifications.html'">
-      <div class="nav-badge">৭</div>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-        <path d="M13.73 21a2 2 0 01-3.46 0"/>
-      </svg>
-    </button>
+    <div class="nav-notif-wrap" id="notifWrap">
+      <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" aria-label="Notifications" onclick="toggleNotifPanel(event)">
+        <div class="nav-badge">৭</div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 01-3.46 0"/>
+        </svg>
+      </button>
+      <!-- Notification Dropdown Panel -->
+      <div class="notif-panel" id="notifPanel">
+        <div class="notif-panel-header">
+          <div class="notif-panel-title">বিজ্ঞপ্তি</div>
+          <button class="notif-mark-read" onclick="markAllRead()">সব পঠিত হয়েছে</button>
+        </div>
+        <div class="notif-list">
+          <div class="notif-item unread">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>রহিম উদ্দিন</b> তোমার পোস্টে কমেন্ট করেছেন</div>
+              <div class="notif-time">৫ মিনিট আগে</div>
+            </div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,#f472b6,var(--coral))">স</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>সাবরিনা</b> তোমাকে একটি পোস্টে ট্যাগ করেছেন</div>
+              <div class="notif-time">১৫ মিনিট আগে</div>
+            </div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="notif-item unread">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,#a78bfa,var(--purple))">ক</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>করিম সাহেব</b> তোমাকে ফ্রেন্ড রিকোয়েস্ট পাঠিয়েছেন</div>
+              <div class="notif-time">৩০ মিনিট আগে</div>
+            </div>
+            <div class="notif-dot"></div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ই</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>ইভেন্ট</b> "লোকসংগীত উৎসব" আগামীকাল শুরু হচ্ছে</div>
+              <div class="notif-time">১ ঘণ্টা আগে</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ব</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>বন্ধু অনুরোধ</b> তোমার ৩টি নতুন অনুরোধ আছে</div>
+              <div class="notif-time">২ ঘণ্টা আগে</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,var(--coral-pale),#fca5a5)">জ</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>জলশা</b> নতুন ফিচার যোগ করেছে — এখন ভিডিও কল করো!</div>
+              <div class="notif-time">৫ ঘণ্টা আগে</div>
+            </div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">ন</div>
+            <div class="notif-content">
+              <div class="notif-text"><b>নাদিম</b> তোমার ছবি পছন্দ করেছেন</div>
+              <div class="notif-time">গতকাল</div>
+            </div>
+          </div>
+        </div>
+        <a href="notifications.html" class="notif-panel-footer">সব বিজ্ঞপ্তি দেখুন</a>
+      </div>
+    </div>
   </div>
 
   <!-- Sahajjo Chai — DISTINCT urgent button -->
@@ -866,7 +1101,6 @@
     <div class="nav-avatar" title="আমার প্রোফাইল / My Profile" tabindex="0" role="button" aria-label="Profile menu" onclick="window.location='profile.html'" style="cursor:pointer">আ</div>
   </div>
 </nav>
-
 
 <!-- ========================= PAGE BODY ========================= -->
 <div class="page-body">
@@ -895,92 +1129,216 @@
           <div class="sb-nav-text-en">News Feed</div>
         </div>
       </a>
-      <a href="#" class="sb-nav-item">
+      <a href="messenger.html" class="sb-nav-item">
         <div class="sb-nav-icon blue-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">বন্ধুরা</div>
+          <div class="sb-nav-text-bn">মেসেঞ্জার</div>
+          <div class="sb-nav-text-en">Messenger</div>
+        </div>
+      </a>
+      <a href="friends.html" class="sb-nav-item">
+        <div class="sb-nav-icon teal-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">বন্ধু</div>
           <div class="sb-nav-text-en">Friends</div>
+        </div>
+      </a>
+      <a href="watch.html" class="sb-nav-item">
+        <div class="sb-nav-icon purple-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">ওয়াচ</div>
+          <div class="sb-nav-text-en">Watch</div>
+        </div>
+      </a>
+      <a href="marketplace.html" class="sb-nav-item">
+        <div class="sb-nav-icon gold-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">মার্কেটপ্লেস</div>
+          <div class="sb-nav-text-en">Marketplace</div>
         </div>
       </a>
       <a href="groups.html" class="sb-nav-item">
         <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">গ্রুপসমূহ</div>
+          <div class="sb-nav-text-bn">গ্রুপ</div>
           <div class="sb-nav-text-en">Groups</div>
         </div>
       </a>
-      <a href="#" class="sb-nav-item">
-        <div class="sb-nav-icon blue-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h10l4 4v14H4z"/><path d="M14 4v4h4"/><path d="M8 11h6M8 15h4"/></svg>
+      <a href="pages.html" class="sb-nav-item">
+        <div class="sb-nav-icon purple-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">পেইজ</div>
+          <div class="sb-nav-text-bn">পেজ</div>
           <div class="sb-nav-text-en">Pages</div>
         </div>
       </a>
       <a href="reels.html" class="sb-nav-item">
-        <div class="sb-nav-icon purple-bg">
+        <div class="sb-nav-icon pink-bg">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">রিলস ও শর্টস</div>
-          <div class="sb-nav-text-en">Reels &amp; Shorts</div>
+          <div class="sb-nav-text-bn">রিলস</div>
+          <div class="sb-nav-text-en">Reels</div>
+        </div>
+      </a>
+      <a href="events.html" class="sb-nav-item">
+        <div class="sb-nav-icon blue-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">ইভেন্ট</div>
+          <div class="sb-nav-text-en">Events</div>
+        </div>
+      </a>
+      <a href="birthdays.html" class="sb-nav-item">
+        <div class="sb-nav-icon pink-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">জন্মদিন</div>
+          <div class="sb-nav-text-en">Birthdays</div>
+        </div>
+      </a>
+      <a href="saved.html" class="sb-nav-item">
+        <div class="sb-nav-icon gold-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">সেভ করা</div>
+          <div class="sb-nav-text-en">Saved</div>
         </div>
       </a>
     </div>
 
     <!-- Sahajjo Chai — HIGHLIGHTED -->
-    <div class="sb-sahajjo-card" role="button" tabindex="0" aria-label="সাহায্য চাই — Help requests near you">
+    <a href="sahajjo.html" class="sb-sahajjo-card" aria-label="সাহায্য চাই">
       <div class="sb-sahajjo-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
-          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
         </svg>
       </div>
       <div>
         <div class="sb-sahajjo-title">সাহায্য চাই</div>
-        <div class="sb-sahajjo-sub">Help requests near you</div>
+        <div class="sb-sahajjo-sub">Sahajjo Chai</div>
       </div>
-    </div>
+    </a>
 
-    <!-- Secondary items -->
-    <div class="sb-section-label">আরও · More</div>
-    <div class="sb-secondary-group">
-      <a href="#" class="sb-nav-item">
-        <div class="sb-nav-icon gold-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+    <!-- Shortcuts -->
+    <div class="sb-section-label">শর্টকাট · Shortcuts</div>
+    <div class="sb-nav-group">
+      <a href="settings.html" class="sb-nav-item">
+        <div class="sb-nav-icon blue-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">সেভ করা পোস্ট</div>
-          <div class="sb-nav-text-en">Saved Posts</div>
+          <div class="sb-nav-text-bn">সেটিংস</div>
+          <div class="sb-nav-text-en">Settings</div>
         </div>
       </a>
-      <a href="#" class="sb-nav-item">
+      <a href="privacy-center.html" class="sb-nav-item">
         <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M2 20c0-4 4.5-7 10-7s10 3 10 7"/><path d="M8 8 Q12 5 16 8"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">স্মৃতি / এই দিনে</div>
-          <div class="sb-nav-text-en">Memories / On this day</div>
+          <div class="sb-nav-text-bn">গোপনীয়তা</div>
+          <div class="sb-nav-text-en">Privacy Center</div>
         </div>
       </a>
-      <a href="#" class="sb-nav-item">
+      <a href="notifications.html" class="sb-nav-item">
+        <div class="sb-nav-icon blue-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">নোটিফিকেশন</div>
+          <div class="sb-nav-text-en">Notifications</div>
+        </div>
+      </a>
+      <a href="search.html" class="sb-nav-item">
+        <div class="sb-nav-icon teal-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">সার্চ</div>
+          <div class="sb-nav-text-en">Search</div>
+        </div>
+      </a>
+      <a href="admin.html" class="sb-nav-item">
+        <div class="sb-nav-icon purple-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">অ্যাডমিন</div>
+          <div class="sb-nav-text-en">Admin Panel</div>
+        </div>
+      </a>
+      <a href="content-hub.html" class="sb-nav-item">
+        <div class="sb-nav-icon pink-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">কনটেন্ট মডারেশন</div>
+          <div class="sb-nav-text-en">Content Hub</div>
+        </div>
+      </a>
+      <a href="report-center.html" class="sb-nav-item">
+        <div class="sb-nav-icon pink-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">রিপোর্ট সেন্টার</div>
+          <div class="sb-nav-text-en">Report Center</div>
+        </div>
+      </a>
+      <a href="ad-center.html" class="sb-nav-item">
         <div class="sb-nav-icon gold-bg">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">ক্রিয়েটর হাব</div>
-          <div class="sb-nav-text-en">Creator Hub</div>
+          <div class="sb-nav-text-bn">অ্যাড সেন্টার</div>
+          <div class="sb-nav-text-en">Ad Center</div>
+        </div>
+      </a>
+      <a href="factcheck.html" class="sb-nav-item">
+        <div class="sb-nav-icon gold-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">ফ্যাক্টচেক</div>
+          <div class="sb-nav-text-en">Fact Check</div>
+        </div>
+      </a>
+      <a href="creator.html" class="sb-nav-item">
+        <div class="sb-nav-icon purple-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">ক্রিয়েটর</div>
+          <div class="sb-nav-text-en">Creator</div>
+        </div>
+      </a>
+      <a href="audience-manager.html" class="sb-nav-item">
+        <div class="sb-nav-icon teal-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">অডিয়েন্স ম্যানেজার</div>
+          <div class="sb-nav-text-en">Audience Manager</div>
         </div>
       </a>
     </div>
 
   </aside>
-
 
   <!-- ========================= CENTER FEED ========================= -->
   <main class="feed-center" aria-label="News Feed">
@@ -1069,7 +1427,6 @@
         </div>
       </section>
 
-
       <!-- ---- CREATE POST BOX (Facebook Style) ---- -->
       <section class="create-post" aria-label="Create a post — পোস্ট লিখুন">
         <div class="create-post-top">
@@ -1094,7 +1451,6 @@
           </button>
         </div>
       </section>
-
 
       <!-- ====== POST 1: Normal post with community photo ====== -->
       <article class="post-card" aria-label="Post by রহিম আহমেদ">
@@ -1190,7 +1546,6 @@
           </button>
         </div>
       </article>
-
 
       <!-- ====== POST 2: FACT-CHECK "সত্যি নাকি গুজব?" — UNIQUE JOLSHAA FEATURE ====== -->
       <article class="post-card" aria-label="Post by প্রিয়া রানী — with fact-check badge">
@@ -1306,7 +1661,6 @@
         </div>
       </article>
 
-
       <!-- ====== POST 3: Text-only post ====== -->
       <article class="post-card" aria-label="Post by করিম উদ্দিন">
         <div class="post-header">
@@ -1377,7 +1731,6 @@
 
     </div><!-- /feed-inner -->
   </main>
-
 
   <!-- ========================= RIGHT SIDEBAR ========================= -->
   <aside class="sidebar-right" aria-label="Right sidebar widgets">
@@ -1662,7 +2015,6 @@
 <!-- Toast notification -->
 <div id="uploadToast" style="position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:12px;background:var(--teal);color:white;font-family:var(--font-bn);font-size:14px;font-weight:600;box-shadow:0 6px 24px rgba(27,107,90,0.4);z-index:999;display:none;animation:toastIn 0.3s ease;"></div>
 
-
 <script>
   // Create Post Modal
   const createInput = document.getElementById('createPostInput');
@@ -1679,6 +2031,46 @@
   const uploadToast = document.getElementById('uploadToast');
 
   let selectedVideoFile = null;
+
+  /* ─── Notification Panel ─── */
+  function toggleNotifPanel(e) {
+    e.stopPropagation();
+    const panel = document.getElementById('notifPanel');
+    panel.classList.toggle('open');
+    document.getElementById('msgPanel').classList.remove('open');
+  }
+
+  function markAllRead() {
+    document.querySelectorAll('.notif-item.unread').forEach(item => {
+      item.classList.remove('unread');
+      const dot = item.querySelector('.notif-dot');
+      if (dot) dot.remove();
+    });
+    const badge = document.querySelector('.nav-notif-wrap .nav-badge');
+    if (badge) badge.style.display = 'none';
+    showToast('সব বিজ্ঞপ্তি পঠিত হয়েছে');
+  }
+
+  /* ─── Messenger Panel ─── */
+  function toggleMsgPanel(e) {
+    e.stopPropagation();
+    const panel = document.getElementById('msgPanel');
+    panel.classList.toggle('open');
+    document.getElementById('notifPanel').classList.remove('open');
+  }
+
+  document.addEventListener('click', function(e) {
+    const notifPanel = document.getElementById('notifPanel');
+    const notifWrap = document.getElementById('notifWrap');
+    const msgPanel = document.getElementById('msgPanel');
+    const msgWrap = document.getElementById('msgWrap');
+    if (notifPanel && notifWrap && !notifWrap.contains(e.target)) {
+      notifPanel.classList.remove('open');
+    }
+    if (msgPanel && msgWrap && !msgWrap.contains(e.target)) {
+      msgPanel.classList.remove('open');
+    }
+  });
 
   function showToast(msg) {
     uploadToast.textContent = msg;

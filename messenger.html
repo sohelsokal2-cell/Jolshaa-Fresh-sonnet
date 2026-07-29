@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -8,22 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --teal: #1B6B5A; --teal-hover: #165a4b; --teal-light: #2a9678;
-      --teal-pale: #E8F2EF; --teal-xpale: #f2faf7; --teal-bubble: linear-gradient(145deg,#1d7a66,#1B6B5A);
-      --off-white: #F5F0E8; --warm-white: #FDFAF5; --card-bg: #FFFFFF;
-      --recv-bubble: #F0EBE3; --recv-text: #1a1a1a;
-      --coral: #E85C4A; --coral-pale: #fef3f1; --coral-dark: #c94030;
-      --gold: #D4A04A; --fact-green: #15803d;
-      --text-dark: #1a1a1a; --text-mid: #4a4a4a; --text-light: #888; --text-xlight: #aaa;
-      --border: #E8E2DA; --border-light: #F0EBE3;
-      --shadow-sm: 0 1px 6px rgba(0,0,0,0.07); --shadow-md: 0 4px 16px rgba(0,0,0,0.1); --shadow-lg: 0 8px 32px rgba(0,0,0,0.14);
-      --radius-sm: 10px; --radius-md: 14px; --radius-lg: 18px;
-      --font-bn: 'Hind Siliguri', sans-serif; --font-en: 'Inter', sans-serif;
-      --nav-h: 58px; --conv-w: 340px; --info-w: 272px;
-    }
     html, body { height: 100%; font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); overflow: hidden; }
     ::-webkit-scrollbar { width: 4px; height: 4px; }
     ::-webkit-scrollbar-track { background: transparent; }
@@ -703,7 +690,6 @@
   </div>
 </nav>
 
-
 <!-- ========================= MESSENGER BODY ========================= -->
 <div class="messenger-body">
 
@@ -955,7 +941,6 @@
     </div>
   </aside>
 
-
   <!-- ========================= CHAT WINDOW ========================= -->
   <main class="chat-window" aria-label="Active chat with রাহেলা বেগম">
 
@@ -1153,7 +1138,6 @@
 
     </div><!-- /chat-thread -->
 
-
     <!-- ---- INPUT BAR ---- -->
     <div class="chat-input-bar">
 
@@ -1229,7 +1213,6 @@
     </div>
 
   </main>
-
 
   <!-- ========================= INFO PANEL ========================= -->
   <aside class="info-panel" id="infoPanel" aria-label="Chat information panel">
@@ -1344,7 +1327,6 @@
 
 </div><!-- /messenger-body -->
 
-
 <!-- ========================= GROUP CHAT DEMO PANEL ========================= -->
 <div class="group-demo-panel" id="groupDemoPanel" aria-label="Group chat variant demo">
   <div class="gdp-label">
@@ -1389,7 +1371,6 @@
   </div>
 </div>
 
-
 <!-- ========================= INCOMING CALL OVERLAY PANEL ========================= -->
 <div class="call-overlay-panel" id="callPanel" aria-label="Incoming video call" role="dialog">
   <div class="call-demo-label">ডেমো: ইনকামিং কল · Incoming Call State</div>
@@ -1427,7 +1408,6 @@
     </div>
   </div>
 </div>
-
 
 <script>
   // Filter tabs

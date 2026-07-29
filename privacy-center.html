@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>গোপনীয়তা কেন্দ্র — জলশা | Jolshaa Privacy Center</title>
+  <meta name="description" content="জলশা গোপনীয়তা কেন্দ্র — আপনার ডেটা কীভাবে সংগ্রহ, ব্যবহার ও সুরক্ষা করা হয়।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ════════════════════ NAVBAR ════════════════════ */
+    .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px; }
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ════════════════════ PAGE BODY ════════════════════ */
+    .page-body { padding-top: var(--nav-h); }
+
+    /* ════════════════════ FEATURE HERO ════════════════════ */
+    .feature-hero {
+      background: linear-gradient(160deg, #f0fdf4 0%, #fef9ec 40%, #f5f0ff 70%, #f2f9f7 100%);
+      border-bottom: 1px solid var(--border-light); padding: 32px 28px 28px;
+      position: relative; overflow: hidden;
+    }
+    .feature-hero::before { content:''; position:absolute; right:-60px; top:-60px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(27,107,90,0.07) 0%, transparent 65%); }
+    .feature-hero::after  { content:''; position:absolute; left:5%; bottom:-80px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%); }
+    .fh-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .fh-icon {
+      width: 76px; height: 76px; border-radius: 22px; flex-shrink: 0;
+      background: white; border: 1.5px solid var(--border-light);
+      box-shadow: 0 6px 24px rgba(27,107,90,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .fh-icon::after { content:''; position:absolute; inset:-4px; border-radius:26px; background: linear-gradient(135deg, rgba(27,107,90,0.10), rgba(124,58,237,0.08), rgba(232,92,74,0.08)); z-index:-1; filter:blur(4px); }
+    .fh-text { flex: 1; min-width: 220px; }
+    .fh-title { font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+    .fh-title-en { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--teal); display: block; margin-top: 2px; margin-bottom: 7px; }
+    .fh-sub { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; max-width: 500px; }
+    .fh-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-left: auto; flex-shrink: 0; }
+    .fh-badge-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .fh-badge-text { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--teal); }
+    .fh-badge-sub { font-family: var(--font-en); font-size: 9px; color: var(--text-light); margin-top: 1px; }
+
+    /* ════════════════════ CONTENT LAYOUT ════════════════════ */
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* Quick nav */
+    .quick-nav { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .qn-link { display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); text-decoration: none; font-family: var(--font-bn); font-size: 12.5px; font-weight: 500; color: var(--text-mid); transition: all 0.18s; box-shadow: var(--shadow-xs); }
+    .qn-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .qn-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+    /* Section card */
+    .section-card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+    .sc-header { display: flex; align-items: center; gap: 12px; padding: 20px 22px 16px; border-bottom: 1px solid var(--border-light); }
+    .sc-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .sci-collect { background: linear-gradient(135deg, var(--teal-pale), #d1fae5); }
+    .sci-use { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .sci-share { background: linear-gradient(135deg, var(--amber-pale), #fde68a); }
+    .sci-protect { background: linear-gradient(135deg, var(--purple-pale), #ddd6fe); }
+    .sci-rights { background: linear-gradient(135deg, var(--coral-pale), #fecdd3); }
+    .sci-cookies { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+    .sc-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .sc-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .sc-body { padding: 18px 22px 22px; }
+    .sc-desc { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+
+    /* Data items grid */
+    .data-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .data-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--off-white); border: 1px solid var(--border-light); transition: all 0.18s; }
+    .data-item:hover { border-color: var(--teal); background: var(--teal-xpale); }
+    .di-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .di-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .di-desc { font-family: var(--font-bn); font-size: 11.5px; color: var(--text-light); margin-top: 2px; line-height: 1.4; }
+
+    /* Info list */
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .info-item-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--teal-pale); }
+    .info-item-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .info-item-text strong { color: var(--text-dark); }
+
+    /* Privacy controls */
+    .controls-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .control-card { padding: 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border-light); background: var(--card-bg); transition: all 0.2s; }
+    .control-card:hover { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+    .cc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cc-title { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .cc-desc { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); line-height: 1.5; margin-bottom: 12px; }
+    .toggle-switch { width: 40px; height: 22px; border-radius: 11px; background: var(--border); position: relative; cursor: pointer; transition: background 0.2s; flex-shrink: 0; }
+    .toggle-switch.on { background: var(--teal); }
+    .toggle-switch::after { content:''; position:absolute; top:3px; left:3px; width:16px; height:16px; border-radius:50%; background:white; box-shadow:0 1px 4px rgba(0,0,0,0.15); transition:transform 0.2s; }
+    .toggle-switch.on::after { transform:translateX(18px); }
+    .cc-status { font-family: var(--font-en); font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 5px; }
+    .cc-status.on { background: var(--teal-pale); color: var(--teal); }
+    .cc-status.off { background: var(--off-white); color: var(--text-light); }
+
+    /* Action buttons */
+    .action-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .action-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 20px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--border-light); background: var(--card-bg); cursor: pointer; transition: all 0.2s; text-decoration: none; color: inherit; }
+    .action-card:hover { border-color: var(--teal); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .ac-icon { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 10px; }
+    .aci-download { background: linear-gradient(135deg, var(--teal-pale), #d1fae5); }
+    .aci-delete { background: linear-gradient(135deg, var(--coral-pale), #fecdd3); }
+    .aci-contact { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .ac-title { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .ac-desc { font-family: var(--font-bn); font-size: 11.5px; color: var(--text-light); line-height: 1.4; }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 24px; }
+    .timeline::before { content:''; position:absolute; left:8px; top:4px; bottom:4px; width:2px; background:var(--border); border-radius:2px; }
+    .tl-item { position: relative; padding-bottom: 16px; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: -20px; top: 4px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--teal); background: white; }
+    .tl-title { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .tl-desc { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin-top: 2px; line-height: 1.4; }
+    .tl-time { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 3px; }
+
+    /* Footer */
+    .page-footer { background: var(--card-bg); border-top: 1px solid var(--border-light); padding: 20px 28px; text-align: center; }
+    .pf-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pf-link { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); text-decoration: none; transition: color 0.18s; }
+    .pf-link:hover { color: var(--teal); }
+    .pf-copy { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
+    /* Toast */
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
+    .toast.show{opacity:1;visibility:visible}
+
+    /* Privacy Checkup Modal */
+    .checkup-trigger{display:block;width:100%;padding:16px;border-radius:var(--radius-md);border:2px dashed var(--teal);background:var(--teal-xpale);color:var(--teal);font-family:var(--font-bn);font-size:15px;font-weight:600;cursor:pointer;text-align:center;margin-bottom:20px;transition:all 0.2s}
+    .checkup-trigger:hover{background:var(--teal-pale);border-style:solid}
+    .checkup-modal{display:none;position:fixed;inset:0;z-index:500;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center}
+    .checkup-modal.active{display:flex}
+    .checkup-content{background:var(--card-bg);border-radius:var(--radius-lg);width:90%;max-width:500px;padding:28px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+    .checkup-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+    .checkup-progress{display:flex;gap:8px;margin-bottom:24px}
+    .checkup-step{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-en);font-size:13px;font-weight:700;background:var(--off-white);color:var(--text-light)}
+    .checkup-step.active{background:var(--teal);color:white}
+    .checkup-step.done{background:var(--teal-pale);color:var(--teal)}
+    .checkup-page{display:none}
+    .checkup-page.active{display:block}
+    .checkup-page h3{font-family:var(--font-bn);font-size:18px;font-weight:700;margin-bottom:8px}
+    .checkup-page p{font-family:var(--font-bn);font-size:14px;color:var(--text-mid);margin-bottom:16px}
+    .checkup-select{width:100%;padding:12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:14px;background:white}
+    .checkup-toggle-group{display:flex;justify-content:space-between;align-items:center;padding:12px;background:var(--off-white);border-radius:var(--radius-sm)}
+    .checkup-status{padding:12px;background:var(--teal-pale);border-radius:var(--radius-sm);text-align:center;font-family:var(--font-bn);color:var(--teal);font-weight:600}
+    .checkup-nav{display:flex;gap:10px;margin-top:20px}
+    .checkup-nav button{flex:1;padding:12px;border-radius:var(--radius-sm);border:none;font-family:var(--font-bn);font-size:14px;font-weight:600;cursor:pointer}
+    .checkup-nav button:first-child{background:var(--off-white);color:var(--text-mid)}
+    .checkup-nav button:last-child{background:var(--teal);color:white}
+
+    /* Activity Log */
+    .activity-filters{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+    .filter-chip{padding:8px 14px;border-radius:50px;border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:12px;cursor:pointer;transition:all 0.18s}
+    .filter-chip.active,.filter-chip:hover{background:var(--teal);color:white;border-color:var(--teal)}
+    .activity-list{display:flex;flex-direction:column;gap:10px}
+    .activity-item{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white);transition:all 0.18s}
+    .activity-item:hover{border-color:var(--teal)}
+    .activity-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .activity-text{font-family:var(--font-bn);font-size:13px;font-weight:500;color:var(--text-dark)}
+    .activity-meta{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:2px}
+    .activity-actions{display:flex;gap:10px;margin-top:16px}
+    .activity-actions button{padding:10px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:12px;cursor:pointer;transition:all 0.18s}
+    .activity-actions button:hover{border-color:var(--teal);color:var(--teal)}
+
+    /* Security Checkup */
+    .security-score{text-align:center;margin-bottom:20px}
+    .score-circle{width:80px;height:80px;border-radius:50%;border:4px solid var(--teal);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px}
+    .score-value{font-family:var(--font-en);font-size:24px;font-weight:800;color:var(--teal)}
+    .score-text{font-family:var(--font-bn);font-size:13px;color:var(--text-mid)}
+    .security-items{display:flex;flex-direction:column;gap:12px}
+    .security-item{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white)}
+    .security-item-icon{width:40px;height:40px;border-radius:10px;background:var(--coral-pale);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .security-item-title{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .security-item-desc{font-family:var(--font-bn);font-size:12px;color:var(--text-light);margin-top:2px}
+    .security-item-content{flex:1}
+    .security-btn{margin-top:8px;padding:8px 14px;border-radius:8px;border:1.5px solid var(--teal);background:var(--teal-pale);color:var(--teal);font-family:var(--font-bn);font-size:12px;font-weight:600;cursor:pointer}
+
+    /* Download Your Information */
+    .download-categories{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
+    .download-cat{display:flex;align-items:center;gap:8px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white);font-family:var(--font-bn);font-size:13px;cursor:pointer}
+    .download-cat input{accent-color:var(--teal)}
+    .download-options{display:flex;gap:12px;margin-bottom:16px}
+    .download-option{flex:1}
+    .download-option label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:6px}
+    .download-select{width:100%;padding:10px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;background:white}
+    .download-action{text-align:center}
+    .download-btn{padding:14px 28px;border-radius:var(--radius-sm);border:none;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;font-family:var(--font-bn);font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.3)}
+    .download-progress{margin-top:12px}
+    .progress-bar{width:100%;height:8px;border-radius:4px;background:var(--off-white);overflow:hidden}
+    .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--teal-light));border-radius:4px;transition:width 0.3s}
+    .progress-text{font-family:var(--font-bn);font-size:12px;color:var(--text-mid);margin-top:6px}
+
+    /* Ad Preferences */
+    .ad-topics{margin-top:16px;padding:16px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white)}
+    .ad-topics-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .ad-topics-header span{font-family:var(--font-bn);font-size:14px;font-weight:600}
+    .ad-add-btn{padding:6px 12px;border-radius:8px;border:1.5px solid var(--teal);background:var(--teal-pale);color:var(--teal);font-family:var(--font-bn);font-size:12px;cursor:pointer}
+    .ad-topic-list{display:flex;gap:8px;flex-wrap:wrap}
+    .ad-topic{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:50px;background:var(--card-bg);border:1px solid var(--border-light);font-family:var(--font-bn);font-size:12px}
+    .ad-topic button{border:none;background:none;cursor:pointer;color:var(--text-light);font-size:14px}
+
+    /* Apps & Websites */
+    .apps-count{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);margin-bottom:12px}
+    .app-list{display:flex;flex-direction:column;gap:10px}
+    .app-item{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white)}
+    .app-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .app-info{flex:1}
+    .app-name{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .app-perms{font-family:var(--font-bn);font-size:11px;color:var(--text-light);margin-top:2px}
+    .app-date{font-family:var(--font-en);font-size:10px;color:var(--text-xlight);margin-top:2px}
+    .app-remove{margin-left:auto;padding:6px 12px;border-radius:8px;border:1.5px solid var(--coral);background:var(--coral-pale);color:var(--coral);font-family:var(--font-bn);font-size:11px;cursor:pointer}
+
+    /* Responsive */
+    @media(max-width:860px){.data-grid{grid-template-columns:1fr}.controls-grid{grid-template-columns:1fr}.action-cards{grid-template-columns:1fr}.fh-inner{flex-direction:column;align-items:flex-start}.fh-badge{margin-left:0}.download-categories{grid-template-columns:1fr}}
+    @media(max-width:600px){.nav-search{display:none}.nav-center{display:none}.nav-sahajjo span:last-child{display:none}.nav-sahajjo{padding:8px 12px}.feature-hero{padding:24px 16px 20px}.fh-title{font-size:22px}.content-wrap{padding:20px 14px 40px}.quick-nav{gap:6px}.qn-link{padding:7px 12px;font-size:11.5px}.download-options{flex-direction:column}.activity-actions{flex-direction:column}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="খুঁজুন..." />
+  </div>
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="friends.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-badge">3</span></a>
+    <a href="watch.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></a>
+    <a href="marketplace.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a href="groups.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></a>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span><span>সাহায্য চাই</span></a>
+  <div class="nav-right">
+    <a href="messenger.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-badge">2</span></a>
+    <a href="notifications.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-badge">5</span></a>
+    <div class="nav-avatar" onclick="window.location='profile.html'">র</div>
+  </div>
+</nav>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+<!-- FEATURE HERO -->
+<div class="feature-hero">
+  <div class="fh-inner">
+    <div class="fh-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+    </div>
+    <div class="fh-text">
+      <div class="fh-title">গোপনীয়তা কেন্দ্র<div class="fh-title-en">Privacy Center</div></div>
+      <div class="fh-sub">আপনার ডেটা আমাদের কাছে নিরাপদ। এখানে জানুন আমরা কীভাবে আপনার তথ্য সংগ্রহ, ব্যবহার ও সুরক্ষা করি।</div>
+    </div>
+    <div class="fh-badge">
+      <div class="fh-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="fh-badge-text">SSL এনক্রিপ্টেড</div><div class="fh-badge-sub">256-bit security</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- Privacy Checkup Trigger -->
+  <button class="checkup-trigger" onclick="openCheckup()">🔍 গোপনীয়তা যাচাই — আপনার সেটিংস পর্যালোচনা করুন</button>
+
+  <!-- Quick Nav -->
+  <div class="quick-nav">
+    <a href="#collect" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">📦</div>কী সংগ্রহ করি</a>
+    <a href="#use" class="qn-link"><div class="qn-icon" style="background:#e0f2fe">⚙️</div>কীভাবে ব্যবহার করি</a>
+    <a href="#share" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">🤝</div>কার সাথে শেয়ার করি</a>
+    <a href="#ads" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">📢</div>বিজ্ঞাপন পছন্দ</a>
+    <a href="#apps" class="qn-link"><div class="qn-icon" style="background:#fce7f3">🔗</div>অ্যাপ ও ওয়েবসাইট</a>
+    <a href="#protect" class="qn-link"><div class="qn-icon" style="background:var(--purple-pale)">🔒</div>কীভাবে সুরক্ষা করি</a>
+    <a href="#security" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">🔐</div>নিরাপত্তা যাচাই</a>
+    <a href="#rights" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">⚖️</div>আপনার অধিকার</a>
+    <a href="#activity" class="qn-link"><div class="qn-icon" style="background:#e0f2fe">📋</div>কার্যকলাপ লগ</a>
+    <a href="#download-info" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">📥</div>তথ্য ডাউনলোড</a>
+    <a href="#cookies" class="qn-link"><div class="qn-icon" style="background:#fce7f3">🍪</div>কুকি নীতি</a>
+  </div>
+
+  <!-- Section 1: What We Collect -->
+  <div class="section-card" id="collect">
+    <div class="sc-header">
+      <div class="sc-icon sci-collect">📦</div>
+      <div><div class="sc-title">আমরা কী সংগ্রহ করি</div><div class="sc-title-en">What Data We Collect</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আমরা শুধুমাত্র সেই তথ্যই সংগ্রহ করি যা জলশা আপনার জন্য ভালো করে চালাতে সাহায্য করে। আমরা কখনো অতিরিক্ত তথ্য সংগ্রহ করি না।</div>
+      <div class="data-grid">
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--teal-pale)">👤</div>
+          <div><div class="di-name">অ্যাকাউন্ট তথ্য</div><div class="di-desc">নাম, ইমেইল, ফোন নম্বর, জন্ম তারিখ — শুধুমাত্র সাইনআপের সময়</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:#e0f2fe">📱</div>
+          <div><div class="di-name">ডিভাইস তথ্য</div><div class="di-desc">ব্রাউজার ধরন, অপারেটিং সিস্টেম, স্ক্রিন রেজোলিউশন — অপটিমাইজেশনের জন্য</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--amber-pale)">📍</div>
+          <div><div class="di-name">অবস্থান তথ্য</div><div class="di-desc">শুধুমাত্র আপনি অনুমতি দিলে — ইভেন্ট ও গ্রুপ সুপারিশের জন্য</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--purple-pale)">📊</div>
+          <div><div class="di-name">ব্যবহার প্যাটার্ন</div><div class="di-desc">কোন কনটেন্ট দেখেছেন, কতক্ষণ থেকেছেন — ব্যক্তিগতকৃত অভিজ্ঞতার জন্য</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--coral-pale)">💬</div>
+          <div><div class="di-name">যোগাযোগ তথ্য</div><div class="di-desc">মেসেজ ও কমেন্ট — শুধুমাত্র আপনার অ্যাকাউন্টে সীমাবদ্ধ, আমরা পড়ি না</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:#fce7f3">🔐</div>
+          <div><div class="di-name">নিরাপত্তা তথ্য</div><div class="di-desc">লগইন লোকেশন, ডিভাইস আইডি — অ্যাকাউন্ট সুরক্ষার জন্য</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: How We Use Data -->
+  <div class="section-card" id="use">
+    <div class="sc-header">
+      <div class="sc-icon sci-use">⚙️</div>
+      <div><div class="sc-title">আমরা কীভাবে ব্যবহার করি</div><div class="sc-title-en">How We Use Your Data</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আপনার ডেটা ব্যবহার করা হয় শুধুমাত্র নিচের উদ্দেশ্যে। আমরা কখনো আপনার ব্যক্তিগত তথ্য বিক্রি করি না।</div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-item-icon">🎯</div>
+          <div class="info-item-text"><strong>ব্যক্তিগতকৃত অভিজ্ঞতা</strong> — আপনার আগ্রহ অনুযায়ী কনটেন্ট, বন্ধু ও গ্রুপ সুপারিশ করতে</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">🛡️</div>
+          <div class="info-item-text"><strong>নিরাপত্তা</strong> — জাল অ্যাকাউন্ট, স্প্যাম ও হ্যাকিং থেকে আপনাকে রক্ষা করতে</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">📞</div>
+          <div class="info-item-text"><strong>যোগাযোগ</strong> — গুরুত্বপূর্ণ আপডেট, নিরাপত্তা সতর্কতা ও সাহায্য চাইলে যোগাযোগ করতে</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">📈</div>
+          <div class="info-item-text"><strong>পরিষেবা উন্নতি</strong> — জলশা আরও ভালো করতে অ্যানালিটিক্স ও ফিডব্যাক বিশ্লেষণ করতে</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">📋</div>
+          <div class="info-item-text"><strong>আইনি বাধ্যবাধকতা</strong> — বাংলাদেশের আইন অনুযায়ী প্রয়োজনীয় তথ্য সংরক্ষণ করতে</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Who We Share With -->
+  <div class="section-card" id="share">
+    <div class="sc-header">
+      <div class="sc-icon sci-share">🤝</div>
+      <div><div class="sc-title">কার সাথে শেয়ার করি</div><div class="sc-title-en">Who We Share Data With</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আমরা আপনার ডেটা কোনো তৃতীয় পক্ষকে বিক্রি করি না। শুধুমাত্র নিচের ক্ষেত্রে শেয়ার করা হয়:</div>
+      <div class="data-grid">
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--teal-pale)">☁️</div>
+          <div><div class="di-name">Supabase (হোস্টিং)</div><div class="di-desc">ডেটাবেস ও ফাইল স্টোরেজ — এনক্রিপ্টেড সার্ভারে</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:#e0f2fe">🔍</div>
+          <div><div class="di-name">Vercel (ফ্রন্টেন্ড)</div><div class="di-desc">ওয়েবসাইট হোস্টিং — কোনো ব্যক্তিগত ডেটা সংরক্ষিত হয় না</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--amber-pale)">⚖️</div>
+          <div><div class="di-name">আইনি প্রয়োজন</div><div class="di-desc">আদালতের আদেশে বাংলাদেশ আইন অনুযায়ী তথ্য প্রদান</div></div>
+        </div>
+        <div class="data-item">
+          <div class="di-icon" style="background:var(--purple-pale)">🔒</div>
+          <div><div class="di-name">আপনার অনুমতি</div><div class="di-desc">আপনি যদি স্পষ্টভাবে অনুমতি দেন — যেমন তৃতীয় পক্ষের অ্যাপ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Ad Preferences -->
+  <div class="section-card" id="ads">
+    <div class="sc-header">
+      <div class="sc-icon sci-share">📢</div>
+      <div><div class="sc-title">বিজ্ঞাপন পছন্দ</div><div class="sc-title-en">Ad Preferences</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আমরা কখনো আপনার ডেটা বিজ্ঞাপনদাতাকে বিক্রি করি না। আপনি কী ধরনের বিজ্ঞাপন দেখতে চান তা নিয়ন্ত্রণ করুন।</div>
+      <div class="controls-grid">
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">🎯 আগ্রহ ভিত্তিক বিজ্ঞাপন</div>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">আপনার আগ্রহ অনুযায়ী বিজ্ঞাপন দেখান</div>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">📧 যোগাযোগ তথ্য থেকে বিজ্ঞাপন</div>
+            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">বিজ্ঞাপনদাতারা আপনার ইমেইল/ফোন ব্যবহার করতে পারবে না</div>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">🤝 পার্টনার ডেটা</div>
+            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">তৃতীয় পক্ষের ওয়েবসাইট থেকে ডেটা ব্যবহার</div>
+        </div>
+      </div>
+      <div class="ad-topics">
+        <div class="ad-topics-header">
+          <span>🚫 লুকানো বিজ্ঞাপন টপিক</span>
+          <button class="ad-add-btn" onclick="showToast('টপিক যোগ করুন')">+ যোগ করুন</button>
+        </div>
+        <div class="ad-topic-list">
+          <div class="ad-topic"><span>🎮 গেমিং</span><button onclick="this.parentElement.remove()">✕</button></div>
+          <div class="ad-topic"><span>🛍️ অনলাইন শপিং</span><button onclick="this.parentElement.remove()">✕</button></div>
+          <div class="ad-topic"><span>💰 লোন অফার</span><button onclick="this.parentElement.remove()">✕</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Apps & Websites -->
+  <div class="section-card" id="apps">
+    <div class="sc-header">
+      <div class="sc-icon sci-cookies">🔗</div>
+      <div><div class="sc-title">অ্যাপ ও ওয়েবসাইট</div><div class="sc-title-en">Apps & Websites</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">জলশা লগইন ব্যবহার করে আপনি যেসব অ্যাপে প্রবেশ করেছেন। আপনি যেকোনো সময় অনুমতি বাতিল করতে পারেন।</div>
+      <div class="apps-count">৩টি সংযুক্ত অ্যাপ</div>
+      <div class="app-list">
+        <div class="app-item">
+          <div class="app-icon" style="background:#e0f2fe">🎵</div>
+          <div class="app-info">
+            <div class="app-name">TuneIn Radio</div>
+            <div class="app-perms">প্রোফাইল, ইমেইল দেখার অনুমতি</div>
+            <div class="app-date">শেষ ব্যবহার: আজ</div>
+          </div>
+          <button class="app-remove" onclick="this.closest('.app-item').remove();showToast('অ্যাপ সরানো হয়েছে')">সরান</button>
+        </div>
+        <div class="app-item">
+          <div class="app-icon" style="background:var(--amber-pale)">📰</div>
+          <div class="app-info">
+            <div class="app-name">NewsReader</div>
+            <div class="app-perms">প্রোফাইল দেখার অনুমতি</div>
+            <div class="app-date">শেষ ব্যবহার: গতকাল</div>
+          </div>
+          <button class="app-remove" onclick="this.closest('.app-item').remove();showToast('অ্যাপ সরানো হয়েছে')">সরান</button>
+        </div>
+        <div class="app-item">
+          <div class="app-icon" style="background:var(--teal-pale)">🛒</div>
+          <div class="app-info">
+            <div class="app-name">ShopBD</div>
+            <div class="app-perms">প্রোফাইল, ইমেইল, অবস্থান দেখার অনুমতি</div>
+            <div class="app-date">শেষ ব্যবহার: ৩ দিন আগে</div>
+          </div>
+          <button class="app-remove" onclick="this.closest('.app-item').remove();showToast('অ্যাপ সরানো হয়েছে')">সরান</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: How We Protect -->
+  <div class="section-card" id="protect">
+    <div class="sc-header">
+      <div class="sc-icon sci-protect">🔒</div>
+      <div><div class="sc-title">কীভাবে সুরক্ষা করি</div><div class="sc-title-en">How We Protect Your Data</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আপনার ডেটা সুরক্ষা আমাদের সর্বোচ্চ অগ্রাধিকার। আমরা শিল্পমানের নিরাপত্তা ব্যবস্থা ব্যবহার করি:</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-title">AES-256 এনক্রিপশন</div>
+          <div class="tl-desc">সব ডেটা এনক্রিপ্টেড থাকে — ডাটাবেেজ থেকে ফাইল স্টোরেজ পর্যন্ত</div>
+          <div class="tl-time">স্ট্যাটাস: সক্রিয়</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-title">SSL/TLS প্রোটোকল</div>
+          <div class="tl-desc">সব ডেটা ট্রান্সফার HTTPS দিয়ে এনক্রিপ্টেড — ম্যান-ইন-দ্য-মিডল আক্রমণ অসম্ভব</div>
+          <div class="tl-time">স্ট্যাটাস: সক্রিয়</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-title">RLS (Row Level Security)</div>
+          <div class="tl-desc">Supabase-এ RLS পলিসি — আপনি শুধু আপনার ডেটাই দেখতে পারবেন</div>
+          <div class="tl-time">স্ট্যাটাস: সক্রিয়</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-title">নিয়মিত নিরাপত্তা অডিট</div>
+          <div class="tl-desc">প্রতি মাসে নিরাপত্তা স্ক্যান ও পেনিট্রেশন টেস্টিং করা হয়</div>
+          <div class="tl-time">শেষ অডিট: জুলাই ২০২৫</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-title">অ্যাক্সেস কন্ট্রোল</div>
+          <div class="tl-desc">শুধুমাত্র অনুমোদিত টিম সদস্যরা সীমিত ডেটা দেখতে পারেন</div>
+          <div class="tl-time">স্ট্যাটাস: সক্রিয়</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Security Checkup -->
+  <div class="section-card" id="security">
+    <div class="sc-header">
+      <div class="sc-icon sci-rights">🔐</div>
+      <div><div class="sc-title">নিরাপত্তা যাচাই</div><div class="sc-title-en">Security Checkup</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="security-score">
+        <div class="score-circle"><span class="score-value">85%</span></div>
+        <div class="score-text">আপনার নিরাপত্তা স্কোর</div>
+      </div>
+      <div class="security-items">
+        <div class="security-item">
+          <div class="security-item-icon">🔑</div>
+          <div class="security-item-content">
+            <div class="security-item-title">পাসওয়ার্ড</div>
+            <div class="security-item-desc">শেষ পরিবর্তন: ৩০ দিন আগে</div>
+            <button class="security-btn" onclick="showToast('পাসওয়ার্ড চেঞ্জ ফর্ম খোলা হয়েছে')">পাসওয়ার্ড পরিবর্তন</button>
+          </div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">📱</div>
+          <div class="security-item-content">
+            <div class="security-item-title">টু-ফ্যাক্টর অথেনটিকেশন</div>
+            <div class="security-item-desc">এসএমএস কোড দিয়ে সুরক্ষিত</div>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+          </div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">💻</div>
+          <div class="security-item-content">
+            <div class="security-item-title">সক্রিয় সেশন</div>
+            <div class="security-item-desc">২টি ডিভাইসে লগইন আছে — Chrome, Windows</div>
+            <button class="security-btn" onclick="showToast('সব সেশন লগ আউট হয়েছে')">সব লগ আউট</button>
+          </div>
+        </div>
+        <div class="security-item">
+          <div class="security-item-icon">🔔</div>
+          <div class="security-item-content">
+            <div class="security-item-title">লগইন সতর্কতা</div>
+            <div class="security-item-desc">নতুন ডিভাইস থেকে লগইনে ইমেইল পাবেন</div>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: Your Rights -->
+  <div class="section-card" id="rights">
+    <div class="sc-header">
+      <div class="sc-icon sci-rights">⚖️</div>
+      <div><div class="sc-title">আপনার অধিকার</div><div class="sc-title-en">Your Rights</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">বাংলাদেশের ডিজিটাল নিরাপত্তা আইন ২০১৮ অনুযায়ী আপনার নিচের অধিকারগুলো রয়েছে:</div>
+      <div class="controls-grid">
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">📥 ডেটা ডাউনলোড</div>
+          </div>
+          <div class="cc-desc">আপনার সব ডেটা JSON বা CSV ফরম্যাটে ডাউনলোড করুন</div>
+          <button class="action-btn-primary" onclick="showToast('ডাউনলোড অনুরোধ পাঠানো হয়েছে! ইমেইলে পাবেন।')" style="width:100%;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(27,107,90,0.25)">ডেটা ডাউনলোড করুন</button>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">🗑️ অ্যাকাউন্ট মুছুন</div>
+          </div>
+          <div class="cc-desc">আপনার অ্যাকাউন্ট ও সব ডেটা স্থায়ীভাবে মুছে ফেলুন</div>
+          <button onclick="showToast('অ্যাকাউন্ট মুছে ফেলার অনুরোধ পাঠানো হয়েছে। ৩০ দিনের মধ্যে সম্পন্ন হবে।')" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--coral);background:var(--coral-pale);color:var(--coral);font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s">অ্যাকাউন্ট মুছুন</button>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">✏️ ডেটা সম্পাদনা</div>
+          </div>
+          <div class="cc-desc">ভুল তথ্য সংশোধন বা প্রোফাইল আপডেট করুন</div>
+          <button onclick="showToast('সেটিংসে নিয়ে যাচ্ছে...')" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);color:var(--text-mid);font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s">সেটিংসে যান</button>
+        </div>
+      </div>
+      <div class="controls-grid" style="margin-top:14px">
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">📧 মার্কেটিং আনসাবস্ক্রাইব</div>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">প্রমোশনাল ইমেইল ও নোটিফিকেশন বন্ধ করুন</div>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">📍 অবস্থান শেয়ারিং</div>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">অবস্থান ডেটা শেয়ারিং চালু/বন্ধ করুন</div>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">🔍 সার্চ ভিজিবিলিটি</div>
+            <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">অন্যরা আপনাকে ইমেইল/ফোন দিয়ে খুঁজে পেতে পারবে</div>
+        </div>
+        <div class="control-card">
+          <div class="cc-header">
+            <div class="cc-title">📊 অ্যানালিটিক্স</div>
+            <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+          </div>
+          <div class="cc-desc">ব্যবহার প্যাটার্ন অ্যানালিটিক্সে অংশ নিন</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Activity Log -->
+  <div class="section-card" id="activity">
+    <div class="sc-header">
+      <div class="sc-icon sci-use">📋</div>
+      <div><div class="sc-title">কার্যকলাপ লগ</div><div class="sc-title-en">Activity Log</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আপনার সব কার্যকলাপ দেখুন ও পরিচালনা করুন। পোস্ট, কমেন্ট, লাইক, সার্চ — সব এখানে।</div>
+      <div class="activity-filters">
+        <button class="filter-chip active" onclick="filterActivity('all',this)">সব</button>
+        <button class="filter-chip" onclick="filterActivity('post',this)">📝 পোস্ট</button>
+        <button class="filter-chip" onclick="filterActivity('comment',this)">💬 কমেন্ট</button>
+        <button class="filter-chip" onclick="filterActivity('like',this)">❤️ লাইক</button>
+        <button class="filter-chip" onclick="filterActivity('search',this)">🔍 সার্চ</button>
+        <button class="filter-chip" onclick="filterActivity('login',this)">🔐 লগইন</button>
+      </div>
+      <div class="activity-list">
+        <div class="activity-item" data-type="post">
+          <div class="activity-icon" style="background:var(--teal-pale)">📝</div>
+          <div class="activity-content">
+            <div class="activity-text">আপনি একটি পোস্ট করেছেন — "আজ খুব সুন্দর দিন!"</div>
+            <div class="activity-meta">আজ ১৪:৩০ • পোস্ট</div>
+          </div>
+        </div>
+        <div class="activity-item" data-type="like">
+          <div class="activity-icon" style="background:var(--coral-pale)">❤️</div>
+          <div class="activity-content">
+            <div class="activity-text">আপনি রহিমের পোস্টে লাইক দিয়েছেন</div>
+            <div class="activity-meta">আজ ১২:১৫ • লাইক</div>
+          </div>
+        </div>
+        <div class="activity-item" data-type="comment">
+          <div class="activity-icon" style="background:var(--amber-pale)">💬</div>
+          <div class="activity-content">
+            <div class="activity-text">আপনি করিমের ছবিতে কমেন্ট করেছেন — "খুব সুন্দর!"</div>
+            <div class="activity-meta">গতকাল ১৮:৪৫ • কমেন্ট</div>
+          </div>
+        </div>
+        <div class="activity-item" data-type="search">
+          <div class="activity-icon" style="background:var(--purple-pale)">🔍</div>
+          <div class="activity-content">
+            <div class="activity-text">আপনি "জলশা গ্রুপ" সার্চ করেছেন</div>
+            <div class="activity-meta">গতকাল ১০:২০ • সার্চ</div>
+          </div>
+        </div>
+        <div class="activity-item" data-type="login">
+          <div class="activity-icon" style="background:#e0f2fe">🔐</div>
+          <div class="activity-content">
+            <div class="activity-text">নতুন ডিভাইস থেকে লগইন — Chrome, Windows 11</div>
+            <div class="activity-meta">২ দিন আগে • লগইন</div>
+          </div>
+        </div>
+        <div class="activity-item" data-type="post">
+          <div class="activity-icon" style="background:var(--teal-pale)">📝</div>
+          <div class="activity-content">
+            <div class="activity-text">আপনি একটি ছবি শেয়ার করেছেন</div>
+            <div class="activity-meta">৩ দিন আগে • পোস্ট</div>
+          </div>
+        </div>
+      </div>
+      <div class="activity-actions">
+        <button onclick="showToast('লগ এক্সপোর্ট হচ্ছে...')">📤 এক্সপোর্ট</button>
+        <button onclick="showToast('সব লগ মুছে ফেলা হয়েছে')">🗑️ সব মুছুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section: Download Your Information -->
+  <div class="section-card" id="download-info">
+    <div class="sc-header">
+      <div class="sc-icon sci-collect">📥</div>
+      <div><div class="sc-title">তথ্য ডাউনলোড</div><div class="sc-title-en">Download Your Information</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আপনার সব ডেটা ডাউনলোড করুন। প্রক্রিয়াটিতে কিছুটা সময় লাগতে পারে।</div>
+      <div class="download-categories">
+        <label class="download-cat"><input type="checkbox" checked /> 👤 প্রোফাইল তথ্য</label>
+        <label class="download-cat"><input type="checkbox" checked /> 📝 পোস্ট</label>
+        <label class="download-cat"><input type="checkbox" checked /> 📷 ছবি ও ভিডিও</label>
+        <label class="download-cat"><input type="checkbox" /> 💬 মেসেজ</label>
+        <label class="download-cat"><input type="checkbox" /> 💕 লাইক ও কমেন্ট</label>
+        <label class="download-cat"><input type="checkbox" /> 👥 বন্ধু তালিকা</label>
+      </div>
+      <div class="download-options">
+        <div class="download-option">
+          <label>তারিখ পরিসীমা</label>
+          <select class="download-select">
+            <option>সব সময়</option>
+            <option>গত বছর</option>
+            <option>গত ৩০ দিন</option>
+            <option>কাস্টম</option>
+          </select>
+        </div>
+        <div class="download-option">
+          <label>ফরম্যাট</label>
+          <select class="download-select">
+            <option>HTML</option>
+            <option>JSON</option>
+          </select>
+        </div>
+      </div>
+      <div class="download-action">
+        <button class="download-btn" id="downloadBtn" onclick="requestDownload()">📥 ডাউনলোড অনুরোধ করুন</button>
+        <div class="download-progress" id="downloadProgress" style="display:none">
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="progress-text" id="progressText">প্রক্রিয়া হচ্ছে... ০%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: Cookies -->
+  <div class="section-card" id="cookies">
+    <div class="sc-header">
+      <div class="sc-icon sci-cookies">🍪</div>
+      <div><div class="sc-title">কুকি নীতি</div><div class="sc-title-en">Cookie Policy</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">জলশা আপনার অভিজ্ঞতা উন্নত করতে কুকি ব্যবহার করে। কুকি হলো ছোট ছোট টেক্সট ফাইল যা আপনার ব্রাউজারে সংরক্ষিত হয়।</div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--teal-pale)">✅</div>
+          <div class="info-item-text"><strong>আবশ্যিক কুকি</strong> — লগইন ও নিরাপত্তার জন্য প্রয়োজন। এগুলো বন্ধ করা যায় না।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--amber-pale">⚙️</div>
+          <div class="info-item-text"><strong>ফাংশনাল কুকি</strong> — ভাষা, থিম ও সেটিংস মনে রাখতে। এগুলো বন্ধ করলে কিছু ফিচার কাজ নাও করতে পারে।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:#e0f2fe">📊</div>
+          <div class="info-item-text"><strong>অ্যানালিটিক্স কুকি</strong> — ব্যবহার প্যাটার্ন বুঝতে। সম্পূর্ণ অজ্ঞাতভাবে সংগ্রহ করা হয়।</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap">
+        <button onclick="showToast('সব কুকি মঞ্জুর করা হয়েছে')" style="padding:10px 18px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 2px 8px rgba(27,107,90,0.25)">সব মঞ্জুর করুন</button>
+        <button onclick="showToast('শুধুমাত্র আবশ্যিক কুকি রাখা হয়েছে')" style="padding:10px 18px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);color:var(--text-mid);font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s">শুধু আবশ্যিক</button>
+        <button onclick="showToast('কুকি সেটিংস খোলা হয়েছে')" style="padding:10px 18px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);color:var(--text-mid);font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s">কাস্টমাইজ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Cards -->
+  <div class="action-cards">
+    <a href="settings.html" class="action-card">
+      <div class="ac-icon aci-download">📥</div>
+      <div class="ac-title">ডেটা ডাউনলোড</div>
+      <div class="ac-desc">আপনার সব পোস্ট, ছবি ও মেসেজ ডাউনলোড করুন</div>
+    </a>
+    <div class="action-card" onclick="showToast('অ্যাকাউন্ট মুছে ফেলার প্রক্রিয়া শুরু হয়েছে...')">
+      <div class="ac-icon aci-delete">🗑️</div>
+      <div class="ac-title">অ্যাকাউন্ট মুছুন</div>
+      <div class="ac-desc">স্থায়ীভাবে অ্যাকাউন্ট ও সব ডেটা মুছে ফেলুন</div>
+    </div>
+    <a href="sahajjo.html" class="action-card">
+      <div class="ac-icon aci-contact">💬</div>
+      <div class="ac-title">যোগাযোগ করুন</div>
+      <div class="ac-desc">গোপনীয়তা সম্পর্কে প্রশ্ন থাকলে আমাদের সাথে কথা বলুন</div>
+    </a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="pf-links">
+    <a href="privacy-center.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="about.html" class="pf-link">শর্তাবলী</a>
+    <a href="sahajjo.html" class="pf-link">সাহায্য কেন্দ্র</a>
+    <a href="newsfeed.html" class="pf-link">হোম</a>
+  </div>
+  <div class="pf-copy">© ২০২৫ জলশা | Jolshaa — বাংলাদেশের সোশ্যাল মিডিয়া</div>
+</div>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">অ্যাকশন সম্পন্ন হয়েছে!</div>
+
+<!-- PRIVACY CHECKUP MODAL -->
+<div class="checkup-modal" id="checkupModal">
+  <div class="checkup-content">
+    <button class="checkup-close" onclick="closeCheckup()">✕</button>
+    <div class="checkup-progress">
+      <div class="checkup-step active">1</div>
+      <div class="checkup-step">2</div>
+      <div class="checkup-step">3</div>
+      <div class="checkup-step">4</div>
+    </div>
+    
+    <!-- Step 1: Profile Visibility -->
+    <div class="checkup-page active" data-step="1">
+      <h3>👤 প্রোফাইল ভিজিবিলিটি</h3>
+      <p>কে আপনার প্রোফাইল দেখতে পারবে?</p>
+      <select class="checkup-select">
+        <option>সবাই (পাবলিক)</option>
+        <option>শুধু বন্ধুরা</option>
+        <option>শুধু আমি (প্রাইভেট)</option>
+      </select>
+      <div style="margin-top:12px;padding:12px;background:var(--off-white);border-radius:var(--radius-sm)">
+        <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid)">💡 পরামর্শ: বন্ধুদের সাথে শেয়ার করলে আপনার তথ্য বেশি নিরাপদ থাকবে।</div>
+      </div>
+    </div>
+    
+    <!-- Step 2: Post Visibility -->
+    <div class="checkup-page" data-step="2">
+      <h3>📝 পোস্ট ভিজিবিলিটি</h3>
+      <p>নতুন পোস্ট কে দেখতে পারবে?</p>
+      <select class="checkup-select">
+        <option>সবাই</option>
+        <option>বন্ধুরা</option>
+        <option>নির্দিষ্ট বন্ধু</option>
+        <option>শুধু আমি</option>
+      </select>
+      <div style="margin-top:12px;padding:12px;background:var(--off-white);border-radius:var(--radius-sm)">
+        <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid)">💡 পরামর্শ: পুরোনো পোস্টগুলোও পরিবর্তন করতে "কার্যকলাপ লগ" দেখুন।</div>
+      </div>
+    </div>
+    
+    <!-- Step 3: Ad Settings -->
+    <div class="checkup-page" data-step="3">
+      <h3>📢 বিজ্ঞাপন পছন্দ</h3>
+      <p>আপনি কী ধরনের বিজ্ঞাপন দেখতে চান?</p>
+      <div class="checkup-toggle-group">
+        <span style="font-family:var(--font-bn);font-size:13px">আগ্রহ ভিত্তিক বিজ্ঞাপন</span>
+        <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div class="checkup-toggle-group" style="margin-top:8px">
+        <span style="font-family:var(--font-bn);font-size:13px">পার্টনার ডেটা থেকে বিজ্ঞাপন</span>
+        <div class="toggle-switch" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:var(--off-white);border-radius:var(--radius-sm)">
+        <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid)">💡 আমরা কখনো আপনার ডেটা বিজ্ঞাপনদাতাকে বিক্রি করি না।</div>
+      </div>
+    </div>
+    
+    <!-- Step 4: Security -->
+    <div class="checkup-page" data-step="4">
+      <h3>🔐 নিরাপত্তা সেটিংস</h3>
+      <p>আপনার অ্যাকাউন্ট কতটা নিরাপদ?</p>
+      <div class="checkup-toggle-group">
+        <span style="font-family:var(--font-bn);font-size:13px">টু-ফ্যাক্টর অথেনটিকেশন</span>
+        <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div class="checkup-toggle-group" style="margin-top:8px">
+        <span style="font-family:var(--font-bn);font-size:13px">লগইন সতর্কতা</span>
+        <div class="toggle-switch on" onclick="toggleSwitch(this)"></div>
+      </div>
+      <div style="margin-top:12px;padding:12px;background:var(--teal-pale);border-radius:var(--radius-sm);text-align:center">
+        <div style="font-family:var(--font-bn);font-size:13px;color:var(--teal);font-weight:600">✅ আপনার অ্যাকাউন্ট সুরক্ষিত!</div>
+      </div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="checkup-nav">
+      <button onclick="prevStep()">পূর্ববর্তী</button>
+      <button onclick="nextStep()">পরবর্তী</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function toggleSwitch(el) {
+    el.classList.toggle('on');
+    if (el.classList.contains('on')) {
+      showToast('সেটিংস সক্রিয় করা হয়েছে');
+    } else {
+      showToast('সেটিংস নিষ্ক্রিয় করা হয়েছে');
+    }
+  }
+
+  /* Privacy Checkup Modal */
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  function openCheckup() {
+    document.getElementById('checkupModal').classList.add('active');
+    currentStep = 1;
+    updateCheckupUI();
+  }
+
+  function closeCheckup() {
+    document.getElementById('checkupModal').classList.remove('active');
+  }
+
+  function nextStep() {
+    if (currentStep < totalSteps) {
+      currentStep++;
+      updateCheckupUI();
+    } else {
+      showToast('গোপনীয়তা যাচাই সম্পন্ন হয়েছে!');
+      closeCheckup();
+    }
+  }
+
+  function prevStep() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateCheckupUI();
+    }
+  }
+
+  function updateCheckupUI() {
+    document.querySelectorAll('.checkup-step').forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i + 1 === currentStep) s.classList.add('active');
+      else if (i + 1 < currentStep) s.classList.add('done');
+    });
+    document.querySelectorAll('.checkup-page').forEach(p => p.classList.remove('active'));
+    document.querySelector('.checkup-page[data-step="' + currentStep + '"]').classList.add('active');
+  }
+
+  /* Activity Log Filter */
+  function filterActivity(type, btn) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.activity-item').forEach(item => {
+      if (type === 'all' || item.dataset.type === type) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  /* Download Processing */
+  function requestDownload() {
+    const btn = document.getElementById('downloadBtn');
+    const progress = document.getElementById('downloadProgress');
+    const fill = document.getElementById('progressFill');
+    const text = document.getElementById('progressText');
+    
+    btn.style.display = 'none';
+    progress.style.display = 'block';
+    
+    let pct = 0;
+    const interval = setInterval(() => {
+      pct += Math.random() * 15;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(interval);
+        text.textContent = '✅ ডাউনলোড প্রস্তুত!';
+        fill.style.width = '100%';
+        setTimeout(() => {
+          showToast('ডাউনলোড শুরু হচ্ছে...');
+          btn.style.display = 'block';
+          progress.style.display = 'none';
+          fill.style.width = '0%';
+        }, 1500);
+      } else {
+        text.textContent = 'প্রক্রিয়া হচ্ছে... ' + Math.round(pct) + '%';
+        fill.style.width = pct + '%';
+      }
+    }, 300);
+  }
+</script>
+
+</body>
+</html>
