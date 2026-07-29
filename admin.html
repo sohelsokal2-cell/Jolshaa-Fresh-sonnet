@@ -225,6 +225,29 @@
     .qc-label { font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-dark); }
     .qc-sub { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
 
+    /* ═══════════ MODAL ═══════════ */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+    .modal-overlay.open { display:flex; }
+    .modal-box { background:var(--card-bg); border-radius:var(--radius-lg); width:480px; max-width:95vw; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-md); border:1px solid var(--border); animation:modalIn 0.25s ease; }
+    @keyframes modalIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .modal-hdr { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
+    .modal-title { font-family:var(--font-en); font-size:15px; font-weight:700; color:var(--text-dark); }
+    .modal-close { width:30px; height:30px; border-radius:8px; border:none; background:var(--bg); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-light); transition:all 0.16s; }
+    .modal-close:hover { background:var(--red-pale); color:var(--red); }
+    .modal-body { padding:20px; }
+    .form-group { margin-bottom:16px; }
+    .form-label { font-family:var(--font-en); font-size:12px; font-weight:600; color:var(--text-mid); margin-bottom:6px; display:block; }
+    .form-input { width:100%; padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--bg); font-family:var(--font-en); font-size:13px; color:var(--text-dark); outline:none; transition:all 0.18s; }
+    .form-input:focus { border-color:var(--teal); background:white; box-shadow:0 0 0 3px rgba(27,107,90,0.08); }
+    .form-select { width:100%; padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--bg); font-family:var(--font-en); font-size:13px; color:var(--text-dark); outline:none; cursor:pointer; transition:all 0.18s; }
+    .form-select:focus { border-color:var(--teal); background:white; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .modal-footer { display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:14px 20px; border-top:1px solid var(--border); }
+    .btn-cancel { padding:8px 16px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:transparent; font-family:var(--font-en); font-size:12px; font-weight:600; color:var(--text-mid); cursor:pointer; transition:all 0.16s; }
+    .btn-cancel:hover { background:var(--bg); }
+    .btn-submit { padding:8px 18px; border-radius:var(--radius-sm); border:none; background:var(--teal); font-family:var(--font-en); font-size:12px; font-weight:700; color:white; cursor:pointer; transition:all 0.16s; box-shadow:0 2px 8px rgba(27,107,90,0.24); }
+    .btn-submit:hover { background:var(--teal-hover); }
+
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
   </style>
@@ -362,6 +385,10 @@
     <div class="sb-divider"></div>
     <div class="sb-section">System</div>
     <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-system.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">System Settings</div><div class="si-bn">সিস্টেম সেটিংস</div></div>
+      </a>
       <a href="security-audit.html" class="sb-item">
         <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
         <div><div class="si-label">Security & Audit</div><div class="si-bn">নিরাপত্তা ও অডিট</div></div>
@@ -543,7 +570,7 @@
             <select class="filter-select" onchange="showToast('ফিল্টার প্রয়োগ হচ্ছে...')">
               <option>All Status</option><option>Active</option><option>Suspended</option><option>Banned</option>
             </select>
-            <button class="btn-primary-sm" onclick="showToast('নতুন ইউজার তৈরি করছেন...')">
+            <button class="btn-primary-sm" onclick="openModal()">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Add User
             </button>
@@ -684,6 +711,59 @@
     </div><!-- /main-inner -->
   </div>
 
+  <!-- ADD USER MODAL -->
+  <div class="modal-overlay" id="addUserModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div class="modal-title">Add New User</div>
+        <button class="modal-close" onclick="closeModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="newUserName" placeholder="e.g. Rahim Uddin"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-input" id="newUserHandle" placeholder="e.g. @rahim.u"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" id="newUserEmail" placeholder="e.g. rahim@example.com"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select class="form-select" id="newUserRole">
+              <option value="user">User</option>
+              <option value="moderator">Moderator</option>
+              <option value="admin">Admin</option>
+              <option value="creator">Creator</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="newUserStatus">
+              <option value="active">Active</option>
+              <option value="suspended">Suspended</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-submit" onclick="addUser()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add User
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" style="position:fixed;bottom:24px;left:calc(var(--sb-w) + 50%);transform:translateX(-50%) translateY(16px);background:#111;color:white;padding:9px 18px;border-radius:10px;font-family:'Inter',sans-serif;font-size:12.5px;z-index:9999;opacity:0;transition:all 0.28s;pointer-events:none;white-space:nowrap"></div>
 
 <script>
@@ -774,6 +854,55 @@
     clearTimeout(window._tt);
     window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(16px)'; }, 2400);
   }
+
+  function openModal() {
+    document.getElementById('addUserModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('addUserModal').classList.remove('open');
+    document.getElementById('newUserName').value = '';
+    document.getElementById('newUserHandle').value = '';
+    document.getElementById('newUserEmail').value = '';
+    document.getElementById('newUserRole').value = 'user';
+    document.getElementById('newUserStatus').value = 'active';
+  }
+
+  function addUser() {
+    const name = document.getElementById('newUserName').value.trim();
+    const handle = document.getElementById('newUserHandle').value.trim();
+    const email = document.getElementById('newUserEmail').value.trim();
+    const role = document.getElementById('newUserRole').value;
+    const status = document.getElementById('newUserStatus').value;
+
+    if (!name || !handle || !email) {
+      showToast('Please fill in all required fields');
+      return;
+    }
+
+    const colors = ['#1B6B5A','#ec4899','#7c3aed','#d97706','#0ea5e9','#16a34a','#dc2626'];
+    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+    const avChar = name.charAt(0);
+
+    users.unshift({
+      name: name,
+      handle: handle.startsWith('@') ? handle : '@' + handle,
+      email: email,
+      joined: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      posts: '0',
+      status: status,
+      av: avChar,
+      color: randomColor
+    });
+
+    renderTable(users);
+    closeModal();
+    showToast('User added successfully: ' + name);
+  }
+
+  document.getElementById('addUserModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
 
   window.addEventListener('DOMContentLoaded', () => { renderTable(users); buildBarChart(); });
 </script>

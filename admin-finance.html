@@ -278,6 +278,27 @@
 
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10000; display: none; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: white; border-radius: 16px; width: 460px; max-width: 94vw; max-height: 88vh; overflow-y: auto; box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
+    .modal-hdr { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 0; }
+    .modal-hdr h3 { font-family: var(--font-en); font-size: 15px; font-weight: 700; color: var(--text-dark); margin: 0; }
+    .modal-hdr-bn { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .modal-close { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--bg-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-light); transition: all 0.15s; }
+    .modal-close:hover { background: var(--red-pale); color: var(--red); }
+    .modal-body { padding: 18px 22px; }
+    .modal-body .form-group { margin-bottom: 14px; }
+    .modal-body label { display: block; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
+    .modal-body label .label-bn { font-family: var(--font-bn); font-weight: 400; color: var(--text-light); font-size: 10px; margin-left: 4px; }
+    .modal-body input, .modal-body select { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--font-en); font-size: 12px; color: var(--text-dark); background: var(--bg); outline: none; transition: border 0.15s; }
+    .modal-body input:focus, .modal-body select:focus { border-color: var(--teal); }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 18px; border-top: 1px solid var(--border); }
+    .modal-footer .btn-cancel { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: white; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); cursor: pointer; transition: all 0.15s; }
+    .modal-footer .btn-cancel:hover { background: var(--bg); }
+    .modal-footer .btn-submit { padding: 8px 16px; border-radius: 8px; border: none; background: var(--teal); font-family: var(--font-en); font-size: 11px; font-weight: 600; color: white; cursor: pointer; transition: all 0.15s; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .modal-footer .btn-submit:hover { background: var(--teal-hover); }
   </style>
 </head>
 <body>
@@ -927,7 +948,7 @@
         <div class="tab-panel" id="tab-methods">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
             <div style="font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark)">Payment Methods / <span style="font-family:var(--font-bn);font-weight:500;color:var(--text-light);font-size:12px">পেমেন্ট পদ্ধতি</span></div>
-            <button class="btn-primary-sm" onclick="showToast('Add payment method dialog coming soon...')">
+            <button class="btn-primary-sm" onclick="openAddMethodModal()">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Add Method
             </button>
@@ -940,7 +961,7 @@
               <div class="pm-card-detail">01712-345678</div>
               <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Jan 15, 2026</div>
               <div class="pm-card-actions">
-                <button class="pm-card-btn" onclick="showToast('Edit bKash details...')">Edit</button>
+                <button class="pm-card-btn" onclick="openEditMethodModal('bKash','01712-345678','Jolshaa Ltd.')">Edit</button>
                 <button class="pm-card-btn danger" onclick="showToast('Remove bKash?')">Remove</button>
               </div>
             </div>
@@ -951,7 +972,7 @@
               <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Mar 22, 2026</div>
               <div class="pm-card-actions">
                 <button class="pm-card-btn" onclick="showToast('Set as default...')">Set Default</button>
-                <button class="pm-card-btn" onclick="showToast('Edit Nagad details...')">Edit</button>
+                <button class="pm-card-btn" onclick="openEditMethodModal('Nagad','01912-345678','Jolshaa Ltd.')">Edit</button>
                 <button class="pm-card-btn danger" onclick="showToast('Remove Nagad?')">Remove</button>
               </div>
             </div>
@@ -962,7 +983,7 @@
               <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: May 10, 2026</div>
               <div class="pm-card-actions">
                 <button class="pm-card-btn" onclick="showToast('Set as default...')">Set Default</button>
-                <button class="pm-card-btn" onclick="showToast('Edit bank details...')">Edit</button>
+                <button class="pm-card-btn" onclick="openEditMethodModal('Bank Transfer','DBBL — ****4521','Jolshaa Ltd.')">Edit</button>
                 <button class="pm-card-btn danger" onclick="showToast('Remove bank?')">Remove</button>
               </div>
             </div>
@@ -1217,6 +1238,83 @@
     </div>
   </main>
 
+  <!-- ADD PAYMENT METHOD MODAL -->
+  <div class="modal-overlay" id="addMethodModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3>Add Payment Method</h3>
+          <div class="modal-hdr-bn">নতুন পেমেন্ট পদ্ধতি যোগ করুন</div>
+        </div>
+        <button class="modal-close" onclick="closeAddMethodModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Payment Method <span class="label-bn">পেমেন্ট পদ্ধতি</span></label>
+          <select id="methodType">
+            <option value="bKash">bKash</option>
+            <option value="Nagad">Nagad</option>
+            <option value="Bank">Bank Transfer</option>
+            <option value="Stripe">Stripe</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Account Number / Details <span class="label-bn">অ্যাকাউন্ট নম্বর</span></label>
+          <input type="text" id="methodAccount" placeholder="e.g. 01712-345678">
+        </div>
+        <div class="form-group">
+          <label>Account Holder Name <span class="label-bn">অ্যাকাউন্ট ধারকের নাম</span></label>
+          <input type="text" id="methodHolder" placeholder="e.g. Jolshaa Ltd.">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeAddMethodModal()">Cancel</button>
+        <button class="btn-submit" onclick="addPaymentMethod()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Method
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT PAYMENT METHOD MODAL -->
+  <div class="modal-overlay" id="editMethodModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3>Edit Payment Method</h3>
+          <div class="modal-hdr-bn">পেমেন্ট পদ্ধতি সম্পাদনা</div>
+        </div>
+        <button class="modal-close" onclick="closeEditMethodModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Payment Method <span class="label-bn">পেমেন্ট পদ্ধতি</span></label>
+          <input type="text" id="editMethodType" readonly style="background:var(--bg-dark);color:var(--text-light)">
+        </div>
+        <div class="form-group">
+          <label>Account Number / Details <span class="label-bn">অ্যাকাউন্ট নম্বর</span></label>
+          <input type="text" id="editMethodAccount" placeholder="e.g. 01712-345678">
+        </div>
+        <div class="form-group">
+          <label>Account Holder Name <span class="label-bn">অ্যাকাউন্ট ধারকের নাম</span></label>
+          <input type="text" id="editMethodHolder" placeholder="e.g. Jolshaa Ltd.">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeEditMethodModal()">Cancel</button>
+        <button class="btn-submit" onclick="saveEditMethod()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--sidebar-bg);color:white;padding:10px 18px;border-radius:10px;font-family:var(--font-en);font-size:12px;font-weight:600;box-shadow:var(--shadow-md);z-index:9999;display:none;animation:slideUp .3s"></div>
 
@@ -1240,6 +1338,84 @@
       t.style.display = 'block';
       setTimeout(function() { t.style.display = 'none'; }, 2500);
     }
+
+    // ═══ ADD PAYMENT METHOD MODAL ═══
+    function openAddMethodModal() {
+      document.getElementById('addMethodModal').classList.add('show');
+    }
+
+    function closeAddMethodModal() {
+      document.getElementById('addMethodModal').classList.remove('show');
+      document.getElementById('methodType').value = 'bKash';
+      document.getElementById('methodAccount').value = '';
+      document.getElementById('methodHolder').value = '';
+    }
+
+    function addPaymentMethod() {
+      var type = document.getElementById('methodType').value;
+      var account = document.getElementById('methodAccount').value.trim();
+      var holder = document.getElementById('methodHolder').value.trim();
+
+      if (!account) { showToast('অ্যাকাউন্ট নম্বর দিন / Please enter account number'); return; }
+      if (!holder) { showToast('অ্যাকাউন্ট ধারকের নাম দিন / Please enter account holder name'); return; }
+
+      var pmGrid = document.querySelector('.pm-grid');
+      var iconClass = type === 'bKash' ? 'pmci-bkash' : type === 'Nagad' ? 'pmci-nagad' : type === 'Bank' ? 'pmci-bank' : 'pmci-bank';
+      var iconLetter = type === 'bKash' ? 'b' : type === 'Nagad' ? 'N' : 'B';
+      var formattedAccount = type === 'Bank' ? '****' + account.slice(-4) : account;
+
+      var newCard = document.createElement('div');
+      newCard.className = 'pm-card';
+      newCard.innerHTML = '<div class="pm-card-icon ' + iconClass + '">' + iconLetter + '</div>' +
+        '<div class="pm-card-name">' + type + '</div>' +
+        '<div class="pm-card-detail">' + formattedAccount + '</div>' +
+        '<div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Just now</div>' +
+        '<div class="pm-card-actions">' +
+        '<button class="pm-card-btn" onclick="showToast(\'Set as default...\')">Set Default</button>' +
+        '<button class="pm-card-btn" onclick="openEditMethodModal(\'' + type + '\',\'' + formattedAccount + '\',\'' + holder + '\')">Edit</button>' +
+        '<button class="pm-card-btn danger" onclick="showToast(\'Remove ' + type + '?\')">Remove</button>' +
+        '</div>';
+
+      pmGrid.appendChild(newCard);
+      closeAddMethodModal();
+      showToast('নতুন পেমেন্ট পদ্ধতি যোগ হয়েছে: ' + type);
+    }
+
+    // ═══ EDIT PAYMENT METHOD MODAL ═══
+    var currentEditMethod = null;
+
+    function openEditMethodModal(type, account, holder) {
+      currentEditMethod = { type: type, account: account, holder: holder };
+      document.getElementById('editMethodType').value = type;
+      document.getElementById('editMethodAccount').value = account;
+      document.getElementById('editMethodHolder').value = holder;
+      document.getElementById('editMethodModal').classList.add('show');
+    }
+
+    function closeEditMethodModal() {
+      document.getElementById('editMethodModal').classList.remove('show');
+      currentEditMethod = null;
+    }
+
+    function saveEditMethod() {
+      var account = document.getElementById('editMethodAccount').value.trim();
+      var holder = document.getElementById('editMethodHolder').value.trim();
+
+      if (!account) { showToast('অ্যাকাউন্ট নম্বর দিন / Please enter account number'); return; }
+      if (!holder) { showToast('অ্যাকাউন্ট ধারকের নাম দিন / Please enter account holder name'); return; }
+
+      var methodType = currentEditMethod ? currentEditMethod.type : 'Method';
+      closeEditMethodModal();
+      showToast('পেমেন্ট পদ্ধতি আপডেট হয়েছে: ' + methodType);
+    }
+
+    // Close modals on overlay click
+    document.getElementById('addMethodModal').addEventListener('click', function(e) {
+      if (e.target === this) closeAddMethodModal();
+    });
+    document.getElementById('editMethodModal').addEventListener('click', function(e) {
+      if (e.target === this) closeEditMethodModal();
+    });
   </script>
 </body>
 </html>

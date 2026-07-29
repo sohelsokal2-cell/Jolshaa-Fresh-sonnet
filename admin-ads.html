@@ -292,6 +292,29 @@
 
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10000; display: none; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: white; border-radius: 16px; width: 500px; max-width: 94vw; max-height: 88vh; overflow-y: auto; box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
+    .modal-hdr { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 0; }
+    .modal-hdr h3 { font-family: var(--font-en); font-size: 15px; font-weight: 700; color: var(--text-dark); margin: 0; }
+    .modal-hdr-bn { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .modal-close { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--bg-dark); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-light); transition: all 0.15s; }
+    .modal-close:hover { background: var(--red-pale); color: var(--red); }
+    .modal-body { padding: 18px 22px; }
+    .modal-body .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .modal-body .form-group { margin-bottom: 14px; }
+    .modal-body label { display: block; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
+    .modal-body label .label-bn { font-family: var(--font-bn); font-weight: 400; color: var(--text-light); font-size: 10px; margin-left: 4px; }
+    .modal-body input, .modal-body select, .modal-body textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--font-en); font-size: 12px; color: var(--text-dark); background: var(--bg); outline: none; transition: border 0.15s; }
+    .modal-body input:focus, .modal-body select:focus, .modal-body textarea:focus { border-color: var(--teal); }
+    .modal-body textarea { resize: vertical; min-height: 60px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 18px; border-top: 1px solid var(--border); }
+    .modal-footer .btn-cancel { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: white; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); cursor: pointer; transition: all 0.15s; }
+    .modal-footer .btn-cancel:hover { background: var(--bg); }
+    .modal-footer .btn-submit { padding: 8px 16px; border-radius: 8px; border: none; background: var(--teal); font-family: var(--font-en); font-size: 11px; font-weight: 600; color: white; cursor: pointer; transition: all 0.15s; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .modal-footer .btn-submit:hover { background: var(--teal-hover); }
   </style>
 </head>
 <body>
@@ -498,7 +521,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Export
             </button>
-            <button class="btn-primary-sm" onclick="showToast('নতুন বিজ্ঞাপন তৈরি করছেন...')">
+            <button class="btn-primary-sm" onclick="openNewAdModal()">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               New Ad
             </button>
@@ -805,6 +828,72 @@
     </div><!-- /main-inner -->
   </div>
 
+  <!-- NEW AD MODAL -->
+  <div class="modal-overlay" id="newAdModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3>Create New Ad</h3>
+          <div class="modal-hdr-bn">নতুন বিজ্ঞাপন তৈরি করুন</div>
+        </div>
+        <button class="modal-close" onclick="closeNewAdModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Advertiser <span class="label-bn">বিজ্ঞাপনদাতা</span></label>
+            <input type="text" id="adAdvertiser" placeholder="e.g. FashionBD">
+          </div>
+          <div class="form-group">
+            <label>Ad Type <span class="label-bn">বিজ্ঞাপনের ধরন</span></label>
+            <select id="adType">
+              <option value="Image">Image — ছবি</option>
+              <option value="Video">Video — ভিডিও</option>
+              <option value="Carousel">Carousel — ক্যারোসেল</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Ad Title <span class="label-bn">বিজ্ঞাপনের শিরোনাম</span></label>
+          <input type="text" id="adTitle" placeholder="e.g. বিশেষ ঈদ অফার — ৫০% ছাড়">
+        </div>
+        <div class="form-group">
+          <label>Description <span class="label-bn">বিবরণ</span></label>
+          <textarea id="adDescription" placeholder="Ad description or message..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Budget (৳) <span class="label-bn">বাজেট</span></label>
+            <input type="number" id="adBudget" placeholder="e.g. 50000">
+          </div>
+          <div class="form-group">
+            <label>Duration (days) <span class="label-bn">মেয়াদ</span></label>
+            <input type="number" id="adDuration" placeholder="e.g. 7" value="7">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Target Audience <span class="label-bn">লক্ষ্য দর্শক</span></label>
+          <select id="adAudience">
+            <option value="all">All Users — সকল ব্যবহারকারী</option>
+            <option value="18-24">Age 18–24</option>
+            <option value="25-34">Age 25–34</option>
+            <option value="35-44">Age 35–44</option>
+            <option value="45+">Age 45+</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeNewAdModal()">Cancel</button>
+        <button class="btn-submit" onclick="createNewAd()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create Ad
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" style="position:fixed;bottom:24px;left:calc(var(--sb-w) + 50%);transform:translateX(-50%) translateY(16px);background:#111;color:white;padding:9px 18px;border-radius:10px;font-family:'Inter',sans-serif;font-size:12.5px;z-index:9999;opacity:0;transition:all 0.28s;pointer-events:none;white-space:nowrap"></div>
 
 <script>
@@ -1038,6 +1127,63 @@
         </div>`;
     });
   }
+
+  // ═══ NEW AD MODAL ═══
+  function openNewAdModal() {
+    document.getElementById('newAdModal').classList.add('show');
+  }
+
+  function closeNewAdModal() {
+    document.getElementById('newAdModal').classList.remove('show');
+    document.getElementById('adAdvertiser').value = '';
+    document.getElementById('adType').value = 'Image';
+    document.getElementById('adTitle').value = '';
+    document.getElementById('adDescription').value = '';
+    document.getElementById('adBudget').value = '';
+    document.getElementById('adDuration').value = '7';
+    document.getElementById('adAudience').value = 'all';
+  }
+
+  function createNewAd() {
+    const adv = document.getElementById('adAdvertiser').value.trim();
+    const type = document.getElementById('adType').value;
+    const title = document.getElementById('adTitle').value.trim();
+    const desc = document.getElementById('adDescription').value.trim();
+    const budget = document.getElementById('adBudget').value.trim();
+    const duration = document.getElementById('adDuration').value.trim();
+    const audience = document.getElementById('adAudience').value;
+
+    if (!adv) { showToast('বিজ্ঞাপনদাতার নাম দিন / Please enter advertiser name'); return; }
+    if (!title) { showToast('বিজ্ঞাপনের শিরোনাম দিন / Please enter ad title'); return; }
+    if (!budget) { showToast('বাজেট দিন / Please enter budget'); return; }
+
+    const av = adv.charAt(0);
+    const colors = ['#ec4899','#0ea5e9','#16a34a','#7c3aed','#d97706','#dc2626','#1B6B5A'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    const newAd = {
+      adv: adv,
+      av: av,
+      color: color,
+      title: title,
+      type: type,
+      status: 'pending',
+      impressions: '—',
+      clicks: '—',
+      ctr: '—',
+      spend: '—'
+    };
+
+    ads.unshift(newAd);
+    renderAdsTable(ads);
+    closeNewAdModal();
+    showToast(`নতুন বিজ্ঞাপন তৈরি হয়েছে: ${title.substring(0, 30)}...`);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('newAdModal').addEventListener('click', function(e) {
+    if (e.target === this) closeNewAdModal();
+  });
 
   // ═══ INIT ═══
   window.addEventListener('DOMContentLoaded', () => {

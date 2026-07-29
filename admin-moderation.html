@@ -324,6 +324,31 @@
     /* Toast */
     #toast { position: fixed; bottom: 24px; left: calc(var(--sb-w) + 50%); transform: translateX(-50%) translateY(16px); background: #111; color: white; padding: 9px 18px; border-radius: 10px; font-family: 'Inter', sans-serif; font-size: 12.5px; z-index: 9999; opacity: 0; transition: all 0.28s; pointer-events: none; white-space: nowrap; }
 
+    /* ═══════════ MODAL ═══════════ */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+    .modal-overlay.open { display:flex; }
+    .modal-box { background:var(--card-bg); border-radius:var(--radius-lg); width:520px; max-width:95vw; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-md); border:1px solid var(--border); animation:modalIn 0.25s ease; }
+    @keyframes modalIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .modal-hdr { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border); }
+    .modal-title { font-family:var(--font-en); font-size:15px; font-weight:700; color:var(--text-dark); }
+    .modal-close { width:30px; height:30px; border-radius:8px; border:none; background:var(--bg); cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-light); transition:all 0.16s; }
+    .modal-close:hover { background:var(--red-pale); color:var(--red); }
+    .modal-body { padding:20px; }
+    .form-group { margin-bottom:16px; }
+    .form-label { font-family:var(--font-en); font-size:12px; font-weight:600; color:var(--text-mid); margin-bottom:6px; display:block; }
+    .form-input { width:100%; padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--bg); font-family:var(--font-en); font-size:13px; color:var(--text-dark); outline:none; transition:all 0.18s; }
+    .form-input:focus { border-color:var(--teal); background:white; box-shadow:0 0 0 3px rgba(27,107,90,0.08); }
+    .form-select { width:100%; padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--bg); font-family:var(--font-en); font-size:13px; color:var(--text-dark); outline:none; cursor:pointer; transition:all 0.18s; }
+    .form-select:focus { border-color:var(--teal); background:white; }
+    .form-textarea { width:100%; padding:9px 12px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:var(--bg); font-family:var(--font-en); font-size:13px; color:var(--text-dark); outline:none; resize:vertical; min-height:80px; transition:all 0.18s; }
+    .form-textarea:focus { border-color:var(--teal); background:white; box-shadow:0 0 0 3px rgba(27,107,90,0.08); }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .modal-footer { display:flex; align-items:center; justify-content:flex-end; gap:8px; padding:14px 20px; border-top:1px solid var(--border); }
+    .btn-cancel { padding:8px 16px; border-radius:var(--radius-sm); border:1.5px solid var(--border); background:transparent; font-family:var(--font-en); font-size:12px; font-weight:600; color:var(--text-mid); cursor:pointer; transition:all 0.16s; }
+    .btn-cancel:hover { background:var(--bg); }
+    .btn-submit { padding:8px 18px; border-radius:var(--radius-sm); border:none; background:var(--teal); font-family:var(--font-en); font-size:12px; font-weight:700; color:white; cursor:pointer; transition:all 0.16s; box-shadow:0 2px 8px rgba(27,107,90,0.24); }
+    .btn-submit:hover { background:var(--teal-hover); }
+
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
   </style>
@@ -527,7 +552,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Export Report
             </button>
-            <button class="btn-primary-sm" onclick="showToast('নতুন মডারেশন রুল তৈরি হচ্ছে...')">
+            <button class="btn-primary-sm" onclick="openRuleModal()">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               New Rule
             </button>
@@ -1220,6 +1245,75 @@
     </div><!-- /main-inner -->
   </div>
 
+  <!-- NEW RULE MODAL -->
+  <div class="modal-overlay" id="newRuleModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div class="modal-title">Create New Moderation Rule</div>
+        <button class="modal-close" onclick="closeRuleModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Rule Name *</label>
+          <input type="text" class="form-input" id="ruleName" placeholder="e.g. Profanity Filter, Spam Detection"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Rule Type *</label>
+            <select class="form-select" id="ruleType">
+              <option value="keyword">Keyword Filter</option>
+              <option value="spam">Spam Detection</option>
+              <option value="link">Link Filter</option>
+              <option value="media">Media Filter</option>
+              <option value="behavior">Behavior Analysis</option>
+              <option value="newaccount">New Account Restriction</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Action *</label>
+            <select class="form-select" id="ruleAction">
+              <option value="hide">Hide Content</option>
+              <option value="flag">Flag for Review</option>
+              <option value="block">Block Immediately</option>
+              <option value="warn">Warn User</option>
+              <option value="restrict">Restrict Account</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-textarea" id="ruleDesc" placeholder="Describe what this rule does and when it should trigger..."></textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Priority</label>
+            <select class="form-select" id="rulePriority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Status</label>
+            <select class="form-select" id="ruleStatus">
+              <option value="active">Active</option>
+              <option value="paused">Paused (Draft)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeRuleModal()">Cancel</button>
+        <button class="btn-submit" onclick="addRule()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Create Rule
+        </button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast"></div>
 
 <script>
@@ -1257,6 +1351,79 @@
     clearTimeout(window._tt);
     window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(16px)'; }, 2400);
   }
+
+  function openRuleModal() {
+    document.getElementById('newRuleModal').classList.add('open');
+  }
+
+  function closeRuleModal() {
+    document.getElementById('newRuleModal').classList.remove('open');
+    document.getElementById('ruleName').value = '';
+    document.getElementById('ruleDesc').value = '';
+    document.getElementById('ruleType').value = 'keyword';
+    document.getElementById('ruleAction').value = 'hide';
+    document.getElementById('rulePriority').value = 'medium';
+    document.getElementById('ruleStatus').value = 'active';
+  }
+
+  function addRule() {
+    const name = document.getElementById('ruleName').value.trim();
+    const type = document.getElementById('ruleType').value;
+    const action = document.getElementById('ruleAction').value;
+    const desc = document.getElementById('ruleDesc').value.trim();
+    const priority = document.getElementById('rulePriority').value;
+    const status = document.getElementById('ruleStatus').value;
+
+    if (!name) {
+      showToast('Please enter a rule name');
+      return;
+    }
+
+    const typeIcons = { keyword:'🛡️', spam:'🤖', link:'🔗', media:'🖼️', behavior:'📊', newaccount:'👤' };
+    const typeClasses = { keyword:'ri-profanity', spam:'ri-spam', link:'ri-links', media:'ri-media', behavior:'ri-newacc', newaccount:'ri-newacc' };
+
+    const statusClass = status === 'active' ? 'rs-active' : 'rs-paused';
+    const statusText = status === 'active' ? '● Active' : '● Paused';
+
+    const card = document.createElement('div');
+    card.className = 'rule-card';
+    card.style.animation = 'modalIn 0.3s ease';
+    card.innerHTML = `
+      <div class="rule-top">
+        <div class="rule-info">
+          <div class="rule-icon ${typeClasses[type] || 'ri-profanity'}">${typeIcons[type] || '🛡️'}</div>
+          <div>
+            <div class="rule-name">${name}</div>
+            <div class="rule-bn">${action.charAt(0).toUpperCase() + action.slice(1)} · ${priority} priority</div>
+          </div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" ${status === 'active' ? 'checked' : ''} onchange="toggleRule(this, '${name}')"/>
+          <div class="toggle-track"></div>
+          <div class="toggle-thumb"></div>
+        </label>
+      </div>
+      <div class="rule-desc">${desc || 'Custom moderation rule created by admin.'}</div>
+      <div class="rule-stats">
+        <div class="rs-item"><div class="rs-val">0</div><div class="rs-label">Caught This Week</div></div>
+        <div class="rs-item"><div class="rs-val">—</div><div class="rs-label">Accuracy</div></div>
+        <div class="rs-item"><div class="rs-val">0</div><div class="rs-label">False Positives</div></div>
+      </div>
+      <div class="rule-bottom">
+        <span class="rule-status ${statusClass}">${statusText}</span>
+        <button class="btn-text-sm" onclick="showToast('রুল সেটিংস খুলছেন...')">Configure →</button>
+      </div>
+    `;
+
+    const container = document.querySelector('.auto-rules');
+    container.insertBefore(card, container.firstChild);
+    closeRuleModal();
+    showToast('Rule created successfully: ' + name);
+  }
+
+  document.getElementById('newRuleModal').addEventListener('click', function(e) {
+    if (e.target === this) closeRuleModal();
+  });
 </script>
 </body>
 </html>

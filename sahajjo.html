@@ -501,6 +501,316 @@
       .filter-chips { gap: 5px; }
       .chip-filter { padding: 6px 10px; font-size: 11.5px; }
     }
+
+    /* ═══════════════════════════ REQUEST HELP MODAL ═══════════════════════════ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px; opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-card {
+      background: var(--card-bg); border-radius: var(--radius-xl);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.25); width: 100%; max-width: 560px;
+      max-height: 90vh; overflow: hidden; position: relative;
+      transform: translateY(20px) scale(0.97); transition: transform 0.25s ease;
+      display: flex; flex-direction: column;
+    }
+    .modal-overlay.open .modal-card { transform: translateY(0) scale(1); }
+
+    /* ─── Modal Header ─── */
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 22px; border-bottom: 1px solid var(--border-light);
+      background: linear-gradient(135deg, #fff2f0, #fde5e0);
+      flex-shrink: 0;
+    }
+    .modal-header-left { display: flex; align-items: center; gap: 10px; }
+    .modal-header-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .modal-title-bn { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .modal-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+    .modal-close {
+      width: 32px; height: 32px; border-radius: 10px; border: none;
+      background: rgba(255,255,255,0.7); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); transition: all 0.18s; flex-shrink: 0;
+    }
+    .modal-close:hover { background: white; color: var(--coral); }
+
+    /* ─── Step Indicator ─── */
+    .step-indicator {
+      display: flex; align-items: center; justify-content: center; gap: 0;
+      padding: 18px 22px 0; flex-shrink: 0;
+    }
+    .step-item {
+      display: flex; align-items: center; gap: 8px; position: relative;
+    }
+    .step-circle {
+      width: 32px; height: 32px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-en); font-size: 12px; font-weight: 700;
+      border: 2px solid var(--border); background: var(--off-white);
+      color: var(--text-light); transition: all 0.3s ease; flex-shrink: 0;
+    }
+    .step-item.active .step-circle {
+      border-color: var(--coral); background: var(--coral); color: white;
+      box-shadow: 0 3px 12px rgba(232,92,74,0.3);
+    }
+    .step-item.done .step-circle {
+      border-color: var(--teal); background: var(--teal); color: white;
+    }
+    .step-circle-check { display: none; }
+    .step-item.done .step-circle-check { display: block; }
+    .step-item.done .step-circle-num { display: none; }
+    .step-label {
+      font-family: var(--font-bn); font-size: 12px; font-weight: 600;
+      color: var(--text-light); transition: color 0.3s; white-space: nowrap;
+    }
+    .step-item.active .step-label { color: var(--coral); }
+    .step-item.done .step-label { color: var(--teal); }
+    .step-line {
+      width: 40px; height: 2px; background: var(--border);
+      margin: 0 8px; border-radius: 2px; transition: background 0.3s;
+    }
+    .step-line.done { background: var(--teal); }
+
+    /* ─── Modal Body (scrollable) ─── */
+    .modal-body { flex: 1; overflow-y: auto; position: relative; }
+    .modal-body::-webkit-scrollbar { width: 4px; }
+    .modal-body::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ─── Step Panels ─── */
+    .step-panel {
+      display: none; padding: 20px 22px 10px;
+      animation: stepFadeIn 0.35s ease;
+    }
+    .step-panel.active { display: block; }
+    @keyframes stepFadeIn {
+      from { opacity: 0; transform: translateX(16px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+    .step-heading {
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 3px;
+    }
+    .step-heading-en {
+      font-family: var(--font-en); font-size: 11px; color: var(--text-light);
+      margin-bottom: 18px; display: block;
+    }
+
+    /* ═══ STEP 1 — Category Cards ═══ */
+    .cat-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cat-card {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      padding: 18px 10px 14px; border-radius: 14px;
+      border: 2px solid var(--border-light); background: var(--off-white);
+      cursor: pointer; transition: all 0.22s ease; position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(232,92,74,0.06), rgba(232,92,74,0.02));
+      opacity: 0; transition: opacity 0.22s;
+    }
+    .cat-card:hover { border-color: rgba(232,92,74,0.3); transform: translateY(-2px); }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card.selected {
+      border-color: var(--coral); background: white;
+      box-shadow: 0 4px 16px rgba(232,92,74,0.15), 0 0 0 3px rgba(232,92,74,0.08);
+    }
+    .cat-card.selected::before { opacity: 1; }
+    .cat-card-icon {
+      width: 52px; height: 52px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; position: relative; z-index: 1;
+      transition: transform 0.22s;
+    }
+    .cat-card.selected .cat-card-icon { transform: scale(1.1); }
+    .cci-medical { background: linear-gradient(135deg,#fff0f0,#fecaca); border: 2px solid rgba(239,68,68,0.15); }
+    .cci-flood   { background: linear-gradient(135deg,#eff6ff,#bfdbfe); border: 2px solid rgba(59,130,246,0.15); }
+    .cci-fire    { background: linear-gradient(135deg,#fff7ed,#fed7aa); border: 2px solid rgba(234,88,12,0.15); }
+    .cci-lost    { background: linear-gradient(135deg,#f5f3ff,#ddd6fe); border: 2px solid rgba(124,58,237,0.15); }
+    .cci-food    { background: linear-gradient(135deg,#f0fdf4,#bbf7d0); border: 2px solid rgba(22,163,74,0.15); }
+    .cci-shelter { background: linear-gradient(135deg,#fffbeb,#fde68a); border: 2px solid rgba(217,119,6,0.15); }
+    .cat-card-name { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); position: relative; z-index: 1; }
+    .cat-card-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); position: relative; z-index: 1; }
+    .cat-card-check {
+      position: absolute; top: 8px; right: 8px; width: 20px; height: 20px;
+      border-radius: 50%; background: var(--coral); display: none;
+      align-items: center; justify-content: center; z-index: 2;
+    }
+    .cat-card.selected .cat-card-check { display: flex; }
+
+    /* ═══ STEP 2 — Details ═══ */
+    .urg-card-options { display: flex; gap: 10px; }
+    .urg-card {
+      flex: 1; display: flex; align-items: center; gap: 8px;
+      padding: 14px 12px; border-radius: 12px;
+      border: 2px solid var(--border-light); background: var(--off-white);
+      cursor: pointer; transition: all 0.22s; position: relative;
+    }
+    .urg-card:hover { border-color: rgba(232,92,74,0.3); }
+    .urg-card.selected { border-color: var(--coral); background: white; box-shadow: 0 3px 12px rgba(232,92,74,0.12); }
+    .urg-card-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      transition: box-shadow 0.3s;
+    }
+    .urg-card-dot-immediate { background: #e84343; }
+    .urg-card.selected .urg-card-dot-immediate { box-shadow: 0 0 0 4px rgba(232,67,67,0.2); animation: urgGlow 1.3s ease-in-out infinite; }
+    .urg-card-dot-hours { background: #d97706; }
+    .urg-card.selected .urg-card-dot-hours { box-shadow: 0 0 0 4px rgba(217,119,6,0.2); }
+    .urg-card-dot-days { background: #16a34a; }
+    .urg-card.selected .urg-card-dot-days { box-shadow: 0 0 0 4px rgba(22,163,74,0.15); }
+    @keyframes urgGlow { 0%,100%{box-shadow:0 0 0 4px rgba(232,67,67,0.2)}50%{box-shadow:0 0 0 7px rgba(232,67,67,0.06)} }
+    .urg-card-text { flex: 1; }
+    .urg-card-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .urg-card-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .urg-card-radio {
+      width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .urg-card.selected .urg-card-radio { border-color: var(--coral); }
+    .urg-card.selected .urg-card-radio::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+
+    .detail-field { margin-top: 18px; }
+    .detail-label { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; display: block; }
+    .detail-label-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); font-weight: 400; }
+    .detail-label-req { color: var(--coral); margin-left: 2px; }
+    .detail-input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
+      outline: none; transition: all 0.2s;
+    }
+    .detail-input:focus { border-color: var(--coral); background: white; box-shadow: 0 0 0 3px rgba(232,92,74,0.08); }
+    .detail-input::placeholder { color: var(--text-xlight); }
+    .detail-input:disabled { opacity: 0.5; cursor: not-allowed; background: #f0ece5; }
+    textarea.detail-input { resize: vertical; min-height: 80px; line-height: 1.55; }
+    .detail-char-count { font-family: var(--font-en); font-size: 11px; color: var(--text-light); text-align: right; margin-top: 4px; }
+
+    /* ═══ STEP 3 — Location & Preview ═══ */
+    .preview-section { margin-top: 10px; }
+    .preview-label { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .preview-label svg { color: var(--coral); }
+    .preview-card {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: 14px; box-shadow: var(--shadow-xs); overflow: hidden;
+      position: relative;
+    }
+    .preview-card::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; border-radius: 14px 0 0 14px;
+    }
+    .prev-urg-immediate::before { background: #e84343; }
+    .prev-urg-hours::before    { background: #d97706; }
+    .prev-urg-days::before     { background: #16a34a; }
+    .prev-top { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px 8px 18px; }
+    .prev-cat-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0; border: 2px solid transparent;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .prev-cat-medical { background: linear-gradient(135deg,#fff0f0,#fecaca); border-color: rgba(239,68,68,0.15); }
+    .prev-cat-flood   { background: linear-gradient(135deg,#eff6ff,#bfdbfe); border-color: rgba(59,130,246,0.15); }
+    .prev-cat-fire    { background: linear-gradient(135deg,#fff7ed,#fed7aa); border-color: rgba(234,88,12,0.15); }
+    .prev-cat-lost    { background: linear-gradient(135deg,#f5f3ff,#ddd6fe); border-color: rgba(124,58,237,0.15); }
+    .prev-cat-food    { background: linear-gradient(135deg,#f0fdf4,#bbf7d0); border-color: rgba(22,163,74,0.15); }
+    .prev-cat-shelter { background: linear-gradient(135deg,#fffbeb,#fde68a); border-color: rgba(217,119,6,0.15); }
+    .prev-main { flex: 1; min-width: 0; }
+    .prev-urg-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 20px; margin-bottom: 5px; }
+    .prev-urg-pill-bn { font-family: var(--font-bn); font-size: 10px; font-weight: 700; }
+    .prev-urg-pill-en { font-family: var(--font-en); font-size: 8px; font-weight: 600; }
+    .prev-up-immediate { background: rgba(232,67,67,0.10); }
+    .prev-up-immediate .prev-urg-pill-bn, .prev-up-immediate .prev-urg-pill-en { color: #e84343; }
+    .prev-up-hours { background: rgba(217,119,6,0.10); }
+    .prev-up-hours .prev-urg-pill-bn, .prev-up-hours .prev-urg-pill-en { color: #d97706; }
+    .prev-up-days { background: rgba(22,163,74,0.08); }
+    .prev-up-days .prev-urg-pill-bn, .prev-up-days .prev-urg-pill-en { color: #16a34a; }
+    .prev-title { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); line-height: 1.3; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prev-desc { font-family: var(--font-bn); font-size: 11.5px; color: var(--text-mid); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .prev-requester { display: flex; align-items: center; gap: 7px; padding: 8px 14px 10px 18px; border-top: 1px solid var(--border-light); }
+    .prev-req-av { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg,var(--coral),#f97316); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 10px; font-weight: 700; color: white; flex-shrink: 0; }
+    .prev-req-name { font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--text-dark); }
+    .prev-req-loc { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); display: flex; align-items: center; gap: 3px; margin-top: 1px; }
+
+    /* ─── Modal Footer ─── */
+    .modal-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px; border-top: 1px solid var(--border-light);
+      flex-shrink: 0; background: var(--card-bg);
+    }
+    .modal-footer-left { display: flex; align-items: center; gap: 8px; }
+    .modal-btn-back {
+      display: flex; align-items: center; gap: 5px; padding: 9px 16px;
+      border-radius: 10px; border: 1.5px solid var(--border); background: var(--card-bg);
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-mid);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .modal-btn-back:hover { border-color: var(--text-light); color: var(--text-dark); }
+    .modal-btn-back.hidden { display: none; }
+    .modal-footer-right { display: flex; align-items: center; gap: 10px; }
+    .modal-btn-cancel {
+      padding: 9px 18px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: var(--card-bg); font-family: var(--font-bn); font-size: 13px;
+      font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    }
+    .modal-btn-cancel:hover { border-color: var(--text-light); color: var(--text-dark); }
+    .modal-btn-next {
+      display: flex; align-items: center; gap: 6px; padding: 9px 22px;
+      border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--coral), var(--coral-deep));
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white;
+      box-shadow: 0 3px 12px rgba(232,92,74,0.28); transition: all 0.2s;
+    }
+    .modal-btn-next:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(232,92,74,0.38); }
+    .modal-btn-next:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .modal-btn-submit {
+      display: flex; align-items: center; gap: 7px; padding: 9px 24px;
+      border-radius: 10px; border: none; cursor: pointer;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white;
+      box-shadow: 0 3px 12px rgba(27,107,90,0.28); transition: all 0.2s;
+    }
+    .modal-btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(27,107,90,0.38); }
+    .modal-btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .modal-btn-submit.hidden, .modal-btn-next.hidden { display: none; }
+    .modal-spinner {
+      width: 14px; height: 14px; border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .modal-btn-submit.loading .modal-spinner { display: block; }
+    .modal-btn-submit.loading .modal-btn-text { display: none; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── Modal Toast ─── */
+    .modal-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      padding: 10px 20px; border-radius: 10px; font-family: var(--font-bn);
+      font-size: 13px; font-weight: 600; color: white; z-index: 600;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    .modal-toast.show { opacity: 1; }
+    .modal-toast.success { background: var(--coral); }
+    .modal-toast.error { background: #e84343; }
+
+    /* ─── Modal Responsive ─── */
+    @media (max-width: 620px) {
+      .modal-overlay { padding: 8px; }
+      .modal-card { max-height: 96vh; }
+      .cat-cards { grid-template-columns: repeat(2, 1fr); }
+      .urg-card-options { flex-direction: column; }
+      .step-label { display: none; }
+      .step-line { width: 28px; }
+      .step-heading { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
@@ -1021,6 +1331,264 @@
   </div><!-- /content-area -->
 </div>
 
+<!-- ════════════ REQUEST HELP MODAL ════════════ -->
+<div class="modal-overlay" id="requestModal" onclick="if(event.target===this)closeRequestModal()">
+  <div class="modal-card">
+
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div>
+          <div class="modal-title-bn">সাহায্যের অনুরোধ পাঠাও</div>
+          <div class="modal-title-en">Request Help from Community</div>
+        </div>
+      </div>
+      <button class="modal-close" onclick="closeRequestModal()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="step-indicator">
+      <div class="step-item active" data-step="1">
+        <div class="step-circle">
+          <span class="step-circle-num">1</span>
+          <svg class="step-circle-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="step-label">ক্যাটাগরি</span>
+      </div>
+      <div class="step-line" data-line="1"></div>
+      <div class="step-item" data-step="2">
+        <div class="step-circle">
+          <span class="step-circle-num">2</span>
+          <svg class="step-circle-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="step-label">বিস্তারিত</span>
+      </div>
+      <div class="step-line" data-line="2"></div>
+      <div class="step-item" data-step="3">
+        <div class="step-circle">
+          <span class="step-circle-num">3</span>
+          <svg class="step-circle-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <span class="step-label">পাঠাও</span>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body">
+
+      <!-- ═══ STEP 1 — Category ═══ -->
+      <div class="step-panel active" id="step1">
+        <div class="step-heading">কী ধরনের সাহায্য দরকার?</div>
+        <span class="step-heading-en">What kind of help is needed?</span>
+
+        <div class="cat-cards" id="modalCatCards">
+          <div class="cat-card selected" data-value="চিকিৎসা" data-icon="🏥" data-css="medical" onclick="modalSelectCategory(this)">
+            <div class="cat-card-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cat-card-icon cci-medical">🏥</div>
+            <div class="cat-card-name">চিকিৎসা</div>
+            <div class="cat-card-en">Medical</div>
+          </div>
+          <div class="cat-card" data-value="বন্যা" data-icon="🌊" data-css="flood" onclick="modalSelectCategory(this)">
+            <div class="cat-card-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cat-card-icon cci-flood">🌊</div>
+            <div class="cat-card-name">বন্যা</div>
+            <div class="cat-card-en">Flood</div>
+          </div>
+          <div class="cat-card" data-value="আগুন" data-icon="🔥" data-css="fire" onclick="modalSelectCategory(this)">
+            <div class="cat-card-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cat-card-icon cci-fire">🔥</div>
+            <div class="cat-card-name">আগুন</div>
+            <div class="cat-card-en">Fire</div>
+          </div>
+          <div class="cat-card" data-value="হারানো" data-icon="👤" data-css="lost" onclick="modalSelectCategory(this)">
+            <div class="cat-card-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cat-card-icon cci-lost">👤</div>
+            <div class="cat-card-name">হারানো</div>
+            <div class="cat-card-en">Lost</div>
+          </div>
+          <div class="cat-card" data-value="খাবার" data-icon="🍚" data-css="food" onclick="modalSelectCategory(this)">
+            <div class="cat-card-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cat-card-icon cci-food">🍚</div>
+            <div class="cat-card-name">খাবার</div>
+            <div class="cat-card-en">Food</div>
+          </div>
+          <div class="cat-card" data-value="আশ্রয়" data-icon="🏠" data-css="shelter" onclick="modalSelectCategory(this)">
+            <div class="cat-card-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+            <div class="cat-card-icon cci-shelter">🏠</div>
+            <div class="cat-card-name">আশ্রয়</div>
+            <div class="cat-card-en">Shelter</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ STEP 2 — Details ═══ -->
+      <div class="step-panel" id="step2">
+        <div class="step-heading">বিস্তারিত তথ্য দাও</div>
+        <span class="step-heading-en">Provide details about your request</span>
+
+        <!-- Urgency -->
+        <label class="detail-label">জরুরি মাত্রা / Urgency <span class="detail-label-req">*</span></label>
+        <div class="urg-card-options" id="modalUrgCards">
+          <div class="urg-card selected" data-value="এখনই" data-urg="immediate" onclick="modalSelectUrgency(this)">
+            <div class="urg-card-dot urg-card-dot-immediate"></div>
+            <div class="urg-card-text">
+              <div class="urg-card-bn">এখনই</div>
+              <div class="urg-card-en">Immediate</div>
+            </div>
+            <div class="urg-card-radio"></div>
+          </div>
+          <div class="urg-card" data-value="কয়েক ঘণ্টা" data-urg="hours" onclick="modalSelectUrgency(this)">
+            <div class="urg-card-dot urg-card-dot-hours"></div>
+            <div class="urg-card-text">
+              <div class="urg-card-bn">কয়েক ঘণ্টা</div>
+              <div class="urg-card-en">Within hours</div>
+            </div>
+            <div class="urg-card-radio"></div>
+          </div>
+          <div class="urg-card" data-value="কয়েক দিন" data-urg="days" onclick="modalSelectUrgency(this)">
+            <div class="urg-card-dot urg-card-dot-days"></div>
+            <div class="urg-card-text">
+              <div class="urg-card-bn">কয়েক দিন</div>
+              <div class="urg-card-en">Within days</div>
+            </div>
+            <div class="urg-card-radio"></div>
+          </div>
+        </div>
+
+        <!-- Title -->
+        <div class="detail-field">
+          <label class="detail-label">বিষয় / Title <span class="detail-label-req">*</span></label>
+          <input type="text" class="detail-input" id="modalInputTitle" placeholder="যেমন: রক্ত দরকার — A+ গ্রুপ" maxlength="100" oninput="modalUpdatePreview()" />
+          <div class="detail-char-count"><span id="modalTitleCount">0</span>/100</div>
+        </div>
+
+        <!-- Description -->
+        <div class="detail-field">
+          <label class="detail-label">বিবরণ / Description <span class="detail-label-req">*</span></label>
+          <textarea class="detail-input" id="modalInputDesc" placeholder="বিস্তারিত লেখো — কী ধরনের সাহায্য দরকার, কোথায়, কার জন্য..." maxlength="500" rows="3" oninput="modalUpdatePreview()"></textarea>
+          <div class="detail-char-count"><span id="modalDescCount">0</span>/500</div>
+        </div>
+      </div>
+
+      <!-- ═══ STEP 3 — Location & Submit ═══ -->
+      <div class="step-panel" id="step3">
+        <div class="step-heading">কোথায় সাহায্য দরকার?</div>
+        <span class="step-heading-en">Where is help needed?</span>
+
+        <!-- Division -->
+        <div class="detail-field" style="margin-top:0">
+          <label class="detail-label">বিভাগ / Division <span class="detail-label-req">*</span></label>
+          <select class="detail-input" id="modalInputDivision" onchange="onDivisionChange()">
+            <option value="">বিভাগ বাছাই করো</option>
+            <option value="ঢাকা">ঢাকা বিভাগ / Dhaka</option>
+            <option value="চট্টগ্রাম">চট্টগ্রাম বিভাগ / Chittagong</option>
+            <option value="খুলনা">খুলনা বিভাগ / Khulna</option>
+            <option value="রাজশাহী">রাজশাহী বিভাগ / Rajshahi</option>
+            <option value="বরিশাল">বরিশাল বিভাগ / Barisal</option>
+            <option value="সিলেট">সিলেট বিভাগ / Sylhet</option>
+            <option value="রংপুর">রংপুর বিভাগ / Rangpur</option>
+            <option value="ময়মনসিংহ">ময়মনসিংহ বিভাগ / Mymensingh</option>
+          </select>
+        </div>
+
+        <!-- District -->
+        <div class="detail-field">
+          <label class="detail-label">জেলা / District <span class="detail-label-req">*</span></label>
+          <select class="detail-input" id="modalInputDistrict" onchange="onDistrictChange()" disabled>
+            <option value="">প্রথমে বিভাগ বাছাই করো</option>
+          </select>
+        </div>
+
+        <!-- Upazila -->
+        <div class="detail-field">
+          <label class="detail-label">উপজেলা / Upazila <span class="detail-label-req">*</span></label>
+          <select class="detail-input" id="modalInputUpazila" onchange="modalUpdatePreview()" disabled>
+            <option value="">প্রথমে জেলা বাছাই করো</option>
+          </select>
+        </div>
+
+        <!-- Village / Area -->
+        <div class="detail-field">
+          <label class="detail-label">গ্রাম/বাসা / Village or Area</label>
+          <input type="text" class="detail-input" id="modalInputVillage" placeholder="যেমন: রাস্তা নাম, এলাকার নাম" maxlength="80" oninput="modalUpdatePreview()" />
+        </div>
+
+        <!-- House / Building No -->
+        <div class="detail-field">
+          <label class="detail-label">বাড়ি/বিল্ডিং নং / House or Building No</label>
+          <input type="text" class="detail-input" id="modalInputBuilding" placeholder="যেমন: বাড়ি ১২, ফ্ল্যাট ৪বি" maxlength="50" oninput="modalUpdatePreview()" />
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-section">
+          <div class="preview-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            লাইভ প্রিভিউ / Live Preview
+          </div>
+          <div class="preview-card prev-urg-immediate" id="modalPreviewCard">
+            <div class="prev-top">
+              <div class="prev-cat-icon prev-cat-medical" id="prevCatIcon">🏥</div>
+              <div class="prev-main">
+                <div class="prev-urg-pill prev-up-immediate" id="prevUrgPill">
+                  <div class="urg-dot urg-dot-immediate" id="prevUrgDot"></div>
+                  <span class="prev-urg-pill-bn" id="prevUrgText">এখনই দরকার</span>
+                  <span class="prev-urg-pill-en">/ Immediate</span>
+                </div>
+                <div class="prev-title" id="prevTitle">বিষয় এখানে দেখাবে</div>
+                <div class="prev-desc" id="prevDesc">বিবরণ এখানে দেখাবে</div>
+              </div>
+            </div>
+            <div class="prev-requester">
+              <div class="prev-req-av">আ</div>
+              <div>
+                <div class="prev-req-name">আপনার নাম</div>
+                <div class="prev-req-loc">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span id="prevLoc">এলাকা</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /modal-body -->
+
+    <!-- Footer -->
+    <div class="modal-footer">
+      <div class="modal-footer-left">
+        <button class="modal-btn-back hidden" id="modalBackBtn" onclick="modalPrevStep()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+          পেছনে
+        </button>
+      </div>
+      <div class="modal-footer-right">
+        <button class="modal-btn-cancel" onclick="closeRequestModal()">বাতিল</button>
+        <button class="modal-btn-next" id="modalNextBtn" onclick="modalNextStep()">
+          পরবর্তী
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="modal-btn-submit hidden" id="modalSubmitBtn" onclick="modalSubmitRequest()">
+          <div class="modal-spinner"></div>
+          <span class="modal-btn-text">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            অনুরোধ পাঠাও
+          </span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Toast -->
+<div class="modal-toast" id="modalToast"></div>
+
 <script>
   /* ─── Card selection ─── */
   let selectedCard = 'card1';
@@ -1028,7 +1596,6 @@
     document.querySelectorAll('.request-card').forEach(c => c.classList.remove('selected'));
     document.getElementById(id).classList.add('selected');
     selectedCard = id;
-    // On mobile, scroll detail panel into view
     if (window.innerWidth < 860) {
       document.getElementById('detailPanel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1045,9 +1612,9 @@
     const isHelped = btn.classList.contains('helped');
     btn.classList.toggle('helped', !isHelped);
     if (!isHelped) {
-      btn.innerHTML = `✅ <div><div class="bch-bn" style="color:var(--teal)">সাহায্যের প্রস্তাব দেওয়া হয়েছে</div><div class="bch-en" style="color:var(--teal-light)">Offer Sent</div></div>`;
+      btn.innerHTML = '✅ <div><div class="bch-bn" style="color:var(--teal)">সাহায্যের প্রস্তাব দেওয়া হয়েছে</div><div class="bch-en" style="color:var(--teal-light)">Offer Sent</div></div>';
     } else {
-      btn.innerHTML = `🤝 <div><div class="bch-bn">আমি সাহায্য করতে পারি</div><div class="bch-en">I Can Help</div></div>`;
+      btn.innerHTML = '🤝 <div><div class="bch-bn">আমি সাহায্য করতে পারি</div><div class="bch-en">I Can Help</div></div>';
     }
   }
 
@@ -1056,12 +1623,12 @@
     const accepted = btn.classList.contains('accepted');
     btn.classList.toggle('accepted', !accepted);
     if (!accepted) {
-      btn.innerHTML = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><div><div class="btn-acc-bn">গৃহীত</div><div class="btn-acc-en">Accepted</div></div>`;
+      btn.innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><div><div class="btn-acc-bn">গৃহীত</div><div class="btn-acc-en">Accepted</div></div>';
       btn.style.background = 'var(--teal)';
       btn.style.borderColor = 'var(--teal-hover)';
       btn.style.color = 'white';
     } else {
-      btn.innerHTML = `<div><div class="btn-acc-bn">গ্রহণ করো</div><div class="btn-acc-en">Accept</div></div>`;
+      btn.innerHTML = '<div><div class="btn-acc-bn">গ্রহণ করো</div><div class="btn-acc-en">Accept</div></div>';
       btn.style.background = '';
       btn.style.borderColor = '';
       btn.style.color = '';
@@ -1075,10 +1642,7 @@
     const btn = document.getElementById('resolveBtn');
     if (resolved) {
       btn.classList.add('resolved');
-      btn.innerHTML = `
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-green)" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-        <div><div class="br-resolved-bn">✓ সমস্যা সমাধান হয়েছে</div><div class="br-resolved-en">Problem Resolved · Thank you!</div></div>`;
-      // Animate card
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--urgent-green)" stroke-width="2.8" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg><div><div class="br-resolved-bn">✓ সমস্যা সমাধান হয়েছে</div><div class="br-resolved-en">Problem Resolved · Thank you!</div></div>';
       if (selectedCard) {
         const card = document.getElementById(selectedCard);
         card.style.opacity = '0.55';
@@ -1086,9 +1650,7 @@
       }
     } else {
       btn.classList.remove('resolved');
-      btn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-        <div><div class="br-bn">সমস্যা সমাধান হয়েছে</div><div class="br-en">Mark as Resolved</div></div>`;
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><div><div class="br-bn">সমস্যা সমাধান হয়েছে</div><div class="br-en">Mark as Resolved</div></div>';
       if (selectedCard) {
         const card = document.getElementById(selectedCard);
         card.style.opacity = '';
@@ -1097,9 +1659,295 @@
     }
   }
 
-  /* ─── Request modal placeholder ─── */
+  /* ═══════════════════════════ REQUEST HELP MODAL ═══════════════════════════ */
+
+  /* ─── Cascading Location Data ─── */
+  var locationData = {
+    'ঢাকা': {
+      'ঢাকা': ['ধানমন্ডি', 'মিরপুর', 'গুলশান', 'বনানী', 'উত্তরা', 'মোহাম্মদপুর', 'তেজগাঁও', 'লালবাগ', 'কোতোয়ালি', 'সাভার'],
+      'গাজীপুর': ['গাজীপুর সদর', 'কালীগঞ্জ', 'কাপৈতল', 'শ্যামপুর', 'বাসাইল'],
+      'নারায়ণগঞ্জ': ['সোনারগাঁও', 'আরাইহাট', 'ফতুল্লা', 'বন্দর', 'রূপগঞ্জ', 'ইপিজেড'],
+      'মানিকগঞ্জ': ['মানিকগঞ্জ সদর', 'ইছাপুরা', 'হরিরামপুর', 'সিঙ্গাইর', 'জিনাইদা'],
+      'মুন্সিগঞ্জ': ['মুন্সিগঞ্জ সদর', 'শ্রীনগর', 'সিরাজদিখান', 'লোহাজং', 'টঙ্গীবাড়ি'],
+      'ফরিদপুর': ['ফরিদপুর সদর', 'মধুখালী', 'সালথা', 'বোয়ালমারী', 'নগরকান্দা'],
+      'গোপালগঞ্জ': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'টুঙ্গীপাড়া', 'রাজইর', 'কোটালীপাড়া'],
+      'রাজবাড়ী': ['রাজবাড়ী সদর', 'বালিয়াকান্দি', 'পাঁচুর', 'গোয়ালন্দ', 'কালুখালা'],
+      'মাদারীপুর': ['মাদারীপুর সদর', 'শরীয়তপুর', 'কালিকা', 'রাজৈর', 'হাইমচর'],
+      'কুমিল্লা': ['কুমিল্লা সদর', 'কান্দিরত', 'দেবীদ্বার', 'মেঘনা', 'তিতাবদী', 'লাকসাম'],
+      'চাঁদপুর': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাইমকর', 'শাহরাস্তি', 'মতলব'],
+      'ব্রাহ্মণবাড়িয়া': ['ব্রাহ্মণবাড়িয়া সদর', 'কুটিছা', 'নাসীরনগর', 'সরাইল', 'আশুগঞ্জ']
+    },
+    'চট্টগ্রাম': {
+      'চট্টগ্রাম': ['বন্দর', 'কোতোয়ালি', 'সুলতানপুর', 'হালিশহর', 'পাহাড়তলী', 'আনোয়ারা', 'সন্দ্বীপ', 'হাটহাজারী'],
+      'কক্সবাজার': ['কক্সবাজার সদর', 'টেকনাফ', 'উখিয়া', 'রামু', 'মহেশখালী', 'কুতুবদিয়া'],
+      'সিলেট': ['সিলেট সদর', 'জালালাবাদ', 'কানাইঘাট', 'গোলাপগঞ্জ', 'বিশ্বনাথ', 'বালাগঞ্জ'],
+      'বগুড়া': ['বগুড়া সদর', 'কাহালু', 'শাজাহানপুর', 'নন্দীগ্রাম', 'সান্তাহার', 'দুধসর'],
+      'রাজশাহী': ['রাজশাহী সদর', 'বোয়ালিয়া', 'পাবনা', 'তানোর', 'মোহাম্মদপুর', 'পুঠিয়া'],
+      'খুলনা': ['খুলনা সদর', 'সোনাডাঙ্গা', 'দাকোপ', 'রূপসা', 'বটিয়াটা', 'দুমুরিয়া'],
+      'বরিশাল': ['বরিশাল সদর', 'বাকেরগঞ্জ', 'বাবুগঞ্জ', 'হিজলা', 'মেহেন্দীগঞ্জ', 'বন্গু'],
+      'রংপুর': ['রংপুর সদর', 'গঙ্গাচর', 'পীরগঞ্জ', 'মিঠাপুকুর', 'বদরগঞ্জ', 'কাউনিয়া'],
+      'ময়মনসিংহ': ['ময়মনসিংহ সদর', 'ফুলবাড়িয়া', 'তারাকান্দা', 'গৌরীপুর', 'নান্দাইল', 'হালুয়াঘাট']
+    }
+  };
+
+  /* Full division → district list for all divisions */
+  var fullLocationData = {
+    'ঢাকা': ['ঢাকা', 'গাজীপুর', 'নারায়ণগঞ্জ', 'মানিকগঞ্জ', 'মুন্সিগঞ্জ', 'ফরিদপুর', 'গোপালগঞ্জ', 'রাজবাড়ী', 'মাদারীপুর', 'কুমিল্লা', 'চাঁদপুর', 'ব্রাহ্মণবাড়িয়া', 'মেহেরপুর', 'নারায়ণগঞ্জ', 'টঙ্গী', 'সাভার'],
+    'চট্টগ্রাম': ['চট্টগ্রাম', 'কক্সবাজার', 'ফেনী', 'ব্রাহ্মণবাড়িয়া', 'রাঙ্গামাটি', 'বান্দরবান', 'চাঁদপুর', 'লক্ষ্মীপুর', 'খাগড়াছড়ি', 'সিলেট', 'মৌলভীবাজার', 'হবিগঞ্জ', 'সুনামগঞ্জ', 'নেত্রকোণা'],
+    'খুলনা': ['খুলনা', 'বাগেরহাট', 'সাতক্ষীরা', 'যশোর', 'মাগুরা', 'নড়াইল', 'কুষ্টিয়া', 'চুয়াডাঙ্গা', 'ঝিনাইদহ'],
+    'রাজশাহী': ['রাজশাহী', 'বগুড়া', 'পাবনা', 'সিরাজগঞ্জ', 'নাটোর', 'নওগাঁ', 'চাঁপাইনবাবগঞ্জ', 'জয়পুরহাট'],
+    'বরিশাল': ['বরিশাল', 'পটুয়াখালী', 'পিরোজপুর', 'ঝালকাঠি', 'বান্দরবান'],
+    'সিলেট': ['সিলেট', 'হবিগঞ্জ', 'মৌলভীবাজার', 'সুনামগঞ্জ'],
+    'রংপুর': ['রংপুর', 'দিনাজপুর', 'কুড়িগ্রাম', 'লালমনিরহাট', 'নীলফামারী', 'ঠাকুরগাঁও', 'পঞ্চগড়', 'গাইবান্ধা'],
+    'ময়মনসিংহ': ['ময়মনসিংহ', 'জামালপুর', 'শেরপুর', 'নেত্রকোণা', 'টাঙ্গাইল']
+  };
+
+  /* District → Upazila list */
+  var districtUpazilas = {
+    'ঢাকা': ['ধানমন্ডি', 'মিরপুর', 'গুলশান', 'বনানী', 'উত্তরা', 'মোহাম্মদপুর', 'তেজগাঁও', 'লালবাগ', 'কোতোয়ালি', 'সাভার', 'নরসিংদী', 'ভাটারা'],
+    'গাজীপুর': ['গাজীপুর সদর', 'কালীগঞ্জ', 'কাপৈতল', 'শ্যামপুর', 'বাসাইল', 'কালিয়াকৈর'],
+    'নারায়ণগঞ্জ': ['সোনারগাঁও', 'আরাইহাট', 'ফতুল্লা', 'বন্দর', 'রূপগঞ্জ', 'ইপিজেড', 'মাদারীপুর', 'তারাগন্জ'],
+    'মানিকগঞ্জ': ['মানিকগঞ্জ সদর', 'ইছাপুরা', 'হরিরামপুর', 'সিঙ্গাইর', 'জিনাইদা', 'পাঁচুর'],
+    'মুন্সিগঞ্জ': ['মুন্সিগঞ্জ সদর', 'শ্রীনগর', 'সিরাজদিখান', 'লোহাজং', 'টঙ্গীবাড়ি', 'কুলাউড়'],
+    'ফরিদপুর': ['ফরিদপুর সদর', 'মধুখালী', 'সালথা', 'বোয়ালমারী', 'নগরকান্দা', 'ভাঙ্গা', 'আলফাডাঙ্গা'],
+    'গোপালগঞ্জ': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'টুঙ্গীপাড়া', 'রাজইর', 'কোটালীপাড়া', 'মুকসুদপুর'],
+    'রাজবাড়ী': ['রাজবাড়ী সদর', 'বালিয়াকান্দি', 'পাঁচুর', 'গোয়ালন্দ', 'কালুখালা', 'মাদারীপুর'],
+    'কুমিল্লা': ['কুমিল্লা সদর', 'কান্দিরত', 'দেবীদ্বার', 'মেঘনা', 'তিতাবদী', 'লাকসাম', 'বুড়িচং', 'মুরাদনগর'],
+    'চাঁদপুর': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাইমকর', 'শাহরাস্তি', 'মতলব', 'কচুয়া'],
+    'ব্রাহ্মণবাড়িয়া': ['ব্রাহ্মণবাড়িয়া সদর', 'কুটিছা', 'নাসীরনগর', 'সরাইল', 'আশুগঞ্জ', 'বাঞ্ছারামপুর', 'সরাইল'],
+    'চট্টগ্রাম': ['বন্দর', 'কোতোয়ালি', 'সুলতানপুর', 'হালিশহর', 'পাহাড়তলী', 'আনোয়ারা', 'সন্দ্বীপ', 'হাটহাজারী', 'রাউজান', 'বাইছারী'],
+    'কক্সবাজার': ['কক্সবাজার সদর', 'টেকনাফ', 'উখিয়া', 'রামু', 'মহেশখালী', 'কুতুবদিয়া', 'পেকুয়া'],
+    'সিলেট': ['সিলেট সদর', 'জালালাবাদ', 'কানাইঘাট', 'গোলাপগঞ্জ', 'বিশ্বনাথ', 'বালাগঞ্জ', 'কোম্পানীগঞ্জ', 'দোয়ারাবাজার'],
+    'বগুড়া': ['বগুড়া সদর', 'কাহালু', 'শাজাহানপুর', 'নন্দীগ্রাম', 'সান্তাহার', 'দুধসর', 'শেরপুর', 'আদমদীঘি', 'সোনাতলা'],
+    'রাজশাহী': ['রাজশাহী সদর', 'বোয়ালিয়া', 'পাবনা', 'তানোর', 'মোহাম্মদপুর', 'পুঠিয়া', 'চারঘাট', 'বাঘাসিয়া'],
+    'খুলনা': ['খুলনা সদর', 'সোনাডাঙ্গা', 'দাকোপ', 'রূপসা', 'বটিয়াটা', 'দুমুরিয়া', 'তেরাখাদা'],
+    'বরিশাল': ['বরিশাল সদর', 'বাকেরগঞ্জ', 'বাবুগঞ্জ', 'হিজলা', 'মেহেন্দীগঞ্জ', 'বন্গু', 'আগৈলঝারা'],
+    'রংপুর': ['রংপুর সদর', 'গঙ্গাচর', 'পীরগঞ্জ', 'মিঠাপুকুর', 'বদরগঞ্জ', 'কাউনিয়া', 'তারাগঞ্জ'],
+    'ময়মনসিংহ': ['ময়মনসিংহ সদর', 'ফুলবাড়িয়া', 'তারাকান্দা', 'গৌরীপুর', 'নান্দাইল', 'হালুয়াঘাট', 'ইসলামপুর'],
+    'হবিগঞ্জ': ['হবিগঞ্জ সদর', 'বাহুবল', 'আজমীরীগঞ্জ', 'নবীনগর', 'ইচ্ছাপুর', 'মাধবপুর'],
+    'মৌলভীবাজার': ['মৌলভীবাজার সদর', 'বরলেখা', 'কমলগঞ্জ', 'শ্রীমঙ্গল', 'রাজনগর', 'সুরমা'],
+    'সুনামগঞ্জ': ['সুনামগঞ্জ সদর', 'দক্ষিণ সুনামগঞ্জ', 'জামালগঞ্জ', 'সালেহা', 'বিশ্বম্ভরপুর', 'তাহিরপুর'],
+    'নেত্রকোণা': ['নেত্রকোণা সদর', 'দুর্গাপুর', 'কলমাকান্দা', 'মাধাই', 'বারহাট্টা', 'কেন্দুয়া'],
+    'দিনাজপুর': ['দিনাজপুর সদর', 'বিরামপুর', 'বিরল', 'পার্বতীপুর', 'নবাবগঞ্জ', 'ফুলবাড়ী', 'হাকিমকান্দি'],
+    'কুড়িগ্রাম': ['কুড়িগ্রাম সদর', 'নাগেশ্বরী', 'ভুরুঙ্গামারী', 'উলিপুর', 'রাজারহাট', 'চর রাজিবপুর'],
+    'পাবনা': ['পাবনা সদর', 'সুজানগর', 'বেরামপুর', 'ইউনূসপুর', 'আটঘরিয়া', 'সান্তোষ']
+  };
+
+  var modalCurrentStep = 1;
+
+  /* ─── Open / Close modal ─── */
   function openRequestModal() {
-    alert('সাহায্যের অনুরোধ ফর্ম — আসছে শীঘ্রই!\nRequest Help form — coming soon!');
+    modalCurrentStep = 1;
+    modalUpdateStepUI();
+    document.getElementById('requestModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeRequestModal() {
+    document.getElementById('requestModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && document.getElementById('requestModal').classList.contains('open')) {
+      closeRequestModal();
+    }
+  });
+
+  /* ─── Step Navigation ─── */
+  function modalNextStep() {
+    if (modalCurrentStep === 1) {
+      var sel = document.querySelector('#modalCatCards .cat-card.selected');
+      if (!sel) { modalShowToast('ক্যাটাগরি বাছাই করো', 'error'); return; }
+    }
+    if (modalCurrentStep === 2) {
+      var title = document.getElementById('modalInputTitle').value.trim();
+      var desc = document.getElementById('modalInputDesc').value.trim();
+      if (!title) { modalShowToast('বিষয় লেখো', 'error'); return; }
+      if (!desc) { modalShowToast('বিবরণ লেখো', 'error'); return; }
+    }
+    if (modalCurrentStep < 3) {
+      modalCurrentStep++;
+      modalUpdateStepUI();
+    }
+  }
+  function modalPrevStep() {
+    if (modalCurrentStep > 1) {
+      modalCurrentStep--;
+      modalUpdateStepUI();
+    }
+  }
+  function modalUpdateStepUI() {
+    /* Panels */
+    document.querySelectorAll('.step-panel').forEach(function(p) { p.classList.remove('active'); });
+    document.getElementById('step' + modalCurrentStep).classList.add('active');
+
+    /* Step indicators */
+    document.querySelectorAll('.step-item').forEach(function(item) {
+      var s = parseInt(item.getAttribute('data-step'));
+      item.classList.remove('active', 'done');
+      if (s === modalCurrentStep) item.classList.add('active');
+      else if (s < modalCurrentStep) item.classList.add('done');
+    });
+    document.querySelectorAll('.step-line').forEach(function(line) {
+      var l = parseInt(line.getAttribute('data-line'));
+      line.classList.toggle('done', l < modalCurrentStep);
+    });
+
+    /* Buttons */
+    var backBtn = document.getElementById('modalBackBtn');
+    var nextBtn = document.getElementById('modalNextBtn');
+    var submitBtn = document.getElementById('modalSubmitBtn');
+    backBtn.classList.toggle('hidden', modalCurrentStep === 1);
+    nextBtn.classList.toggle('hidden', modalCurrentStep === 3);
+    submitBtn.classList.toggle('hidden', modalCurrentStep !== 3);
+
+    /* Update preview when entering step 3 */
+    if (modalCurrentStep === 3) modalUpdatePreview();
+  }
+
+  /* ─── Modal Category ─── */
+  function modalSelectCategory(el) {
+    document.querySelectorAll('#modalCatCards .cat-card').forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+  }
+
+  /* ─── Modal Urgency ─── */
+  function modalSelectUrgency(el) {
+    document.querySelectorAll('#modalUrgCards .urg-card').forEach(function(o) { o.classList.remove('selected'); });
+    el.classList.add('selected');
+  }
+
+  /* ─── Character counts ─── */
+  document.getElementById('modalInputTitle').addEventListener('input', function() {
+    document.getElementById('modalTitleCount').textContent = this.value.length;
+  });
+  document.getElementById('modalInputDesc').addEventListener('input', function() {
+    document.getElementById('modalDescCount').textContent = this.value.length;
+  });
+
+  /* ─── Cascading Location ─── */
+  function onDivisionChange() {
+    var div = document.getElementById('modalInputDivision').value;
+    var distSel = document.getElementById('modalInputDistrict');
+    var upaSel = document.getElementById('modalInputUpazila');
+    distSel.innerHTML = '<option value="">জেলা বাছাই করো</option>';
+    upaSel.innerHTML = '<option value="">প্রথমে জেলা বাছাই করো</option>';
+    upaSel.disabled = true;
+    if (div && fullLocationData[div]) {
+      fullLocationData[div].forEach(function(d) {
+        distSel.innerHTML += '<option value="' + d + '">' + d + '</option>';
+      });
+      distSel.disabled = false;
+    } else {
+      distSel.disabled = true;
+    }
+    modalUpdatePreview();
+  }
+  function onDistrictChange() {
+    var div = document.getElementById('modalInputDivision').value;
+    var dist = document.getElementById('modalInputDistrict').value;
+    var upaSel = document.getElementById('modalInputUpazila');
+    upaSel.innerHTML = '<option value="">উপজেলা বাছাই করো</option>';
+    var data = null;
+    if (locationData[div] && locationData[div][dist]) {
+      data = locationData[div][dist];
+    } else if (districtUpazilas[dist]) {
+      data = districtUpazilas[dist];
+    }
+    if (data) {
+      data.forEach(function(u) {
+        upaSel.innerHTML += '<option value="' + u + '">' + u + '</option>';
+      });
+      upaSel.disabled = false;
+    } else {
+      upaSel.innerHTML = '<option value="">উপজেলা পাওয়া যায়নি</option>';
+      upaSel.disabled = true;
+    }
+    modalUpdatePreview();
+  }
+
+  /* ─── Live Preview ─── */
+  var modalUrgText = { 'এখনই':'এখনই দরকার', 'কয়েক ঘণ্টা':'কয়েক ঘণ্টার মধ্যে', 'কয়েক দিন':'কয়েক দিনের মধ্যে' };
+  var modalUrgTextEn = { 'এখনই':'Immediate', 'কয়েক ঘণ্টা':'Within hours', 'কয়েক দিন':'Within days' };
+
+  function modalUpdatePreview() {
+    var title = document.getElementById('modalInputTitle').value.trim();
+    var desc = document.getElementById('modalInputDesc').value.trim();
+    var div = document.getElementById('modalInputDivision').value;
+    var dist = document.getElementById('modalInputDistrict').value;
+    var upa = document.getElementById('modalInputUpazila').value;
+    var village = document.getElementById('modalInputVillage').value.trim();
+    var building = document.getElementById('modalInputBuilding').value.trim();
+    var cat = document.querySelector('#modalCatCards .cat-card.selected');
+    var urg = document.querySelector('#modalUrgCards .urg-card.selected');
+    var catIcon = cat ? cat.getAttribute('data-icon') : '🏥';
+    var catCss = cat ? cat.getAttribute('data-css') : 'medical';
+    var urgVal = urg ? urg.getAttribute('data-value') : 'এখনই';
+    var urgType = urg ? urg.getAttribute('data-urg') : 'immediate';
+
+    var locParts = [building, village, upa, dist, div].filter(Boolean);
+    var fullLoc = locParts.join(', ') || 'এলাকা';
+
+    document.getElementById('prevTitle').textContent = title || 'বিষয় এখানে দেখাবে';
+    document.getElementById('prevDesc').textContent = desc || 'বিবরণ এখানে দেখাবে';
+    document.getElementById('prevLoc').textContent = fullLoc;
+    document.getElementById('prevCatIcon').textContent = catIcon;
+    document.getElementById('prevCatIcon').className = 'prev-cat-icon prev-cat-' + catCss;
+
+    var pill = document.getElementById('prevUrgPill');
+    pill.className = 'prev-urg-pill prev-up-' + urgType;
+    document.getElementById('prevUrgText').textContent = modalUrgText[urgVal] || 'এখনই দরকার';
+    pill.querySelector('.prev-urg-pill-en').textContent = '/ ' + (modalUrgTextEn[urgVal] || 'Immediate');
+
+    document.getElementById('prevUrgDot').className = 'urg-dot urg-dot-' + urgType;
+    document.getElementById('modalPreviewCard').className = 'preview-card prev-urg-' + urgType;
+  }
+
+  /* ─── Submit ─── */
+  function modalSubmitRequest() {
+    var div = document.getElementById('modalInputDivision').value;
+    var dist = document.getElementById('modalInputDistrict').value;
+    var upa = document.getElementById('modalInputUpazila').value;
+    if (!div) { modalShowToast('বিভাগ বাছাই করো', 'error'); return; }
+    if (!dist) { modalShowToast('জেলা বাছাই করো', 'error'); return; }
+    if (!upa) { modalShowToast('উপজেলা বাছাই করো', 'error'); return; }
+
+    var btn = document.getElementById('modalSubmitBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    setTimeout(function() {
+      btn.classList.remove('loading');
+      btn.disabled = false;
+      modalShowToast('অনুরোধ সফলভাবে পাঠানো হয়েছে!', 'success');
+      setTimeout(function() {
+        closeRequestModal();
+        /* Reset */
+        modalCurrentStep = 1;
+        document.getElementById('modalInputTitle').value = '';
+        document.getElementById('modalInputDesc').value = '';
+        document.getElementById('modalInputDivision').value = '';
+        document.getElementById('modalInputDistrict').innerHTML = '<option value="">প্রথমে বিভাগ বাছাই করো</option>';
+        document.getElementById('modalInputDistrict').disabled = true;
+        document.getElementById('modalInputUpazila').innerHTML = '<option value="">প্রথমে জেলা বাছাই করো</option>';
+        document.getElementById('modalInputUpazila').disabled = true;
+        document.getElementById('modalInputVillage').value = '';
+        document.getElementById('modalInputBuilding').value = '';
+        document.getElementById('modalTitleCount').textContent = '0';
+        document.getElementById('modalDescCount').textContent = '0';
+        document.querySelectorAll('#modalCatCards .cat-card').forEach(function(o) { o.classList.remove('selected'); });
+        document.querySelector('#modalCatCards .cat-card').classList.add('selected');
+        document.querySelectorAll('#modalUrgCards .urg-card').forEach(function(o) { o.classList.remove('selected'); });
+        document.querySelector('#modalUrgCards .urg-card').classList.add('selected');
+        modalUpdateStepUI();
+      }, 1200);
+    }, 1500);
+  }
+
+  function modalShowToast(msg, type) {
+    var t = document.getElementById('modalToast');
+    t.textContent = msg;
+    t.className = 'modal-toast ' + type + ' show';
+    setTimeout(function() { t.classList.remove('show'); }, 2500);
   }
 </script>
 </body>

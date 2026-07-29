@@ -272,6 +272,28 @@
 
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 10000; display: none; align-items: center; justify-content: center; }
+    .modal-overlay.show { display: flex; }
+    .modal-box { background: white; border-radius: 16px; width: 460px; max-width: 94vw; max-height: 88vh; overflow-y: auto; box-shadow: 0 16px 40px rgba(0,0,0,0.18); }
+    .modal-hdr { display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 0; }
+    .modal-hdr h3 { font-family: var(--font-en); font-size: 15px; font-weight: 700; color: var(--text-dark); margin: 0; }
+    .modal-hdr-bn { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .modal-close { width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--bg-hover); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-light); transition: all 0.15s; }
+    .modal-close:hover { background: var(--red-pale); color: var(--red); }
+    .modal-body { padding: 18px 22px; }
+    .modal-body .form-group { margin-bottom: 14px; }
+    .modal-body label { display: block; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); margin-bottom: 5px; }
+    .modal-body label .label-bn { font-family: var(--font-bn); font-weight: 400; color: var(--text-light); font-size: 10px; margin-left: 4px; }
+    .modal-body input, .modal-body select, .modal-body textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: 8px; font-family: var(--font-en); font-size: 12px; color: var(--text-dark); background: var(--bg-main); outline: none; transition: border 0.15s; }
+    .modal-body input:focus, .modal-body select:focus, .modal-body textarea:focus { border-color: var(--teal); }
+    .modal-body textarea { resize: vertical; min-height: 60px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 22px 18px; }
+    .modal-footer .btn-cancel { padding: 8px 16px; border-radius: 8px; border: 1.5px solid var(--border); background: white; font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); cursor: pointer; transition: all 0.15s; }
+    .modal-footer .btn-cancel:hover { background: var(--bg-hover); }
+    .modal-footer .btn-submit { padding: 8px 16px; border-radius: 8px; border: none; background: var(--teal); font-family: var(--font-en); font-size: 11px; font-weight: 600; color: white; cursor: pointer; transition: all 0.15s; }
+    .modal-footer .btn-submit:hover { background: var(--teal-dark); }
   </style>
 </head>
 <body>
@@ -478,7 +500,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Export Report
             </button>
-            <button class="btn-primary-sm" onclick="showToast('নতুন ক্রিয়েটর আমন্ত্রণ পাঠানো হচ্ছে...')">
+            <button class="btn-primary-sm" onclick="openInviteModal()">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               Invite Creator
             </button>
@@ -681,6 +703,62 @@
         </div>
       </div><!-- /right-col -->
     </div><!-- /main-inner -->
+  </div>
+
+  <!-- INVITE CREATOR MODAL -->
+  <div class="modal-overlay" id="inviteCreatorModal">
+    <div class="modal-box">
+      <div class="modal-hdr">
+        <div>
+          <h3>Invite Creator</h3>
+          <div class="modal-hdr-bn">নতুন ক্রিয়েটর আমন্ত্রণ</div>
+        </div>
+        <button class="modal-close" onclick="closeInviteModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Creator Name <span class="label-bn">ক্রিয়েটরের নাম</span></label>
+          <input type="text" id="inviteName" placeholder="e.g. রাফি আহমেদ">
+        </div>
+        <div class="form-group">
+          <label>Email <span class="label-bn">ইমেইল</span></label>
+          <input type="email" id="inviteEmail" placeholder="creator@example.com">
+        </div>
+        <div class="form-group">
+          <label>Category <span class="label-bn">ক্যাটাগরি</span></label>
+          <select id="inviteCategory">
+            <option value="">Select category</option>
+            <option value="Video">ভিডিও / Video</option>
+            <option value="Written">লিখিত / Written</option>
+            <option value="Live">লাইভ / Live</option>
+            <option value="Music">সংগীত / Music</option>
+            <option value="Art">শিল্প / Art</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Tier <span class="label-bn">টায়ার</span></label>
+          <select id="inviteTier">
+            <option value="Bronze">Bronze — ব্রোঞ্জ</option>
+            <option value="Silver">Silver — সিলভার</option>
+            <option value="Gold" selected>Gold — গোল্ড</option>
+            <option value="Platinum">Platinum — প্লাটিনাম</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Notes <span class="label-bn">নোট</span></label>
+          <textarea id="inviteNotes" placeholder="Optional message for the invitation..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeInviteModal()">Cancel</button>
+        <button class="btn-submit" onclick="inviteCreator()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Invite
+        </button>
+      </div>
+    </div>
   </div>
 
   <div id="toast" style="position:fixed;bottom:24px;left:calc(var(--sb-w) + 50%);transform:translateX(-50%) translateY(16px);background:#111;color:white;padding:9px 18px;border-radius:10px;font-family:'Inter',sans-serif;font-size:12.5px;z-index:9999;opacity:0;transition:all 0.28s;pointer-events:none;white-space:nowrap"></div>
@@ -935,6 +1013,57 @@
     el.classList.add('active');
     el.querySelectorAll('svg line, svg circle, svg path, svg rect, svg polyline, svg polygon').forEach(s => s.setAttribute('stroke','var(--teal-light)'));
   }
+
+  // ═══════════ INVITE CREATOR MODAL ═══════════
+  function openInviteModal() {
+    document.getElementById('inviteCreatorModal').classList.add('show');
+  }
+
+  function closeInviteModal() {
+    document.getElementById('inviteCreatorModal').classList.remove('show');
+    document.getElementById('inviteName').value = '';
+    document.getElementById('inviteEmail').value = '';
+    document.getElementById('inviteCategory').value = '';
+    document.getElementById('inviteTier').value = 'Gold';
+    document.getElementById('inviteNotes').value = '';
+  }
+
+  function inviteCreator() {
+    const name = document.getElementById('inviteName').value.trim();
+    const email = document.getElementById('inviteEmail').value.trim();
+    const category = document.getElementById('inviteCategory').value;
+    const tier = document.getElementById('inviteTier').value;
+    const notes = document.getElementById('inviteNotes').value.trim();
+
+    if (!name) { showToast('ক্রিয়েটরের নাম দিন / Please enter creator name'); return; }
+    if (!email) { showToast('ইমেইল দিন / Please enter email'); return; }
+    if (!category) { showToast('ক্যাটাগরি নির্বাচন করুন / Please select category'); return; }
+
+    const av = name.charAt(0);
+    const colors = ['#1B6B5A','#16a34a','#7c3aed','#d97706','#ec4899','#dc2626','#0ea5e9','#a855f7'];
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    creators.unshift({
+      name: name,
+      handle: '@' + name.toLowerCase().replace(/\s+/g, '.'),
+      followers: '0',
+      contentType: category,
+      monetization: 'Pending',
+      earnings: '৳0',
+      violations: 0,
+      av: av,
+      color: color
+    });
+
+    renderCreatorTable(creators);
+    closeInviteModal();
+    showToast(`আমন্ত্রণ পাঠানো হয়েছে: ${name} (${tier})`);
+  }
+
+  // Close modal on overlay click
+  document.getElementById('inviteCreatorModal').addEventListener('click', function(e) {
+    if (e.target === this) closeInviteModal();
+  });
 
   // ═══════════ INIT ═══════════
   window.addEventListener('DOMContentLoaded', () => {

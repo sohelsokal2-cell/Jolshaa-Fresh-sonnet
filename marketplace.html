@@ -323,6 +323,125 @@
     .sd-toast.show{opacity:1}
     @media(max-width:900px){.sd-stats{grid-template-columns:repeat(2,1fr)}.sd-table{font-size:0.72rem}.sd-inquiry-meta{display:none}}
     @media(max-width:500px){.sd-stats{grid-template-columns:1fr}}
+
+    /* ═══════════════════ LISTING MODAL ═══════════════════ */
+    .listing-modal-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s ease}
+    .listing-modal-overlay.open{opacity:1;pointer-events:auto}
+    .listing-modal-card{background:var(--card-bg);border-radius:var(--radius-xl);box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:620px;max-height:92vh;overflow:hidden;position:relative;transform:translateY(20px) scale(0.97);transition:transform 0.25s ease;display:flex;flex-direction:column}
+    .listing-modal-overlay.open .listing-modal-card{transform:translateY(0) scale(1)}
+
+    /* Modal Header */
+    .lm-header{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--border-light);background:linear-gradient(135deg,var(--teal-xpale),#eef6f3);flex-shrink:0}
+    .lm-header-left{display:flex;align-items:center;gap:10px}
+    .lm-header-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .lm-title-bn{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark)}
+    .lm-title-en{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .lm-close{width:32px;height:32px;border-radius:10px;border:none;background:rgba(255,255,255,0.7);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-mid);transition:all 0.18s;flex-shrink:0}
+    .lm-close:hover{background:white;color:var(--coral)}
+
+    /* Modal Body */
+    .lm-body{flex:1;overflow-y:auto;padding:20px 22px 10px}
+    .lm-body::-webkit-scrollbar{width:4px}
+    .lm-body::-webkit-scrollbar-thumb{background:#d0c8be;border-radius:4px}
+
+    /* Form Sections */
+    .lm-section{margin-bottom:18px}
+    .lm-label{display:block;font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:6px}
+    .lm-label-en{font-family:var(--font-en);font-size:11px;color:var(--text-light);font-weight:400}
+    .lm-label-req{color:var(--coral);margin-left:2px}
+    .lm-input{width:100%;padding:11px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:13.5px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .lm-input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .lm-input::placeholder{color:var(--text-xlight)}
+    textarea.lm-input{resize:vertical;min-height:80px;line-height:1.5}
+    select.lm-input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+    .lm-char-count{font-family:var(--font-en);font-size:11px;color:var(--text-light);text-align:right;margin-top:3px}
+
+    /* Price with prefix */
+    .lm-price-wrap{position:relative}
+    .lm-price-prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--teal);pointer-events:none}
+    .lm-price-wrap .lm-input{padding-left:36px}
+
+    /* Row layout */
+    .lm-row{display:flex;gap:14px}
+    .lm-row .lm-section{flex:1}
+
+    /* Condition radio */
+    .lm-cond-options{display:flex;gap:8px}
+    .lm-cond-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--off-white);cursor:pointer;transition:all 0.2s;font-family:var(--font-bn);font-size:12.5px;font-weight:600;color:var(--text-dark)}
+    .lm-cond-opt:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .lm-cond-opt.selected{border-color:var(--teal);background:var(--teal-xpale);box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .lm-cond-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+    .lm-cond-opt.selected .lm-cond-radio{border-color:var(--teal)}
+    .lm-cond-opt.selected .lm-cond-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+    /* Contact options */
+    .lm-contact-options{display:flex;gap:8px}
+    .lm-contact-opt{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--off-white);cursor:pointer;transition:all 0.2s;font-family:var(--font-bn);font-size:12.5px;font-weight:600;color:var(--text-dark)}
+    .lm-contact-opt:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .lm-contact-opt.selected{border-color:var(--teal);background:var(--teal-xpale);box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .lm-contact-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+    .lm-contact-opt.selected .lm-contact-radio{border-color:var(--teal)}
+    .lm-contact-opt.selected .lm-contact-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal)}
+
+    /* Negotiable checkbox */
+    .lm-check-row{display:flex;align-items:center;gap:8px;margin-top:8px}
+    .lm-checkbox{width:18px;height:18px;border-radius:4px;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;flex-shrink:0}
+    .lm-checkbox.checked{border-color:var(--teal);background:var(--teal)}
+    .lm-checkbox.checked svg{display:block}
+    .lm-checkbox svg{display:none}
+    .lm-check-label{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);cursor:pointer}
+
+    /* Photo upload */
+    .lm-photo-zone{border:2px dashed var(--border);border-radius:var(--radius-md);padding:24px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;transition:all 0.2s;background:var(--off-white);position:relative}
+    .lm-photo-zone:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .lm-photo-zone.dragover{border-color:var(--teal);background:var(--teal-xpale);box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .lm-photo-icon{width:42px;height:42px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;color:var(--teal)}
+    .lm-photo-text-bn{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .lm-photo-text-en{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .lm-photo-hint{font-family:var(--font-en);font-size:10px;color:var(--text-xlight)}
+    .lm-photo-input{display:none}
+    .lm-photo-grid{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+    .lm-photo-item{width:72px;height:72px;border-radius:var(--radius-sm);overflow:hidden;position:relative;border:2px solid var(--border-light)}
+    .lm-photo-item img{width:100%;height:100%;object-fit:cover}
+    .lm-photo-remove{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,0.6);color:white;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:background 0.15s}
+    .lm-photo-remove:hover{background:var(--coral)}
+    .lm-photo-count{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:4px}
+
+    /* Preview card */
+    .lm-preview-label{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+    .lm-preview-label svg{color:var(--teal)}
+    .lm-preview-card{background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden;max-width:300px}
+    .lm-pc-img{width:100%;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;font-size:44px;color:white}
+    .lm-pc-body{padding:10px 12px 12px}
+    .lm-pc-price{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark);margin-bottom:3px}
+    .lm-pc-title{font-family:var(--font-bn);font-size:13px;font-weight:500;color:var(--text-mid);line-height:1.35;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .lm-pc-meta{display:flex;align-items:center;gap:5px;margin-bottom:6px}
+    .lm-pc-location{display:flex;align-items:center;gap:3px;font-family:var(--font-bn);font-size:11px;color:var(--text-light);font-weight:500}
+    .lm-pc-condition{font-family:var(--font-en);font-size:9.5px;padding:2px 7px;border-radius:6px;background:var(--teal-xpale);color:var(--teal);font-weight:600}
+    .lm-pc-seller{display:flex;align-items:center;gap:7px;padding-top:8px;border-top:1px solid var(--border-light)}
+    .lm-pc-seller-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:10px;font-weight:700;color:white;flex-shrink:0}
+    .lm-pc-seller-name{font-family:var(--font-bn);font-size:11.5px;font-weight:600;color:var(--text-mid)}
+
+    /* Footer */
+    .lm-footer{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--border-light);flex-shrink:0}
+    .lm-btn-cancel{padding:10px 22px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.2s}
+    .lm-btn-cancel:hover{border-color:var(--text-light);color:var(--text-dark)}
+    .lm-btn-submit{padding:10px 26px;border-radius:var(--radius-sm);border:none;cursor:pointer;background:linear-gradient(135deg,var(--teal),var(--teal-light));font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;box-shadow:0 4px 14px rgba(27,107,90,0.28);transition:all 0.2s;display:flex;align-items:center;gap:7px;position:relative;overflow:hidden}
+    .lm-btn-submit::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.13) 0%,transparent 60%);pointer-events:none}
+    .lm-btn-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(27,107,90,0.38)}
+    .lm-btn-submit:disabled{opacity:0.6;cursor:not-allowed;transform:none;box-shadow:none}
+    .lm-spinner{width:15px;height:15px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+    .lm-btn-submit.loading .lm-spinner{display:block}
+    .lm-btn-submit.loading .lm-btn-text{display:none}
+
+    /* Modal Toast */
+    .lm-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:0.82rem;font-weight:600;color:white;z-index:2000;opacity:0;pointer-events:none;transition:opacity 0.3s}
+    .lm-toast.show{opacity:1}
+    .lm-toast.success{background:var(--teal)}
+    .lm-toast.error{background:var(--coral)}
+
+    /* Responsive modal */
+    @media(max-width:700px){.listing-modal-card{max-height:96vh}.lm-body{padding:16px 16px 8px}.lm-header,.lm-footer{padding-left:16px;padding-right:16px}.lm-row{flex-direction:column;gap:0}.lm-cond-options,.lm-contact-options{flex-direction:column}.lm-photo-grid{gap:6px}.lm-photo-item{width:60px;height:60px}}
   </style>
 </head>
 <body>
@@ -374,7 +493,7 @@
     </div>
 
     <!-- Sell Something Button -->
-    <button class="btn-sell" aria-label="কিছু বিক্রি করো" onclick="showToast('শীঘ্রই আসছে — লিস্টিং তৈরি পেজ!')">
+    <button class="btn-sell" aria-label="কিছু বিক্রি করো" onclick="openListingModal('create')">
       <div class="btn-sell-plus">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </div>
@@ -531,7 +650,7 @@
         <!-- CARD 1 -->
         <a href="#" class="listing-card" onclick="openDetail(0);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">📱</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৪</div>
           </div>
           <div class="lc-body">
@@ -552,7 +671,7 @@
         <!-- CARD 2 -->
         <a href="#" class="listing-card" onclick="openDetail(1);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🪑</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M3 12h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><line x1="5" y1="22" x2="5" y2="19"/><line x1="19" y1="22" x2="19" y2="19"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ২</div>
           </div>
           <div class="lc-body">
@@ -573,7 +692,7 @@
         <!-- CARD 3 — SOLD -->
         <a href="#" class="listing-card sold" onclick="return false" style="pointer-events:none">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">👟</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v14l6 6 6-6V2"/><path d="M2 2h20"/><path d="M6 2c0 4 3 6 6 6s6-2 6-6"/></svg></div>
           </div>
           <div class="lc-body">
             <div class="lc-price">৩,২০০ টাকা</div>
@@ -593,7 +712,7 @@
         <!-- CARD 4 -->
         <a href="#" class="listing-card" onclick="openDetail(2);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">💻</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৩</div>
           </div>
           <div class="lc-body">
@@ -614,7 +733,7 @@
         <!-- CARD 5 -->
         <a href="#" class="listing-card" onclick="openDetail(3);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">🏍️</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#10b981,#34d399)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M5 17h14M5 17a2 2 0 01-2-2V8a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v7a2 2 0 01-2 2M5 17a2 2 0 002 2h10a2 2 0 002-2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৫</div>
           </div>
           <div class="lc-body">
@@ -635,7 +754,7 @@
         <!-- CARD 6 -->
         <a href="#" class="listing-card" onclick="openDetail(4);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ffe4e6,#fecdd3)">👗</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ec4899,#f43f5e)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v14l6 6 6-6V2"/><path d="M2 2h20"/><path d="M6 2c0 4 3 6 6 6s6-2 6-6"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ২</div>
           </div>
           <div class="lc-body">
@@ -656,7 +775,7 @@
         <!-- CARD 7 -->
         <a href="#" class="listing-card" onclick="openDetail(5);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#fef9c3,#fde047)">📚</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ef4444,#f87171)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
           </div>
           <div class="lc-body">
             <div class="lc-price">৩৫০ টাকা</div>
@@ -676,7 +795,7 @@
         <!-- CARD 8 -->
         <a href="#" class="listing-card" onclick="openDetail(6);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#e0e7ff,#c7d2fe)">📺</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#6366f1,#818cf8)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ১</div>
           </div>
           <div class="lc-body">
@@ -697,7 +816,7 @@
         <!-- CARD 9 -->
         <a href="#" class="listing-card" onclick="openDetail(7);return false">
           <div class="lc-img-wrap">
-            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#ccfbf1,#99f6e4)">🏠</div>
+            <div class="lc-img-placeholder" style="background:linear-gradient(135deg,#14b8a6,#5eead4)"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
             <div class="lc-photo-count"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg> ৬</div>
           </div>
           <div class="lc-body">
@@ -723,14 +842,14 @@
       <div class="detail-inner">
         <!-- Cover Image -->
         <div class="detail-cover" id="detailCover">
-          <div class="detail-cover-placeholder" id="detailCoverPlaceholder">📱</div>
+          <div class="detail-cover-placeholder" id="detailCoverPlaceholder" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
         </div>
         <!-- Thumbnails -->
         <div class="thumb-strip" id="thumbStrip">
-          <div class="thumb-item active"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">📱</div></div>
-          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#e0f2fe,#7dd3fc)">📱</div></div>
-          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#bae6fd,#38bdf8)">📱</div></div>
-          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#7dd3fc,#0ea5e9)">📱</div></div>
+          <div class="thumb-item active"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div></div>
+          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#2563eb,#3b82f6)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div></div>
+          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#1d4ed8,#2563eb)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div></div>
+          <div class="thumb-item"><div class="thumb-placeholder" style="background:linear-gradient(135deg,#1e40af,#1d4ed8)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div></div>
         </div>
 
         <!-- Body -->
@@ -865,7 +984,9 @@
                 <tr>
                   <td>
                     <div class="sd-product-cell">
-                      <div class="sd-product-img" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">📱</div>
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                      </div>
                       <div>
                         <div class="sd-product-name">iPhone 14 Pro Max 256GB</div>
                         <div class="sd-product-cat">ইলেকট্রনিক্স</div>
@@ -878,7 +999,7 @@
                   <td style="font-family:var(--font-en);font-weight:600">৮</td>
                   <td>
                     <div class="sd-actions">
-                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showSellerDashboard();openListingModal('edit',0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
                       <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
                       <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
                     </div>
@@ -887,7 +1008,9 @@
                 <tr>
                   <td>
                     <div class="sd-product-cell">
-                      <div class="sd-product-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">💻</div>
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                      </div>
                       <div>
                         <div class="sd-product-name">MacBook Air M2 2023</div>
                         <div class="sd-product-cat">ইলেকট্রনিক্স</div>
@@ -900,7 +1023,7 @@
                   <td style="font-family:var(--font-en);font-weight:600">৫</td>
                   <td>
                     <div class="sd-actions">
-                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showSellerDashboard();openListingModal('edit',2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
                       <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
                       <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
                     </div>
@@ -909,7 +1032,9 @@
                 <tr>
                   <td>
                     <div class="sd-product-cell">
-                      <div class="sd-product-img" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">🏍️</div>
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#dcfce7,#bbf7d0)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round"><path d="M5 17h14M5 17a2 2 0 01-2-2V8a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v7a2 2 0 01-2 2M5 17a2 2 0 002 2h10a2 2 0 002-2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>
+                      </div>
                       <div>
                         <div class="sd-product-name">Yamaha MT-15 2023</div>
                         <div class="sd-product-cat">গাড়ি</div>
@@ -922,7 +1047,7 @@
                   <td style="font-family:var(--font-en);font-weight:600">১২</td>
                   <td>
                     <div class="sd-actions">
-                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showSellerDashboard();openListingModal('edit',3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
                       <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
                       <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
                     </div>
@@ -931,7 +1056,9 @@
                 <tr>
                   <td>
                     <div class="sd-product-cell">
-                      <div class="sd-product-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">🪑</div>
+                      <div class="sd-product-img" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round"><path d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M3 12h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><line x1="5" y1="22" x2="5" y2="19"/><line x1="19" y1="22" x2="19" y2="19"/></svg>
+                      </div>
                       <div>
                         <div class="sd-product-name">সাইড বাংশের ডাইনিং চেয়ার</div>
                         <div class="sd-product-cat">আসবাবপত্র</div>
@@ -944,7 +1071,7 @@
                   <td style="font-family:var(--font-en);font-weight:600">১৫</td>
                   <td>
                     <div class="sd-actions">
-                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showSellerDashboard();openListingModal('edit',1)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
                       <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
                     </div>
                   </td>
@@ -965,7 +1092,7 @@
                   <td style="font-family:var(--font-en);font-weight:600">২</td>
                   <td>
                     <div class="sd-actions">
-                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showToast('সম্পাদনা মোড খোলা হয়েছে')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                      <button class="sd-action-btn" title="সম্পাদনা / Edit" onclick="showSellerDashboard();openListingModal('edit',4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
                       <button class="sd-action-btn" title="বিক্রি হয়েছে / Mark Sold" onclick="markSold(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></button>
                       <button class="sd-action-btn danger" title="মুছুন / Delete" onclick="deleteListing(this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button>
                     </div>
@@ -1026,21 +1153,248 @@
   </div>
 </div>
 
-<!-- Toast -->
+<!-- ═══════════════════ LISTING MODAL ═══════════════════ -->
+<div class="listing-modal-overlay" id="listingModal" onclick="if(event.target===this)closeListingModal()">
+  <div class="listing-modal-card">
+
+    <!-- Header -->
+    <div class="lm-header">
+      <div class="lm-header-left">
+        <div class="lm-header-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        </div>
+        <div>
+          <div class="lm-title-bn" id="lmTitle">নতুন লিস্টিং তৈরি করো</div>
+          <div class="lm-title-en" id="lmTitleEn">Create New Listing</div>
+        </div>
+      </div>
+      <button class="lm-close" onclick="closeListingModal()" aria-label="Close">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Body -->
+    <div class="lm-body">
+
+      <!-- Photo Upload -->
+      <div class="lm-section">
+        <label class="lm-label">ছবি / Photos <span class="lm-label-req">*</span></label>
+        <div class="lm-photo-zone" id="lmPhotoZone">
+          <div class="lm-photo-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <div class="lm-photo-text-bn">ছবি আপলোড করো</div>
+          <div class="lm-photo-text-en">Click or drag photos here</div>
+          <div class="lm-photo-hint">JPG, PNG — সর্বোচ্চ ৮টি</div>
+          <input type="file" class="lm-photo-input" id="lmPhotoInput" multiple accept="image/*" />
+        </div>
+        <div class="lm-photo-grid" id="lmPhotoGrid"></div>
+        <div class="lm-photo-count" id="lmPhotoCount">০/৮ ছবি নির্বাচিত</div>
+      </div>
+
+      <!-- Title -->
+      <div class="lm-section">
+        <label class="lm-label">প্রোডাক্টের নাম / Title <span class="lm-label-req">*</span></label>
+        <input type="text" class="lm-input" id="lmInputTitle" placeholder="যেমন: iPhone 14 Pro Max 256GB" maxlength="100" oninput="lmUpdatePreview()" />
+        <div class="lm-char-count"><span id="lmTitleCount">0</span>/100</div>
+      </div>
+
+      <!-- Price + Negotiable -->
+      <div class="lm-section">
+        <div class="lm-row">
+          <div class="lm-section" style="margin-bottom:0">
+            <label class="lm-label">দাম / Price <span class="lm-label-req">*</span></label>
+            <div class="lm-price-wrap">
+              <span class="lm-price-prefix">৳</span>
+              <input type="number" class="lm-input" id="lmInputPrice" placeholder="0" min="0" oninput="lmUpdatePreview()" />
+            </div>
+          </div>
+          <div class="lm-section" style="margin-bottom:0;flex:0 0 auto;display:flex;align-items:flex-end;padding-bottom:2px">
+            <div class="lm-check-row">
+              <div class="lm-checkbox" id="lmNegotiableCheck" onclick="this.classList.toggle('checked')">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span class="lm-check-label" onclick="document.getElementById('lmNegotiableCheck').classList.toggle('checked')">দাম নেগোশিয়েবল</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category -->
+      <div class="lm-section">
+        <label class="lm-label">ক্যাটাগরি / Category <span class="lm-label-req">*</span></label>
+        <select class="lm-input" id="lmInputCategory" onchange="lmUpdatePreview()">
+          <option value="">ক্যাটাগরি বাছাই করো</option>
+          <option value="ইলেকট্রনিক্স">ইলেকট্রনিক্স / Electronics</option>
+          <option value="ফ্যাশন">ফ্যাশন / Fashion</option>
+          <option value="আসবাবপত্র">আসবাবপত্র / Furniture</option>
+          <option value="গাড়ি">গাড়ি / Vehicles</option>
+          <option value="বাড়ি-ঘর">বাড়ি-ঘর / Home &amp; Living</option>
+          <option value="চাকরি">চাকরি / Jobs</option>
+          <option value="বই ও শিক্ষা">বই ও শিক্ষা / Books &amp; Education</option>
+        </select>
+      </div>
+
+      <!-- Condition -->
+      <div class="lm-section">
+        <label class="lm-label">অবস্থা / Condition <span class="lm-label-req">*</span></label>
+        <div class="lm-cond-options" id="lmCondOptions">
+          <div class="lm-cond-opt selected" data-value="নতুন" onclick="lmSelectCondition(this)">
+            <div class="lm-cond-radio"></div>
+            নতুন / New
+          </div>
+          <div class="lm-cond-opt" data-value="ব্যবহৃত" onclick="lmSelectCondition(this)">
+            <div class="lm-cond-radio"></div>
+            ব্যবহৃত / Used
+          </div>
+          <div class="lm-cond-opt" data-value="সামান্য ব্যবহৃত" onclick="lmSelectCondition(this)">
+            <div class="lm-cond-radio"></div>
+            সামান্য ব্যবহৃত / Like New
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="lm-section">
+        <label class="lm-label">বিবরণ / Description</label>
+        <textarea class="lm-input" id="lmInputDesc" placeholder="প্রোডাক্ট সম্পর্কে বিস্তারিত লেখো..." maxlength="500" oninput="lmUpdatePreview()"></textarea>
+        <div class="lm-char-count"><span id="lmDescCount">0</span>/500</div>
+      </div>
+
+      <!-- Location: Division → District → Upazila -->
+      <div class="lm-section">
+        <label class="lm-label">এলাকা / Location <span class="lm-label-req">*</span></label>
+      </div>
+      <div class="lm-section" style="margin-top:0">
+        <label class="lm-label" style="font-size:12.5px">বিভাগ / Division <span class="lm-label-req">*</span></label>
+        <select class="lm-input" id="lmInputDivision" onchange="lmOnDivisionChange()">
+          <option value="">বিভাগ বাছাই করো</option>
+          <option value="ঢাকা">ঢাকা বিভাগ / Dhaka</option>
+          <option value="চট্টগ্রাম">চট্টগ্রাম বিভাগ / Chittagong</option>
+          <option value="খুলনা">খুলনা বিভাগ / Khulna</option>
+          <option value="রাজশাহী">রাজশাহী বিভাগ / Rajshahi</option>
+          <option value="বরিশাল">বরিশাল বিভাগ / Barisal</option>
+          <option value="সিলেট">সিলেট বিভাগ / Sylhet</option>
+          <option value="রংপুর">রংপুর বিভাগ / Rangpur</option>
+          <option value="ময়মনসিংহ">ময়মনসিংহ বিভাগ / Mymensingh</option>
+        </select>
+      </div>
+      <div class="lm-section" style="margin-top:10px">
+        <label class="lm-label" style="font-size:12.5px">জেলা / District <span class="lm-label-req">*</span></label>
+        <select class="lm-input" id="lmInputDistrict" onchange="lmOnDistrictChange()" disabled>
+          <option value="">প্রথমে বিভাগ বাছাই করো</option>
+        </select>
+      </div>
+      <div class="lm-section" style="margin-top:10px">
+        <label class="lm-label" style="font-size:12.5px">উপজেলা / Upazila <span class="lm-label-req">*</span></label>
+        <select class="lm-input" id="lmInputUpazila" onchange="lmUpdatePreview()" disabled>
+          <option value="">প্রথমে জেলা বাছাই করো</option>
+        </select>
+      </div>
+
+      <!-- Contact Preference -->
+      <div class="lm-section">
+        <label class="lm-label">যোগাযোগ / Contact Preference</label>
+        <div class="lm-contact-options" id="lmContactOptions">
+          <div class="lm-contact-opt selected" data-value="চ্যাট" onclick="lmSelectContact(this)">
+            <div class="lm-contact-radio"></div>
+            চ্যাট / Chat
+          </div>
+          <div class="lm-contact-opt" data-value="ফোন" onclick="lmSelectContact(this)">
+            <div class="lm-contact-radio"></div>
+            ফোন / Phone
+          </div>
+          <div class="lm-contact-opt" data-value="দুটোই" onclick="lmSelectContact(this)">
+            <div class="lm-contact-radio"></div>
+            দুটোই / Both
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="lm-section">
+        <div class="lm-preview-label">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          লাইভ প্রিভিউ / Live Preview
+        </div>
+        <div class="lm-preview-card">
+          <div class="lm-pc-img" id="lmPreviewImg" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </div>
+          <div class="lm-pc-body">
+            <div class="lm-pc-price" id="lmPreviewPrice">৳ ০</div>
+            <div class="lm-pc-title" id="lmPreviewTitle">প্রোডাক্টের নাম এখানে দেখাবে</div>
+            <div class="lm-pc-meta">
+              <span class="lm-pc-location" id="lmPreviewLocation">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                এলাকা
+              </span>
+              <span class="lm-pc-condition" id="lmPreviewCondition">New</span>
+            </div>
+            <div class="lm-pc-seller">
+              <div class="lm-pc-seller-av">আ</div>
+              <span class="lm-pc-seller-name">আপনার নাম</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="lm-footer">
+      <button class="lm-btn-cancel" onclick="closeListingModal()">বাতিল করো</button>
+      <button class="lm-btn-submit" id="lmSubmitBtn" onclick="lmSubmitListing()">
+        <div class="lm-spinner"></div>
+        <span class="lm-btn-text">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span id="lmSubmitText">প্রকাশ করো / Publish</span>
+        </span>
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Toast -->
+<div class="lm-toast" id="lmToast"></div>
+
+<!-- Seller Dashboard Toast -->
 <div class="sd-toast" id="sdToast"></div>
 
 <script>
 // Product data for detail panel
 var products = [
-  {title:'iPhone 14 Pro Max 256GB — Space Black, স্টেইল নতুন',price:'২৪,৫০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'iPhone 14 Pro Max 256GB Space Black স্টেইল নতুন। মূল প্যাকেজ ও অ্যাক্সেসরিস সহ পাওয়া যাবে। স্ক্রিনে টেম্পারড গ্লাস এবং পাশে ক্যাস ছিল। কোনো স্ক্র্যাচ নেই। ব্যাটারি হেলথ ৯৮%।',emoji:'📱',grad:'linear-gradient(135deg,#e0f2fe,#bae6fd)',seller:'রাহেলা বেগম',sellerAv:'র',loc:'ঢাকা',time:'৩ দিন আগে'},
-  {title:'সাইড বাংশের ডাইনিং চেয়ার — ৬টা সেট',price:'৮,৫০০ টাকা',badge:'আসবাবপত্র / Furniture',badgeClass:'badge-furn',desc:'সাইড বাংশের ডাইনিং চেয়ার ৬টা। অবস্থা ভালো। চট্টগ্রামের হোমশপ থেকে কেনা। দাম কম রাখছি কারণ তাড়াতাড়ি দরকার।',emoji:'🪑',grad:'linear-gradient(135deg,#fef3c7,#fde68a)',seller:'আমিনুল হক',sellerAv:'আ',loc:'চট্টগ্রাম',time:'১ ঘণ্টা আগে'},
-  {title:'MacBook Air M2 2023 — 8GB RAM, 256GB SSD, Silver',price:'৪৫,০০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'MacBook Air M2 2023। 8GB RAM, 256GB SSD। সিলভার কালার। অফিসিয়াল ওয়ারেন্টি আছে। বক্স ও চার্জার সহ। স্টেইল নতুন অবস্থায়।',emoji:'💻',grad:'linear-gradient(135deg,#ede9fe,#ddd6fe)',seller:'কামরুজ্জামান',sellerAv:'ক',loc:'ঢাকা',time:'৫ দিন আগে'},
-  {title:'Yamaha MT-15 2023 — মাত্র ৮,০০০ কিমি চালিত',price:'৮৫,০০০ টাকা',badge:'গাড়ি / Vehicles',badgeClass:'badge-veh',desc:'Yamaha MT-15 2023 মডেল। মাত্র ৮,০০০ কিমি চালিত। রেজিস্ট্রেশন ও সকল কাগজপত্র আছে। এক্সিডেন্ট ফ্রি। সার্ভিস রেকর্ড আছে।',emoji:'🏍️',grad:'linear-gradient(135deg,#dcfce7,#bbf7d0)',seller:'তানভীর আহমেদ',sellerAv:'ত',loc:'রাজশাহী',time:'২ দিন আগে'},
-  {title:'বোরকা সেট — কালো, নতুন, ট্যাগসহ',price:'১,৮০০ টাকা',badge:'ফ্যাশন / Fashion',badgeClass:'badge-fashion',desc:'নতুন বোরকা সেট। কালো রঙ। মূল ট্যাগসহ। একবারও পরা হয়নি। সাইজ M। সিলেট থেকে কুরিয়ার করে দেওয়া যাবে।',emoji:'👗',grad:'linear-gradient(135deg,#ffe4e6,#fecdd3)',seller:'নুসরাত জাহান',sellerAv:'ন',loc:'সিলেট',time:'৪ ঘণ্টা আগে'},
-  {title:'HSC Physics 1st Paper — সকল চ্যাপ্টার, নোটসহ',price:'৩৫০ টাকা',badge:'বই ও শিক্ষা / Books',badgeClass:'badge-elec',desc:'HSC Physics 1st Paper বই। সকল চ্যাপ্টার কভার করা। হাতে লেখা নোটসহ। পরীক্ষার আগে দরকার হলে সাশ্রয়ী দামে দিচ্ছি।',emoji:'📚',grad:'linear-gradient(135deg,#fef9c3,#fde047)',seller:'ইমরান হোসেন',sellerAv:'ই',loc:'ঢাকা',time:'১ দিন আগে'},
-  {title:'Samsung 43ইঞ্চি Smart TV — 2023 মডেল',price:'১৫,৫০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'Samsung 43 ইঞ্চি Smart TV। 2023 মডেল। কোনো সমস্যা নেই। রিমোট ও স্ট্যান্ড সহ। বড় টিভি নেওয়ার কারণে বিক্রি করছি।',emoji:'📺',grad:'linear-gradient(135deg,#e0e7ff,#c7d2fe)',seller:'মোঃ শফিকুল ইসলাম',sellerAv:'ম',loc:'খুলনা',time:'৬ দিন আগে'},
-  {title:'২ বেডরুম ফ্ল্যাট — গুলশান, ফার্নিচারসহ',price:'১২,০০০ টাকা / মাস',badge:'বাড়ি-ঘর / Home',badgeClass:'badge-furn',desc:'গুলশান ২ এ ২ বেডরুমের ফ্ল্যাট। সম্পূর্ণ ফার্নিচারসহ। ১২০০ স্কয়ার ফুট। লিফট সহ। নিরাপদ এলাকা। এডভান্স ৩ মাস।',emoji:'🏠',grad:'linear-gradient(135deg,#ccfbf1,#99f6e4)',seller:'শাহজাহান আলী',sellerAv:'শ',loc:'ঢাকা',time:'৮ ঘণ্টা আগে'}
+  {title:'iPhone 14 Pro Max 256GB — Space Black, স্টেইল নতুন',price:'২৪,৫০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'iPhone 14 Pro Max 256GB Space Black স্টেইল নতুন। মূল প্যাকেজ ও অ্যাক্সেসরিস সহ পাওয়া যাবে। স্ক্রিনে টেম্পারড গ্লাস এবং পাশে ক্যাস ছিল। কোনো স্ক্র্যাচ নেই। ব্যাটারি হেলথ ৯৮%।',icon:'phone',grad:'linear-gradient(135deg,#3b82f6,#60a5fa)',seller:'রাহেলা বেগম',sellerAv:'র',loc:'ঢাকা',time:'৩ দিন আগে'},
+  {title:'সাইড বাংশের ডাইনিং চেয়ার — ৬টা সেট',price:'৮,৫০০ টাকা',badge:'আসবাবপত্র / Furniture',badgeClass:'badge-furn',desc:'সাইড বাংশের ডাইনিং চেয়ার ৬টা। অবস্থা ভালো। চট্টগ্রামের হোমশপ থেকে কেনা। দাম কম রাখছি কারণ তাড়াতাড়ি দরকার।',icon:'furniture',grad:'linear-gradient(135deg,#f59e0b,#fbbf24)',seller:'আমিনুল হক',sellerAv:'আ',loc:'চট্টগ্রাম',time:'১ ঘণ্টা আগে'},
+  {title:'MacBook Air M2 2023 — 8GB RAM, 256GB SSD, Silver',price:'৪৫,০০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'MacBook Air M2 2023। 8GB RAM, 256GB SSD। সিলভার কালার। অফিসিয়াল ওয়ারেন্টি আছে। বক্স ও চার্জার সহ। স্টেইল নতুন অবস্থায়।',icon:'laptop',grad:'linear-gradient(135deg,#8b5cf6,#a78bfa)',seller:'কামরুজ্জামান',sellerAv:'ক',loc:'ঢাকা',time:'৫ দিন আগে'},
+  {title:'Yamaha MT-15 2023 — মাত্র ৮,০০০ কিমি চালিত',price:'৮৫,০০০ টাকা',badge:'গাড়ি / Vehicles',badgeClass:'badge-veh',desc:'Yamaha MT-15 2023 মডেল। মাত্র ৮,০০০ কিমি চালিত। রেজিস্ট্রেশন ও সকল কাগজপত্র আছে। এক্সিডেন্ট ফ্রি। সার্ভিস রেকর্ড আছে।',icon:'vehicle',grad:'linear-gradient(135deg,#10b981,#34d399)',seller:'তানভীর আহমেদ',sellerAv:'ত',loc:'রাজশাহী',time:'২ দিন আগে'},
+  {title:'বোরকা সেট — কালো, নতুন, ট্যাগসহ',price:'১,৮০০ টাকা',badge:'ফ্যাশন / Fashion',badgeClass:'badge-fashion',desc:'নতুন বোরকা সেট। কালো রঙ। মূল ট্যাগসহ। একবারও পরা হয়নি। সাইজ M। সিলেট থেকে কুরিয়ার করে দেওয়া যাবে।',icon:'fashion',grad:'linear-gradient(135deg,#ec4899,#f43f5e)',seller:'নুসরাত জাহান',sellerAv:'ন',loc:'সিলেট',time:'৪ ঘণ্টা আগে'},
+  {title:'HSC Physics 1st Paper — সকল চ্যাপ্টার, নোটসহ',price:'৩৫০ টাকা',badge:'বই ও শিক্ষা / Books',badgeClass:'badge-elec',desc:'HSC Physics 1st Paper বই। সকল চ্যাপ্টার কভার করা। হাতে লেখা নোটসহ। পরীক্ষার আগে দরকার হলে সাশ্রয়ী দামে দিচ্ছি।',icon:'book',grad:'linear-gradient(135deg,#ef4444,#f87171)',seller:'ইমরান হোসেন',sellerAv:'ই',loc:'ঢাকা',time:'১ দিন আগে'},
+  {title:'Samsung 43ইঞ্চি Smart TV — 2023 মডেল',price:'১৫,৫০০ টাকা',badge:'ইলেকট্রনিক্স / Electronics',badgeClass:'badge-elec',desc:'Samsung 43 ইঞ্চি Smart TV। 2023 মডেল। কোনো সমস্যা নেই। রিমোট ও স্ট্যান্ড সহ। বড় টিভি নেওয়ার কারণে বিক্রি করছি।',icon:'tv',grad:'linear-gradient(135deg,#6366f1,#818cf8)',seller:'মোঃ শফিকুল ইসলাম',sellerAv:'ম',loc:'খুলনা',time:'৬ দিন আগে'},
+  {title:'২ বেডরুম ফ্ল্যাট — গুলশান, ফার্নিচারসহ',price:'১২,০০০ টাকা / মাস',badge:'বাড়ি-ঘর / Home',badgeClass:'badge-furn',desc:'গুলশান ২ এ ২ বেডরুমের ফ্ল্যাট। সম্পূর্ণ ফার্নিচারসহ। ১২০০ স্কয়ার ফুট। লিফট সহ। নিরাপদ এলাকা। এডভান্স ৩ মাস।',icon:'home',grad:'linear-gradient(135deg,#14b8a6,#5eead4)',seller:'শাহজাহান আলী',sellerAv:'শ',loc:'ঢাকা',time:'৮ ঘণ্টা আগে'}
 ];
+
+var iconSVGs = {
+  phone: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+  furniture: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M3 12h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><line x1="5" y1="22" x2="5" y2="19"/><line x1="19" y1="22" x2="19" y2="19"/></svg>',
+  laptop: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+  vehicle: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M5 17h14M5 17a2 2 0 01-2-2V8a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v7a2 2 0 01-2 2M5 17a2 2 0 002 2h10a2 2 0 002-2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
+  fashion: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v14l6 6 6-6V2"/><path d="M2 2h20"/><path d="M6 2c0 4 3 6 6 6s6-2 6-6"/></svg>',
+  book: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+  tv: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>',
+  home: '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+};
+var thumbIconSVGs = {
+  phone: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+  furniture: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M3 12h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/></svg>',
+  laptop: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+  vehicle: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M5 17h14M5 17a2 2 0 01-2-2V8a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v7a2 2 0 01-2 2M5 17a2 2 0 002 2h10a2 2 0 002-2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
+  fashion: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M6 2v14l6 6 6-6V2"/><path d="M2 2h20"/><path d="M6 2c0 4 3 6 6 6s6-2 6-6"/></svg>',
+  book: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>',
+  tv: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>',
+  home: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>'
+};
 
 function openDetail(idx){
   var p = products[idx];
@@ -1050,15 +1404,19 @@ function openDetail(idx){
   document.getElementById('detailBadge').textContent = p.badge;
   document.getElementById('detailBadge').className = 'detail-cat-badge ' + p.badgeClass;
   document.getElementById('detailDesc').textContent = p.desc;
-  document.getElementById('detailCoverPlaceholder').textContent = p.emoji;
-  document.getElementById('detailCoverPlaceholder').style.background = p.grad;
+  var cover = document.getElementById('detailCoverPlaceholder');
+  cover.style.background = p.grad;
+  cover.innerHTML = iconSVGs[p.icon] || '';
   document.querySelector('.seller-av').textContent = p.sellerAv;
   document.querySelector('.seller-name-lg').textContent = p.seller;
   document.querySelector('.dir-bn').textContent = p.loc + ', বাংলাদেশ';
   document.querySelectorAll('.dir-bn')[1].textContent = p.time + ' পোস্ট করা হয়েছে';
   // Update thumbnails
   var thumbs = document.querySelectorAll('.thumb-item .thumb-placeholder');
-  thumbs.forEach(function(t){t.textContent=p.emoji;t.style.background=p.grad});
+  thumbs.forEach(function(t){
+    t.style.background = p.grad;
+    t.innerHTML = thumbIconSVGs[p.icon] || '';
+  });
   // Show detail panel on desktop
   var panel = document.getElementById('detailPanel');
   panel.classList.add('visible');
@@ -1163,6 +1521,291 @@ function deleteListing(btn){
   tr.style.transition = 'opacity 0.3s';
   tr.style.opacity = '0';
   setTimeout(function(){tr.remove();showToast('লিস্টিং মুছে ফেলা হয়েছে')},300);
+}
+
+/* ═══════════════════ LISTING MODAL ═══════════════════ */
+var lmMode = 'create';
+var lmEditId = null;
+var lmPhotoFiles = [];
+
+/* ─── Cascading Location Data ─── */
+var lmFullLocationData = {
+  'ঢাকা': ['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','মানিকগঞ্জ','মুন্সিগঞ্জ','ফরিদপুর','গোপালগঞ্জ','রাজবাড়ী','মাদারীপুর','কুমিল্লা','চাঁদপুর','ব্রাহ্মণবাড়িয়া'],
+  'চট্টগ্রাম': ['চট্টগ্রাম','কক্সবাজার','ফেনী','রাঙ্গামাটি','বান্দরবান','লক্ষ্মীপুর','খাগড়াছড়ি'],
+  'খুলনা': ['খুলনা','বাগেরহাট','সাতক্ষীরা','যশোর','মাগুরা','নড়াইল','কুষ্টিয়া','চুয়াডাঙ্গা','ঝিনাইদহ'],
+  'রাজশাহী': ['রাজশাহী','বগুড়া','পাবনা','সিরাজগঞ্জ','নাটোর','নওগাঁ','চাঁপাইনবাবগঞ্জ','জয়পুরহাট'],
+  'বরিশাল': ['বরিশাল','পটুয়াখালী','পিরোজপুর','ঝালকাঠি'],
+  'সিলেট': ['সিলেট','হবিগঞ্জ','মৌলভীবাজার','সুনামগঞ্জ'],
+  'রংপুর': ['রংপুর','দিনাজপুর','কুড়িগ্রাম','লালমনিরহাট','নীলফামারী','ঠাকুরগাঁও','পঞ্চগড়','গাইবান্ধা'],
+  'ময়মনসিংহ': ['ময়মনসিংহ','জামালপুর','শেরপুর','নেত্রকোণা','টাঙ্গাইল']
+};
+var lmDistrictUpazilas = {
+  'ঢাকা': ['ধানমন্ডি','মিরপুর','গুলশান','বনানী','উত্তরা','মোহাম্মদপুর','তেজগাঁও','লালবাগ','কোতোয়ালি','সাভার'],
+  'গাজীপুর': ['গাজীপুর সদর','কালীগঞ্জ','কাপৈতল','শ্যামপুর','বাসাইল'],
+  'নারায়ণগঞ্জ': ['সোনারগাঁও','আরাইহাট','ফতুল্লা','বন্দর','রূপগঞ্জ'],
+  'চট্টগ্রাম': ['বন্দর','কোতোয়ালি','সুলতানপুর','হালিশহর','পাহাড়তলী','হাটহাজারী'],
+  'কক্সবাজার': ['কক্সবাজার সদর','টেকনাফ','উখিয়া','রামু','মহেশখালী'],
+  'সিলেট': ['সিলেট সদর','জালালাবাদ','কানাইঘাট','গোলাপগঞ্জ','বিশ্বনাথ'],
+  'বগুড়া': ['বগুড়া সদর','কাহালু','শাজাহানপুর','নন্দীগ্রাম','সান্তাহার'],
+  'রাজশাহী': ['রাজশাহী সদর','বোয়ালিয়া','পাবনা','তানোর','মোহাম্মদপুর'],
+  'খুলনা': ['খুলনা সদর','সোনাডাঙ্গা','দাকোপ','রূপসা','বটিয়াটা'],
+  'বরিশাল': ['বরিশাল সদর','বাকেরগঞ্জ','বাবুগঞ্জ','হিজলা','মেহেন্দীগঞ্জ'],
+  'রংপুর': ['রংপুর সদর','গঙ্গাচর','পীরগঞ্জ','মিঠাপুকুর','বদরগঞ্জ'],
+  'ময়মনসিংহ': ['ময়মনসিংহ সদর','ফুলবাড়িয়া','তারাকান্দা','গৌরীপুর','নান্দাইল']
+};
+
+var lmCategoryGradients = {
+  'ইলেকট্রনিক্স':'linear-gradient(135deg,#3b82f6,#60a5fa)',
+  'ফ্যাশন':'linear-gradient(135deg,#ec4899,#f43f5e)',
+  'আসবাবপত্র':'linear-gradient(135deg,#f59e0b,#fbbf24)',
+  'গাড়ি':'linear-gradient(135deg,#10b981,#34d399)',
+  'বাড়ি-ঘর':'linear-gradient(135deg,#14b8a6,#5eead4)',
+  'চাকরি':'linear-gradient(135deg,#6366f1,#818cf8)',
+  'বই ও শিক্ষা':'linear-gradient(135deg,#ef4444,#f87171)'
+};
+var lmCategoryIcons = {
+  'ইলেকট্রনিক্স':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>',
+  'ফ্যাশন':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M6 2v14l6 6 6-6V2"/><path d="M2 2h20"/><path d="M6 2c0 4 3 6 6 6s6-2 6-6"/></svg>',
+  'আসবাবপত্র':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M5 12V5a2 2 0 012-2h10a2 2 0 012 2v7"/><path d="M3 12h18v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5z"/><line x1="5" y1="22" x2="5" y2="19"/><line x1="19" y1="22" x2="19" y2="19"/></svg>',
+  'গাড়ি':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M5 17h14M5 17a2 2 0 01-2-2V8a2 2 0 012-2h1l2-3h8l2 3h1a2 2 0 012 2v7a2 2 0 01-2 2M5 17a2 2 0 002 2h10a2 2 0 002-2"/><circle cx="7.5" cy="17" r="1.5"/><circle cx="16.5" cy="17" r="1.5"/></svg>',
+  'বাড়ি-ঘর':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  'চাকরি':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>',
+  'বই ও শিক্ষা':'<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>'
+};
+
+/* ─── Open / Close ─── */
+function openListingModal(mode, productId) {
+  lmMode = mode || 'create';
+  lmEditId = productId !== undefined ? productId : null;
+  lmPhotoFiles = [];
+
+  var titleEl = document.getElementById('lmTitle');
+  var titleEnEl = document.getElementById('lmTitleEn');
+  var submitText = document.getElementById('lmSubmitText');
+
+  if (lmMode === 'edit' && lmEditId !== null && products[lmEditId]) {
+    var p = products[lmEditId];
+    titleEl.textContent = 'লিস্টিং সম্পাদনা করো';
+    titleEnEl.textContent = 'Edit Listing';
+    submitText.textContent = 'আপডেট করো / Update';
+    /* Pre-fill fields from product data */
+    document.getElementById('lmInputTitle').value = p.title.split('—')[0].trim();
+    document.getElementById('lmInputPrice').value = parseInt(p.price.replace(/[^0-9]/g,'')) || '';
+    /* Map badge to category */
+    var catMap = {'ইলেকট্রনিক্স':'ইলেকট্রনিক্স','আসবাবপত্র':'আসবাবপত্র','ফ্যাশন':'ফ্যাশন','গাড়ি':'গাড়ি','বাড়ি-ঘর':'বাড়ি-ঘর','বই ও শিক্ষা':'বই ও শিক্ষা'};
+    var catVal = '';
+    for (var k in catMap) { if (p.badge.indexOf(k) !== -1) { catVal = catMap[k]; break; } }
+    document.getElementById('lmInputCategory').value = catVal;
+    document.getElementById('lmInputDesc').value = p.desc;
+  } else {
+    titleEl.textContent = 'নতুন লিস্টিং তৈরি করো';
+    titleEnEl.textContent = 'Create New Listing';
+    submitText.textContent = 'প্রকাশ করো / Publish';
+    lmResetForm();
+  }
+
+  lmUpdateCharCounts();
+  lmUpdatePreview();
+  document.getElementById('listingModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeListingModal() {
+  document.getElementById('listingModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.getElementById('listingModal').classList.contains('open')) {
+    closeListingModal();
+  }
+});
+
+/* ─── Reset Form ─── */
+function lmResetForm() {
+  document.getElementById('lmInputTitle').value = '';
+  document.getElementById('lmInputPrice').value = '';
+  document.getElementById('lmInputCategory').value = '';
+  document.getElementById('lmInputDesc').value = '';
+  document.getElementById('lmInputDivision').value = '';
+  document.getElementById('lmInputDistrict').innerHTML = '<option value="">প্রথমে বিভাগ বাছাই করো</option>';
+  document.getElementById('lmInputDistrict').disabled = true;
+  document.getElementById('lmInputUpazila').innerHTML = '<option value="">প্রথমে জেলা বাছাই করো</option>';
+  document.getElementById('lmInputUpazila').disabled = true;
+  document.querySelectorAll('#lmCondOptions .lm-cond-opt').forEach(function(o){o.classList.remove('selected')});
+  document.querySelector('#lmCondOptions .lm-cond-opt').classList.add('selected');
+  document.querySelectorAll('#lmContactOptions .lm-contact-opt').forEach(function(o){o.classList.remove('selected')});
+  document.querySelector('#lmContactOptions .lm-contact-opt').classList.add('selected');
+  document.getElementById('lmNegotiableCheck').classList.remove('checked');
+  document.getElementById('lmPhotoGrid').innerHTML = '';
+  document.getElementById('lmPhotoCount').textContent = '০/৮ ছবি নির্বাচিত';
+}
+
+/* ─── Photo Upload ─── */
+(function(){
+  var zone = document.getElementById('lmPhotoZone');
+  var input = document.getElementById('lmPhotoInput');
+  zone.addEventListener('click', function(){ input.click() });
+  zone.addEventListener('dragover', function(e){ e.preventDefault(); zone.classList.add('dragover') });
+  zone.addEventListener('dragleave', function(){ zone.classList.remove('dragover') });
+  zone.addEventListener('drop', function(e){
+    e.preventDefault(); zone.classList.remove('dragover');
+    lmHandleFiles(e.dataTransfer.files);
+  });
+  input.addEventListener('change', function(){ lmHandleFiles(this.files) });
+})();
+
+function lmHandleFiles(files) {
+  for (var i = 0; i < files.length; i++) {
+    if (lmPhotoFiles.length >= 8) break;
+    if (!files[i].type.startsWith('image/')) continue;
+    lmPhotoFiles.push(files[i]);
+  }
+  lmRenderPhotos();
+}
+function lmRenderPhotos() {
+  var grid = document.getElementById('lmPhotoGrid');
+  grid.innerHTML = '';
+  lmPhotoFiles.forEach(function(f, idx) {
+    var div = document.createElement('div');
+    div.className = 'lm-photo-item';
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      div.innerHTML = '<img src="' + e.target.result + '" alt="Photo ' + (idx+1) + '"/><button class="lm-photo-remove" onclick="lmRemovePhoto(' + idx + ')">&times;</button>';
+    };
+    reader.readAsDataURL(f);
+    grid.appendChild(div);
+  });
+  document.getElementById('lmPhotoCount').textContent = lmPhotoFiles.length + '/৮ ছবি নির্বাচিত';
+}
+function lmRemovePhoto(idx) {
+  lmPhotoFiles.splice(idx, 1);
+  lmRenderPhotos();
+}
+
+/* ─── Condition ─── */
+function lmSelectCondition(el) {
+  document.querySelectorAll('#lmCondOptions .lm-cond-opt').forEach(function(o){o.classList.remove('selected')});
+  el.classList.add('selected');
+  lmUpdatePreview();
+}
+
+/* ─── Contact ─── */
+function lmSelectContact(el) {
+  document.querySelectorAll('#lmContactOptions .lm-contact-opt').forEach(function(o){o.classList.remove('selected')});
+  el.classList.add('selected');
+}
+
+/* ─── Character Counts ─── */
+document.getElementById('lmInputTitle').addEventListener('input', function() {
+  document.getElementById('lmTitleCount').textContent = this.value.length;
+});
+document.getElementById('lmInputDesc').addEventListener('input', function() {
+  document.getElementById('lmDescCount').textContent = this.value.length;
+});
+function lmUpdateCharCounts() {
+  document.getElementById('lmTitleCount').textContent = document.getElementById('lmInputTitle').value.length;
+  document.getElementById('lmDescCount').textContent = document.getElementById('lmInputDesc').value.length;
+}
+
+/* ─── Cascading Location ─── */
+function lmOnDivisionChange() {
+  var div = document.getElementById('lmInputDivision').value;
+  var distSel = document.getElementById('lmInputDistrict');
+  var upaSel = document.getElementById('lmInputUpazila');
+  distSel.innerHTML = '<option value="">জেলা বাছাই করো</option>';
+  upaSel.innerHTML = '<option value="">প্রথমে জেলা বাছাই করো</option>';
+  upaSel.disabled = true;
+  if (div && lmFullLocationData[div]) {
+    lmFullLocationData[div].forEach(function(d) {
+      distSel.innerHTML += '<option value="' + d + '">' + d + '</option>';
+    });
+    distSel.disabled = false;
+  } else {
+    distSel.disabled = true;
+  }
+  lmUpdatePreview();
+}
+function lmOnDistrictChange() {
+  var dist = document.getElementById('lmInputDistrict').value;
+  var upaSel = document.getElementById('lmInputUpazila');
+  upaSel.innerHTML = '<option value="">উপজেলা বাছাই করো</option>';
+  if (dist && lmDistrictUpazilas[dist]) {
+    lmDistrictUpazilas[dist].forEach(function(u) {
+      upaSel.innerHTML += '<option value="' + u + '">' + u + '</option>';
+    });
+    upaSel.disabled = false;
+  } else {
+    upaSel.innerHTML = '<option value="">উপজেলা পাওয়া যায়নি</option>';
+    upaSel.disabled = true;
+  }
+  lmUpdatePreview();
+}
+
+/* ─── Live Preview ─── */
+function lmUpdatePreview() {
+  var title = document.getElementById('lmInputTitle').value.trim();
+  var price = document.getElementById('lmInputPrice').value;
+  var cat = document.getElementById('lmInputCategory').value;
+  var cond = document.querySelector('#lmCondOptions .lm-cond-opt.selected');
+  var condVal = cond ? cond.getAttribute('data-value') : '';
+  var div = document.getElementById('lmInputDivision').value;
+  var dist = document.getElementById('lmInputDistrict').value;
+  var upa = document.getElementById('lmInputUpazila').value;
+
+  document.getElementById('lmPreviewTitle').textContent = title || 'প্রোডাক্টের নাম এখানে দেখাবে';
+  document.getElementById('lmPreviewPrice').textContent = price ? '৳ ' + Number(price).toLocaleString('bn-BD') : '৳ ০';
+  document.getElementById('lmPreviewCondition').textContent = condVal || 'New';
+
+  var locParts = [upa, dist, div].filter(Boolean);
+  document.getElementById('lmPreviewLocation').innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + (locParts.join(', ') || 'এলাকা');
+
+  if (cat && lmCategoryGradients[cat]) {
+    document.getElementById('lmPreviewImg').style.background = lmCategoryGradients[cat];
+    document.getElementById('lmPreviewImg').innerHTML = lmCategoryIcons[cat] || '';
+  } else {
+    document.getElementById('lmPreviewImg').style.background = 'linear-gradient(135deg,#e0f2fe,#bae6fd)';
+    document.getElementById('lmPreviewImg').innerHTML = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>';
+  }
+}
+
+/* ─── Submit ─── */
+function lmSubmitListing() {
+  var title = document.getElementById('lmInputTitle').value.trim();
+  var price = document.getElementById('lmInputPrice').value;
+  var cat = document.getElementById('lmInputCategory').value;
+  var div = document.getElementById('lmInputDivision').value;
+  var dist = document.getElementById('lmInputDistrict').value;
+  var upa = document.getElementById('lmInputUpazila').value;
+
+  if (!title) { lmShowToast('প্রোডাক্টের নাম লেখো', 'error'); return; }
+  if (!price) { lmShowToast('দাম লেখো', 'error'); return; }
+  if (!cat) { lmShowToast('ক্যাটাগরি বাছাই করো', 'error'); return; }
+  if (!div) { lmShowToast('বিভাগ বাছাই করো', 'error'); return; }
+  if (!dist) { lmShowToast('জেলা বাছাই করো', 'error'); return; }
+  if (!upa) { lmShowToast('উপজেলা বাছাই করো', 'error'); return; }
+
+  var btn = document.getElementById('lmSubmitBtn');
+  btn.classList.add('loading');
+  btn.disabled = true;
+
+  setTimeout(function() {
+    btn.classList.remove('loading');
+    btn.disabled = false;
+    var msg = lmMode === 'edit' ? 'লিস্টিং আপডেট হয়েছে!' : 'লিস্টিং সফলভাবে প্রকাশিত হয়েছে!';
+    lmShowToast(msg, 'success');
+    setTimeout(function() {
+      closeListingModal();
+      showToast(msg);
+    }, 1000);
+  }, 1500);
+}
+
+function lmShowToast(msg, type) {
+  var t = document.getElementById('lmToast');
+  t.textContent = msg;
+  t.className = 'lm-toast ' + type + ' show';
+  setTimeout(function() { t.classList.remove('show'); }, 2500);
 }
 </script>
 
