@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ব্র্যান্ড নিরাপত্তা — জলশা | Jolshaa Brand Safety Manager</title>
+  <meta name="description" content="জলশা ব্র্যান্ড নিরাপত্তা ব্যবস্থাপনা — কীওয়ার্ড ব্লক, মডারেশন রুল, কমেন্ট ফিল্টার ও অ্যাক্টিভিটি লগ।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ════════════════════ NAVBAR ════════════════════ */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px}
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ════════════════════ PAGE BODY ════════════════════ */
+    .page-body{display:flex;padding-top:var(--nav-h);min-height:100vh}
+
+    /* ════════════════════ LEFT SIDEBAR ════════════════════ */
+    .sidebar-left{width:var(--sb-w);position:fixed;top:var(--nav-h);left:0;bottom:0;overflow-y:auto;padding:16px 10px 40px;background:var(--card-bg);border-right:1px solid var(--border-light)}
+    .sb-section-lbl{font-family:var(--font-en);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-xlight);padding:4px 8px 6px}
+    .sb-nav{display:flex;flex-direction:column;gap:2px}
+    .sb-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:11px;border:none;background:transparent;cursor:pointer;transition:all 0.18s;text-align:left;width:100%}
+    .sb-item:hover{background:var(--off-white)}
+    .sb-item.active{background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale));border-left:3px solid var(--teal);padding-left:7px}
+    .si-icon{width:32px;height:32px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .si-bn{font-family:var(--font-bn);font-size:12.5px;font-weight:600;color:var(--text-dark)}
+    .sb-item.active .si-bn{color:var(--teal)}
+    .si-en{font-family:var(--font-en);font-size:9.5px;color:var(--text-light);margin-top:1px}
+    .sb-divider{height:1px;background:var(--border-light);margin:10px 4px}
+
+    /* ════════════════════ MAIN CONTENT ════════════════════ */
+    .main{margin-left:var(--sb-w);flex:1;padding:24px 22px 60px;min-width:0}
+
+    /* Page Header */
+    .page-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;padding:18px 22px;border-radius:var(--radius-lg);background:linear-gradient(135deg,#0d2b24 0%,var(--teal) 50%,#2a7a64 100%);border:1px solid rgba(212,160,23,0.15);box-shadow:var(--shadow-teal);position:relative;overflow:hidden}
+    .page-hdr::before{content:'';position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(212,160,23,0.15),transparent 70%);pointer-events:none}
+    .ph-left{display:flex;align-items:center;gap:14px}
+    .ph-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--gold-light),var(--gold));border:3px solid rgba(212,160,23,0.40);display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 14px rgba(212,160,23,0.30);flex-shrink:0}
+    .ph-title-bn{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white}
+    .ph-title-en{font-family:var(--font-en);font-size:10.5px;font-weight:600;color:rgba(255,255,255,0.60);margin-top:2px}
+    .ph-right{display:flex;gap:8px;flex-wrap:wrap}
+    .btn-primary{display:flex;align-items:center;gap:6px;padding:10px 18px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--gold),var(--gold-light));border:none;color:#1a1200;font-family:var(--font-bn);font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(212,160,23,0.40);transition:all 0.22s}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,160,23,0.55)}
+    .btn-secondary{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:var(--radius-md);background:rgba(255,255,255,0.12);border:1.5px solid rgba(255,255,255,0.22);color:white;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s;backdrop-filter:blur(4px)}
+    .btn-secondary:hover{background:rgba(255,255,255,0.20)}
+
+    /* Safety Score Card */
+    .safety-score-card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);padding:22px;margin-bottom:18px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+    .ss-score-wrap{position:relative;width:100px;height:100px;flex-shrink:0}
+    .ss-score-circle{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--teal) 0% 78%,var(--border-light) 78% 100%);display:flex;align-items:center;justify-content:center}
+    .ss-score-inner{width:80px;height:80px;border-radius:50%;background:var(--card-bg);display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ss-score-num{font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--teal);line-height:1}
+    .ss-score-label{font-family:var(--font-en);font-size:9px;color:var(--text-light);margin-top:2px}
+    .ss-info{flex:1;min-width:200px}
+    .ss-title{font-family:var(--font-bn);font-size:18px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+    .ss-desc{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);line-height:1.6}
+    .ss-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .ss-action-btn{padding:8px 14px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:12px;font-weight:600;cursor:pointer;border:1.5px solid var(--border-light);background:var(--card-bg);color:var(--text-dark);transition:all 0.18s;display:flex;align-items:center;gap:5px}
+    .ss-action-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-xpale)}
+
+    /* Stat Cards */
+    .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+    @media(max-width:1100px){.stat-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.stat-grid{grid-template-columns:1fr}}
+    .stat-card{border-radius:var(--radius-lg);padding:18px;position:relative;overflow:hidden;border:1px solid transparent;box-shadow:var(--shadow-sm);transition:all 0.22s;cursor:default}
+    .stat-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+    .stat-card::before{content:'';display:block;position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+    .sc-teal{background:linear-gradient(145deg,#0d2b24,var(--teal));border-color:rgba(27,107,90,0.30)}
+    .sc-teal::before{background:linear-gradient(to right,var(--teal),var(--teal-light))}
+    .sc-gold{background:linear-gradient(145deg,var(--gold-pale),#fffef5);border-color:rgba(212,160,23,0.25)}
+    .sc-gold::before{background:linear-gradient(to right,var(--gold-deep),var(--gold))}
+    .sc-green{background:linear-gradient(145deg,var(--green-pale),#f0fdf4);border-color:rgba(22,163,74,0.15)}
+    .sc-green::before{background:linear-gradient(to right,var(--green),#22c55e)}
+    .sc-coral{background:linear-gradient(145deg,var(--coral-pale),#fff8f7);border-color:rgba(232,92,74,0.15)}
+    .sc-coral::before{background:linear-gradient(to right,var(--coral),#f87171)}
+    .sc-icon{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+    .sci-teal{background:rgba(255,255,255,0.12)}
+    .sci-gold{background:rgba(212,160,23,0.15)}
+    .sci-green{background:rgba(22,163,74,0.12)}
+    .sci-coral{background:rgba(232,92,74,0.12)}
+    .sc-label-bn{font-family:var(--font-bn);font-size:12px;font-weight:600;margin-bottom:1px}
+    .sc-teal .sc-label-bn{color:rgba(255,255,255,0.70)}
+    .sc-gold .sc-label-bn{color:var(--gold-deep)}
+    .sc-green .sc-label-bn{color:var(--green)}
+    .sc-coral .sc-label-bn{color:var(--coral)}
+    .sc-label-en{font-family:var(--font-en);font-size:9px;font-weight:600;margin-bottom:8px}
+    .sc-teal .sc-label-en{color:rgba(255,255,255,0.40)}
+    .sc-gold .sc-label-en{color:rgba(184,134,11,0.60)}
+    .sc-green .sc-label-en{color:rgba(22,163,74,0.50)}
+    .sc-coral .sc-label-en{color:rgba(232,92,74,0.50)}
+    .sc-amount{font-family:var(--font-en);font-size:26px;font-weight:800;letter-spacing:-0.5px;line-height:1;margin-bottom:6px}
+    .sc-teal .sc-amount{color:white}
+    .sc-gold .sc-amount{color:var(--gold-deep)}
+    .sc-green .sc-amount{color:var(--green)}
+    .sc-coral .sc-amount{color:var(--coral)}
+    .sc-change{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-family:var(--font-en);font-size:10.5px;font-weight:700}
+    .sc-change.up{background:rgba(22,163,74,0.12);color:#16a34a;border:1px solid rgba(22,163,74,0.20)}
+    .sc-change.down{background:rgba(220,38,38,0.10);color:#dc2626;border:1px solid rgba(220,38,38,0.18)}
+
+    /* Tab Bar */
+    .tab-bar{display:flex;gap:4px;background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-md);padding:5px;margin-bottom:18px;overflow-x:auto}
+    .tab-btn{padding:10px 18px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);transition:all 0.2s;white-space:nowrap;display:flex;align-items:center;gap:6px}
+    .tab-btn:hover{background:var(--off-white)}
+    .tab-btn.active{background:var(--teal);color:white;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .tab-count{font-family:var(--font-en);font-size:10px;background:rgba(255,255,255,0.20);padding:2px 7px;border-radius:10px}
+    .tab-btn:not(.active) .tab-count{background:var(--off-white);color:var(--text-light)}
+
+    /* Section Card */
+    .section-card{background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);margin-bottom:18px;overflow:hidden}
+    .sc-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border-light);flex-wrap:wrap;gap:10px}
+    .sc-header-left{display:flex;align-items:center;gap:12px}
+    .sc-header-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .sci-kw{background:linear-gradient(135deg,var(--coral-pale),#fecdd3)}
+    .sci-mod{background:linear-gradient(135deg,var(--teal-pale),#d1fae5)}
+    .sci-filter{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}
+    .sci-block{background:linear-gradient(135deg,var(--purple-pale),#ddd6fe)}
+    .sci-log{background:linear-gradient(135deg,var(--gold-pale),#fef3c7)}
+    .sc-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark)}
+    .sc-title-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+    .sc-body{padding:18px 22px 22px}
+
+    /* Keyword Input */
+    .kw-input-row{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+    .kw-input{flex:1;min-width:200px;padding:10px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s;background:var(--off-white)}
+    .kw-input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .kw-add-btn{padding:10px 20px;border-radius:var(--radius-sm);background:var(--teal);color:white;border:none;cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:600;transition:all 0.18s;white-space:nowrap}
+    .kw-add-btn:hover{background:var(--teal-hover);transform:translateY(-1px)}
+    .kw-import-btn{padding:10px 16px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--card-bg);color:var(--text-dark);cursor:pointer;font-family:var(--font-bn);font-size:12px;font-weight:600;transition:all 0.18s;display:flex;align-items:center;gap:5px}
+    .kw-import-btn:hover{border-color:var(--teal);color:var(--teal)}
+
+    /* Keyword Tags */
+    .kw-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .kw-tag{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--coral-pale);border:1px solid rgba(232,92,74,0.20);font-family:var(--font-bn);font-size:12px;font-weight:500;color:var(--coral);transition:all 0.18s}
+    .kw-tag:hover{background:rgba(232,92,74,0.12)}
+    .kw-tag-remove{width:18px;height:18px;border-radius:50%;background:var(--coral);color:white;border:none;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;transition:all 0.15s;line-height:1}
+    .kw-tag-remove:hover{background:#c94030;transform:scale(1.1)}
+    .kw-info{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:8px}
+
+    /* Moderation Rules */
+    .mod-rules{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media(max-width:800px){.mod-rules{grid-template-columns:1fr}}
+    .mod-rule{padding:18px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);transition:all 0.2s}
+    .mod-rule:hover{border-color:var(--teal);box-shadow:var(--shadow-sm)}
+    .mod-rule-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+    .mod-rule-icon{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-bottom:10px}
+    .mod-rule-title{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .mod-rule-desc{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.5;margin-bottom:12px}
+    .mod-rule-footer{display:flex;align-items:center;justify-content:space-between}
+    .mod-rule-count{font-family:var(--font-en);font-size:11px;color:var(--text-xlight)}
+
+    /* Toggle Switch */
+    .toggle-switch{width:40px;height:22px;border-radius:11px;background:var(--border);position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0}
+    .toggle-switch.on{background:var(--teal)}
+    .toggle-switch::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:white;box-shadow:0 1px 4px rgba(0,0,0,0.15);transition:transform 0.2s}
+    .toggle-switch.on::after{transform:translateX(18px)}
+
+    /* Profanity Level */
+    .profanity-levels{display:flex;gap:6px}
+    .prof-level{padding:6px 14px;border-radius:20px;border:1.5px solid var(--border-light);background:var(--card-bg);cursor:pointer;font-family:var(--font-en);font-size:11px;font-weight:600;color:var(--text-mid);transition:all 0.18s}
+    .prof-level:hover{border-color:var(--teal)}
+    .prof-level.active{background:var(--teal);color:white;border-color:var(--teal)}
+
+    /* Blocked Accounts Table */
+    .blocked-table{width:100%;border-collapse:collapse}
+    .blocked-table th{text-align:left;font-family:var(--font-en);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-light);padding:10px 12px;border-bottom:2px solid var(--border-light)}
+    .blocked-table td{padding:12px;border-bottom:1px solid var(--border-light);font-family:var(--font-bn);font-size:13px;color:var(--text-mid);vertical-align:middle}
+    .blocked-table tr:last-child td{border-bottom:none}
+    .blocked-table tr:hover td{background:var(--off-white)}
+    .blocked-user{display:flex;align-items:center;gap:10px}
+    .blocked-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e0e0e0,#bbb);display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:14px;font-weight:700;color:white;flex-shrink:0}
+    .blocked-name{font-weight:600;color:var(--text-dark)}
+    .blocked-handle{font-family:var(--font-en);font-size:10.5px;color:var(--text-light);margin-top:1px}
+    .blocked-reason{font-family:var(--font-bn);font-size:12px;color:var(--text-light)}
+    .blocked-date{font-family:var(--font-en);font-size:11.5px;color:var(--text-light)}
+    .unblock-btn{padding:6px 12px;border-radius:8px;font-family:var(--font-bn);font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid var(--coral);background:transparent;color:var(--coral);transition:all 0.18s}
+    .unblock-btn:hover{background:var(--coral-pale)}
+
+    /* Activity Log Timeline */
+    .audit-timeline{position:relative;padding-left:28px}
+    .audit-timeline::before{content:'';position:absolute;left:10px;top:4px;bottom:4px;width:2px;background:var(--border);border-radius:2px}
+    .audit-item{position:relative;padding-bottom:18px}
+    .audit-item:last-child{padding-bottom:0}
+    .audit-dot{position:absolute;left:-22px;top:4px;width:12px;height:12px;border-radius:50%;border:2px solid var(--teal);background:white}
+    .audit-dot.warning{border-color:var(--amber)}
+    .audit-dot.danger{border-color:var(--coral)}
+    .audit-dot.success{border-color:var(--green)}
+    .audit-content{padding:12px 14px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white)}
+    .audit-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:6px}
+    .audit-action{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .audit-time{font-family:var(--font-en);font-size:10.5px;color:var(--text-xlight)}
+    .audit-desc{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.4}
+    .audit-meta{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+    .audit-meta-item{font-family:var(--font-en);font-size:10px;color:var(--text-xlight);display:flex;align-items:center;gap:4px}
+
+    /* Toast */
+    #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════ NAVBAR ════════════════════ -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <div class="nav-wordmark">Jolshaa</div>
+  </a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Search Jolshaa..." />
+  </div>
+  <div class="nav-center">
+    <button class="nav-icon-btn" onclick="window.location='newsfeed.html'" title="Home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='friends.html'" title="Friends"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='watch.html'" title="Watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='marketplace.html'" title="Marketplace"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='groups.html'" title="Groups"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='messenger.html'" title="Messenger"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='notifications.html'" title="Notifications"><div class="nav-badge">৭</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+  </div>
+  <button class="nav-sahajjo" onclick="window.location='sahajjo.html'"><span class="nav-sahajjo-dot"></span>সাহায্য চাই</button>
+  <div class="nav-right"><div class="nav-avatar" onclick="window.location='profile.html'">আ</div></div>
+</nav>
+
+<div class="page-body">
+  <aside class="sidebar-left">
+    <div class="sb-section-lbl">Brand Safety</div>
+    <div class="sb-nav">
+      <button class="sb-item active" onclick="showTab('dashboard')"><div class="si-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale))"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="si-bn">নিরাপত্তা সারসংক্ষেপ</div><div class="si-en">Safety Overview</div></div></button>
+      <button class="sb-item" onclick="showTab('keywords')"><div class="si-icon" style="background:var(--coral-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div><div><div class="si-bn">কীওয়ার্ড ব্লক</div><div class="si-en">Keyword Blocklist</div></div></button>
+      <button class="sb-item" onclick="showTab('moderation')"><div class="si-icon" style="background:var(--teal-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><div><div class="si-bn">মডারেশন রুল</div><div class="si-en">Moderation Rules</div></div></button>
+      <button class="sb-item" onclick="showTab('blocked')"><div class="si-icon" style="background:var(--purple-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div><div class="si-bn">ব্লক করা ব্যবহারকারী</div><div class="si-en">Blocked Accounts</div></div></button>
+      <button class="sb-item" onclick="showTab('activity')"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="si-bn">কার্যক্রম লগ</div><div class="si-en">Activity Log</div></div></button>
+    </div>
+
+    <div class="sb-divider"></div>
+    <div class="sb-section-lbl">Quick Links</div>
+    <div class="sb-nav">
+      <button class="sb-item" onclick="window.location='content-hub.html'"><div class="si-icon" style="background:var(--blue-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="si-bn">কনটেন্ট মডারেশন</div><div class="si-en">Content Hub</div></div></button>
+      <button class="sb-item" onclick="window.location='security-audit.html'"><div class="si-icon" style="background:var(--teal-xpale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div><div><div class="si-bn">নিরাপত্তা</div><div class="si-en">Security & Audit</div></div></button>
+      <button class="sb-item" onclick="window.location='settings.html'"><div class="si-icon" style="background:var(--gold-pale)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div><div><div class="si-bn">সেটিংস</div><div class="si-en">Settings</div></div></button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- Page Header -->
+    <div class="page-hdr">
+      <div class="ph-left">
+        <div class="ph-av">🛡️</div>
+        <div>
+          <div class="ph-title-bn">ব্র্যান্ড নিরাপত্তা ব্যবস্থাপনা</div>
+          <div class="ph-title-en">Brand Safety Manager · Jolshaa</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <button class="btn-secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          রিপোর্ট
+        </button>
+        <button class="btn-primary" onclick="showToast('স্ক্যান শুরু হয়েছে!')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          নিরাপত্তা স্ক্যান
+        </button>
+      </div>
+    </div>
+
+    <!-- Safety Score -->
+    <div class="safety-score-card">
+      <div class="ss-score-wrap">
+        <div class="ss-score-circle">
+          <div class="ss-score-inner">
+            <div class="ss-score-num">78</div>
+            <div class="ss-score-label">/ 100</div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-info">
+        <div class="ss-title">আপনার ব্র্যান্ড নিরাপত্তা স্কোর</div>
+        <div class="ss-desc">আপনার পেজের ব্র্যান্ড নিরাপত্তা ভালো অবস্থায় আছে। কীওয়ার্ড ব্লকলিস্ট এবং মডারেশন রুল সক্রিয় করে আরও উন্নতি করুন।</div>
+        <div class="ss-actions">
+          <button class="ss-action-btn" onclick="showTab('keywords')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+            কীওয়ার্ড যোগ করুন
+          </button>
+          <button class="ss-action-btn" onclick="showTab('moderation')">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            মডারেশন রুল সেট করুন
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stat Cards -->
+    <div class="stat-grid">
+      <div class="stat-card sc-teal">
+        <div class="sc-icon sci-teal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="sc-label-bn">নিরাপত্তা স্কোর</div>
+        <div class="sc-label-en">Safety Score</div>
+        <div class="sc-amount">78</div>
+        <div class="sc-change up">↑ 5 পয়েন্ট</div>
+      </div>
+      <div class="stat-card sc-coral">
+        <div class="sc-icon sci-coral"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div class="sc-label-bn">ব্লক করা কীওয়ার্ড</div>
+        <div class="sc-label-en">Blocked Keywords</div>
+        <div class="sc-amount">২৪</div>
+        <div class="sc-change up">+৩ নতুন</div>
+      </div>
+      <div class="stat-card sc-gold">
+        <div class="sc-icon sci-gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div class="sc-label-bn">সক্রিয় রুল</div>
+        <div class="sc-label-en">Active Rules</div>
+        <div class="sc-amount">৬</div>
+        <div class="sc-change up">সব চালু</div>
+      </div>
+      <div class="stat-card sc-green">
+        <div class="sc-icon sci-green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="sc-label-bn">আজ লুকানো কমেন্ট</div>
+        <div class="sc-label-en">Hidden Today</div>
+        <div class="sc-amount">১২</div>
+        <div class="sc-change down">↑ ৩ গতকাল থেকে</div>
+      </div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="showTab('dashboard')">📊 ড্যাশবোর্ড</button>
+      <button class="tab-btn" onclick="showTab('keywords')">🚫 কীওয়ার্ড ব্লক <span class="tab-count">২৪</span></button>
+      <button class="tab-btn" onclick="showTab('moderation')">🛡️ মডারেশন রুল</button>
+      <button class="tab-btn" onclick="showTab('blocked')">⛔ ব্লক লিস্ট <span class="tab-count">৮</span></button>
+      <button class="tab-btn" onclick="showTab('activity')">📋 কার্যক্রম লগ</button>
+    </div>
+
+    <!-- ═══ TAB: Dashboard ═══ -->
+    <div id="tab-dashboard">
+      <!-- Recent Blocked Comments -->
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon sci-kw">🚫</div>
+            <div>
+              <div class="sc-title">সাম্প্রতিক লুকানো কমেন্ট</div>
+              <div class="sc-title-en">Recently Hidden Comments</div>
+            </div>
+          </div>
+          <button class="ss-action-btn" onclick="showTab('activity')">সব দেখুন →</button>
+        </div>
+        <div class="sc-body">
+          <table class="blocked-table">
+            <thead><tr><th>ব্যবহারকারী</th><th>কমেন্ট</th><th>কারণ</th><th>সময়</th></tr></thead>
+            <tbody>
+              <tr><td><div class="blocked-user"><div class="blocked-avatar">র</div><div><div class="blocked-name">রাকিব হাসান</div><div class="blocked-handle">@rakib_h</div></div></div></td><td style="max-width:200px;font-size:12px">এটা সম্পূর্ণ ফাঁকি...</td><td><span style="padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;background:var(--coral-pale);color:var(--coral);border:1px solid rgba(232,92,74,0.20)">কীওয়ার্ড</span></td><td class="blocked-date">২ মিনিট আগে</td></tr>
+              <tr><td><div class="blocked-user"><div class="blocked-avatar">স</div><div><div class="blocked-name">সাবরিনা আক্তার</div><div class="blocked-handle">@sabrina_a</div></div></div></td><td style="max-width:200px;font-size:12px">http://spam-link.com/buy-now</td><td><span style="padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;background:var(--amber-pale);color:var(--amber);border:1px solid rgba(217,119,6,0.20)">লিংক</span></td><td class="blocked-date">১৫ মিনিট আগে</td></tr>
+              <tr><td><div class="blocked-user"><div class="blocked-avatar">ম</div><div><div class="blocked-name">মাহমুদুল হক</div><div class="blocked-handle">@mahmudul_h</div></div></div></td><td style="max-width:200px;font-size:12px">*** অশ্লীল কমেন্ট ***</td><td><span style="padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;background:var(--purple-pale);color:var(--purple);border:1px solid rgba(124,58,237,0.20)">প্রফেনিটি</span></td><td class="blocked-date">১ ঘন্টা আগে</td></tr>
+              <tr><td><div class="blocked-user"><div class="blocked-avatar">ন</div><div><div class="blocked-name">নাফিস আহমেদ</div><div class="blocked-handle">@nafis_new</div></div></div></td><td style="max-width:200px;font-size:12px">ফ্রি টাকা পান এখনই!</td><td><span style="padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;background:var(--coral-pale);color:var(--coral);border:1px solid rgba(232,92,74,0.20)">কীওয়ার্ড</span></td><td class="blocked-date">২ ঘন্টা আগে</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Safety Tips -->
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon sci-mod">💡</div>
+            <div>
+              <div class="sc-title">নিরাপত্তা টিপস</div>
+              <div class="sc-title-en">Safety Tips</div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--teal-xpale);border:1px solid rgba(27,107,90,0.12)">
+              <span style="font-size:20px">✅</span>
+              <div>
+                <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)">প্রফেনিটি ফিল্টার চালু আছে</div>
+                <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-light)">আপনার পেজে অশ্লীল ভাষা স্বয়ংক্রিয়ভাবে লুকানো হচ্ছে।</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--amber-pale);border:1px solid rgba(217,119,6,0.12)">
+              <span style="font-size:20px">⚠️</span>
+              <div>
+                <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)">লিংক ফিল্টার বন্ধ আছে</div>
+                <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-light)">স্প্যাম লিংক ধরতে লিংক ফিল্টার চালু করুন।</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--radius-sm);background:var(--coral-pale);border:1px solid rgba(232,92,74,0.12)">
+              <span style="font-size:20px">🔴</span>
+              <div>
+                <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)">৫ জন নতুন অ্যাকাউন্ট থেকে কমেন্ট এসেছে</div>
+                <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-light)">নতুন অ্যাকাউন্ট থেকে কমেন্ট ফিল্টার করতে পারেন।</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: Keywords ═══ -->
+    <div id="tab-keywords" style="display:none">
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon sci-kw">🚫</div>
+            <div>
+              <div class="sc-title">কীওয়ার্ড ব্লকলিস্ট</div>
+              <div class="sc-title-en">Keyword Blocklist · কমেন্টে এই শব্দগুলো থাকলে স্বয়ংক্রিয়ভাবে লুকানো হবে</div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="kw-input-row">
+            <input type="text" class="kw-input" id="kwInput" placeholder="নতুন কীওয়ার্ড লিখুন (যেমন: স্প্যাম, ফ্রি টাকা)..." />
+            <button class="kw-add-btn" onclick="addKeyword()">+ যোগ করুন</button>
+            <button class="kw-import-btn" onclick="showToast('CSV ফাইল সিলেক্ট করুন...')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              বাল্ক ইমপোর্ট
+            </button>
+          </div>
+          <div class="kw-tags" id="kwTags">
+            <div class="kw-tag">স্প্যাম <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">ফ্রি টাকা <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">জুয়া <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">ক্যাসিনো <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">বিক্রি করুন <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">ওয়েবসাইট ভিজিট <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">DM করুন <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">লিংক ক্লিক <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">অফার সীমিত <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">টাকা জিতুন <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">ইনভেস্টমেন্ট <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Crypto <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Bitcoin <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">MLM <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Network Marketing <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Job Offer <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">WhatsApp <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Telegram <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Adult <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">18+ <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Scam <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Fake <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Buy Now <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+            <div class="kw-tag">Limited Offer <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button></div>
+          </div>
+          <div class="kw-info">মোট ২৪টি কীওয়ার্ড ব্লক করা আছে। সর্বোচ্চ ১,০০০টি কীওয়ার্ড যোগ করা যাবে। সাধারণ ভুল বানান ও প্লুরাল স্বয়ংক্রিয়ভাবে ধরা হবে।</div>
+        </div>
+      </div>
+
+      <!-- Block List Templates -->
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon" style="background:var(--teal-pale)">📋</div>
+            <div>
+              <div class="sc-title">প্রি-সেট ব্লক লিস্ট</div>
+              <div class="sc-title-en">Pre-set Block Lists</div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <div style="padding:16px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);cursor:pointer;transition:all 0.2s;text-align:center" onmouseover="this.style.borderColor='var(--coral)'" onmouseout="this.style.borderColor='var(--border-light)'">
+              <div style="font-size:28px;margin-bottom:8px">🚫</div>
+              <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px">স্প্যাম ব্লক</div>
+              <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৫০+ স্প্যাম কীওয়ার্ড</div>
+              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--coral);background:transparent;color:var(--coral);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="showToast('স্প্যাম ব্লক লিস্ট যোগ করা হয়েছে!')">যোগ করুন</button>
+            </div>
+            <div style="padding:16px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);cursor:pointer;transition:all 0.2s;text-align:center" onmouseover="this.style.borderColor='var(--amber)'" onmouseout="this.style.borderColor='var(--border-light)'">
+              <div style="font-size:28px;margin-bottom:8px">🎰</div>
+              <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px">জুয়া/বেটিং</div>
+              <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৩০+ জুয়া কীওয়ার্ড</div>
+              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="showToast('জুয়া ব্লক লিস্ট যোগ করা হয়েছে!')">যোগ করুন</button>
+            </div>
+            <div style="padding:16px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);cursor:pointer;transition:all 0.2s;text-align:center" onmouseover="this.style.borderColor='var(--purple)'" onmouseout="this.style.borderColor='var(--border-light)'">
+              <div style="font-size:28px;margin-bottom:8px">🔞</div>
+              <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px">অশ্লীল কনটেন্ট</div>
+              <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৪০+ অশ্লীল কীওয়ার্ড</div>
+              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--purple);background:transparent;color:var(--purple);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="showToast('অশ্লীল ব্লক লিস্ট যোগ করা হয়েছে!')">যোগ করুন</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: Moderation ═══ -->
+    <div id="tab-moderation" style="display:none">
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon sci-mod">🛡️</div>
+            <div>
+              <div class="sc-title">মডারেশন রুল</div>
+              <div class="sc-title-en">Moderation Rules · স্বয়ংক্রিয়ভাবে কমেন্ট ফিল্টার করুন</div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="mod-rules">
+            <!-- Profanity Filter -->
+            <div class="mod-rule">
+              <div class="mod-rule-top">
+                <div class="mod-rule-icon" style="background:var(--coral-pale)">🤬</div>
+                <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'প্রফেনিটি ফিল্টার চালু হয়েছে':'প্রফেনিটি ফিল্টার বন্ধ হয়েছে')"></div>
+              </div>
+              <div class="mod-rule-title">প্রফেনিটি ফিল্টার</div>
+              <div class="mod-rule-desc">অশ্লীল ও আপত্তিকর ভাষা স্বয়ংক্রিয়ভাবে লুকানো হবে।</div>
+              <div style="margin-bottom:12px">
+                <div style="font-family:var(--font-en);font-size:10px;font-weight:600;color:var(--text-light);margin-bottom:6px">ফিল্টার লেভেল</div>
+                <div class="profanity-levels">
+                  <button class="prof-level" onclick="setProfLevel(this)">Off</button>
+                  <button class="prof-level active" onclick="setProfLevel(this)">Medium</button>
+                  <button class="prof-level" onclick="setProfLevel(this)">Strong</button>
+                </div>
+              </div>
+              <div class="mod-rule-footer">
+                <div class="mod-rule-count">গত সপ্তাহে ৪৫টি কমেন্ট লুকানো হয়েছে</div>
+              </div>
+            </div>
+
+            <!-- Link Filter -->
+            <div class="mod-rule">
+              <div class="mod-rule-top">
+                <div class="mod-rule-icon" style="background:#e0f2fe">🔗</div>
+                <div class="toggle-switch" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'লিংক ফিল্টার চালু হয়েছে':'লিংক ফিল্টার বন্ধ হয়েছে')"></div>
+              </div>
+              <div class="mod-rule-title">লিংক ফিল্টার</div>
+              <div class="mod-rule-desc">যেকোনো লিংক থাকা কমেন্ট স্বয়ংক্রিয়ভাবে লুকানো হবে। স্প্যাম বট ধরতে কার্যকর।</div>
+              <div class="mod-rule-footer">
+                <div class="mod-rule-count">গত সপ্তাহে ২৮টি কমেন্ট লুকানো হয়েছে</div>
+              </div>
+            </div>
+
+            <!-- Media Filter -->
+            <div class="mod-rule">
+              <div class="mod-rule-top">
+                <div class="mod-rule-icon" style="background:var(--purple-pale)">🖼️</div>
+                <div class="toggle-switch" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'মিডিয়া ফিল্টার চালু হয়েছে':'মিডিয়া ফিল্টার বন্ধ হয়েছে')"></div>
+              </div>
+              <div class="mod-rule-title">মিডিয়া ফিল্টার</div>
+              <div class="mod-rule-desc">ছবি বা ভিডিও থাকা কমেন্ট লুকানো হবে। প্রমোশনাল গ্রাফিক্স ধরতে কার্যকর।</div>
+              <div class="mod-rule-footer">
+                <div class="mod-rule-count">গত সপ্তাহে ১২টি কমেন্ট লুকানো হয়েছে</div>
+              </div>
+            </div>
+
+            <!-- New Account Filter -->
+            <div class="mod-rule">
+              <div class="mod-rule-top">
+                <div class="mod-rule-icon" style="background:var(--amber-pale)">👤</div>
+                <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'নতুন অ্যাকাউন্ট ফিল্টার চালু হয়েছে':'নতুন অ্যাকাউন্ট ফিল্টার বন্ধ হয়েছে')"></div>
+              </div>
+              <div class="mod-rule-title">নতুন অ্যাকাউন্ট ফিল্টার</div>
+              <div class="mod-rule-desc">৭ দিনের কম বয়সী অ্যাকাউন্ট থেকে আসা কমেন্ট রিভিউতে যাবে।</div>
+              <div class="mod-rule-footer">
+                <div class="mod-rule-count">গত সপ্তাহে ১৫টি কমেন্ট রিভিউতে গেছে</div>
+              </div>
+            </div>
+
+            <!-- No Profile Photo -->
+            <div class="mod-rule">
+              <div class="mod-rule-top">
+                <div class="mod-rule-icon" style="background:var(--teal-pale)">🎭</div>
+                <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'প্রোফাইল ছবি ফিল্টার চালু হয়েছে':'প্রোফাইল ছবি ফিল্টার বন্ধ হয়েছে')"></div>
+              </div>
+              <div class="mod-rule-title">প্রোফাইল ছবিহীন ফিল্টার</div>
+              <div class="mod-rule-desc">প্রোফাইল ছবি নেই এমন ব্যবহারকারীদের কমেন্ট রিভিউতে যাবে।</div>
+              <div class="mod-rule-footer">
+                <div class="mod-rule-count">গত সপ্তাহে ৮টি কমেন্ট রিভিউতে গেছে</div>
+              </div>
+            </div>
+
+            <!-- Repeated Commenter -->
+            <div class="mod-rule">
+              <div class="mod-rule-top">
+                <div class="mod-rule-icon" style="background:var(--coral-pale)">🔄</div>
+                <div class="toggle-switch on" onclick="this.classList.toggle('on');showToast(this.classList.contains('on')?'পুনরাবৃত্ত কমেন্টার ফিল্টার চালু হয়েছে':'পুনরাবৃত্ত কমেন্টার ফিল্টার বন্ধ হয়েছে')"></div>
+              </div>
+              <div class="mod-rule-title">পুনরাবৃত্ত কমেন্টার</div>
+              <div class="mod-rule-desc">গত ৩০ দিনে ৩+ কমেন্ট ডিলিট/লুকানো/রিপোর্ট হয়ে থাকলে সেই ব্যবহারকারীর কমেন্ট রিভিউতে যাবে।</div>
+              <div class="mod-rule-footer">
+                <div class="mod-rule-count">গত সপ্তাহে ৫জন ব্লক করা হয়েছে</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: Blocked Accounts ═══ -->
+    <div id="tab-blocked" style="display:none">
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon sci-block">⛔</div>
+            <div>
+              <div class="sc-title">ব্লক করা ব্যবহারকারী</div>
+              <div class="sc-title-en">Blocked Accounts · এই ব্যবহারকারীরা আপনার পেজে কমেন্ট করতে পারবে না</div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <table class="blocked-table">
+            <thead><tr><th>ব্যবহারকারী</th><th>কারণ</th><th>তারিখ</th><th>অ্যাকশন</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">র</div><div><div class="blocked-name">রাকিব হাসান</div><div class="blocked-handle">@rakib_h · ৩ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">স্প্যাম কমেন্ট</td>
+                <td class="blocked-date">২০২৬-০৭-২৮</td>
+                <td><button class="unblock-btn" onclick="showToast('রাকিব হাসান আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">স</div><div><div class="blocked-name">সাবরিনা আক্তার</div><div class="blocked-handle">@sabrina_a · ৫ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">অশ্লীল কনটেন্ট</td>
+                <td class="blocked-date">২০২৬-০৭-২৫</td>
+                <td><button class="unblock-btn" onclick="showToast('সাবরিনা আক্তার আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">ম</div><div><div class="blocked-name">মাহমুদুল হক</div><div class="blocked-handle">@mahmudul_h · ২ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">হ্যারাসমেন্ট</td>
+                <td class="blocked-date">২০২৬-০৭-২২</td>
+                <td><button class="unblock-btn" onclick="showToast('মাহমুদুল হক আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">ন</div><div><div class="blocked-name">নাফিস আহমেদ</div><div class="blocked-handle">@nafis_new · ৪ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">ফেক অ্যাকাউন্ট</td>
+                <td class="blocked-date">২০২৬-০৭-২০</td>
+                <td><button class="unblock-btn" onclick="showToast('নাফিস আহমেদ আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">ক</div><div><div class="blocked-name">কামরুজ্জামান</div><div class="blocked-handle">@kamruzzaman · ৬ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">মিসইনফরমেশন</td>
+                <td class="blocked-date">২০২৬-০৭-১৮</td>
+                <td><button class="unblock-btn" onclick="showToast('কামরুজ্জামান আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">ত</div><div><div class="blocked-name">তানভীর আহমেদ</div><div class="blocked-handle">@tanvir_a · ২ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">স্প্যাম লিংক</td>
+                <td class="blocked-date">২০২৬-০৭-১৫</td>
+                <td><button class="unblock-btn" onclick="showToast('তানভীর আহমেদ আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">আ</div><div><div class="blocked-name">আনিসুর রহমান</div><div class="blocked-handle">@anisur_r · ৩ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">জুয়া প্রচার</td>
+                <td class="blocked-date">২০২৬-০৭-১২</td>
+                <td><button class="unblock-btn" onclick="showToast('আনিসুর রহমান আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+              <tr>
+                <td><div class="blocked-user"><div class="blocked-avatar">ফ</div><div><div class="blocked-name">ফারহানা বেগম</div><div class="blocked-handle">@farhana_b · ৭ বার রিপোর্ট</div></div></div></td>
+                <td class="blocked-reason">পুনরাবৃত্ত স্প্যাম</td>
+                <td class="blocked-date">২০২৬-০৭-১০</td>
+                <td><button class="unblock-btn" onclick="showToast('ফারহানা বেগম আনব্লক করা হয়েছে')">আনব্লক</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TAB: Activity Log ═══ -->
+    <div id="tab-activity" style="display:none">
+      <div class="section-card">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <div class="sc-header-icon sci-log">📋</div>
+            <div>
+              <div class="sc-title">কার্যক্রম লগ</div>
+              <div class="sc-title-en">Activity Log · সাম্প্রতিক মডারেশন কার্যক্রম</div>
+            </div>
+          </div>
+        </div>
+        <div class="sc-body">
+          <div class="audit-timeline">
+            <div class="audit-item">
+              <div class="audit-dot danger"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">🚫 কমেন্ট লুকানো হয়েছে — কীওয়ার্ড ম্যাচ</div>
+                  <div class="audit-time">২ মিনিট আগে</div>
+                </div>
+                <div class="audit-desc">রাকিব হাসান (@rakib_h) এর কমেন্ট "সম্পূর্ণ ফাঁকি..." লুকানো হয়েছে। ম্যাচ করা কীওয়ার্ড: "ফাঁকি"</div>
+                <div class="audit-meta"><div class="audit-meta-item">📌 Post #4521</div><div class="audit-meta-item">👤 Auto-filter</div></div>
+              </div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot warning"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">🔗 কমেন্ট লুকানো হয়েছে — লিংক ডিটেক্টেড</div>
+                  <div class="audit-time">১৫ মিনিট আগে</div>
+                </div>
+                <div class="audit-desc">সাবরিনা আক্তার (@sabrina_a) এর কমেন্ট "http://spam-link.com/buy-now" লুকানো হয়েছে। কারণ: বহিঃ লিংক সহ কমেন্ট।</div>
+                <div class="audit-meta"><div class="audit-meta-item">📌 Post #4519</div><div class="audit-meta-item">👤 Auto-filter</div></div>
+              </div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot danger"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">🤬 কমেন্ট লুকানো হয়েছে — প্রফেনিটি</div>
+                  <div class="audit-time">১ ঘন্টা আগে</div>
+                </div>
+                <div class="audit-desc">মাহমুদুল হক (@mahmudul_h) এর কমেন্ট অশ্লীল ভাষার জন্য লুকানো হয়েছে। ফিল্টার লেভেল: Medium।</div>
+                <div class="audit-meta"><div class="audit-meta-item">📌 Post #4518</div><div class="audit-meta-item">👤 Auto-filter</div></div>
+              </div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">🚫 ব্যবহারকারী ব্লক করা হয়েছে</div>
+                  <div class="audit-time">২ ঘন্টা আগে</div>
+                </div>
+                <div class="audit-desc">নাফিস আহমেদ (@nafis_new) ব্লক করা হয়েছে। কারণ: ফেক অ্যাকাউন্ট ও পুনরাবৃত্ত স্প্যাম।</div>
+                <div class="audit-meta"><div class="audit-meta-item">👤 Admin: আমিন</div><div class="audit-meta-item">🔒 Permanent</div></div>
+              </div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot success"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">✅ মডারেশন রুল আপডেট করা হয়েছে</div>
+                  <div class="audit-time">৫ ঘন্টা আগে</div>
+                </div>
+                <div class="audit-desc">নতুন অ্যাকাউন্ট ফিল্টার চালু করা হয়েছে। ৭ দিনের কম বয়সী অ্যাকাউন্ট থেকে আসা কমেন্ট রিভিউতে যাবে।</div>
+                <div class="audit-meta"><div class="audit-meta-item">👤 Admin: আমিন</div><div class="audit-meta-item">🛡️ Rule Added</div></div>
+              </div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">🚫 কীওয়ার্ড যোগ করা হয়েছে</div>
+                  <div class="audit-time">১ দিন আগে</div>
+                </div>
+                <div class="audit-desc">৩টি নতুন কীওয়ার্ড ব্লকলিস্টে যোগ করা হয়েছে: "Crypto", "Bitcoin", "MLM"</div>
+                <div class="audit-meta"><div class="audit-meta-item">👤 Admin: রাইসা</div><div class="audit-meta-item">📋 Keywords</div></div>
+              </div>
+            </div>
+            <div class="audit-item">
+              <div class="audit-dot success"></div>
+              <div class="audit-content">
+                <div class="audit-header">
+                  <div class="audit-action">✅ ব্যবহারকারী আনব্লক করা হয়েছে</div>
+                  <div class="audit-time">২ দিন আগে</div>
+                </div>
+                <div class="audit-desc">তানভীর আহমেদ (@tanvir_a) আনব্লক করা হয়েছে। অ্যাকাউন্ট যাচাই করা হয়েছে।</div>
+                <div class="audit-meta"><div class="audit-meta-item">👤 Admin: আমিন</div><div class="audit-meta-item">🔓 Unblocked</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.opacity = '1';
+  t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.style.opacity = '0';
+    t.style.transform = 'translateX(-50%) translateY(20px)';
+  }, 2500);
+}
+
+function showTab(tab) {
+  const tabs = ['dashboard', 'keywords', 'moderation', 'blocked', 'activity'];
+  tabs.forEach(t => {
+    const el = document.getElementById('tab-' + t);
+    if (el) el.style.display = t === tab ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+    btn.classList.toggle('active', tabs[i] === tab);
+  });
+  document.querySelectorAll('.sb-item').forEach((item, i) => {
+    if (i < 5) item.classList.toggle('active', tabs[i] === tab);
+  });
+}
+
+function addKeyword() {
+  const input = document.getElementById('kwInput');
+  const val = input.value.trim();
+  if (!val) return showToast('কীওয়ার্ড লিখুন!');
+  const tags = document.getElementById('kwTags');
+  const tag = document.createElement('div');
+  tag.className = 'kw-tag';
+  tag.innerHTML = val + ' <button class="kw-tag-remove" onclick="removeKeyword(this)">×</button>';
+  tags.appendChild(tag);
+  input.value = '';
+  showToast('"' + val + '" যোগ করা হয়েছে!');
+}
+
+function removeKeyword(btn) {
+  const tag = btn.parentElement;
+  const name = tag.textContent.trim().replace('×', '').trim();
+  tag.remove();
+  showToast('"' + name + '" সরানো হয়েছে!');
+}
+
+function setProfLevel(btn) {
+  btn.parentElement.querySelectorAll('.prof-level').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('প্রফেনিটি লেভেল: ' + btn.textContent);
+}
+
+document.getElementById('kwInput').addEventListener('keypress', function(e) {
+  if (e.key === 'Enter') addKeyword();
+});
+</script>
+
+</body>
+</html>
