@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Creator Management — Jolshaa Admin</title>
+  <meta name="description" content="Jolshaa admin panel — creator management, payouts, and policy violations."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #1B6B5A; --teal-hover: #165a4b; --teal-light: #2a9678; --teal-pale: #E8F2EF; --teal-xpale: #f2faf7;
+      --bg: #F0F2F5; --bg-dark: #E6E9EE;
+      --sidebar-bg: #111C1A; --sidebar-dark: #0d1614;
+      --card-bg: #FFFFFF; --topbar-bg: #FFFFFF;
+      --green: #16a34a; --green-pale: #DCFCE7;
+      --amber: #D97706; --amber-pale: #FEF3C7;
+      --coral: #E85C4A; --coral-pale: #FFE4E1;
+      --blue: #0ea5e9; --blue-pale: #E0F2FE;
+      --purple: #7c3aed; --purple-pale: #EDE9FE;
+      --red: #DC2626; --red-pale: #FEE2E2;
+      --gold: #D4A017; --gold-pale: #FDF6E3;
+      --text-dark: #1a1a1a; --text-mid: #4a4a4a; --text-light: #6b7280; --text-xlight: #9ca3af;
+      --border: #E5E7EB; --border-dark: #D1D5DB;
+      --shadow-xs: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08); --shadow-md: 0 4px 20px rgba(0,0,0,0.10);
+      --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px;
+      --font-bn: 'Hind Siliguri', sans-serif; --font-en: 'Inter', sans-serif;
+      --sb-w: 240px; --topbar-h: 54px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-en); background: var(--bg); color: var(--text-dark); min-height: 100vh; display: flex; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+    /* ═══════════ SIDEBAR ═══════════ */
+    .sidebar { width: var(--sb-w); min-height: 100vh; background: var(--sidebar-bg); display: flex; flex-direction: column; position: fixed; top: 0; left: 0; bottom: 0; z-index: 200; overflow-y: auto; }
+    .sb-brand { display: flex; align-items: center; gap: 10px; padding: 16px 14px 14px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .sb-brand-badge { width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; background: linear-gradient(145deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.40); }
+    .sb-brand-title { font-family: var(--font-en); font-size: 13px; font-weight: 800; color: white; letter-spacing: 0.1px; }
+    .sb-brand-sub { font-family: var(--font-en); font-size: 9px; font-weight: 600; color: rgba(255,255,255,0.35); text-transform: uppercase; letter-spacing: 0.6px; margin-top: 1px; }
+    .sb-section { padding: 14px 14px 4px; font-family: var(--font-en); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; color: rgba(255,255,255,0.25); }
+    .sb-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; margin: 1px 8px; border-radius: var(--radius-sm); cursor: pointer; transition: all 0.18s; border: none; background: transparent; text-align: left; width: calc(100% - 16px); text-decoration: none; }
+    .sb-item:hover { background: rgba(255,255,255,0.07); }
+    .sb-item.active { background: linear-gradient(135deg,rgba(27,107,90,0.55),rgba(42,150,120,0.35)); border-left: 3px solid var(--teal-light); padding-left: 9px; }
+    .si-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+    .sb-item.active .si-icon { background: rgba(27,107,90,0.35); }
+    .sb-item:hover:not(.active) .si-icon { background: rgba(255,255,255,0.06); }
+    .si-label { font-family: var(--font-en); font-size: 12.5px; font-weight: 500; color: rgba(255,255,255,0.55); }
+    .sb-item.active .si-label { color: white; font-weight: 600; }
+    .sb-item:hover .si-label { color: rgba(255,255,255,0.80); }
+    .si-bn { font-family: var(--font-bn); font-size: 10px; color: rgba(255,255,255,0.28); margin-top: 1px; }
+    .sb-item.active .si-bn { color: rgba(255,255,255,0.50); }
+    .si-badge { margin-left: auto; font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--coral); color: white; border-radius: 6px; padding: 1px 7px; flex-shrink: 0; }
+    .si-badge.amber { background: var(--amber); }
+    .si-badge.green { background: var(--green); }
+    .sb-divider { height: 1px; background: rgba(255,255,255,0.06); margin: 8px 14px; }
+    .sb-footer { margin-top: auto; padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .sf-admin-row { display: flex; align-items: center; gap: 9px; }
+    .sf-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white; flex-shrink: 0; }
+    .sf-name { font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: rgba(255,255,255,0.75); }
+    .sf-role { font-family: var(--font-en); font-size: 9px; color: rgba(255,255,255,0.30); margin-top: 1px; }
+
+    /* ═══════════ TOP BAR ═══════════ */
+    .topbar { position: fixed; top: 0; left: var(--sb-w); right: 0; height: var(--topbar-h); z-index: 100; background: var(--topbar-bg); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 20px; gap: 12px; box-shadow: var(--shadow-xs); }
+    .tb-breadcrumb { display: flex; align-items: center; gap: 6px; }
+    .tbc-root { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+    .tbc-sep { color: var(--text-xlight); font-size: 11px; }
+    .tbc-page { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .tb-spacer { flex: 1; }
+    .tb-search { position: relative; }
+    .tb-search input { padding: 7px 14px 7px 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); outline: none; width: 220px; transition: all 0.18s; }
+    .tb-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .tb-search input::placeholder { color: var(--text-xlight); }
+    .tb-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .tb-icon-btn { width: 34px; height: 34px; border-radius: 9px; border: 1.5px solid var(--border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-light); transition: all 0.18s; position: relative; }
+    .tb-icon-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .tb-notif-dot { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); border: 1.5px solid white; }
+    .tb-admin-chip { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 9px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); }
+    .tac-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+    .tac-text { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: white; }
+
+    /* ═══════════ MAIN AREA ═══════════ */
+    .main-area { margin-left: var(--sb-w); padding-top: var(--topbar-h); flex: 1; min-width: 0; }
+    .main-inner { display: flex; gap: 0; min-height: calc(100vh - var(--topbar-h)); }
+    .center-col { flex: 1; min-width: 0; padding: 20px 18px 40px; }
+    .right-col { width: 310px; flex-shrink: 0; border-left: 1px solid var(--border); background: var(--card-bg); padding: 20px 16px 40px; overflow-y: auto; max-height: calc(100vh - var(--topbar-h)); position: sticky; top: var(--topbar-h); }
+
+    /* Overview Header */
+    .overview-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .oh-title { font-family: var(--font-en); font-size: 17px; font-weight: 800; color: var(--text-dark); }
+    .oh-sub { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); margin-top: 2px; }
+    .oh-sub span { font-family: var(--font-bn); }
+    .oh-right { display: flex; gap: 7px; }
+    .btn-export { display: flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-dark); background: var(--card-bg); font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .btn-export:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-primary-sm { display: flex; align-items: center; gap: 5px; padding: 7px 13px; border-radius: var(--radius-sm); border: none; background: var(--teal); font-family: var(--font-en); font-size: 11.5px; font-weight: 700; color: white; cursor: pointer; transition: all 0.18s; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .btn-primary-sm:hover { background: var(--teal-hover); }
+
+    /* Stat Cards */
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    @media (max-width: 1000px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-card { background: var(--card-bg); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border); box-shadow: var(--shadow-xs); position: relative; overflow: hidden; transition: all 0.20s; }
+    .stat-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .stat-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; border-radius:var(--radius-md) 0 0 var(--radius-md); }
+    .sc-total::before  { background: var(--teal); }
+    .sc-active::before { background: var(--green); }
+    .sc-payout::before{ background: var(--amber); }
+    .sc-violation::before{ background: var(--red); }
+    .sc-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+    .sc-icon { width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sci-total  { background: var(--teal-xpale); }
+    .sci-active { background: var(--green-pale); }
+    .sci-payout { background: var(--amber-pale); }
+    .sci-violation { background: var(--red-pale); }
+    .sc-trend { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .sc-trend.up   { background: var(--green-pale); color: var(--green); }
+    .sc-trend.down { background: var(--red-pale); color: var(--red); }
+    .sc-trend.warn { background: var(--amber-pale); color: var(--amber); }
+    .sc-label { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+    .sc-bn    { font-family: var(--font-bn); font-size: 10.5px; color: var(--text-xlight); margin-bottom: 5px; }
+    .sc-value { font-family: var(--font-en); font-size: 26px; font-weight: 800; color: var(--text-dark); letter-spacing: -0.5px; line-height: 1; }
+    .sc-value .sc-unit { font-size: 14px; font-weight: 600; color: var(--text-light); margin-right: 2px; }
+    .sc-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); margin-top: 5px; }
+
+    /* Tab Bar */
+    .tab-bar { display: flex; gap: 3px; background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 4px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 8px 14px; border-radius: 8px; border: none; background: transparent; font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.18s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .tab-btn:hover { color: var(--text-dark); background: var(--bg); }
+    .tab-btn.active { background: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .tab-badge { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 5px; }
+    .tab-btn.active .tab-badge { background: rgba(255,255,255,0.25); color: white; }
+    .tab-btn:not(.active) .tab-badge { background: var(--bg-dark); color: var(--text-light); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* User Table */
+    .user-table-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); overflow: hidden; margin-bottom: 16px; }
+    .utc-top { display: flex; align-items: center; gap: 10px; padding: 13px 15px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+    .utc-title { font-family: var(--font-en); font-size: 13.5px; font-weight: 700; color: var(--text-dark); }
+    .utc-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .utc-count { font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--teal-pale); color: var(--teal); padding: 2px 8px; border-radius: 6px; }
+    .utc-spacer { flex: 1; }
+    .table-search { position: relative; }
+    .table-search input { padding: 6px 10px 6px 30px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12px; color: var(--text-dark); outline: none; width: 180px; transition: all 0.18s; }
+    .table-search input:focus { border-color: var(--teal); background: white; }
+    .table-search input::placeholder { color: var(--text-xlight); }
+    .ts-icon { position: absolute; left: 8px; top: 50%; transform: translateY(-50%); color: var(--text-xlight); }
+    .filter-select { padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 12px; color: var(--text-mid); outline: none; cursor: pointer; }
+    .data-table { width: 100%; border-collapse: collapse; }
+    .data-table thead tr { background: var(--bg); border-bottom: 1px solid var(--border); }
+    .data-table th { padding: 9px 14px; text-align: left; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+    .data-table th:first-child { padding-left: 16px; }
+    .data-table tbody tr { border-bottom: 1px solid var(--border); transition: background 0.14s; }
+    .data-table tbody tr:last-child { border-bottom: none; }
+    .data-table tbody tr:hover { background: rgba(27,107,90,0.03); }
+    .data-table tbody tr:nth-child(even) { background: rgba(245,247,250,0.60); }
+    .data-table tbody tr:nth-child(even):hover { background: rgba(27,107,90,0.04); }
+    .data-table td { padding: 10px 14px; vertical-align: middle; font-family: var(--font-en); font-size: 12.5px; color: var(--text-dark); }
+    .data-table td:first-child { padding-left: 16px; }
+    .user-cell { display: flex; align-items: center; gap: 9px; }
+    .uc-av { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: white; border: 1.5px solid white; box-shadow: var(--shadow-xs); }
+    .uc-name { font-family: var(--font-en); font-size: 12.5px; font-weight: 600; color: var(--text-dark); }
+    .uc-handle { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 6px; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; }
+    .sb-enabled   { background: var(--green-pale); color: var(--green); }
+    .sb-disabled  { background: var(--red-pale); color: var(--red); }
+    .sb-pending   { background: var(--amber-pale); color: var(--amber); }
+    .sb-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+    .action-btns { display: flex; align-items: center; gap: 5px; }
+    .action-btn { width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--border); background: var(--card-bg); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.16s; }
+    .action-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    .action-btn.danger:hover { border-color: var(--red); color: var(--red); background: var(--red-pale); }
+    .action-btn.warn:hover { border-color: var(--amber); color: var(--amber); background: var(--amber-pale); }
+    .table-pagination { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 1px solid var(--border); }
+    .tp-info { font-family: var(--font-en); font-size: 11.5px; color: var(--text-light); }
+    .tp-pages { display: flex; gap: 4px; }
+    .tp-page { width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.16s; display: flex; align-items: center; justify-content: center; }
+    .tp-page:hover, .tp-page.active { background: var(--teal); border-color: var(--teal); color: white; }
+
+    /* Content Type Tags */
+    .ct-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-family: var(--font-en); font-size: 10px; font-weight: 600; }
+    .ct-video  { background: var(--blue-pale); color: var(--blue); }
+    .ct-written{ background: var(--purple-pale); color: var(--purple); }
+    .ct-live   { background: var(--coral-pale); color: var(--coral); }
+
+    /* Earnings Cell */
+    .earn-val { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); }
+    .earn-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); }
+
+    /* Violation Badge */
+    .v-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 800; }
+    .v-none { background: var(--green-pale); color: var(--green); }
+    .v-warn { background: var(--amber-pale); color: var(--amber); }
+    .v-crit { background: var(--red-pale); color: var(--red); }
+
+    /* Payout Table Extras */
+    .pm-tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 5px; font-family: var(--font-en); font-size: 10px; font-weight: 600; }
+    .pm-bkash { background: var(--coral-pale); color: var(--coral); }
+    .pm-nagad { background: var(--amber-pale); color: var(--amber); }
+    .pm-bank  { background: var(--blue-pale); color: var(--blue); }
+    .btn-action { padding: 5px 10px; border-radius: 7px; border: none; font-family: var(--font-en); font-size: 10.5px; font-weight: 700; cursor: pointer; transition: all 0.16s; }
+    .btn-action.approve { background: var(--green); color: white; }
+    .btn-action.approve:hover { background: #15803d; }
+    .btn-action.reject { background: var(--red); color: white; }
+    .btn-action.reject:hover { background: #b91c1c; }
+    .btn-action.process { background: var(--blue); color: white; }
+    .btn-action.process:hover { background: #0284c7; }
+
+    /* Violation Cards */
+    .violation-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    @media (max-width: 1000px) { .violation-grid { grid-template-columns: 1fr; } }
+    .violation-card { background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--shadow-xs); padding: 16px; transition: all 0.18s; }
+    .violation-card:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+    .violation-card.severity-high { border-left: 4px solid var(--red); }
+    .violation-card.severity-medium { border-left: 4px solid var(--amber); }
+    .violation-card.severity-low { border-left: 4px solid var(--blue); }
+    .vc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .vc-av { width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: white; }
+    .vc-name { font-family: var(--font-en); font-size: 12.5px; font-weight: 700; color: var(--text-dark); }
+    .vc-handle { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .vc-severity { margin-left: auto; padding: 3px 8px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .vcs-high { background: var(--red-pale); color: var(--red); }
+    .vcs-medium { background: var(--amber-pale); color: var(--amber); }
+    .vcs-low { background: var(--blue-pale); color: var(--blue); }
+    .vc-type { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-mid); margin-bottom: 4px; }
+    .vc-type-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); margin-bottom: 6px; }
+    .vc-evidence { background: var(--bg); border-radius: 7px; padding: 7px 9px; margin-bottom: 10px; font-family: var(--font-en); font-size: 11px; color: var(--text-mid); line-height: 1.5; border: 1px solid var(--border); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .vc-time { font-family: var(--font-en); font-size: 9.5px; color: var(--text-xlight); margin-bottom: 10px; }
+    .vc-actions { display: flex; gap: 6px; }
+    .vc-actions .btn-action { flex: 1; padding: 7px 0; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+    /* Right Panel */
+    .rp-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .rp-title { font-family: var(--font-en); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .rp-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .rp-count { font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--amber-pale); color: var(--amber); padding: 2px 8px; border-radius: 6px; }
+    .rp-section { margin-bottom: 20px; }
+    .rp-section-title { font-family: var(--font-en); font-size: 12px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .rp-section-bn { font-family: var(--font-bn); font-size: 10px; color: var(--text-xlight); margin-bottom: 10px; }
+
+    /* Leaderboard */
+    .lb-item { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 6px; transition: all 0.16s; }
+    .lb-item:hover { border-color: rgba(27,107,90,0.30); box-shadow: var(--shadow-xs); }
+    .lb-rank { font-family: var(--font-en); font-size: 10px; font-weight: 800; color: var(--text-xlight); width: 16px; text-align: center; flex-shrink: 0; }
+    .lb-rank.gold { color: var(--gold); }
+    .lb-rank.silver { color: var(--text-light); }
+    .lb-rank.bronze { color: #cd7f32; }
+    .lb-av { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 11px; font-weight: 700; color: white; }
+    .lb-info { flex: 1; min-width: 0; }
+    .lb-name { font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lb-stat { font-family: var(--font-en); font-size: 9.5px; color: var(--text-xlight); }
+    .lb-earning { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: var(--green); text-align: right; flex-shrink: 0; }
+
+    /* Recent Payouts */
+    .rp-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); margin-bottom: 6px; transition: all 0.16s; }
+    .rp-item:hover { border-color: rgba(27,107,90,0.30); box-shadow: var(--shadow-xs); }
+    .rp-item-icon { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 11px; font-weight: 700; color: white; }
+    .rp-item-info { flex: 1; min-width: 0; }
+    .rp-item-name { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-dark); }
+    .rp-item-method { font-family: var(--font-en); font-size: 9.5px; color: var(--text-xlight); }
+    .rp-item-amount { font-family: var(--font-en); font-size: 11px; font-weight: 700; color: var(--text-dark); text-align: right; flex-shrink: 0; }
+    .rp-item-status { font-family: var(--font-en); font-size: 9px; font-weight: 700; padding: 1px 6px; border-radius: 4px; margin-top: 2px; display: inline-block; }
+
+    /* Platform Stats */
+    .ps-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; }
+    .ps-label { font-family: var(--font-en); font-size: 11px; font-weight: 600; }
+    .ps-value { font-family: var(--font-en); font-size: 12px; font-weight: 800; }
+
+    @media (max-width: 1100px) { .right-col { display: none; } }
+    @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════ SIDEBAR ════════════ -->
+  <aside class="sidebar" role="navigation" aria-label="Admin navigation">
+    <div class="sb-brand">
+      <div class="sb-brand-badge">জ</div>
+      <div>
+        <div class="sb-brand-title">Jolshaa Admin</div>
+        <div class="sb-brand-sub">Internal Dashboard</div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="sb-section">Main</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <div><div class="si-label">Overview</div><div class="si-bn">ওভারভিউ</div></div>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <div><div class="si-label">User Management</div><div class="si-bn">ইউজার ব্যবস্থাপনা</div></div>
+      </button>
+    </div>
+
+    <!-- MODERATION -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Moderation</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+        <div><div class="si-label">Reports Queue</div><div class="si-bn">রিপোর্ট তালিকা</div></div>
+        <span class="si-badge">23</span>
+      </button>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div><div class="si-label">Content Moderation</div><div class="si-bn">কনটেন্ট মডারেশন</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="9" y1="12" x2="15" y2="12"/></svg></div>
+        <div><div class="si-label">Brand Safety</div><div class="si-bn">ব্র্যান্ড নিরাপত্তা</div></div>
+      </a>
+      <a href="admin-moderation.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="si-label">Fact-Check Review</div><div class="si-bn">ফ্যাক্টচেক রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><line x1="8" y1="11" x2="14" y2="11" stroke-width="2.5"/></svg></div>
+        <div><div class="si-label">Rumor Review</div><div class="si-bn">গুজব রিভিউ</div></div>
+        <span class="si-badge amber">8</span>
+      </button>
+    </div>
+
+    <!-- PAGES & CREATORS -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Pages & Creators</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-pages.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <div><div class="si-label">Page Management</div><div class="si-bn">পেজ ব্যবস্থাপনা</div></div>
+        <span class="si-badge green">1.2K</span>
+      </a>
+      <a href="admin-creators.html" class="sb-item active">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--teal-light)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <div><div class="si-label">Creator Management</div><div class="si-bn">ক্রিয়েটর ব্যবস্থাপনা</div></div>
+      </a>
+    </div>
+
+    <!-- ADVERTISING -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Advertising</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-ads.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Management</div><div class="si-bn">বিজ্ঞাপন ব্যবস্থাপনা</div></div>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div><div class="si-label">Ad Review Queue</div><div class="si-bn">বিজ্ঞাপন রিভিউ</div></div>
+        <span class="si-badge">15</span>
+      </button>
+    </div>
+
+    <!-- PLATFORM -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Platform</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <a href="admin-platform.html" class="sb-item">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Health</div><div class="si-bn">প্ল্যাটফর্ম স্বাস্থ্য</div></div>
+      </a>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg></div>
+        <div><div class="si-label">Live Monitoring</div><div class="si-bn">লাইভ মনিটরিং</div></div>
+      </button>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div><div class="si-label">Emergency Response</div><div class="si-bn">জরুরি প্রতিক্রিয়া</div></div>
+      </button>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <div><div class="si-label">Verification Queue</div><div class="si-bn">যাচাইকরণ তালিকা</div></div>
+        <span class="si-badge amber">34</span>
+      </button>
+    </div>
+
+    <!-- FINANCE -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">Finance</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg></div>
+        <div><div class="si-label">Creator Payouts</div><div class="si-bn">ক্রিয়েটর পেমেন্ট</div></div>
+      </button>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div><div class="si-label">Platform Revenue</div><div class="si-bn">প্ল্যাটফর্ম আয়</div></div>
+      </button>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="si-label">Ad Revenue</div><div class="si-bn">বিজ্ঞাপন আয়</div></div>
+      </button>
+    </div>
+
+    <!-- SYSTEM -->
+    <div class="sb-divider"></div>
+    <div class="sb-section">System</div>
+    <div style="display:flex;flex-direction:column;gap:0">
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+        <div><div class="si-label">Security & Audit</div><div class="si-bn">নিরাপত্তা ও অডিট</div></div>
+      </button>
+      <button class="sb-item" onclick="setNav(this)">
+        <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+        <div><div class="si-label">Settings</div><div class="si-bn">সেটিংস</div></div>
+      </button>
+    </div>
+
+    <!-- Sidebar footer -->
+    <div class="sb-footer">
+      <div class="sf-admin-row">
+        <div class="sf-av">আ</div>
+        <div>
+          <div class="sf-name">আরিফ হোসেন</div>
+          <div class="sf-role">Super Admin · v2.4.1</div>
+        </div>
+        <button style="margin-left:auto;background:rgba(255,255,255,0.07);border:none;width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer" onclick="showToast('লগআউট করা হচ্ছে...')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.40)" stroke-width="2.2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ════════════ MAIN AREA ════════════ -->
+  <div class="main-area">
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="tb-breadcrumb">
+        <span class="tbc-root">Jolshaa Admin</span>
+        <span class="tbc-sep">›</span>
+        <span class="tbc-page" id="breadcrumbPage">Creator Management</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="tb-search-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+        <input type="text" placeholder="Search creators, payouts…" aria-label="Global search"/>
+      </div>
+      <div class="tb-icon-btn" onclick="showToast('নোটিফিকেশন প্যানেল')" title="Notifications">
+        <div class="tb-notif-dot"></div>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+      </div>
+      <div class="tb-icon-btn" onclick="showToast('রিফ্রেশ হচ্ছে...')" title="Refresh">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+      </div>
+      <div class="tb-admin-chip">
+        <div class="tac-dot"></div>
+        <span class="tac-text">Live</span>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="main-inner">
+      <div class="center-col">
+
+        <!-- Overview Header -->
+        <div class="overview-hdr">
+          <div>
+            <div class="oh-title">Creator Management</div>
+            <div class="oh-sub">ক্রিয়েটর ব্যবস্থাপনা · Total: <span>45,230 creators</span></div>
+          </div>
+          <div class="oh-right">
+            <button class="btn-export" onclick="showToast('CSV রপ্তানি হচ্ছে...')">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export Report
+            </button>
+            <button class="btn-primary-sm" onclick="showToast('নতুন ক্রিয়েটর আমন্ত্রণ পাঠানো হচ্ছে...')">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Invite Creator
+            </button>
+          </div>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="stats-grid">
+          <div class="stat-card sc-total">
+            <div class="sc-top">
+              <div class="sc-icon sci-total"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+              <div class="sc-trend up">+5.2%</div>
+            </div>
+            <div class="sc-label">Total Creators</div>
+            <div class="sc-bn">মোট ক্রিয়েটর</div>
+            <div class="sc-value">45,230</div>
+            <div class="sc-sub">+1,240 this month</div>
+          </div>
+          <div class="stat-card sc-active">
+            <div class="sc-top">
+              <div class="sc-icon sci-active"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+              <div class="sc-trend up">+2.8%</div>
+            </div>
+            <div class="sc-label">Active Creators</div>
+            <div class="sc-bn">সক্রিয় ক্রিয়েটর</div>
+            <div class="sc-value">38,100</div>
+            <div class="sc-sub">84.2% of total</div>
+          </div>
+          <div class="stat-card sc-payout">
+            <div class="sc-top">
+              <div class="sc-icon sci-payout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+              <div class="sc-trend warn">৳420K today</div>
+            </div>
+            <div class="sc-label">Pending Payouts</div>
+            <div class="sc-bn">মুলতুবি পেমেন্ট</div>
+            <div class="sc-value"><span class="sc-unit">৳</span>2.4M</div>
+            <div class="sc-sub">127 pending requests</div>
+          </div>
+          <div class="stat-card sc-violation">
+            <div class="sc-top">
+              <div class="sc-icon sci-violation"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+              <div class="sc-trend down">+2 today</div>
+            </div>
+            <div class="sc-label">Policy Violations</div>
+            <div class="sc-bn">নীতিমালা লঙ্ঘন</div>
+            <div class="sc-value">8</div>
+            <div class="sc-sub">3 high severity</div>
+          </div>
+        </div>
+
+        <!-- TAB BAR -->
+        <div class="tab-bar">
+          <button class="tab-btn active" onclick="switchTab('all', this)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            All Creators
+            <span class="tab-badge">45,230</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('payouts', this)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+            Payouts
+            <span class="tab-badge">127</span>
+          </button>
+          <button class="tab-btn" onclick="switchTab('violations', this)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Policy Violations
+            <span class="tab-badge">8</span>
+          </button>
+        </div>
+
+        <!-- ═══ TAB: ALL CREATORS ═══ -->
+        <div class="tab-panel active" id="tab-all">
+          <div class="user-table-card">
+            <div class="utc-top">
+              <div>
+                <div class="utc-title">All Creators</div>
+                <div class="utc-bn">সকল ক্রিয়েটর</div>
+              </div>
+              <div class="utc-count">45,230 creators</div>
+              <div class="utc-spacer"></div>
+              <div class="table-search">
+                <span class="ts-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                <input type="text" placeholder="Search by name or handle…" oninput="filterCreatorTable(this.value)"/>
+              </div>
+              <select class="filter-select" id="filterContentType" onchange="filterCreatorTable()">
+                <option value="">All Content</option>
+                <option value="Video">Video</option>
+                <option value="Written">Written</option>
+                <option value="Live">Live</option>
+              </select>
+              <select class="filter-select" id="filterMonoStatus" onchange="filterCreatorTable()">
+                <option value="">All Monetization</option>
+                <option value="Enabled">Enabled</option>
+                <option value="Disabled">Disabled</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="data-table" id="creatorTable">
+                <thead><tr><th>Creator ↕</th><th>Followers</th><th>Content Type</th><th>Monetization</th><th>Earnings</th><th>Violations</th><th>Actions</th></tr></thead>
+                <tbody id="creatorTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-pagination">
+              <div class="tp-info">Showing <b>1–10</b> of <b>45,230</b> creators</div>
+              <div class="tp-pages">
+                <button class="tp-page">‹</button>
+                <button class="tp-page active">1</button>
+                <button class="tp-page" onclick="setCreatorPage(this)">2</button>
+                <button class="tp-page" onclick="setCreatorPage(this)">3</button>
+                <button class="tp-page" style="font-size:10px;color:var(--text-xlight);border:none;cursor:default">…</button>
+                <button class="tp-page" onclick="setCreatorPage(this)">453</button>
+                <button class="tp-page">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: PAYOUTS ═══ -->
+        <div class="tab-panel" id="tab-payouts">
+          <div class="user-table-card">
+            <div class="utc-top">
+              <div>
+                <div class="utc-title">Pending Payouts</div>
+                <div class="utc-bn">মুলতুবি পেমেন্ট</div>
+              </div>
+              <div class="utc-count">127 pending</div>
+              <div class="utc-spacer"></div>
+              <div class="table-search">
+                <span class="ts-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
+                <input type="text" placeholder="Search payout requests…" oninput="filterPayoutTable(this.value)"/>
+              </div>
+              <select class="filter-select" id="filterPaymentMethod" onchange="filterPayoutTable()">
+                <option value="">All Methods</option>
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Bank">Bank Transfer</option>
+              </select>
+              <select class="filter-select" id="filterPayoutStatus" onchange="filterPayoutTable()">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Paid">Paid</option>
+              </select>
+            </div>
+            <div style="overflow-x:auto">
+              <table class="data-table" id="payoutTable">
+                <thead><tr><th>Creator</th><th>Amount</th><th>Payment Method</th><th>Status</th><th>Requested</th><th>Actions</th></tr></thead>
+                <tbody id="payoutTableBody"></tbody>
+              </table>
+            </div>
+            <div class="table-pagination">
+              <div class="tp-info">Showing <b>1–10</b> of <b>127</b> payouts</div>
+              <div class="tp-pages">
+                <button class="tp-page">‹</button>
+                <button class="tp-page active">1</button>
+                <button class="tp-page" onclick="setPayoutPage(this)">2</button>
+                <button class="tp-page" onclick="setPayoutPage(this)">3</button>
+                <button class="tp-page" style="font-size:10px;color:var(--text-xlight);border:none;cursor:default">…</button>
+                <button class="tp-page" onclick="setPayoutPage(this)">13</button>
+                <button class="tp-page">›</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══ TAB: VIOLATIONS ═══ -->
+        <div class="tab-panel" id="tab-violations">
+          <div class="violation-grid" id="violationGrid"></div>
+        </div>
+
+      </div><!-- /center-col -->
+
+      <!-- RIGHT COLUMN -->
+      <div class="right-col">
+        <!-- Top Creators Leaderboard -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            Top Creators Leaderboard
+            <span class="rp-count" style="background:var(--teal-pale);color:var(--teal)">Top 10</span>
+          </div>
+          <div class="rp-section-bn">শীর্ষ ক্রিয়েটর লিডারবোর্ড</div>
+          <div id="leaderboard"></div>
+        </div>
+
+        <!-- Recent Payouts -->
+        <div class="rp-section">
+          <div class="rp-section-title">
+            Recent Payouts
+            <span class="rp-count">5 new</span>
+          </div>
+          <div class="rp-section-bn">সাম্প্রতিক পেমেন্ট</div>
+          <div id="recentPayouts"></div>
+        </div>
+
+        <!-- Platform Creator Stats -->
+        <div class="rp-section">
+          <div class="rp-section-title">Platform Stats</div>
+          <div class="rp-section-bn">প্ল্যাটফর্ম পরিসংখ্যান</div>
+          <div id="platformStats"></div>
+        </div>
+      </div><!-- /right-col -->
+    </div><!-- /main-inner -->
+  </div>
+
+  <div id="toast" style="position:fixed;bottom:24px;left:calc(var(--sb-w) + 50%);transform:translateX(-50%) translateY(16px);background:#111;color:white;padding:9px 18px;border-radius:10px;font-family:'Inter',sans-serif;font-size:12.5px;z-index:9999;opacity:0;transition:all 0.28s;pointer-events:none;white-space:nowrap"></div>
+
+<script>
+  // ═══════════ DATA ═══════════
+  const creators = [
+    { name:'রাফি আহমেদ', handle:'@rafi.creates', followers:'1.2M', contentType:'Video', monetization:'Enabled', earnings:'৳3,45,000', violations:0, av:'র', color:'#1B6B5A' },
+    { name:'সাদিয়া ইসলাম', handle:'@sadia.writes', followers:'890K', contentType:'Written', monetization:'Enabled', earnings:'৳2,10,000', violations:0, av:'স', color:'#16a34a' },
+    { name:'নাহিদ হাসান', handle:'@nahid.live', followers:'2.1M', contentType:'Live', monetization:'Pending', earnings:'৳1,80,000', violations:1, av:'ন', color:'#7c3aed' },
+    { name:'পারিসা তাহের', handle:'@parisa.art', followers:'567K', contentType:'Video', monetization:'Enabled', earnings:'৳1,25,000', violations:0, av:'প', color:'#d97706' },
+    { name:'মিতা চৌধুরী', handle:'@mita.vlog', followers:'3.4M', contentType:'Video', monetization:'Enabled', earnings:'৳5,60,000', violations:0, av:'ম', color:'#ec4899' },
+    { name:'কামরুল হাসান', handle:'@kamrul.facts', followers:'420K', contentType:'Written', monetization:'Disabled', earnings:'৳45,000', violations:2, av:'ক', color:'#dc2626' },
+    { name:'তাসনিম আক্তার', handle:'@tasnim.food', followers:'780K', contentType:'Video', monetization:'Enabled', earnings:'৳2,90,000', violations:0, av:'ত', color:'#d97706' },
+    { name:'আরিফ হোসেন', handle:'@arif.tech', followers:'1.5M', contentType:'Live', monetization:'Enabled', earnings:'৳4,10,000', violations:0, av:'আ', color:'#0ea5e9' },
+    { name:'নুসরাত জাহান', handle:'@nusrat.beauty', followers:'2.8M', contentType:'Video', monetization:'Enabled', earnings:'৳6,20,000', violations:0, av:'নু', color:'#a855f7' },
+    { name:'শাহরিয়ার কবির', handle:'@shahriar.music', followers:'950K', contentType:'Live', monetization:'Pending', earnings:'৳1,50,000', violations:1, av:'শ', color:'#0ea5e9' },
+  ];
+
+  const payouts = [
+    { creator:'মিতা চৌধুরী', handle:'@mita.vlog', amount:'৳5,60,000', method:'bKash', status:'Pending', date:'২৯ জুলাই ২০২৬', av:'ম', color:'#ec4899' },
+    { creator:'নুসরাত জাহান', handle:'@nusrat.beauty', amount:'৳6,20,000', method:'bKash', status:'Processing', date:'২৮ জুলাই ২০২৬', av:'নু', color:'#a855f7' },
+    { creator:'আরিফ হোসেন', handle:'@arif.tech', amount:'৳4,10,000', method:'Bank', status:'Pending', date:'২৮ জুলাই ২০২৬', av:'আ', color:'#0ea5e9' },
+    { creator:'রাফি আহমেদ', handle:'@rafi.creates', amount:'৳3,45,000', method:'Nagad', status:'Paid', date:'২৭ জুলাই ২০২৬', av:'র', color:'#1B6B5A' },
+    { creator:'তাসনিম আক্তার', handle:'@tasnim.food', amount:'৳2,90,000', method:'bKash', status:'Pending', date:'২৭ জুলাই ২০২৬', av:'ত', color:'#d97706' },
+    { creator:'সাদিয়া ইসলাম', handle:'@sadia.writes', amount:'৳2,10,000', method:'Nagad', status:'Paid', date:'২৬ জুলাই ২০২৬', av:'স', color:'#16a34a' },
+    { creator:'পারিসা তাহের', handle:'@parisa.art', amount:'৳1,25,000', method:'Bank', status:'Processing', date:'২৬ জুলাই ২০২৬', av:'প', color:'#d97706' },
+    { creator:'নাহিদ হাসান', handle:'@nahid.live', amount:'৳1,80,000', method:'bKash', status:'Pending', date:'২৫ জুলাই ২০২৬', av:'ন', color:'#7c3aed' },
+    { creator:'শাহরিয়ার কবির', handle:'@shahriar.music', amount:'৳1,50,000', method:'Nagad', status:'Pending', date:'২৫ জুলাই ২০২৬', av:'শ', color:'#0ea5e9' },
+    { creator:'কামরুল হাসান', handle:'@kamrul.facts', amount:'৳45,000', method:'Bank', status:'Paid', date:'২৪ জুলাই ২০২৬', av:'ক', color:'#dc2626' },
+  ];
+
+  const violations = [
+    { creator:'কামরুল হাসান', handle:'@kamrul.facts', severity:'high', type:'Copyright Infringement', typeBn:'কপিরাইট লঙ্ঘন', evidence:'রিপোর্ট: 3টি ভিডিওতে অন্যের কনটেন্ট ব্যবহার করা হয়েছে। Original creator complaint filed.', time:'২ ঘণ্টা আগে', av:'ক', color:'#dc2626' },
+    { creator:'নাহিদ হাসান', handle:'@nahid.live', severity:'medium', type:'Misleading Content', typeBn:'বিভ্রান্তিকর কনটেন্ট', evidence:'Live streamে ভুয়া তথ্য ছড়ানো হয়েছে। 5 users flagged the content.', time:'৬ ঘণ্টা আগে', av:'ন', color:'#7c3aed' },
+    { creator:'শাহরিয়ার কবির', handle:'@shahriar.music', severity:'low', type:'Spam Behavior', typeBn:'স্প্যাম আচরণ', evidence:'পুনরাবৃত্তি প্রচারমূলক কনটেন্ট — গত ৩ ঘণ্টায় 20টি একই পোস্ট।', time:'১০ ঘণ্টা আগে', av:'শ', color:'#0ea5e9' },
+    { creator:'কামরুল হাসান', handle:'@kamrul.facts', severity:'high', type:'Hate Speech', typeBn:'ঘৃণাস্পদ ভাষা', evidence:'নির্দিষ্ট সম্প্রদায়ের বিরুদ্ধে উত্তেজনাপূর্ণ ভাষা ব্যবহার। Admin review required.', time:'১ দিন আগে', av:'ক', color:'#dc2626' },
+    { creator:'নাহিদ হাসান', handle:'@nahid.live', severity:'medium', type:'Platform Policy', typeBn:'প্ল্যাটফর্ম নীতিমালা', evidence:'নোটিফিকেশন সিস্টেমের অপব্যবহার — স্প্যাম পুল-শিয়ারিং।', time:'২ দিন আগে', av:'ন', color:'#7c3aed' },
+    { creator:'শাহরিয়ার কবির', handle:'@shahriar.music', severity:'low', type:'Minor Spam', typeBn:'সামান্য স্প্যাম', evidence:'Autogenerated promotional content without proper disclosure.', time:'৩ দিন আগে', av:'শ', color:'#0ea5e9' },
+    { creator:'কামরুল হাসান', handle:'@kamrul.facts', severity:'high', type:'Medical Misinformation', typeBn:'ভুয়া স্বাস্থ্য তথ্য', evidence:'"এই ওষুধ খেলে ক্যান্সার ভালো হয়ে যায়…" পোস্টে বিভ্রান্তিকর স্বাস্থ্য তথ্য।', time:'৩ দিন আগে', av:'ক', color:'#dc2626' },
+    { creator:'নাহিদ হাসান', handle:'@nahid.live', severity:'medium', type:'Rumor Spreading', typeBn:'গুজব ছড়ানো', evidence:'"আগামীকাল থেকে জলশা বন্ধ হয়ে যাচ্ছে" — ভুয়া পোস্ট ভাইরাল।', time:'৪ দিন আগে', av:'ন', color:'#7c3aed' },
+  ];
+
+  const leaderboardData = [
+    { name:'মিতা চৌধুরী', handle:'@mita.vlog', followers:'3.4M', earnings:'৳5,60,000', av:'ম', color:'#ec4899' },
+    { name:'নুসরাত জাহান', handle:'@nusrat.beauty', followers:'2.8M', earnings:'৳6,20,000', av:'নু', color:'#a855f7' },
+    { name:'আরিফ হোসেন', handle:'@arif.tech', followers:'1.5M', earnings:'৳4,10,000', av:'আ', color:'#0ea5e9' },
+    { name:'রাফি আহমেদ', handle:'@rafi.creates', followers:'1.2M', earnings:'৳3,45,000', av:'র', color:'#1B6B5A' },
+    { name:'তাসনিম আক্তার', handle:'@tasnim.food', followers:'780K', earnings:'৳2,90,000', av:'ত', color:'#d97706' },
+  ];
+
+  // ═══════════ RENDER FUNCTIONS ═══════════
+  function renderCreatorTable(data) {
+    const tbody = document.getElementById('creatorTableBody');
+    tbody.innerHTML = '';
+    data.forEach(c => {
+      const monoMap = { 'Enabled':'sb-enabled', 'Disabled':'sb-disabled', 'Pending':'sb-pending' };
+      const monoLbl = { 'Enabled':'সক্রিয় / Enabled', 'Disabled':'নিষ্ক্রিয় / Disabled', 'Pending':'মুলতুবি / Pending' };
+      const ctMap = { 'Video':'ct-video', 'Written':'ct-written', 'Live':'ct-live' };
+      const vClass = c.violations === 0 ? 'v-none' : c.violations >= 2 ? 'v-crit' : 'v-warn';
+      tbody.innerHTML += `<tr>
+        <td><div class="user-cell"><div class="uc-av" style="background:${c.color}">${c.av}</div><div><div class="uc-name">${c.name}</div><div class="uc-handle">${c.handle}</div></div></div></td>
+        <td style="font-weight:600;font-size:12px">${c.followers}</td>
+        <td><span class="ct-tag ${ctMap[c.contentType]}">${c.contentType}</span></td>
+        <td><span class="status-badge ${monoMap[c.monetization]}"><span class="sb-dot"></span>${monoLbl[c.monetization]}</span></td>
+        <td><div class="earn-val">${c.earnings}</div></td>
+        <td><span class="v-badge ${vClass}">${c.violations}</span></td>
+        <td><div class="action-btns">
+          <button class="action-btn" title="View Profile" onclick="showToast('প্রোফাইল দেখছেন: ${c.name}')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          <button class="action-btn warn" title="Suspend" onclick="showToast('${c.name} স্থগিত করা হয়েছে')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button>
+          <button class="action-btn danger" title="Demonetize" onclick="showToast('${c.name} ডিমনেটাইজ করা হয়েছে')"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></button>
+        </div></td>
+      </tr>`;
+    });
+  }
+
+  function filterCreatorTable(q) {
+    const searchInput = document.querySelector('#tab-all .table-search input');
+    const query = q || searchInput.value;
+    const contentType = document.getElementById('filterContentType').value;
+    const monoStatus = document.getElementById('filterMonoStatus').value;
+    let filtered = creators.filter(c => {
+      const matchQ = !query || c.name.toLowerCase().includes(query.toLowerCase()) || c.handle.toLowerCase().includes(query.toLowerCase());
+      const matchCT = !contentType || c.contentType === contentType;
+      const matchMono = !monoStatus || c.monetization === monoStatus;
+      return matchQ && matchCT && matchMono;
+    });
+    renderCreatorTable(filtered);
+  }
+
+  function renderPayoutTable(data) {
+    const tbody = document.getElementById('payoutTableBody');
+    tbody.innerHTML = '';
+    data.forEach(p => {
+      const statusMap = { 'Pending':'sb-pending', 'Processing':'sb-enabled', 'Paid':'sb-enabled' };
+      const statusLbl = { 'Pending':'মুলতুবি / Pending', 'Processing':'প্রক্রিয়াধীন / Processing', 'Paid':'পরিশোধিত / Paid' };
+      const pmMap = { 'bKash':'pm-bkash', 'Nagad':'pm-nagad', 'Bank':'pm-bank' };
+      let actions = '';
+      if (p.status === 'Pending') {
+        actions = `<button class="btn-action approve" onclick="showToast('পেমেন্ট অনুমোদন করা হয়েছে: ${p.creator}')">Approve</button>
+                    <button class="btn-action reject" onclick="showToast('পেমেন্ট প্রত্যাখ্যান করা হয়েছে: ${p.creator}')">Reject</button>`;
+      } else if (p.status === 'Processing') {
+        actions = `<button class="btn-action process" onclick="showToast('পেমেন্ট প্রক্রিয়া সম্পন্ন হয়েছে: ${p.creator}')">Complete</button>`;
+      } else {
+        actions = `<span style="font-family:var(--font-en);font-size:10px;color:var(--green);font-weight:600">✓ Done</span>`;
+      }
+      tbody.innerHTML += `<tr>
+        <td><div class="user-cell"><div class="uc-av" style="background:${p.color}">${p.av}</div><div><div class="uc-name">${p.creator}</div><div class="uc-handle">${p.handle}</div></div></div></td>
+        <td style="font-weight:700;font-size:13px">${p.amount}</td>
+        <td><span class="pm-tag ${pmMap[p.method]}">${p.method}</span></td>
+        <td><span class="status-badge ${statusMap[p.status]}"><span class="sb-dot"></span>${statusLbl[p.status]}</span></td>
+        <td style="font-family:var(--font-bn);font-size:11px;color:var(--text-light)">${p.date}</td>
+        <td><div class="action-btns">${actions}</div></td>
+      </tr>`;
+    });
+  }
+
+  function filterPayoutTable(q) {
+    const searchInput = document.querySelector('#tab-payouts .table-search input');
+    const query = q || searchInput.value;
+    const method = document.getElementById('filterPaymentMethod').value;
+    const status = document.getElementById('filterPayoutStatus').value;
+    let filtered = payouts.filter(p => {
+      const matchQ = !query || p.creator.toLowerCase().includes(query.toLowerCase()) || p.handle.toLowerCase().includes(query.toLowerCase());
+      const matchM = !method || p.method === method;
+      const matchS = !status || p.status === status;
+      return matchQ && matchM && matchS;
+    });
+    renderPayoutTable(filtered);
+  }
+
+  function renderViolationGrid() {
+    const grid = document.getElementById('violationGrid');
+    grid.innerHTML = '';
+    violations.forEach(v => {
+      const sevMap = { 'high':'severity-high', 'medium':'severity-medium', 'low':'severity-low' };
+      const sevLbl = { 'high':'HIGH', 'medium':'MEDIUM', 'low':'LOW' };
+      const sevCls = { 'high':'vcs-high', 'medium':'vcs-medium', 'low':'vcs-low' };
+      grid.innerHTML += `<div class="violation-card ${sevMap[v.severity]}">
+        <div class="vc-top">
+          <div class="vc-av" style="background:${v.color}">${v.av}</div>
+          <div>
+            <div class="vc-name">${v.creator}</div>
+            <div class="vc-handle">${v.handle}</div>
+          </div>
+          <div class="vc-severity ${sevCls[v.severity]}">${sevLbl[v.severity]}</div>
+        </div>
+        <div class="vc-type">${v.type}</div>
+        <div class="vc-type-bn">${v.typeBn}</div>
+        <div class="vc-evidence">${v.evidence}</div>
+        <div class="vc-time">${v.time}</div>
+        <div class="vc-actions">
+          <button class="btn-action process" onclick="showToast('Warning পাঠানো হয়েছে: ${v.creator}')">Warn</button>
+          <button class="btn-action reject" onclick="showToast('${v.creator} স্থগিত করা হয়েছে')">Suspend</button>
+          <button class="btn-action" style="background:var(--red);color:white" onclick="showToast('${v.creator} ব্যান করা হয়েছে')">Ban</button>
+        </div>
+      </div>`;
+    });
+  }
+
+  function renderLeaderboard() {
+    const el = document.getElementById('leaderboard');
+    el.innerHTML = '';
+    leaderboardData.forEach((c, i) => {
+      const rankClass = i === 0 ? 'gold' : i === 1 ? 'silver' : i === 2 ? 'bronze' : '';
+      el.innerHTML += `<div class="lb-item">
+        <div class="lb-rank ${rankClass}">#${i+1}</div>
+        <div class="lb-av" style="background:${c.color}">${c.av}</div>
+        <div class="lb-info">
+          <div class="lb-name">${c.name}</div>
+          <div class="lb-stat">${c.followers} followers</div>
+        </div>
+        <div class="lb-earning">${c.earnings}</div>
+      </div>`;
+    });
+  }
+
+  function renderRecentPayouts() {
+    const el = document.getElementById('recentPayouts');
+    el.innerHTML = '';
+    const recent = payouts.slice(0, 5);
+    recent.forEach(p => {
+      const statusBg = { 'Pending':'var(--amber-pale)', 'Processing':'var(--blue-pale)', 'Paid':'var(--green-pale)' };
+      const statusColor = { 'Pending':'var(--amber)', 'Processing':'var(--blue)', 'Paid':'var(--green)' };
+      const statusShort = { 'Pending':'Pending', 'Processing':'Processing', 'Paid':'Paid' };
+      el.innerHTML += `<div class="rp-item">
+        <div class="rp-item-icon" style="background:${p.color}">${p.av}</div>
+        <div class="rp-item-info">
+          <div class="rp-item-name">${p.creator}</div>
+          <div class="rp-item-method">${p.method} · ${p.date}</div>
+        </div>
+        <div>
+          <div class="rp-item-amount">${p.amount}</div>
+          <div class="rp-item-status" style="background:${statusBg[p.status]};color:${statusColor[p.status]}">${statusShort[p.status]}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  function renderPlatformStats() {
+    const el = document.getElementById('platformStats');
+    const stats = [
+      { label:'Avg Earnings/Creator', labelBn:'গড় আয়/ক্রিয়েটর', value:'৳53,400', bg:'var(--teal-xpale)', color:'var(--teal)' },
+      { label:'Revenue Share Ratio', labelBn:'রেভিনিউ শেয়ার', value:'70:30', bg:'var(--green-pale)', color:'var(--green)' },
+      { label:'Creator Growth (MoM)', labelBn:'ক্রিয়েটর বৃদ্ধি', value:'+5.2%', bg:'var(--blue-pale)', color:'var(--blue)' },
+      { label:'Avg Payout Time', labelBn:'গড় পেমেন্ট সময়', value:'2.3 days', bg:'var(--amber-pale)', color:'var(--amber)' },
+      { label:'Top Content Type', labelBn:'শীর্ষ কনটেন্ট', value:'Video (62%)', bg:'var(--purple-pale)', color:'var(--purple)' },
+    ];
+    el.innerHTML = '';
+    stats.forEach(s => {
+      el.innerHTML += `<div class="ps-row" style="background:${s.bg}">
+        <span class="ps-label" style="color:${s.color}">${s.label}</span>
+        <span class="ps-value" style="color:${s.color}">${s.value}</span>
+      </div>`;
+    });
+  }
+
+  // ═══════════ TAB SWITCHING ═══════════
+  function switchTab(tab, btn) {
+    document.querySelectorAll('.tab-btn').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+  }
+
+  // ═══════════ PAGINATION ═══════════
+  function setCreatorPage(btn) {
+    btn.closest('.tp-pages').querySelectorAll('.tp-page').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderCreatorTable(creators);
+  }
+
+  function setPayoutPage(btn) {
+    btn.closest('.tp-pages').querySelectorAll('.tp-page').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderPayoutTable(payouts);
+  }
+
+  // ═══════════ TOAST ═══════════
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.opacity = '1';
+    t.style.transform = 'translateX(-50%) translateY(0)';
+    clearTimeout(window._tt);
+    window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(16px)'; }, 2400);
+  }
+
+  // ═══════════ SIDEBAR NAV ═══════════
+  function setNav(el) {
+    document.querySelectorAll('.sb-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+    el.querySelectorAll('svg line, svg circle, svg path, svg rect, svg polyline, svg polygon').forEach(s => s.setAttribute('stroke','var(--teal-light)'));
+  }
+
+  // ═══════════ INIT ═══════════
+  window.addEventListener('DOMContentLoaded', () => {
+    renderCreatorTable(creators);
+    renderPayoutTable(payouts);
+    renderViolationGrid();
+    renderLeaderboard();
+    renderRecentPayouts();
+    renderPlatformStats();
+  });
+</script>
+</body>
+</html>
