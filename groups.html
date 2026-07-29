@@ -793,7 +793,7 @@
 
   <!-- Center nav icons -->
   <div class="nav-center" role="menubar">
-    <button class="nav-icon-btn" title="হোম / Home" aria-label="Home" role="menuitem">
+    <button class="nav-icon-btn" title="হোম / Home" aria-label="Home" role="menuitem" onclick="window.location='newsfeed.html'">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg>
     </button>
     <!-- Groups — active -->
@@ -809,7 +809,7 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/><circle cx="16" cy="15" r="1.5" fill="currentColor"/></svg>
     </button>
     <!-- Messages -->
-    <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages — 5 unread" role="menuitem">
+    <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages — 5 unread" role="menuitem" onclick="window.location='messenger.html'">
       <div class="nav-badge" aria-label="5 unread messages">5</div>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
     </button>
@@ -831,7 +831,7 @@
 
   <!-- Avatar -->
   <div class="nav-right">
-    <div class="nav-avatar" title="আমার প্রোফাইল / My Profile" tabindex="0" role="button" aria-label="Profile menu">আ</div>
+    <a href="profile.html" class="nav-avatar" title="আমার প্রোফাইল / My Profile" tabindex="0" role="button" aria-label="Profile menu">আ</a>
   </div>
 </nav>
 
@@ -910,7 +910,7 @@
     </nav>
 
     <!-- Create Group button -->
-    <button class="sb-create-btn" id="createGroupBtn" aria-label="নতুন গ্রুপ তৈরি করো — Create New Group">
+    <a href="group-create.html" class="sb-create-btn" id="createGroupBtn" aria-label="নতুন গ্রুপ তৈরি করো — Create New Group">
       <div class="sb-create-plus" aria-hidden="true">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </div>
@@ -918,7 +918,7 @@
         <div class="sb-create-text-bn">নতুন গ্রুপ তৈরি করো</div>
         <div class="sb-create-text-en">Create New Group</div>
       </div>
-    </button>
+    </a>
 
     <!-- Joined Groups header -->
     <div class="sb-section-header">
@@ -933,7 +933,7 @@
     <div class="sb-group-list" role="list">
 
       <!-- Group 1 — Active now -->
-      <a href="#" class="sb-group-item status-active-now" role="listitem" aria-label="বাংলাদেশ ট্রাভেল ক্লাব — এখনই সক্রিয়">
+      <a href="group-detail.html" class="sb-group-item status-active-now" role="listitem" aria-label="বাংলাদেশ ট্রাভেল ক্লাব — এখনই সক্রিয়">
         <div class="sb-group-thumb">
           <div class="sb-group-thumb-inner" style="background: linear-gradient(135deg,#22d3ee,#0891b2);">✈️</div>
         </div>
@@ -950,7 +950,7 @@
       </a>
 
       <!-- Group 2 — Recent (< 1h) -->
-      <a href="#" class="sb-group-item status-recent" role="listitem" aria-label="রান্নাঘর — ৩৫ মিনিট আগে সক্রিয়">
+      <a href="group-detail.html" class="sb-group-item status-recent" role="listitem" aria-label="রান্নাঘর — ৩৫ মিনিট আগে সক্রিয়">
         <div class="sb-group-thumb">
           <div class="sb-group-thumb-inner" style="background: linear-gradient(135deg,#fde68a,#f59e0b);">🍛</div>
         </div>
@@ -967,7 +967,7 @@
       </a>
 
       <!-- Group 3 — Hours ago -->
-      <a href="#" class="sb-group-item status-hours" role="listitem" aria-label="ঢাকা ফটোগ্রাফি — ২ ঘণ্টা আগে সক্রিয়">
+      <a href="group-detail.html" class="sb-group-item status-hours" role="listitem" aria-label="ঢাকা ফটোগ্রাফি — ২ ঘণ্টা আগে সক্রিয়">
         <div class="sb-group-thumb">
           <div class="sb-group-thumb-inner" style="background: linear-gradient(135deg,#c4b5fd,#7c3aed);">📷</div>
         </div>
@@ -984,7 +984,7 @@
       </a>
 
       <!-- Group 4 — Hours ago -->
-      <a href="#" class="sb-group-item status-hours" role="listitem" aria-label="খেলাধুলার আসর — ৫ ঘণ্টা আগে সক্রিয়">
+      <a href="group-detail.html" class="sb-group-item status-hours" role="listitem" aria-label="খেলাধুলার আসর — ৫ ঘণ্টা আগে সক্রিয়">
         <div class="sb-group-thumb">
           <div class="sb-group-thumb-inner" style="background: linear-gradient(135deg,#bbf7d0,#16a34a);">⚽</div>
         </div>
@@ -1001,7 +1001,7 @@
       </a>
 
       <!-- Group 5 — Days -->
-      <a href="#" class="sb-group-item status-days" role="listitem" aria-label="বই পড়ুয়া — ২ দিন আগে সক্রিয়">
+      <a href="group-detail.html" class="sb-group-item status-days" role="listitem" aria-label="বই পড়ুয়া — ২ দিন আগে সক্রিয়">
         <div class="sb-group-thumb">
           <div class="sb-group-thumb-inner" style="background: linear-gradient(135deg,#fde2c5,#f97316);">📚</div>
         </div>
