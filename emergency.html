@@ -14,7 +14,7 @@
       --teal-pale: #E8F2EF; --teal-xpale: #f2faf7;
       --off-white: #F7F3EC; --card-bg: #FFFFFF;
       --gold: #D4A017; --gold-light: #F0C040; --gold-pale: #FDF6E3; --gold-deep: #B8860B;
-      --coral: #E85C4A; --coral-pale: #fff2f0;
+      --coral: #E85C4A; --coral-pale: #fff2f0; --coral-deep: #c94030; --coral-rich: #d44535; --coral-xpale: #fff7f5;
       --green: #16a34a; --green-pale: #f0fdf4;
       --purple: #7c3aed; --purple-pale: #f5f3ff;
       --blue: #0ea5e9; --blue-pale: #f0f9ff;
@@ -176,8 +176,8 @@
     .help-actions { display:flex;gap:6px }
     .ha-btn { padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:11px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s }
     .ha-btn:hover { border-color:var(--teal);color:var(--teal) }
-    .ha-btn.respond { background:var(--teal);color:white;border-color:var(--teal) }
-    .ha-btn.respond:hover { background:var(--teal-hover) }
+    .ha-btn.respond { background:linear-gradient(135deg,var(--coral),var(--coral-rich));color:white;border-color:var(--coral-deep);box-shadow:0 3px 12px rgba(232,92,74,0.30) }
+    .ha-btn.respond:hover { background:linear-gradient(135deg,var(--coral-rich),var(--coral-deep));transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,92,74,0.40) }
 
     /* ═══ SHELTER CARD ═══ */
     .shelter-card { background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-xs);overflow:hidden;transition:box-shadow 0.2s }
