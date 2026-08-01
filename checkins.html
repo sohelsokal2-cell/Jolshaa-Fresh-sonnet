@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>চেক ইন — জলশা | Jolshaa Check-ins</title>
-  <meta name="description" content="আপনার জলশা চেক ইন — আপনার পছন্দের জায়গা শেয়ার করুন। Jolshaa Check-ins." />
+  <title>জলশায় চেক-ইন করুন | Jolshaa Check-ins</title>
+  <meta name="description" content="জলশায় আপনার চেক-ইন করুন এবং বন্ধুদের সাথে আপনার অবস্থান শেয়ার করুন। Jolshaa Check-ins." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -187,10 +187,11 @@
 
 <!-- ========================= NAVBAR ========================= -->
 <nav class="navbar">
-  <a href="newsfeed.html" class="nav-logo" aria-label="জলশা হোম — Jolshaa Home">
+  <a href="newsfeed.html" class="nav-logo" aria-label="জলশায় হোমে Jolshaa Home">
     <div class="nav-logo-badge"><span>জ</span></div>
     <span class="nav-wordmark">Jolshaa</span>
   </a>
+      <a href="sitemap.html" title="সাইটম্যাপ" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সাইটম্যাপ</a>
   <div class="nav-search">
     <span class="nav-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
     <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search"
@@ -203,10 +204,10 @@
     <button class="nav-icon-btn" title="রিলস / Reels" aria-label="Reels" onclick="window.location='reels.html'">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/><rect x="19" y="3" width="2" height="18" rx="1"/></svg>
     </button>
-    <button class="nav-icon-btn" title="ভিডিও / Watch" aria-label="Watch" onclick="window.location='watch.html'">
+    <button class="nav-icon-btn" title="দেখুন / Watch" aria-label="Watch" onclick="window.location='watch.html'">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
     </button>
-    <button class="nav-icon-btn active" title="চেক ইন / Check-ins" aria-label="Check-ins">
+    <button class="nav-icon-btn active" title="চেক-ইনসমূহ / Check-ins" aria-label="Check-ins">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
     </button>
     <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="window.location='messenger.html'">
@@ -217,10 +218,10 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
     </button>
   </div>
-  <button class="nav-sahajjo" aria-label="সাহায্য চাই" onclick="window.location='sahajjo.html'">
+  <button class="nav-sahajjo" aria-label="জরুরি সাহায্য" onclick="window.location='sahajjo.html'">
     <span class="nav-sahajjo-dot"></span>
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-    <span>সাহায্য চাই</span>
+    <span>জরুরি সাহায্য</span>
   </button>
   <div class="nav-avatar" title="প্রোফাইল / Profile" tabindex="0" role="button" aria-label="My Profile" onclick="window.location='profile.html'" style="cursor:pointer">স</div>
 </nav>
@@ -238,10 +239,10 @@
         <div class="checkin-meta">
           <span class="checkin-meta-item">
             <svg class="checkin-location-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            মাগুরা
+            ঢাকা, বাংলাদেশ
           </span>
-          <span class="checkin-meta-item">•</span>
-          <span class="checkin-meta-item">ডিজিটাল ক্রিয়েটর</span>
+          <span class="checkin-meta-item">|</span>
+          <span class="checkin-meta-item">৩৫০+ চেক-ইনসমূহ</span>
         </div>
       </div>
     </div>
@@ -250,19 +251,19 @@
     <div class="checkin-item">
       <div class="checkin-location-icon">📍</div>
       <div class="checkin-location-content">
-        <div class="checkin-location-title">মাগুরা বাজার</div>
-        <div class="checkin-location-sub">আজকের সকালের বাজারে যাত্রা</div>
+        <div class="checkin-location-title">কফি হাউস</div>
+        <div class="checkin-location-sub">গুলশান-২, ঢাকা, বাংলাদেশ</div>
         <div class="checkin-time">2 দিন আগে · 2 days ago</div>
-        <span class="checkin-badge badge-visit">ভ্রমণ · Visit</span>
+        <span class="checkin-badge badge-visit">ভিজিট · Visit</span>
       </div>
     </div>
 
     <div class="checkin-item">
-      <div class="checkin-location-icon">🍽️</div>
+      <div class="checkin-location-icon">🍽</div>
       <div class="checkin-location-content">
-        <div class="checkin-location-title">ইফতার রেস্টোরাঁ</div>
-        <div class="checkin-location-sub">সপ্তর্গি রেস্টুর্যান্ট</div>
-        <div class="checkin-time">৪ দিন আগে · 4 days ago</div>
+        <div class="checkin-location-title">স্টার কাবাব</div>
+        <div class="checkin-location-sub">ধানমন্ডি-২৭, ঢাকা</div>
+        <div class="checkin-time">4 দিন আগে · 4 days ago</div>
         <span class="checkin-badge badge-dinner">ডিনার · Dinner</span>
       </div>
     </div>
@@ -270,29 +271,29 @@
     <div class="checkin-item">
       <div class="checkin-location-icon">☕</div>
       <div class="checkin-location-content">
-        <div class="checkin-location-title">ক্যাফে রোড</div>
-        <div class="checkin-location-sub">প্রি-স্টাইড ক্যাফে</div>
-        <div class="checkin-time">১ সপ্তাহ আগে · 1 week ago</div>
+        <div class="checkin-location-title">ব্রেকফাস্ট করুন</div>
+        <div class="checkin-location-sub">মিরপুর-১০, ঢাকা</div>
+        <div class="checkin-time">1 সপ্তাহ আগে · 1 week ago</div>
         <span class="checkin-badge badge-breakfast">ব্রেকফাস্ট · Breakfast</span>
       </div>
     </div>
 
     <div class="checkin-item">
-      <div class="checkin-location-icon">🛍️</div>
+      <div class="checkin-location-icon">🛍</div>
       <div class="checkin-location-content">
-        <div class="checkin-location-title">মাগুরা সেন্টার</div>
-        <div class="checkin-location-sub">শহরের কেনাপাটা</div>
-        <div class="checkin-time">২ সপ্তাহ আগে · 2 weeks ago</div>
-        <span class="checkin-badge badge-shopping">ক্রয় · Shopping</span>
+        <div class="checkin-location-title">বাসুন্ধরা সেন্টার</div>
+        <div class="checkin-location-sub">উত্তরা, ঢাকা</div>
+        <div class="checkin-time">2 সপ্তাহ আগে · 2 weeks ago</div>
+        <span class="checkin-badge badge-shopping">শপিং · Shopping</span>
       </div>
     </div>
   </div>
 
   <!-- Add New Check-in -->
   <div class="add-checkin-card">
-    <input type="text" class="add-checkin-input" placeholder="কোন জায়গায় চেক ইন করবেন? · Where would you like to check in?" />
+    <input type="text" class="add-checkin-input" placeholder="আপনি কোথায় চেক-ইন করতে চান? · Where would you like to check in?" />
     <div class="add-checkin-actions">
-      <button class="add-checkin-btn">চেক ইন করুন</button>
+      <button class="add-checkin-btn">এখানে চেক-ইন করুন</button>
     </div>
   </div>
 

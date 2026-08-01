@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>জরুরি সমন্বয় কেন্দ্র — জলশা | Jolshaa Emergency Coordination Center</title>
-  <meta name="description" content="জলশার জরুরি সমন্বয় কেন্দ্র। দুর্যোগ প্রতিক্রিয়া, নিরাপত্তা চেক, সাহায্য অনুরোধ এবং স্বেচ্ছাসেবক সমন্বয়।" />
+  <title>αª£αª░αºüαª░αª┐ αª╕αª«αª¿αºìαª¼αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░ ΓÇö αª£αª▓αª╢αª╛ | Jolshaa Emergency Coordination Center</title>
+  <meta name="description" content="αª£αª▓αª╢αª╛αª░ αª£αª░αºüαª░αª┐ αª╕αª«αª¿αºìαª¼αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░αÑñ αªªαºüαª░αºìαª»αºïαªù αª¬αºìαª░αªñαª┐αªòαºìαª░αª┐αª»αª╝αª╛, αª¿αª┐αª░αª╛αª¬αªñαºìαªñαª╛ αªÜαºçαªò, αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº αªÅαª¼αªé αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªò αª╕αª«αª¿αºìαª¼αª»αª╝αÑñ" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
@@ -14,7 +14,7 @@
       --teal-pale: #E8F2EF; --teal-xpale: #f2faf7;
       --off-white: #F7F3EC; --card-bg: #FFFFFF;
       --gold: #D4A017; --gold-light: #F0C040; --gold-pale: #FDF6E3; --gold-deep: #B8860B;
-      --coral: #E85C4A; --coral-pale: #fff2f0; --coral-deep: #c94030; --coral-rich: #d44535; --coral-xpale: #fff7f5;
+      --coral: #E85C4A; --coral-pale: #fff2f0;
       --green: #16a34a; --green-pale: #f0fdf4;
       --purple: #7c3aed; --purple-pale: #f5f3ff;
       --blue: #0ea5e9; --blue-pale: #f0f9ff;
@@ -35,7 +35,7 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cfc8be; border-radius: 4px; }
 
-    /* ═══ NAVBAR ═══ */
+    /* ΓòÉΓòÉΓòÉ NAVBAR ΓòÉΓòÉΓòÉ */
     .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px }
     .nav-logo { display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0 }
     .nav-logo-badge { width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28) }
@@ -55,10 +55,10 @@
     @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)} }
     .nav-avatar { width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale) }
 
-    /* ═══ PAGE BODY ═══ */
+    /* ΓòÉΓòÉΓòÉ PAGE BODY ΓòÉΓòÉΓòÉ */
     .page-body { padding-top:var(--nav-h) }
 
-    /* ═══ EMERGENCY ALERT BANNER ═══ */
+    /* ΓòÉΓòÉΓòÉ EMERGENCY ALERT BANNER ΓòÉΓòÉΓòÉ */
     .alert-banner { background:linear-gradient(135deg,#dc2626,#b91c1c);padding:12px 20px;display:flex;align-items:center;gap:12px;animation:alertPulse 3s ease-in-out infinite }
     @keyframes alertPulse { 0%,100%{opacity:1}50%{opacity:0.92} }
     .ab-icon { width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:abSpin 4s linear infinite }
@@ -71,12 +71,12 @@
     .ab-close { width:32px;height:32px;border-radius:8px;border:none;background:rgba(255,255,255,0.15);color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.18s;flex-shrink:0 }
     .ab-close:hover { background:rgba(255,255,255,0.3) }
 
-    /* ═══ MAIN LAYOUT ═══ */
+    /* ΓòÉΓòÉΓòÉ MAIN LAYOUT ΓòÉΓòÉΓòÉ */
     .hub-layout { max-width:1200px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:240px 1fr 280px;gap:20px }
     @media(max-width:1024px){.hub-layout{grid-template-columns:1fr 280px}.sb-left{display:none}}
     @media(max-width:768px){.hub-layout{grid-template-columns:1fr}.sb-right{display:none}}
 
-    /* ═══ LEFT SIDEBAR ═══ */
+    /* ΓòÉΓòÉΓòÉ LEFT SIDEBAR ΓòÉΓòÉΓòÉ */
     .sb-left { position:sticky;top:calc(var(--nav-h) + 16px);align-self:start;display:flex;flex-direction:column;gap:14px }
     .sb-card { background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-xs);overflow:hidden }
     .sb-card-hdr { padding:14px 16px 10px;font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--text-dark);border-bottom:1px solid var(--border-light) }
@@ -99,7 +99,7 @@
     .safety-btn.unsafe { border-color:var(--red);background:var(--red-pale);color:var(--red) }
     .safety-btn.unsafe:hover { background:var(--red);color:white }
 
-    /* ═══ MAIN FEED ═══ */
+    /* ΓòÉΓòÉΓòÉ MAIN FEED ΓòÉΓòÉΓòÉ */
     .main-feed { display:flex;flex-direction:column;gap:16px }
 
     /* Safety check hero */
@@ -121,7 +121,7 @@
     .filter-tab:hover { border-color:var(--teal);color:var(--teal) }
     .filter-tab.active { background:var(--teal);color:white;border-color:var(--teal) }
 
-    /* ═══ EMERGENCY CARD ═══ */
+    /* ΓòÉΓòÉΓòÉ EMERGENCY CARD ΓòÉΓòÉΓòÉ */
     .emer-card { background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-xs);overflow:hidden;transition:box-shadow 0.2s }
     .emer-card:hover { box-shadow:var(--shadow-sm) }
     .emer-severity { height:4px }
@@ -156,7 +156,7 @@
     .ea-btn.danger { border-color:var(--red);color:var(--red);background:var(--red-pale) }
     .ea-btn.danger:hover { background:var(--red);color:white }
 
-    /* ═══ HELP REQUEST CARD ═══ */
+    /* ΓòÉΓòÉΓòÉ HELP REQUEST CARD ΓòÉΓòÉΓòÉ */
     .help-card { background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-xs);padding:16px 18px;transition:box-shadow 0.2s }
     .help-card:hover { box-shadow:var(--shadow-sm) }
     .help-header { display:flex;align-items:center;gap:10px;margin-bottom:10px }
@@ -176,10 +176,10 @@
     .help-actions { display:flex;gap:6px }
     .ha-btn { padding:7px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:11px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s }
     .ha-btn:hover { border-color:var(--teal);color:var(--teal) }
-    .ha-btn.respond { background:linear-gradient(135deg,var(--coral),var(--coral-rich));color:white;border-color:var(--coral-deep);box-shadow:0 3px 12px rgba(232,92,74,0.30) }
-    .ha-btn.respond:hover { background:linear-gradient(135deg,var(--coral-rich),var(--coral-deep));transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,92,74,0.40) }
+    .ha-btn.respond { background:var(--teal);color:white;border-color:var(--teal) }
+    .ha-btn.respond:hover { background:var(--teal-hover) }
 
-    /* ═══ SHELTER CARD ═══ */
+    /* ΓòÉΓòÉΓòÉ SHELTER CARD ΓòÉΓòÉΓòÉ */
     .shelter-card { background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-xs);overflow:hidden;transition:box-shadow 0.2s }
     .shelter-card:hover { box-shadow:var(--shadow-sm) }
     .shelter-map { height:140px;background:linear-gradient(135deg,var(--teal-pale),var(--blue-pale));display:flex;align-items:center;justify-content:center;position:relative }
@@ -199,7 +199,7 @@
     .shelter-label { display:flex;justify-content:space-between;margin-top:4px }
     .sl-text { font-family:var(--font-en);font-size:9.5px;color:var(--text-light) }
 
-    /* ═══ CONTACT CARD ═══ */
+    /* ΓòÉΓòÉΓòÉ CONTACT CARD ΓòÉΓòÉΓòÉ */
     .contact-row { display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border-light);transition:background 0.15s }
     .contact-row:last-child { border-bottom:none }
     .contact-row:hover { background:var(--off-white) }
@@ -210,7 +210,7 @@
     .contact-call { width:32px;height:32px;border-radius:8px;background:var(--green-pale);border:1px solid rgba(22,163,74,0.15);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--green);transition:all 0.18s;flex-shrink:0 }
     .contact-call:hover { background:var(--green);color:white }
 
-    /* ═══ RIGHT SIDEBAR ═══ */
+    /* ΓòÉΓòÉΓòÉ RIGHT SIDEBAR ΓòÉΓòÉΓòÉ */
     .sb-right { position:sticky;top:calc(var(--nav-h) + 16px);align-self:start;display:flex;flex-direction:column;gap:14px }
 
     /* Live ticker */
@@ -233,7 +233,7 @@
     .ri-bar { height:5px;border-radius:5px;background:var(--border-light);overflow:hidden;margin-top:4px }
     .ri-fill { height:100%;border-radius:5px }
 
-    /* ═══ MODAL ═══ */
+    /* ΓòÉΓòÉΓòÉ MODAL ΓòÉΓòÉΓòÉ */
     .modal-overlay { position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px) }
     .modal-overlay.show { display:flex }
     .modal { background:var(--card-bg);border-radius:var(--radius-xl);box-shadow:var(--shadow-lg);width:90%;max-width:520px;max-height:85vh;overflow-y:auto }
@@ -270,26 +270,26 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo">
-    <div class="nav-logo-badge"><span>জ</span></div>
+    <div class="nav-logo-badge"><span>αª£</span></div>
     <span class="nav-wordmark">Jolshaa</span>
   </a>
   <div class="nav-search">
     <span class="nav-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
-    <input type="text" placeholder="খুঁজুন... / Search..." onkeydown="if(event.key==='Enter')showToast('সার্চ ফলাফল দেখাচ্ছে...')" />
+    <input type="text" placeholder="αªûαºüαªüαª£αºüαª¿... / Search..." onkeydown="if(event.key==='Enter')showToast('αª╕αª╛αª░αºìαªÜ αª½αª▓αª╛αª½αª▓ αªªαºçαªûαª╛αªÜαºìαª¢αºç...')" />
   </div>
   <div class="nav-center">
-    <button class="nav-icon-btn" onclick="window.location='newsfeed.html'" title="হোম"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
-    <button class="nav-icon-btn" onclick="window.location='groups.html'" title="গ্রুপ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></button>
-    <button class="nav-icon-btn" onclick="window.location='watch.html'" title="ভিডিও"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
-    <button class="nav-icon-btn" onclick="window.location='events.html'" title="ইভেন্ট"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
-    <button class="nav-icon-btn" onclick="window.location='messenger.html'" title="বার্তা"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
-    <button class="nav-icon-btn" onclick="window.location='notifications.html'" title="বিজ্ঞপ্তি"><div class="nav-badge">৭</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='newsfeed.html'" title="αª╣αºïαª«"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='groups.html'" title="αªùαºìαª░αºüαª¬"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='watch.html'" title="αª¡αª┐αªíαª┐αªô"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='events.html'" title="αªçαª¡αºçαª¿αºìαªƒ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='messenger.html'" title="αª¼αª╛αª░αºìαªñαª╛"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+    <button class="nav-icon-btn" onclick="window.location='notifications.html'" title="αª¼αª┐αª£αºìαª₧αª¬αºìαªñαª┐"><div class="nav-badge">αº¡</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
   </div>
   <button class="nav-sahajjo" onclick="window.location='sahajjo.html'">
     <span class="nav-sahajjo-dot"></span>
-    সাহায্য চাই
+    αª╕αª╛αª╣αª╛αª»αºìαª» αªÜαª╛αªç
   </button>
-  <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল">আ</div>
+  <div class="nav-avatar" onclick="window.location='profile.html'" title="αª¬αºìαª░αºïαª½αª╛αªçαª▓">αªå</div>
 </nav>
 
 <div class="page-body">
@@ -298,10 +298,10 @@
   <div class="alert-banner" id="alertBanner">
     <div class="ab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
     <div class="ab-text">
-      <div class="ab-title">⚠️ সতর্কতা: সিলেট অঞ্চলে ভারী বৃষ্টি — বন্যার ঝুঁকি বেশি</div>
-      <div class="ab-sub">ALERT: Heavy rainfall in Sylhet region — High flood risk · Updated 15 min ago</div>
+      <div class="ab-title">ΓÜá∩╕Å αª╕αªñαª░αºìαªòαªñαª╛: αª╕αª┐αª▓αºçαªƒ αªàαª₧αºìαªÜαª▓αºç αª¡αª╛αª░αºÇ αª¼αºâαª╖αºìαªƒαª┐ ΓÇö αª¼αª¿αºìαª»αª╛αª░ αª¥αºüαªüαªòαª┐ αª¼αºçαª╢αª┐</div>
+      <div class="ab-sub">ALERT: Heavy rainfall in Sylhet region ΓÇö High flood risk ┬╖ Updated 15 min ago</div>
     </div>
-    <button class="ab-btn" onclick="showToast('বিস্তারিত দেখাচ্ছে...')">বিস্তারিত</button>
+    <button class="ab-btn" onclick="showToast('αª¼αª┐αª╕αºìαªñαª╛αª░αª┐αªñ αªªαºçαªûαª╛αªÜαºìαª¢αºç...')">αª¼αª┐αª╕αºìαªñαª╛αª░αª┐αªñ</button>
     <button class="ab-close" onclick="document.getElementById('alertBanner').style.display='none'"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>
 
@@ -311,84 +311,84 @@
     <!-- LEFT SIDEBAR -->
     <aside class="sb-left">
       <div class="sb-card">
-        <div class="sb-card-hdr">নেভিগেশন</div>
+        <div class="sb-card-hdr">αª¿αºçαª¡αª┐αªùαºçαª╢αª¿</div>
         <div class="sb-nav-item active" onclick="filterSection('all',this)">
-          <div class="sb-nav-icon" style="background:var(--red-pale)">🚨</div>
-          <div class="sb-nav-text">সব দেখুন</div>
-          <div class="sb-nav-count">৮</div>
+          <div class="sb-nav-icon" style="background:var(--red-pale)">≡ƒÜ¿</div>
+          <div class="sb-nav-text">αª╕αª¼ αªªαºçαªûαºüαª¿</div>
+          <div class="sb-nav-count">αº«</div>
         </div>
         <div class="sb-nav-item" onclick="filterSection('active',this)">
-          <div class="sb-nav-icon" style="background:var(--amber-pale)">⚡</div>
-          <div class="sb-nav-text">সক্রিয় দুর্যোগ</div>
-          <div class="sb-nav-count">৩</div>
+          <div class="sb-nav-icon" style="background:var(--amber-pale)">ΓÜí</div>
+          <div class="sb-nav-text">αª╕αªòαºìαª░αª┐αª»αª╝ αªªαºüαª░αºìαª»αºïαªù</div>
+          <div class="sb-nav-count">αº⌐</div>
         </div>
         <div class="sb-nav-item" onclick="filterSection('help',this)">
-          <div class="sb-nav-icon" style="background:var(--teal-pale)">🆘</div>
-          <div class="sb-nav-text">সাহায্য অনুরোধ</div>
-          <div class="sb-nav-count">১২</div>
+          <div class="sb-nav-icon" style="background:var(--teal-pale)">≡ƒåÿ</div>
+          <div class="sb-nav-text">αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº</div>
+          <div class="sb-nav-count">αººαº¿</div>
         </div>
         <div class="sb-nav-item" onclick="filterSection('shelter',this)">
-          <div class="sb-nav-icon" style="background:var(--blue-pale)">🏠</div>
-          <div class="sb-nav-text">আশ্রয় কেন্দ্র</div>
-          <div class="sb-nav-count">৫</div>
+          <div class="sb-nav-icon" style="background:var(--blue-pale)">≡ƒÅá</div>
+          <div class="sb-nav-text">αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░</div>
+          <div class="sb-nav-count">αº½</div>
         </div>
         <div class="sb-nav-item" onclick="filterSection('resolved',this)">
-          <div class="sb-nav-icon" style="background:var(--green-pale)">✅</div>
-          <div class="sb-nav-text">সমাধান হয়েছে</div>
-          <div class="sb-nav-count">২৩</div>
+          <div class="sb-nav-icon" style="background:var(--green-pale)">Γ£à</div>
+          <div class="sb-nav-text">αª╕αª«αª╛αªºαª╛αª¿ αª╣αª»αª╝αºçαª¢αºç</div>
+          <div class="sb-nav-count">αº¿αº⌐</div>
         </div>
       </div>
 
       <!-- Safety check card -->
       <div class="sb-card safety-card">
-        <div class="safety-av">✅</div>
-        <div class="safety-name">আরিফ হোসেন</div>
-        <div class="safety-status" id="safetyStatus">নিরাপদ · Safe</div>
-        <button class="safety-btn" id="safetyBtn" onclick="toggleSafety()">নিরাপত্তা চেক আপডেট</button>
+        <div class="safety-av">Γ£à</div>
+        <div class="safety-name">αªåαª░αª┐αª½ αª╣αºïαª╕αºçαª¿</div>
+        <div class="safety-status" id="safetyStatus">αª¿αª┐αª░αª╛αª¬αªª ┬╖ Safe</div>
+        <button class="safety-btn" id="safetyBtn" onclick="toggleSafety()">αª¿αª┐αª░αª╛αª¬αªñαºìαªñαª╛ αªÜαºçαªò αªåαª¬αªíαºçαªƒ</button>
       </div>
 
       <!-- Quick contacts -->
       <div class="sb-card">
-        <div class="sb-card-hdr">📞 জরুরি যোগাযোগ</div>
+        <div class="sb-card-hdr">≡ƒô₧ αª£αª░αºüαª░αª┐ αª»αºïαªùαª╛αª»αºïαªù</div>
         <div class="contact-row">
-          <div class="contact-icon" style="background:var(--red-pale)">🚒</div>
+          <div class="contact-icon" style="background:var(--red-pale)">≡ƒÜÆ</div>
           <div class="contact-info">
-            <div class="contact-name">ফায়ার সার্ভিস</div>
+            <div class="contact-name">αª½αª╛αª»αª╝αª╛αª░ αª╕αª╛αª░αºìαª¡αª┐αª╕</div>
             <div class="contact-num">199</div>
           </div>
-          <div class="contact-call" onclick="showToast('কল করছে... 199')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="contact-call" onclick="showToast('αªòαª▓ αªòαª░αª¢αºç... 199')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
         </div>
         <div class="contact-row">
-          <div class="contact-icon" style="background:var(--amber-pale)">🚓</div>
+          <div class="contact-icon" style="background:var(--amber-pale)">≡ƒÜô</div>
           <div class="contact-info">
-            <div class="contact-name">পুলিশ</div>
+            <div class="contact-name">αª¬αºüαª▓αª┐αª╢</div>
             <div class="contact-num">999</div>
           </div>
-          <div class="contact-call" onclick="showToast('কল করছে... 999')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="contact-call" onclick="showToast('αªòαª▓ αªòαª░αª¢αºç... 999')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
         </div>
         <div class="contact-row">
-          <div class="contact-icon" style="background:var(--blue-pale)">🚑</div>
+          <div class="contact-icon" style="background:var(--blue-pale)">≡ƒÜæ</div>
           <div class="contact-info">
-            <div class="contact-name">অ্যাম্বুলেন্স</div>
+            <div class="contact-name">αªàαºìαª»αª╛αª«αºìαª¼αºüαª▓αºçαª¿αºìαª╕</div>
             <div class="contact-num">999</div>
           </div>
-          <div class="contact-call" onclick="showToast('কল করছে... 999')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="contact-call" onclick="showToast('αªòαª▓ αªòαª░αª¢αºç... 999')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
         </div>
         <div class="contact-row">
-          <div class="contact-icon" style="background:var(--green-pale)">🩺</div>
+          <div class="contact-icon" style="background:var(--green-pale)">≡ƒ⌐║</div>
           <div class="contact-info">
-            <div class="contact-name">জাতীয় জরুরি সেবা</div>
+            <div class="contact-name">αª£αª╛αªñαºÇαª»αª╝ αª£αª░αºüαª░αª┐ αª╕αºçαª¼αª╛</div>
             <div class="contact-num">333</div>
           </div>
-          <div class="contact-call" onclick="showToast('কল করছে... 333')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="contact-call" onclick="showToast('αªòαª▓ αªòαª░αª¢αºç... 333')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
         </div>
         <div class="contact-row">
-          <div class="contact-icon" style="background:var(--purple-pale)">🏛️</div>
+          <div class="contact-icon" style="background:var(--purple-pale)">≡ƒÅ¢∩╕Å</div>
           <div class="contact-info">
-            <div class="contact-name">দুর্যোগ ব্যবস্থাপনা</div>
+            <div class="contact-name">αªªαºüαª░αºìαª»αºïαªù αª¼αºìαª»αª¼αª╕αºìαªÑαª╛αª¬αª¿αª╛</div>
             <div class="contact-num">1090</div>
           </div>
-          <div class="contact-call" onclick="showToast('কল করছে... 1090')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div class="contact-call" onclick="showToast('αªòαª▓ αªòαª░αª¢αºç... 1090')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg></div>
         </div>
       </div>
     </aside>
@@ -400,215 +400,215 @@
       <div class="safety-hero">
         <div class="sh-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
         <div class="sh-text">
-          <div class="sh-title">নিরাপত্তা চেক</div>
-          <div class="sh-sub">আপনার পরিবার ও বন্ধুদের নিরাপত্তা জানান। একটি ক্লিকে সবাইকে জানান আপনি নিরাপদ আছেন।</div>
+          <div class="sh-title">αª¿αª┐αª░αª╛αª¬αªñαºìαªñαª╛ αªÜαºçαªò</div>
+          <div class="sh-sub">αªåαª¬αª¿αª╛αª░ αª¬αª░αª┐αª¼αª╛αª░ αªô αª¼αª¿αºìαªºαºüαªªαºçαª░ αª¿αª┐αª░αª╛αª¬αªñαºìαªñαª╛ αª£αª╛αª¿αª╛αª¿αÑñ αªÅαªòαªƒαª┐ αªòαºìαª▓αª┐αªòαºç αª╕αª¼αª╛αªçαªòαºç αª£αª╛αª¿αª╛αª¿ αªåαª¬αª¿αª┐ αª¿αª┐αª░αª╛αª¬αªª αªåαª¢αºçαª¿αÑñ</div>
         </div>
         <div class="sh-actions">
-          <button class="sh-btn sh-btn-safe" onclick="markSafe()">✅ আমি নিরাপদ</button>
-          <button class="sh-btn sh-btn-check" onclick="showToast('বন্ধুদের স্ট্যাটাস দেখাচ্ছে...')">বন্ধুদের চেক করুন</button>
+          <button class="sh-btn sh-btn-safe" onclick="markSafe()">Γ£à αªåαª«αª┐ αª¿αª┐αª░αª╛αª¬αªª</button>
+          <button class="sh-btn sh-btn-check" onclick="showToast('αª¼αª¿αºìαªºαºüαªªαºçαª░ αª╕αºìαªƒαºìαª»αª╛αªƒαª╛αª╕ αªªαºçαªûαª╛αªÜαºìαª¢αºç...')">αª¼αª¿αºìαªºαºüαªªαºçαª░ αªÜαºçαªò αªòαª░αºüαª¿</button>
         </div>
       </div>
 
       <!-- Filter tabs -->
       <div class="filter-tabs">
-        <button class="filter-tab active" onclick="setFilter(this,'all')">সব</button>
-        <button class="filter-tab" onclick="setFilter(this,'critical')">🔴 গুরুতর</button>
-        <button class="filter-tab" onclick="setFilter(this,'high')">🟠 উচ্চ</button>
-        <button class="filter-tab" onclick="setFilter(this,'medium')">🔵 মাঝারি</button>
-        <button class="filter-tab" onclick="setFilter(this,'help')">🆘 সাহায্য</button>
-        <button class="filter-tab" onclick="setFilter(this,'shelter')">🏠 আশ্রয়</button>
+        <button class="filter-tab active" onclick="setFilter(this,'all')">αª╕αª¼</button>
+        <button class="filter-tab" onclick="setFilter(this,'critical')">≡ƒö┤ αªùαºüαª░αºüαªñαª░</button>
+        <button class="filter-tab" onclick="setFilter(this,'high')">≡ƒƒá αªëαªÜαºìαªÜ</button>
+        <button class="filter-tab" onclick="setFilter(this,'medium')">≡ƒö╡ αª«αª╛αª¥αª╛αª░αª┐</button>
+        <button class="filter-tab" onclick="setFilter(this,'help')">≡ƒåÿ αª╕αª╛αª╣αª╛αª»αºìαª»</button>
+        <button class="filter-tab" onclick="setFilter(this,'shelter')">≡ƒÅá αªåαª╢αºìαª░αª»αª╝</button>
       </div>
 
-      <!-- EMERGENCY 1 — Critical flood -->
+      <!-- EMERGENCY 1 ΓÇö Critical flood -->
       <div class="emer-card" data-severity="critical" data-type="flood">
         <div class="emer-severity critical"></div>
         <div class="emer-inner">
           <div class="emer-header">
-            <div class="emer-type-icon" style="background:var(--red-pale)">🌊</div>
+            <div class="emer-type-icon" style="background:var(--red-pale)">≡ƒîè</div>
             <div class="emer-info">
-              <div class="emer-title">সিলেট জেলায় ভারী বন্যা — ৫০,০০০+ মানুষ ক্ষতিগ্রস্ত</div>
+              <div class="emer-title">αª╕αª┐αª▓αºçαªƒ αª£αºçαª▓αª╛αª»αª╝ αª¡αª╛αª░αºÇ αª¼αª¿αºìαª»αª╛ ΓÇö αº½αºª,αºªαºªαºª+ αª«αª╛αª¿αºüαª╖ αªòαºìαª╖αªñαª┐αªùαºìαª░αª╕αºìαªñ</div>
               <div class="emer-meta">
-                <span class="emer-badge eb-critical">🔴 CRITICAL</span>
-                <span class="emer-badge eb-active">⚡ ACTIVE</span>
+                <span class="emer-badge eb-critical">≡ƒö┤ CRITICAL</span>
+                <span class="emer-badge eb-active">ΓÜí ACTIVE</span>
               </div>
             </div>
-            <div class="emer-time">১৫ মিনিট আগে</div>
+            <div class="emer-time">αººαº½ αª«αª┐αª¿αª┐αªƒ αªåαªùαºç</div>
           </div>
-          <div class="emer-desc">সিলেট জেলায় গত ২৪ ঘণ্টায় ৩০০মিমি+ বৃষ্টি পড়েছে। মেঘনা ও কুশিয়ারা নদীর পানি বৃদ্ধি পেয়েছে। একাধিক এলাকা পানিবিহীন হয়ে পড়েছে। জাতীয় দুর্যোগ ব্যবস্থাপনা কেন্দ্র সতর্কতা জারি করেছে।</div>
-          <div class="emer-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> সিলেট জেলা, সিলেট বিভাগ</div>
+          <div class="emer-desc">αª╕αª┐αª▓αºçαªƒ αª£αºçαª▓αª╛αª»αª╝ αªùαªñ αº¿αº¬ αªÿαªúαºìαªƒαª╛αª»αª╝ αº⌐αºªαºªαª«αª┐αª«αª┐+ αª¼αºâαª╖αºìαªƒαª┐ αª¬αªíαª╝αºçαª¢αºçαÑñ αª«αºçαªÿαª¿αª╛ αªô αªòαºüαª╢αª┐αª»αª╝αª╛αª░αª╛ αª¿αªªαºÇαª░ αª¬αª╛αª¿αª┐ αª¼αºâαªªαºìαªºαª┐ αª¬αºçαª»αª╝αºçαª¢αºçαÑñ αªÅαªòαª╛αªºαª┐αªò αªÅαª▓αª╛αªòαª╛ αª¬αª╛αª¿αª┐αª¼αª┐αª╣αºÇαª¿ αª╣αª»αª╝αºç αª¬αªíαª╝αºçαª¢αºçαÑñ αª£αª╛αªñαºÇαª»αª╝ αªªαºüαª░αºìαª»αºïαªù αª¼αºìαª»αª¼αª╕αºìαªÑαª╛αª¬αª¿αª╛ αªòαºçαª¿αºìαªªαºìαª░ αª╕αªñαª░αºìαªòαªñαª╛ αª£αª╛αª░αª┐ αªòαª░αºçαª¢αºçαÑñ</div>
+          <div class="emer-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> αª╕αª┐αª▓αºçαªƒ αª£αºçαª▓αª╛, αª╕αª┐αª▓αºçαªƒ αª¼αª┐αª¡αª╛αªù</div>
           <div class="emer-stats">
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--red)">৫০,০০০+</div><div class="emer-stat-lbl">ক্ষতিগ্রস্ত</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--amber)">১২</div><div class="emer-stat-lbl">আশ্রয় কেন্দ্র</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--teal)">৩৫০</div><div class="emer-stat-lbl">স্বেচ্ছাসেবক</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--blue)">৮,৫০০</div><div class="emer-stat-lbl">নিরাপদ চেক</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--red)">αº½αºª,αºªαºªαºª+</div><div class="emer-stat-lbl">αªòαºìαª╖αªñαª┐αªùαºìαª░αª╕αºìαªñ</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--amber)">αººαº¿</div><div class="emer-stat-lbl">αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--teal)">αº⌐αº½αºª</div><div class="emer-stat-lbl">αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªò</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--blue)">αº«,αº½αºªαºª</div><div class="emer-stat-lbl">αª¿αª┐αª░αª╛αª¬αªª αªÜαºçαªò</div></div>
           </div>
           <div class="emer-actions">
-            <button class="ea-btn primary" onclick="showToast('সাহায্য অনুরোধ পাঠাচ্ছে...')">🆘 সাহায্য চাই</button>
-            <button class="ea-btn" onclick="showToast('আশ্রয় কেন্দ্র দেখাচ্ছে...')">🏠 আশ্রয় খুঁজুন</button>
-            <button class="ea-btn" onclick="showToast('স্বেচ্ছাসেবক হিসাবে যোগ দিচ্ছে...')">🤝 স্বেচ্ছাসেবক হন</button>
-            <button class="ea-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+            <button class="ea-btn primary" onclick="showToast('αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº αª¬αª╛αªáαª╛αªÜαºìαª¢αºç...')">≡ƒåÿ αª╕αª╛αª╣αª╛αª»αºìαª» αªÜαª╛αªç</button>
+            <button class="ea-btn" onclick="showToast('αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░ αªªαºçαªûαª╛αªÜαºìαª¢αºç...')">≡ƒÅá αªåαª╢αºìαª░αª»αª╝ αªûαºüαªüαª£αºüαª¿</button>
+            <button class="ea-btn" onclick="showToast('αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªò αª╣αª┐αª╕αª╛αª¼αºç αª»αºïαªù αªªαª┐αªÜαºìαª¢αºç...')">≡ƒñ¥ αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªò αª╣αª¿</button>
+            <button class="ea-btn" onclick="showToast('αª╢αºçαª»αª╝αª╛αª░ αªàαª¬αª╢αª¿...')">Γåù∩╕Å αª╢αºçαª»αª╝αª╛αª░</button>
           </div>
         </div>
       </div>
 
-      <!-- EMERGENCY 2 — High cyclone -->
+      <!-- EMERGENCY 2 ΓÇö High cyclone -->
       <div class="emer-card" data-severity="high" data-type="cyclone">
         <div class="emer-severity high"></div>
         <div class="emer-inner">
           <div class="emer-header">
-            <div class="emer-type-icon" style="background:var(--amber-pale)">🌀</div>
+            <div class="emer-type-icon" style="background:var(--amber-pale)">≡ƒîÇ</div>
             <div class="emer-info">
-              <div class="emer-title">উপকূলীয় অঞ্চলে ঘূর্ণাবর্তা সতর্কতা — কক্সবাজার, চট্টগ্রাম</div>
+              <div class="emer-title">αªëαª¬αªòαºéαª▓αºÇαª»αª╝ αªàαª₧αºìαªÜαª▓αºç αªÿαºéαª░αºìαªúαª╛αª¼αª░αºìαªñαª╛ αª╕αªñαª░αºìαªòαªñαª╛ ΓÇö αªòαªòαºìαª╕αª¼αª╛αª£αª╛αª░, αªÜαªƒαºìαªƒαªùαºìαª░αª╛αª«</div>
               <div class="emer-meta">
-                <span class="emer-badge eb-high">🟠 HIGH</span>
-                <span class="emer-badge eb-active">⚡ ACTIVE</span>
+                <span class="emer-badge eb-high">≡ƒƒá HIGH</span>
+                <span class="emer-badge eb-active">ΓÜí ACTIVE</span>
               </div>
             </div>
-            <div class="emer-time">১ ঘণ্টা আগে</div>
+            <div class="emer-time">αºº αªÿαªúαºìαªƒαª╛ αªåαªùαºç</div>
           </div>
-          <div class="emer-desc">বঙ্গোপসাগরে একটি ঘূর্ণাবর্তা গঠন হয়েছে যা উত্তর-পশ্চিম দিকে অগ্রসর হচ্ছে। কক্সবাজার ও চট্টগ্রাম উপকূলে ৪০-৫০ কিমি/ঘণ্টা বেগে হাওয়া বইতে পারে। মাছ�রা ও নৌকাচালকদের উপকূলে ফিরে আসার নির্দেশনা দেওয়া হয়েছে।</div>
-          <div class="emer-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> কক্সবাজার, চট্টগ্রাম বিভাগ</div>
+          <div class="emer-desc">αª¼αªÖαºìαªùαºïαª¬αª╕αª╛αªùαª░αºç αªÅαªòαªƒαª┐ αªÿαºéαª░αºìαªúαª╛αª¼αª░αºìαªñαª╛ αªùαªáαª¿ αª╣αª»αª╝αºçαª¢αºç αª»αª╛ αªëαªñαºìαªñαª░-αª¬αª╢αºìαªÜαª┐αª« αªªαª┐αªòαºç αªàαªùαºìαª░αª╕αª░ αª╣αªÜαºìαª¢αºçαÑñ αªòαªòαºìαª╕αª¼αª╛αª£αª╛αª░ αªô αªÜαªƒαºìαªƒαªùαºìαª░αª╛αª« αªëαª¬αªòαºéαª▓αºç αº¬αºª-αº½αºª αªòαª┐αª«αª┐/αªÿαªúαºìαªƒαª╛ αª¼αºçαªùαºç αª╣αª╛αªôαª»αª╝αª╛ αª¼αªçαªñαºç αª¬αª╛αª░αºçαÑñ αª«αª╛αª¢∩┐╜αª░αª╛ αªô αª¿αºîαªòαª╛αªÜαª╛αª▓αªòαªªαºçαª░ αªëαª¬αªòαºéαª▓αºç αª½αª┐αª░αºç αªåαª╕αª╛αª░ αª¿αª┐αª░αºìαªªαºçαª╢αª¿αª╛ αªªαºçαªôαª»αª╝αª╛ αª╣αª»αª╝αºçαª¢αºçαÑñ</div>
+          <div class="emer-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> αªòαªòαºìαª╕αª¼αª╛αª£αª╛αª░, αªÜαªƒαºìαªƒαªùαºìαª░αª╛αª« αª¼αª┐αª¡αª╛αªù</div>
           <div class="emer-stats">
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--amber)">১,২০,০০০</div><div class="emer-stat-lbl">সতর্কতা প্রাপ্ত</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--blue)">৮</div><div class="emer-stat-lbl">আশ্রয় কেন্দ্র</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--teal)">১৮০</div><div class="emer-stat-lbl">স্বেচ্ছাসেবক</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--amber)">αºº,αº¿αºª,αºªαºªαºª</div><div class="emer-stat-lbl">αª╕αªñαª░αºìαªòαªñαª╛ αª¬αºìαª░αª╛αª¬αºìαªñ</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--blue)">αº«</div><div class="emer-stat-lbl">αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--teal)">αººαº«αºª</div><div class="emer-stat-lbl">αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªò</div></div>
           </div>
           <div class="emer-actions">
-            <button class="ea-btn primary" onclick="showToast('সাহায্য অনুরোধ পাঠাচ্ছে...')">🆘 সাহায্য চাই</button>
-            <button class="ea-btn" onclick="showToast('আশ্রয় কেন্দ্র দেখাচ্ছে...')">🏠 আশ্রয় খুঁজুন</button>
-            <button class="ea-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+            <button class="ea-btn primary" onclick="showToast('αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº αª¬αª╛αªáαª╛αªÜαºìαª¢αºç...')">≡ƒåÿ αª╕αª╛αª╣αª╛αª»αºìαª» αªÜαª╛αªç</button>
+            <button class="ea-btn" onclick="showToast('αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░ αªªαºçαªûαª╛αªÜαºìαª¢αºç...')">≡ƒÅá αªåαª╢αºìαª░αª»αª╝ αªûαºüαªüαª£αºüαª¿</button>
+            <button class="ea-btn" onclick="showToast('αª╢αºçαª»αª╝αª╛αª░ αªàαª¬αª╢αª¿...')">Γåù∩╕Å αª╢αºçαª»αª╝αª╛αª░</button>
           </div>
         </div>
       </div>
 
-      <!-- EMERGENCY 3 — Medium earthquake -->
+      <!-- EMERGENCY 3 ΓÇö Medium earthquake -->
       <div class="emer-card" data-severity="medium" data-type="earthquake">
         <div class="emer-severity medium"></div>
         <div class="emer-inner">
           <div class="emer-header">
-            <div class="emer-type-icon" style="background:var(--blue-pale)">🏔️</div>
+            <div class="emer-type-icon" style="background:var(--blue-pale)">≡ƒÅö∩╕Å</div>
             <div class="emer-info">
-              <div class="emer-title">সাতক্ষীরায় ভূমিকম্প — রিক্টার স্কেলে ৫.২</div>
+              <div class="emer-title">αª╕αª╛αªñαªòαºìαª╖αºÇαª░αª╛αª»αª╝ αª¡αºéαª«αª┐αªòαª«αºìαª¬ ΓÇö αª░αª┐αªòαºìαªƒαª╛αª░ αª╕αºìαªòαºçαª▓αºç αº½.αº¿</div>
               <div class="emer-meta">
-                <span class="emer-badge eb-medium">🔵 MEDIUM</span>
-                <span class="emer-badge eb-resolved">✅ MONITORING</span>
+                <span class="emer-badge eb-medium">≡ƒö╡ MEDIUM</span>
+                <span class="emer-badge eb-resolved">Γ£à MONITORING</span>
               </div>
             </div>
-            <div class="emer-time">৩ ঘণ্টা আগে</div>
+            <div class="emer-time">αº⌐ αªÿαªúαºìαªƒαª╛ αªåαªùαºç</div>
           </div>
-          <div class="emer-desc">সাতক্ষীরা জেলায় রিক্টার স্কেলে ৫.২ মাত্রার ভূমিকম্প অনুভূত হয়েছে। এখন পর্যন্ত কোনো জনহানির খবর পাওয়া যায়নি। তবে কিছু ভবনে ফাটল দেখা গেছে। স্থানীয় প্রশাসন পরিস্থিতি পর্যবেক্ষণ করছে।</div>
-          <div class="emer-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> সাতক্ষীরা জেলা, রাজশাহী বিভাগ</div>
+          <div class="emer-desc">αª╕αª╛αªñαªòαºìαª╖αºÇαª░αª╛ αª£αºçαª▓αª╛αª»αª╝ αª░αª┐αªòαºìαªƒαª╛αª░ αª╕αºìαªòαºçαª▓αºç αº½.αº¿ αª«αª╛αªñαºìαª░αª╛αª░ αª¡αºéαª«αª┐αªòαª«αºìαª¬ αªàαª¿αºüαª¡αºéαªñ αª╣αª»αª╝αºçαª¢αºçαÑñ αªÅαªûαª¿ αª¬αª░αºìαª»αª¿αºìαªñ αªòαºïαª¿αºï αª£αª¿αª╣αª╛αª¿αª┐αª░ αªûαª¼αª░ αª¬αª╛αªôαª»αª╝αª╛ αª»αª╛αª»αª╝αª¿αª┐αÑñ αªñαª¼αºç αªòαª┐αª¢αºü αª¡αª¼αª¿αºç αª½αª╛αªƒαª▓ αªªαºçαªûαª╛ αªùαºçαª¢αºçαÑñ αª╕αºìαªÑαª╛αª¿αºÇαª»αª╝ αª¬αºìαª░αª╢αª╛αª╕αª¿ αª¬αª░αª┐αª╕αºìαªÑαª┐αªñαª┐ αª¬αª░αºìαª»αª¼αºçαªòαºìαª╖αªú αªòαª░αª¢αºçαÑñ</div>
+          <div class="emer-location"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> αª╕αª╛αªñαªòαºìαª╖αºÇαª░αª╛ αª£αºçαª▓αª╛, αª░αª╛αª£αª╢αª╛αª╣αºÇ αª¼αª┐αª¡αª╛αªù</div>
           <div class="emer-stats">
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--blue)">৫.২</div><div class="emer-stat-lbl">রিক্টার</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--green)">০</div><div class="emer-stat-lbl">জনহানি</div></div>
-            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--amber)">৪৫</div><div class="emer-stat-lbl">ভবন ক্ষতিগ্রস্ত</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--blue)">αº½.αº¿</div><div class="emer-stat-lbl">αª░αª┐αªòαºìαªƒαª╛αª░</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--green)">αºª</div><div class="emer-stat-lbl">αª£αª¿αª╣αª╛αª¿αª┐</div></div>
+            <div class="emer-stat"><div class="emer-stat-num" style="color:var(--amber)">αº¬αº½</div><div class="emer-stat-lbl">αª¡αª¼αª¿ αªòαºìαª╖αªñαª┐αªùαºìαª░αª╕αºìαªñ</div></div>
           </div>
           <div class="emer-actions">
-            <button class="ea-btn" onclick="showToast('রিপোর্ট জমা দিচ্ছে...')">📝 ক্ষতির রিপোর্ট</button>
-            <button class="ea-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+            <button class="ea-btn" onclick="showToast('αª░αª┐αª¬αºïαª░αºìαªƒ αª£αª«αª╛ αªªαª┐αªÜαºìαª¢αºç...')">≡ƒô¥ αªòαºìαª╖αªñαª┐αª░ αª░αª┐αª¬αºïαª░αºìαªƒ</button>
+            <button class="ea-btn" onclick="showToast('αª╢αºçαª»αª╝αª╛αª░ αªàαª¬αª╢αª¿...')">Γåù∩╕Å αª╢αºçαª»αª╝αª╛αª░</button>
           </div>
         </div>
       </div>
 
       <!-- HELP REQUESTS SECTION -->
-      <div style="font-family:var(--font-bn);font-size:15px;font-weight:700;color:var(--text-dark);margin-top:8px">🆘 সাহায্য অনুরোধ</div>
+      <div style="font-family:var(--font-bn);font-size:15px;font-weight:700;color:var(--text-dark);margin-top:8px">≡ƒåÿ αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº</div>
 
-      <!-- Help 1 — Medical -->
+      <!-- Help 1 ΓÇö Medical -->
       <div class="help-card" data-type="help">
         <div class="help-header">
-          <div class="help-av" style="background:linear-gradient(135deg,var(--coral),#f87171)">স</div>
+          <div class="help-av" style="background:linear-gradient(135deg,var(--coral),#f87171)">αª╕</div>
           <div class="help-user">
-            <div class="help-name">সাবরিনা আক্তার</div>
-            <div class="help-time">২০ মিনিট আগে · সিলেট</div>
+            <div class="help-name">αª╕αª╛αª¼αª░αª┐αª¿αª╛ αªåαªòαºìαªñαª╛αª░</div>
+            <div class="help-time">αº¿αºª αª«αª┐αª¿αª┐αªƒ αªåαªùαºç ┬╖ αª╕αª┐αª▓αºçαªƒ</div>
           </div>
-          <div class="help-urgent">🔴 জরুরি</div>
+          <div class="help-urgent">≡ƒö┤ αª£αª░αºüαª░αª┐</div>
         </div>
-        <div class="help-type ht-medical">🏥 চিকিৎসা / Medical</div>
-        <div class="help-text">আমার মা (৬৫ বছর) ডায়াবেটিক রোগী। বন্যায় পানিবিহীন হয়ে পড়েছি। ইনসুলিন শেষ হয়ে যাচ্ছে। সিলেট মেডিকেল কলেজ এলাকায় আছি। কেউ সাহায্য করতে পারবেন?</div>
-        <div class="help-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> সিলেট মেডিকেল কলেজ এলাকা</div>
+        <div class="help-type ht-medical">≡ƒÅÑ αªÜαª┐αªòαª┐αºÄαª╕αª╛ / Medical</div>
+        <div class="help-text">αªåαª«αª╛αª░ αª«αª╛ (αº¼αº½ αª¼αª¢αª░) αªíαª╛αª»αª╝αª╛αª¼αºçαªƒαª┐αªò αª░αºïαªùαºÇαÑñ αª¼αª¿αºìαª»αª╛αª»αª╝ αª¬αª╛αª¿αª┐αª¼αª┐αª╣αºÇαª¿ αª╣αª»αª╝αºç αª¬αªíαª╝αºçαª¢αª┐αÑñ αªçαª¿αª╕αºüαª▓αª┐αª¿ αª╢αºçαª╖ αª╣αª»αª╝αºç αª»αª╛αªÜαºìαª¢αºçαÑñ αª╕αª┐αª▓αºçαªƒ αª«αºçαªíαª┐αªòαºçαª▓ αªòαª▓αºçαª£ αªÅαª▓αª╛αªòαª╛αª»αª╝ αªåαª¢αª┐αÑñ αªòαºçαªë αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αªñαºç αª¬αª╛αª░αª¼αºçαª¿?</div>
+        <div class="help-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> αª╕αª┐αª▓αºçαªƒ αª«αºçαªíαª┐αªòαºçαª▓ αªòαª▓αºçαª£ αªÅαª▓αª╛αªòαª╛</div>
         <div class="help-actions">
-          <button class="ha-btn respond" onclick="showToast('সাহায্য অফার পাঠানো হয়েছে!')">🤝 সাহায্য করুন</button>
-          <button class="ha-btn" onclick="showToast('মেসেজ পাঠাচ্ছে...')">💬 মেসেজ</button>
-          <button class="ha-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+          <button class="ha-btn respond" onclick="showToast('αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª½αª╛αª░ αª¬αª╛αªáαª╛αª¿αºï αª╣αª»αª╝αºçαª¢αºç!')">≡ƒñ¥ αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αºüαª¿</button>
+          <button class="ha-btn" onclick="showToast('αª«αºçαª╕αºçαª£ αª¬αª╛αªáαª╛αªÜαºìαª¢αºç...')">≡ƒÆ¼ αª«αºçαª╕αºçαª£</button>
+          <button class="ha-btn" onclick="showToast('αª╢αºçαª»αª╝αª╛αª░ αªàαª¬αª╢αª¿...')">Γåù∩╕Å αª╢αºçαª»αª╝αª╛αª░</button>
         </div>
       </div>
 
-      <!-- Help 2 — Food -->
+      <!-- Help 2 ΓÇö Food -->
       <div class="help-card" data-type="help">
         <div class="help-header">
-          <div class="help-av" style="background:linear-gradient(135deg,var(--amber),#f59e0b)">র</div>
+          <div class="help-av" style="background:linear-gradient(135deg,var(--amber),#f59e0b)">αª░</div>
           <div class="help-user">
-            <div class="help-name">রাকিব হাসান</div>
-            <div class="help-time">৪৫ মিনিট আগে · কুমিল্লা</div>
+            <div class="help-name">αª░αª╛αªòαª┐αª¼ αª╣αª╛αª╕αª╛αª¿</div>
+            <div class="help-time">αº¬αº½ αª«αª┐αª¿αª┐αªƒ αªåαªùαºç ┬╖ αªòαºüαª«αª┐αª▓αºìαª▓αª╛</div>
           </div>
         </div>
-        <div class="help-type ht-food">🍚 খাদ্য / Food</div>
-        <div class="help-text">আমাদের পরিবার (৫ জন) ২ দিন ধরে খাবার পাচ্ছি না। বাড়ি পানিতে ডুবে গেছে। কুমিল্লা সদর উপজেলায় আছি। শুকনো খাবার বা চাল পেলে ভালো হতো।</div>
-        <div class="help-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> কুমিল্লা সদর উপজেলা</div>
+        <div class="help-type ht-food">≡ƒìÜ αªûαª╛αªªαºìαª» / Food</div>
+        <div class="help-text">αªåαª«αª╛αªªαºçαª░ αª¬αª░αª┐αª¼αª╛αª░ (αº½ αª£αª¿) αº¿ αªªαª┐αª¿ αªºαª░αºç αªûαª╛αª¼αª╛αª░ αª¬αª╛αªÜαºìαª¢αª┐ αª¿αª╛αÑñ αª¼αª╛αªíαª╝αª┐ αª¬αª╛αª¿αª┐αªñαºç αªíαºüαª¼αºç αªùαºçαª¢αºçαÑñ αªòαºüαª«αª┐αª▓αºìαª▓αª╛ αª╕αªªαª░ αªëαª¬αª£αºçαª▓αª╛αª»αª╝ αªåαª¢αª┐αÑñ αª╢αºüαªòαª¿αºï αªûαª╛αª¼αª╛αª░ αª¼αª╛ αªÜαª╛αª▓ αª¬αºçαª▓αºç αª¡αª╛αª▓αºï αª╣αªñαºïαÑñ</div>
+        <div class="help-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> αªòαºüαª«αª┐αª▓αºìαª▓αª╛ αª╕αªªαª░ αªëαª¬αª£αºçαª▓αª╛</div>
         <div class="help-actions">
-          <button class="ha-btn respond" onclick="showToast('সাহায্য অফার পাঠানো হয়েছে!')">🤝 সাহায্য করুন</button>
-          <button class="ha-btn" onclick="showToast('মেসেজ পাঠাচ্ছে...')">💬 মেসেজ</button>
-          <button class="ha-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+          <button class="ha-btn respond" onclick="showToast('αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª½αª╛αª░ αª¬αª╛αªáαª╛αª¿αºï αª╣αª»αª╝αºçαª¢αºç!')">≡ƒñ¥ αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αºüαª¿</button>
+          <button class="ha-btn" onclick="showToast('αª«αºçαª╕αºçαª£ αª¬αª╛αªáαª╛αªÜαºìαª¢αºç...')">≡ƒÆ¼ αª«αºçαª╕αºçαª£</button>
+          <button class="ha-btn" onclick="showToast('αª╢αºçαª»αª╝αª╛αª░ αªàαª¬αª╢αª¿...')">Γåù∩╕Å αª╢αºçαª»αª╝αª╛αª░</button>
         </div>
       </div>
 
-      <!-- Help 3 — Shelter -->
+      <!-- Help 3 ΓÇö Shelter -->
       <div class="help-card" data-type="help">
         <div class="help-header">
-          <div class="help-av" style="background:linear-gradient(135deg,var(--blue),#38bdf8)">ন</div>
+          <div class="help-av" style="background:linear-gradient(135deg,var(--blue),#38bdf8)">αª¿</div>
           <div class="help-user">
-            <div class="help-name">নুসরাত জাহান</div>
-            <div class="help-time">১ ঘণ্টা আগে · ব্রাহ্মণবাড়িয়া</div>
+            <div class="help-name">αª¿αºüαª╕αª░αª╛αªñ αª£αª╛αª╣αª╛αª¿</div>
+            <div class="help-time">αºº αªÿαªúαºìαªƒαª╛ αªåαªùαºç ┬╖ αª¼αºìαª░αª╛αª╣αºìαª«αªúαª¼αª╛αªíαª╝αª┐αª»αª╝αª╛</div>
           </div>
         </div>
-        <div class="help-type ht-shelter">🏠 আশ্রয় / Shelter</div>
-        <div class="help-text">আমাদের বাড়ি ভেঙে পড়েছে। ৮ জন পরিবারের সদস্য রাস্তায় আছি। ব্রাহ্মণবাড়িয়া সদরে কোনো আশ্রয় কেন্দ্র খুঁজে পাচ্ছি না। জরুরি আশ্রয়ের প্রয়োজন।</div>
-        <div class="help-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ব্রাহ্মণবাড়িয়া সদর</div>
+        <div class="help-type ht-shelter">≡ƒÅá αªåαª╢αºìαª░αª»αª╝ / Shelter</div>
+        <div class="help-text">αªåαª«αª╛αªªαºçαª░ αª¼αª╛αªíαª╝αª┐ αª¡αºçαªÖαºç αª¬αªíαª╝αºçαª¢αºçαÑñ αº« αª£αª¿ αª¬αª░αª┐αª¼αª╛αª░αºçαª░ αª╕αªªαª╕αºìαª» αª░αª╛αª╕αºìαªñαª╛αª»αª╝ αªåαª¢αª┐αÑñ αª¼αºìαª░αª╛αª╣αºìαª«αªúαª¼αª╛αªíαª╝αª┐αª»αª╝αª╛ αª╕αªªαª░αºç αªòαºïαª¿αºï αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░ αªûαºüαªüαª£αºç αª¬αª╛αªÜαºìαª¢αª┐ αª¿αª╛αÑñ αª£αª░αºüαª░αª┐ αªåαª╢αºìαª░αª»αª╝αºçαª░ αª¬αºìαª░αª»αª╝αºïαª£αª¿αÑñ</div>
+        <div class="help-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> αª¼αºìαª░αª╛αª╣αºìαª«αªúαª¼αª╛αªíαª╝αª┐αª»αª╝αª╛ αª╕αªªαª░</div>
         <div class="help-actions">
-          <button class="ha-btn respond" onclick="showToast('সাহায্য অফার পাঠানো হয়েছে!')">🤝 সাহায্য করুন</button>
-          <button class="ha-btn" onclick="showToast('আশ্রয় কেন্দ্র দেখাচ্ছে...')">🏠 আশ্রয় খুঁজুন</button>
-          <button class="ha-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+          <button class="ha-btn respond" onclick="showToast('αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª½αª╛αª░ αª¬αª╛αªáαª╛αª¿αºï αª╣αª»αª╝αºçαª¢αºç!')">≡ƒñ¥ αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αºüαª¿</button>
+          <button class="ha-btn" onclick="showToast('αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░ αªªαºçαªûαª╛αªÜαºìαª¢αºç...')">≡ƒÅá αªåαª╢αºìαª░αª»αª╝ αªûαºüαªüαª£αºüαª¿</button>
+          <button class="ha-btn" onclick="showToast('αª╢αºçαª»αª╝αª╛αª░ αªàαª¬αª╢αª¿...')">Γåù∩╕Å αª╢αºçαª»αª╝αª╛αª░</button>
         </div>
       </div>
 
       <!-- SHELTER LOCATIONS SECTION -->
-      <div style="font-family:var(--font-bn);font-size:15px;font-weight:700;color:var(--text-dark);margin-top:8px">🏠 আশ্রয় কেন্দ্র</div>
+      <div style="font-family:var(--font-bn);font-size:15px;font-weight:700;color:var(--text-dark);margin-top:8px">≡ƒÅá αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░</div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
         <!-- Shelter 1 -->
         <div class="shelter-card">
           <div class="shelter-map">
-            <div class="shelter-map-pin">📍</div>
-            <div class="shelter-capacity">ধারণক্ষমতা: ৫০০</div>
+            <div class="shelter-map-pin">≡ƒôì</div>
+            <div class="shelter-capacity">αªºαª╛αª░αªúαªòαºìαª╖αª«αªñαª╛: αº½αºªαºª</div>
           </div>
           <div class="shelter-body">
-            <div class="shelter-name">সিলেট জেলা স্কুল আশ্রয় কেন্দ্র</div>
-            <div class="shelter-addr">সিলেট জিলা স্কুল, সিলেট সদর</div>
+            <div class="shelter-name">αª╕αª┐αª▓αºçαªƒ αª£αºçαª▓αª╛ αª╕αºìαªòαºüαª▓ αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░</div>
+            <div class="shelter-addr">αª╕αª┐αª▓αºçαªƒ αª£αª┐αª▓αª╛ αª╕αºìαªòαºüαª▓, αª╕αª┐αª▓αºçαªƒ αª╕αªªαª░</div>
             <div class="shelter-stats">
-              <div class="ss-item">👤 <span>৩৮০</span>/৫০০</div>
-              <div class="ss-item">🍚 <span>পর্যাপ্ত</span></div>
-              <div class="ss-item">💧 <span>পর্যাপ্ত</span></div>
+              <div class="ss-item">≡ƒæñ <span>αº⌐αº«αºª</span>/αº½αºªαºª</div>
+              <div class="ss-item">≡ƒìÜ <span>αª¬αª░αºìαª»αª╛αª¬αºìαªñ</span></div>
+              <div class="ss-item">≡ƒÆº <span>αª¬αª░αºìαª»αª╛αª¬αºìαªñ</span></div>
             </div>
             <div class="shelter-bar"><div class="shelter-fill sf-amber" style="width:76%"></div></div>
-            <div class="shelter-label"><span class="sl-text">৭৬% পূর্ণ</span><span class="sl-text">১২০ জায়গা বাকি</span></div>
+            <div class="shelter-label"><span class="sl-text">αº¡αº¼% αª¬αºéαª░αºìαªú</span><span class="sl-text">αººαº¿αºª αª£αª╛αª»αª╝αªùαª╛ αª¼αª╛αªòαª┐</span></div>
           </div>
         </div>
         <!-- Shelter 2 -->
         <div class="shelter-card">
           <div class="shelter-map">
-            <div class="shelter-map-pin">📍</div>
-            <div class="shelter-capacity">ধারণক্ষমতা: ৩০০</div>
+            <div class="shelter-map-pin">≡ƒôì</div>
+            <div class="shelter-capacity">αªºαª╛αª░αªúαªòαºìαª╖αª«αªñαª╛: αº⌐αºªαºª</div>
           </div>
           <div class="shelter-body">
-            <div class="shelter-name">মৌলভীবাজার সরকারি কলেজ</div>
-            <div class="shelter-addr">মৌলভীবাজার সদর, মৌলভীবাজার</div>
+            <div class="shelter-name">αª«αºîαª▓αª¡αºÇαª¼αª╛αª£αª╛αª░ αª╕αª░αªòαª╛αª░αª┐ αªòαª▓αºçαª£</div>
+            <div class="shelter-addr">αª«αºîαª▓αª¡αºÇαª¼αª╛αª£αª╛αª░ αª╕αªªαª░, αª«αºîαª▓αª¡αºÇαª¼αª╛αª£αª╛αª░</div>
             <div class="shelter-stats">
-              <div class="ss-item">👤 <span>১২০</span>/৩০০</div>
-              <div class="ss-item">🍚 <span>পর্যাপ্ত</span></div>
-              <div class="ss-item">💧 <span>সীমিত</span></div>
+              <div class="ss-item">≡ƒæñ <span>αººαº¿αºª</span>/αº⌐αºªαºª</div>
+              <div class="ss-item">≡ƒìÜ <span>αª¬αª░αºìαª»αª╛αª¬αºìαªñ</span></div>
+              <div class="ss-item">≡ƒÆº <span>αª╕αºÇαª«αª┐αªñ</span></div>
             </div>
             <div class="shelter-bar"><div class="shelter-fill sf-green" style="width:40%"></div></div>
-            <div class="shelter-label"><span class="sl-text">৪০% পূর্ণ</span><span class="sl-text">১৮০ জায়গা বাকি</span></div>
+            <div class="shelter-label"><span class="sl-text">αº¬αºª% αª¬αºéαª░αºìαªú</span><span class="sl-text">αººαº«αºª αª£αª╛αª»αª╝αªùαª╛ αª¼αª╛αªòαª┐</span></div>
           </div>
         </div>
       </div>
@@ -622,74 +622,74 @@
       <div class="sb-card ticker">
         <div class="ticker-hdr">
           <div class="ticker-dot"></div>
-          <div class="ticker-title">লাইভ আপডেট</div>
+          <div class="ticker-title">αª▓αª╛αªçαª¡ αªåαª¬αªíαºçαªƒ</div>
         </div>
         <div class="ticker-item">
           <div class="ti-time">14:32</div>
-          <div class="ti-text">সিলেটে বন্যার পানি আরো ২ ইঞ্চি বেড়েছে — প্রশাসন সতর্ক</div>
+          <div class="ti-text">αª╕αª┐αª▓αºçαªƒαºç αª¼αª¿αºìαª»αª╛αª░ αª¬αª╛αª¿αª┐ αªåαª░αºï αº¿ αªçαª₧αºìαªÜαª┐ αª¼αºçαªíαª╝αºçαª¢αºç ΓÇö αª¬αºìαª░αª╢αª╛αª╕αª¿ αª╕αªñαª░αºìαªò</div>
         </div>
         <div class="ticker-item">
           <div class="ti-time">14:15</div>
-          <div class="ti-text">কক্সবাজারে ঘূর্ণাবর্তা ৫০ কিমি/ঘণ্টা বেগে অগ্রসর</div>
+          <div class="ti-text">αªòαªòαºìαª╕αª¼αª╛αª£αª╛αª░αºç αªÿαºéαª░αºìαªúαª╛αª¼αª░αºìαªñαª╛ αº½αºª αªòαª┐αª«αª┐/αªÿαªúαºìαªƒαª╛ αª¼αºçαªùαºç αªàαªùαºìαª░αª╕αª░</div>
         </div>
         <div class="ticker-item">
           <div class="ti-time">13:58</div>
-          <div class="ti-text">ব্রাহ্মণবাড়িয়ায় ২টি নতুন আশ্রয় কেন্দ্র খোলা হয়েছে</div>
+          <div class="ti-text">αª¼αºìαª░αª╛αª╣αºìαª«αªúαª¼αª╛αªíαª╝αª┐αª»αª╝αª╛αª»αª╝ αº¿αªƒαª┐ αª¿αªñαºüαª¿ αªåαª╢αºìαª░αª»αª╝ αªòαºçαª¿αºìαªªαºìαª░ αªûαºïαª▓αª╛ αª╣αª»αª╝αºçαª¢αºç</div>
         </div>
         <div class="ticker-item">
           <div class="ti-time">13:40</div>
-          <div class="ti-text">সাতক্ষীরায় ভূমিকম্প পরবর্তী পরিস্থিতি নিয়ন্ত্রণে</div>
+          <div class="ti-text">αª╕αª╛αªñαªòαºìαª╖αºÇαª░αª╛αª»αª╝ αª¡αºéαª«αª┐αªòαª«αºìαª¬ αª¬αª░αª¼αª░αºìαªñαºÇ αª¬αª░αª┐αª╕αºìαªÑαª┐αªñαª┐ αª¿αª┐αª»αª╝αª¿αºìαªñαºìαª░αªúαºç</div>
         </div>
         <div class="ticker-item">
           <div class="ti-time">13:22</div>
-          <div class="ti-text">স্বেচ্ছাসেবকদের জন্য সিলেটে রেজিস্ট্রেশন কেন্দ্র খোলা</div>
+          <div class="ti-text">αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªòαªªαºçαª░ αª£αª¿αºìαª» αª╕αª┐αª▓αºçαªƒαºç αª░αºçαª£αª┐αª╕αºìαªƒαºìαª░αºçαª╢αª¿ αªòαºçαª¿αºìαªªαºìαª░ αªûαºïαª▓αª╛</div>
         </div>
         <div class="ticker-item">
           <div class="ti-time">13:05</div>
-          <div class="ti-text">জাতীয় দুর্যোগ ব্যবস্থাপনা কেন্দ্র সভা শেষ — পরবর্তী পদক্ষেপ ঘোষণা</div>
+          <div class="ti-text">αª£αª╛αªñαºÇαª»αª╝ αªªαºüαª░αºìαª»αºïαªù αª¼αºìαª»αª¼αª╕αºìαªÑαª╛αª¬αª¿αª╛ αªòαºçαª¿αºìαªªαºìαª░ αª╕αª¡αª╛ αª╢αºçαª╖ ΓÇö αª¬αª░αª¼αª░αºìαªñαºÇ αª¬αªªαªòαºìαª╖αºçαª¬ αªÿαºïαª╖αªúαª╛</div>
         </div>
       </div>
 
       <!-- Resource tracker -->
       <div class="sb-card">
-        <div class="sb-card-hdr">📦 সম্পদ ট্র্যাকার</div>
+        <div class="sb-card-hdr">≡ƒôª αª╕αª«αºìαª¬αªª αªƒαºìαª░αºìαª»αª╛αªòαª╛αª░</div>
         <div class="resource-item">
-          <div class="ri-icon" style="background:var(--green-pale)">🍚</div>
+          <div class="ri-icon" style="background:var(--green-pale)">≡ƒìÜ</div>
           <div class="ri-info">
-            <div class="ri-name">খাদ্য সরবরাহ</div>
-            <div class="ri-count">১২,০০০ প্যাকেট বিতরিত</div>
+            <div class="ri-name">αªûαª╛αªªαºìαª» αª╕αª░αª¼αª░αª╛αª╣</div>
+            <div class="ri-count">αººαº¿,αºªαºªαºª αª¬αºìαª»αª╛αªòαºçαªƒ αª¼αª┐αªñαª░αª┐αªñ</div>
             <div class="ri-bar"><div class="ri-fill" style="width:65%;background:var(--green)"></div></div>
           </div>
         </div>
         <div class="resource-item">
-          <div class="ri-icon" style="background:var(--blue-pale)">💧</div>
+          <div class="ri-icon" style="background:var(--blue-pale)">≡ƒÆº</div>
           <div class="ri-info">
-            <div class="ri-name">পানির বোতল</div>
-            <div class="ri-count">৮,৫০০ লিটার বিতরিত</div>
+            <div class="ri-name">αª¬αª╛αª¿αª┐αª░ αª¼αºïαªñαª▓</div>
+            <div class="ri-count">αº«,αº½αºªαºª αª▓αª┐αªƒαª╛αª░ αª¼αª┐αªñαª░αª┐αªñ</div>
             <div class="ri-bar"><div class="ri-fill" style="width:45%;background:var(--blue)"></div></div>
           </div>
         </div>
         <div class="resource-item">
-          <div class="ri-icon" style="background:var(--red-pale)">🩺</div>
+          <div class="ri-icon" style="background:var(--red-pale)">≡ƒ⌐║</div>
           <div class="ri-info">
-            <div class="ri-name">চিকিৎসা সামগ্রী</div>
-            <div class="ri-count">৫০০ প্যাকেট বিতরিত</div>
+            <div class="ri-name">αªÜαª┐αªòαª┐αºÄαª╕αª╛ αª╕αª╛αª«αªùαºìαª░αºÇ</div>
+            <div class="ri-count">αº½αºªαºª αª¬αºìαª»αª╛αªòαºçαªƒ αª¼αª┐αªñαª░αª┐αªñ</div>
             <div class="ri-bar"><div class="ri-fill" style="width:30%;background:var(--red)"></div></div>
           </div>
         </div>
         <div class="resource-item">
-          <div class="ri-icon" style="background:var(--amber-pale)">🏕️</div>
+          <div class="ri-icon" style="background:var(--amber-pale)">≡ƒÅò∩╕Å</div>
           <div class="ri-info">
-            <div class="ri-name">তাঁবু/বস্ত্র</div>
-            <div class="ri-count">২,০০০ পিস বিতরিত</div>
+            <div class="ri-name">αªñαª╛αªüαª¼αºü/αª¼αª╕αºìαªñαºìαª░</div>
+            <div class="ri-count">αº¿,αºªαºªαºª αª¬αª┐αª╕ αª¼αª┐αªñαª░αª┐αªñ</div>
             <div class="ri-bar"><div class="ri-fill" style="width:55%;background:var(--amber)"></div></div>
           </div>
         </div>
         <div class="resource-item">
-          <div class="ri-icon" style="background:var(--purple-pale)">⛽</div>
+          <div class="ri-icon" style="background:var(--purple-pale)">Γ¢╜</div>
           <div class="ri-info">
-            <div class="ri-name">জ্বালানি</div>
-            <div class="ri-count">১,৫০০ লিটার বাকি</div>
+            <div class="ri-name">αª£αºìαª¼αª╛αª▓αª╛αª¿αª┐</div>
+            <div class="ri-count">αºº,αº½αºªαºª αª▓αª┐αªƒαª╛αª░ αª¼αª╛αªòαª┐</div>
             <div class="ri-bar"><div class="ri-fill" style="width:25%;background:var(--purple)"></div></div>
           </div>
         </div>
@@ -697,21 +697,21 @@
 
       <!-- Top volunteers -->
       <div class="sb-card">
-        <div class="sb-card-hdr">🏆 শীর্ষ স্বেচ্ছাসেবক</div>
+        <div class="sb-card-hdr">≡ƒÅå αª╢αºÇαª░αºìαª╖ αª╕αºìαª¼αºçαªÜαºìαª¢αª╛αª╕αºçαª¼αªò</div>
         <div style="display:flex;align-items:center;gap:10px;padding:10px 14px">
-          <div style="font-size:16px">🥇</div>
-          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0">ত</div>
-          <div style="flex:1"><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)">তাসনিম আক্তার</div><div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৪৫ জনকে সাহায্য করেছেন</div></div>
+          <div style="font-size:16px">≡ƒÑç</div>
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0">αªñ</div>
+          <div style="flex:1"><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)">αªñαª╛αª╕αª¿αª┐αª« αªåαªòαºìαªñαª╛αª░</div><div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">αº¬αº½ αª£αª¿αªòαºç αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αºçαª¢αºçαª¿</div></div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;padding:10px 14px">
-          <div style="font-size:16px">🥈</div>
-          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0">ক</div>
-          <div style="flex:1"><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)">কামরুজ্জামান</div><div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৩৮ জনকে সাহায্য করেছেন</div></div>
+          <div style="font-size:16px">≡ƒÑê</div>
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0">αªò</div>
+          <div style="flex:1"><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)">αªòαª╛αª«αª░αºüαª£αºìαª£αª╛αª«αª╛αª¿</div><div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">αº⌐αº« αª£αª¿αªòαºç αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αºçαª¢αºçαª¿</div></div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;padding:10px 14px">
-          <div style="font-size:16px">🥉</div>
-          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#a78bfa);display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0">ফ</div>
-          <div style="flex:1"><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)">ফারহানা বেগম</div><div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৩২ জনকে সাহায্য করেছেন</div></div>
+          <div style="font-size:16px">≡ƒÑë</div>
+          <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--purple),#a78bfa);display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0">αª½</div>
+          <div style="flex:1"><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)">αª½αª╛αª░αª╣αª╛αª¿αª╛ αª¼αºçαªùαª«</div><div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">αº⌐αº¿ αª£αª¿αªòαºç αª╕αª╛αª╣αª╛αª»αºìαª» αªòαª░αºçαª¢αºçαª¿</div></div>
         </div>
       </div>
 
@@ -724,47 +724,47 @@
 <div class="modal-overlay" id="helpModal">
   <div class="modal">
     <div class="modal-header">
-      <div class="modal-title">🆘 সাহায্য অনুরোধ পাঠান</div>
+      <div class="modal-title">≡ƒåÿ αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº αª¬αª╛αªáαª╛αª¿</div>
       <button class="modal-close" onclick="closeHelpModal()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
     <div class="modal-body">
       <div class="modal-field">
-        <label>সাহায্যের ধরন *</label>
+        <label>αª╕αª╛αª╣αª╛αª»αºìαª»αºçαª░ αªºαª░αª¿ *</label>
         <select id="helpType">
-          <option value="">বাছাই করুন</option>
-          <option value="medical">🏥 চিকিৎসা / Medical</option>
-          <option value="food">🍚 খাদ্য / Food</option>
-          <option value="shelter">🏠 আশ্রয় / Shelter</option>
-          <option value="transport">🚗 পরিবহন / Transport</option>
-          <option value="supplies">📦 সামগ্রী / Supplies</option>
+          <option value="">αª¼αª╛αª¢αª╛αªç αªòαª░αºüαª¿</option>
+          <option value="medical">≡ƒÅÑ αªÜαª┐αªòαª┐αºÄαª╕αª╛ / Medical</option>
+          <option value="food">≡ƒìÜ αªûαª╛αªªαºìαª» / Food</option>
+          <option value="shelter">≡ƒÅá αªåαª╢αºìαª░αª»αª╝ / Shelter</option>
+          <option value="transport">≡ƒÜù αª¬αª░αª┐αª¼αª╣αª¿ / Transport</option>
+          <option value="supplies">≡ƒôª αª╕αª╛αª«αªùαºìαª░αºÇ / Supplies</option>
         </select>
       </div>
       <div class="modal-field">
-        <label>বিবরণ *</label>
-        <textarea id="helpDesc" placeholder="আপনার প্রয়োজনীয় সাহায্য সম্পর্কে বিস্তারিত লিখুন..." rows="4"></textarea>
+        <label>αª¼αª┐αª¼αª░αªú *</label>
+        <textarea id="helpDesc" placeholder="αªåαª¬αª¿αª╛αª░ αª¬αºìαª░αª»αª╝αºïαª£αª¿αºÇαª»αª╝ αª╕αª╛αª╣αª╛αª»αºìαª» αª╕αª«αºìαª¬αª░αºìαªòαºç αª¼αª┐αª╕αºìαªñαª╛αª░αª┐αªñ αª▓αª┐αªûαºüαª¿..." rows="4"></textarea>
       </div>
       <div class="modal-field">
-        <label>অবস্থান *</label>
-        <input type="text" id="helpLocation" placeholder="আপনার এলাকা লিখুন (যেমন: সিলেট সদর)" />
+        <label>αªàαª¼αª╕αºìαªÑαª╛αª¿ *</label>
+        <input type="text" id="helpLocation" placeholder="αªåαª¬αª¿αª╛αª░ αªÅαª▓αª╛αªòαª╛ αª▓αª┐αªûαºüαª¿ (αª»αºçαª«αª¿: αª╕αª┐αª▓αºçαªƒ αª╕αªªαª░)" />
       </div>
       <div class="modal-field">
-        <label>যোগাযোগ নম্বর</label>
-        <input type="tel" id="helpPhone" placeholder="আপনার ফোন নম্বর" />
+        <label>αª»αºïαªùαª╛αª»αºïαªù αª¿αª«αºìαª¼αª░</label>
+        <input type="tel" id="helpPhone" placeholder="αªåαª¬αª¿αª╛αª░ αª½αºïαª¿ αª¿αª«αºìαª¼αª░" />
       </div>
       <div class="modal-field">
-        <label>জরুরি মাত্রা</label>
+        <label>αª£αª░αºüαª░αª┐ αª«αª╛αªñαºìαª░αª╛</label>
         <select id="helpUrgency">
-          <option value="normal">সাধারণ / Normal</option>
-          <option value="urgent">জরুরি / Urgent</option>
-          <option value="critical">অত্যন্ত জরুরি / Critical</option>
+          <option value="normal">αª╕αª╛αªºαª╛αª░αªú / Normal</option>
+          <option value="urgent">αª£αª░αºüαª░αª┐ / Urgent</option>
+          <option value="critical">αªàαªñαºìαª»αª¿αºìαªñ αª£αª░αºüαª░αª┐ / Critical</option>
         </select>
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn-cancel" onclick="closeHelpModal()">বাতিল</button>
-      <button class="btn-submit" onclick="submitHelp()">অনুরোধ পাঠান</button>
+      <button class="btn-cancel" onclick="closeHelpModal()">αª¼αª╛αªñαª┐αª▓</button>
+      <button class="btn-submit" onclick="submitHelp()">αªàαª¿αºüαª░αºïαªº αª¬αª╛αªáαª╛αª¿</button>
     </div>
   </div>
 </div>
@@ -773,32 +773,32 @@
 <div id="toast"></div>
 
 <script>
-  /* ─── Safety check ─── */
+  /* ΓöÇΓöÇΓöÇ Safety check ΓöÇΓöÇΓöÇ */
   let isSafe = true;
   function toggleSafety() {
     isSafe = !isSafe;
     const btn = document.getElementById('safetyBtn');
     const status = document.getElementById('safetyStatus');
     if (isSafe) {
-      btn.textContent = 'নিরাপত্তা চেক আপডেট';
+      btn.textContent = 'αª¿αª┐αª░αª╛αª¬αªñαºìαªñαª╛ αªÜαºçαªò αªåαª¬αªíαºçαªƒ';
       btn.classList.remove('unsafe');
-      status.textContent = 'নিরাপদ · Safe';
+      status.textContent = 'αª¿αª┐αª░αª╛αª¬αªª ┬╖ Safe';
       status.style.color = 'var(--green)';
-      showToast('✅ আপনার স্ট্যাটাস আপডেট হয়েছে: নিরাপদ');
+      showToast('Γ£à αªåαª¬αª¿αª╛αª░ αª╕αºìαªƒαºìαª»αª╛αªƒαª╛αª╕ αªåαª¬αªíαºçαªƒ αª╣αª»αª╝αºçαª¢αºç: αª¿αª┐αª░αª╛αª¬αªª');
     } else {
-      btn.textContent = 'নিরাপদ চিহ্নিত করুন';
+      btn.textContent = 'αª¿αª┐αª░αª╛αª¬αªª αªÜαª┐αª╣αºìαª¿αª┐αªñ αªòαª░αºüαª¿';
       btn.classList.add('unsafe');
-      status.textContent = 'অনিশ্চিত · Uncertain';
+      status.textContent = 'αªàαª¿αª┐αª╢αºìαªÜαª┐αªñ ┬╖ Uncertain';
       status.style.color = 'var(--amber)';
-      showToast('⚠️ আপনার স্ট্যাটাস আপডেট হয়েছে: অনিশ্চিত');
+      showToast('ΓÜá∩╕Å αªåαª¬αª¿αª╛αª░ αª╕αºìαªƒαºìαª»αª╛αªƒαª╛αª╕ αªåαª¬αªíαºçαªƒ αª╣αª»αª╝αºçαª¢αºç: αªàαª¿αª┐αª╢αºìαªÜαª┐αªñ');
     }
   }
 
   function markSafe() {
-    showToast('✅ আপনাকে নিরাপদ হিসাবে চিহ্নিত করা হয়েছে!');
+    showToast('Γ£à αªåαª¬αª¿αª╛αªòαºç αª¿αª┐αª░αª╛αª¬αªª αª╣αª┐αª╕αª╛αª¼αºç αªÜαª┐αª╣αºìαª¿αª┐αªñ αªòαª░αª╛ αª╣αª»αª╝αºçαª¢αºç!');
   }
 
-  /* ─── Filter ─── */
+  /* ΓöÇΓöÇΓöÇ Filter ΓöÇΓöÇΓöÇ */
   function setFilter(btn, type) {
     document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
     btn.classList.add('active');
@@ -831,10 +831,10 @@
     } else if (status === 'resolved') {
       document.querySelectorAll('.emer-card, .help-card, .shelter-card').forEach(c => c.style.display = 'none');
     }
-    showToast('ফিল্টার প্রয়োগ করা হয়েছে');
+    showToast('αª½αª┐αª▓αºìαªƒαª╛αª░ αª¬αºìαª░αª»αª╝αºïαªù αªòαª░αª╛ αª╣αª»αª╝αºçαª¢αºç');
   }
 
-  /* ─── Help modal ─── */
+  /* ΓöÇΓöÇΓöÇ Help modal ΓöÇΓöÇΓöÇ */
   function closeHelpModal() {
     document.getElementById('helpModal').classList.remove('show');
     document.body.style.overflow = '';
@@ -847,17 +847,17 @@
     const desc = document.getElementById('helpDesc').value.trim();
     const loc = document.getElementById('helpLocation').value.trim();
     if (!desc || !loc) {
-      showToast('দয়া করে সব প্রয়োজনীয় তথ্য পূরণ করুন!');
+      showToast('αªªαª»αª╝αª╛ αªòαª░αºç αª╕αª¼ αª¬αºìαª░αª»αª╝αºïαª£αª¿αºÇαª»αª╝ αªñαªÑαºìαª» αª¬αºéαª░αªú αªòαª░αºüαª¿!');
       return;
     }
     closeHelpModal();
     document.getElementById('helpDesc').value = '';
     document.getElementById('helpLocation').value = '';
     document.getElementById('helpPhone').value = '';
-    showToast('🆘 সাহায্য অনুরোধ সফলভাবে পাঠানো হয়েছে!');
+    showToast('≡ƒåÿ αª╕αª╛αª╣αª╛αª»αºìαª» αªàαª¿αºüαª░αºïαªº αª╕αª½αª▓αª¡αª╛αª¼αºç αª¬αª╛αªáαª╛αª¿αºï αª╣αª»αª╝αºçαª¢αºç!');
   }
 
-  /* ─── Toast ─── */
+  /* ΓöÇΓöÇΓöÇ Toast ΓöÇΓöÇΓöÇ */
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;

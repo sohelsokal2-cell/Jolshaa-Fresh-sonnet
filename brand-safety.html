@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -221,6 +221,56 @@
 
     /* Toast */
     #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+
+    /* Modal Overlay */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center}
+    .modal-overlay.active{display:flex}
+    .modal-box{background:var(--card-bg);border-radius:var(--radius-lg);width:92%;max-width:480px;max-height:85vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+    .modal-box::-webkit-scrollbar{width:5px}
+    .modal-box::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+    .modal-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:none;background:var(--off-white);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+    .modal-close:hover{background:var(--coral-pale);color:var(--coral)}
+    .modal-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:16px}
+    .modal-title-icon{display:inline-block;margin-right:8px}
+    .modal-field{margin-bottom:14px}
+    .modal-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;background:var(--off-white);transition:border 0.15s}
+    .modal-field input:focus,.modal-field select:focus,.modal-field textarea:focus{outline:none;border-color:var(--teal)}
+    .modal-btn{width:100%;padding:11px;border-radius:var(--radius-sm);border:none;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s}
+    .modal-btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .modal-btn-primary:hover{opacity:0.9}
+    .modal-btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1200;box-shadow:0 2px 8px rgba(212,160,23,0.3)}
+    .modal-btn-gold:hover{opacity:0.9}
+    .modal-btn-danger{background:var(--coral-pale);color:var(--coral);border:1.5px solid var(--coral)}
+    .modal-btn-danger:hover{background:var(--coral);color:white}
+    .modal-btn-outline{background:var(--off-white);color:var(--text-mid);border:1.5px solid var(--border)}
+    .modal-btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+    .modal-info{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.6}
+    .modal-warn-box{padding:12px;border-radius:var(--radius-sm);background:var(--coral-pale);border:1px solid var(--coral);margin-top:12px}
+    .modal-warn-text{font-family:var(--font-bn);font-size:12px;color:var(--coral);line-height:1.6}
+    .modal-divider{height:1px;background:var(--border-light);margin:16px 0}
+    .modal-progress{margin-top:14px}
+    .modal-progress .progress-bar{height:6px;border-radius:3px;background:var(--off-white);overflow:hidden}
+    .modal-progress .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px;transition:width 0.3s}
+    .modal-progress-text{font-family:var(--font-bn);font-size:11px;color:var(--text-mid);margin-top:5px;text-align:center}
+    .modal-scan-icon{width:64px;height:64px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px}
+    .modal-scan-icon.scanning{animation:scanPulse 1.2s ease-in-out infinite}
+    @keyframes scanPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(27,107,90,0.3)}50%{transform:scale(1.05);box-shadow:0 0 0 12px rgba(27,107,90,0)}}
+    .modal-check-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--off-white);margin-bottom:8px}
+    .modal-check-icon{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+    .modal-check-icon.done{background:var(--teal-pale);color:var(--teal)}
+    .modal-check-icon.warn{background:var(--amber-pale);color:var(--amber)}
+    .modal-check-text{font-family:var(--font-bn);font-size:12px;color:var(--text-dark)}
+    .modal-check-status{margin-left:auto;font-family:var(--font-en);font-size:10px;font-weight:700;color:var(--text-light)}
+    .modal-drop-zone{border:2px dashed var(--border);border-radius:var(--radius-md);padding:30px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--off-white)}
+    .modal-drop-zone:hover,.modal-drop-zone.dragover{border-color:var(--teal);background:var(--teal-xpale)}
+    .modal-drop-icon{font-size:36px;margin-bottom:8px}
+    .modal-drop-text{font-family:var(--font-bn);font-size:13px;color:var(--text-mid)}
+    .modal-drop-hint{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:4px}
+    .modal-user-info{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--radius-sm);background:var(--off-white);margin-bottom:14px}
+    .modal-user-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#e0e0e0,#bbb);display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:18px;font-weight:700;color:white;flex-shrink:0}
+    .modal-user-name{font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)}
+    .modal-user-handle{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:2px}
   </style>
 </head>
 <body>
@@ -231,6 +281,7 @@
     <div class="nav-logo-badge"><span>জ</span></div>
     <div class="nav-wordmark">Jolshaa</div>
   </a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="Search Jolshaa..." />
@@ -280,11 +331,11 @@
         </div>
       </div>
       <div class="ph-right">
-        <button class="btn-secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+        <button class="btn-secondary" onclick="openModal('reportModal')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           রিপোর্ট
         </button>
-        <button class="btn-primary" onclick="showToast('স্ক্যান শুরু হয়েছে!')">
+        <button class="btn-primary" onclick="openModal('scanModal')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           নিরাপত্তা স্ক্যান
         </button>
@@ -440,7 +491,7 @@
           <div class="kw-input-row">
             <input type="text" class="kw-input" id="kwInput" placeholder="নতুন কীওয়ার্ড লিখুন (যেমন: স্প্যাম, ফ্রি টাকা)..." />
             <button class="kw-add-btn" onclick="addKeyword()">+ যোগ করুন</button>
-            <button class="kw-import-btn" onclick="showToast('CSV ফাইল সিলেক্ট করুন...')">
+            <button class="kw-import-btn" onclick="openModal('importModal')">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               বাল্ক ইমপোর্ট
             </button>
@@ -492,19 +543,19 @@
               <div style="font-size:28px;margin-bottom:8px">🚫</div>
               <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px">স্প্যাম ব্লক</div>
               <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৫০+ স্প্যাম কীওয়ার্ড</div>
-              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--coral);background:transparent;color:var(--coral);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="showToast('স্প্যাম ব্লক লিস্ট যোগ করা হয়েছে!')">যোগ করুন</button>
+              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--coral);background:transparent;color:var(--coral);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="openBlockListModal('স্প্যাম ব্লক','৫০+ স্প্যাম কীওয়ার্ড')">যোগ করুন</button>
             </div>
             <div style="padding:16px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);cursor:pointer;transition:all 0.2s;text-align:center" onmouseover="this.style.borderColor='var(--amber)'" onmouseout="this.style.borderColor='var(--border-light)'">
               <div style="font-size:28px;margin-bottom:8px">🎰</div>
               <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px">জুয়া/বেটিং</div>
               <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৩০+ জুয়া কীওয়ার্ড</div>
-              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="showToast('জুয়া ব্লক লিস্ট যোগ করা হয়েছে!')">যোগ করুন</button>
+              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--amber);background:transparent;color:var(--amber);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="openBlockListModal('জুয়া/বেটিং ব্লক','৩০+ জুয়া কীওয়ার্ড')">যোগ করুন</button>
             </div>
             <div style="padding:16px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--card-bg);cursor:pointer;transition:all 0.2s;text-align:center" onmouseover="this.style.borderColor='var(--purple)'" onmouseout="this.style.borderColor='var(--border-light)'">
               <div style="font-size:28px;margin-bottom:8px">🔞</div>
               <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);margin-bottom:4px">অশ্লীল কনটেন্ট</div>
               <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light)">৪০+ অশ্লীল কীওয়ার্ড</div>
-              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--purple);background:transparent;color:var(--purple);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="showToast('অশ্লীল ব্লক লিস্ট যোগ করা হয়েছে!')">যোগ করুন</button>
+              <button style="margin-top:10px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--purple);background:transparent;color:var(--purple);cursor:pointer;font-family:var(--font-bn);font-size:11px;font-weight:600" onclick="openBlockListModal('অশ্লীল কনটেন্ট ব্লক','৪০+ অশ্লীল কীওয়ার্ড')">যোগ করুন</button>
             </div>
           </div>
         </div>
@@ -635,49 +686,49 @@
                 <td><div class="blocked-user"><div class="blocked-avatar">র</div><div><div class="blocked-name">রাকিব হাসান</div><div class="blocked-handle">@rakib_h · ৩ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">স্প্যাম কমেন্ট</td>
                 <td class="blocked-date">২০২৬-০৭-২৮</td>
-                <td><button class="unblock-btn" onclick="showToast('রাকিব হাসান আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('র','রাকিব হাসান','@rakib_h','স্প্যাম কমেন্ট')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">স</div><div><div class="blocked-name">সাবরিনা আক্তার</div><div class="blocked-handle">@sabrina_a · ৫ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">অশ্লীল কনটেন্ট</td>
                 <td class="blocked-date">২০২৬-০৭-২৫</td>
-                <td><button class="unblock-btn" onclick="showToast('সাবরিনা আক্তার আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('স','সাবরিনা আক্তার','@sabrina_a','অশ্লীল কনটেন্ট')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">ম</div><div><div class="blocked-name">মাহমুদুল হক</div><div class="blocked-handle">@mahmudul_h · ২ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">হ্যারাসমেন্ট</td>
                 <td class="blocked-date">২০২৬-০৭-২২</td>
-                <td><button class="unblock-btn" onclick="showToast('মাহমুদুল হক আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('ম','মাহমুদুল হক','@mahmudul_h','হ্যারাসমেন্ট')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">ন</div><div><div class="blocked-name">নাফিস আহমেদ</div><div class="blocked-handle">@nafis_new · ৪ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">ফেক অ্যাকাউন্ট</td>
                 <td class="blocked-date">২০২৬-০৭-২০</td>
-                <td><button class="unblock-btn" onclick="showToast('নাফিস আহমেদ আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('ন','নাফিস আহমেদ','@nafis_new','ফেক অ্যাকাউন্ট')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">ক</div><div><div class="blocked-name">কামরুজ্জামান</div><div class="blocked-handle">@kamruzzaman · ৬ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">মিসইনফরমেশন</td>
                 <td class="blocked-date">২০২৬-০৭-১৮</td>
-                <td><button class="unblock-btn" onclick="showToast('কামরুজ্জামান আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('ক','কামরুজ্জামান','@kamruzzaman','মিসইনফরমেশন')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">ত</div><div><div class="blocked-name">তানভীর আহমেদ</div><div class="blocked-handle">@tanvir_a · ২ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">স্প্যাম লিংক</td>
                 <td class="blocked-date">২০২৬-০৭-১৫</td>
-                <td><button class="unblock-btn" onclick="showToast('তানভীর আহমেদ আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('ত','তানভীর আহমেদ','@tanvir_a','স্প্যাম লিংক')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">আ</div><div><div class="blocked-name">আনিসুর রহমান</div><div class="blocked-handle">@anisur_r · ৩ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">জুয়া প্রচার</td>
                 <td class="blocked-date">২০২৬-০৭-১২</td>
-                <td><button class="unblock-btn" onclick="showToast('আনিসুর রহমান আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('আ','আনিসুর রহমান','@anisur_r','জুয়া প্রচার')">আনব্লক</button></td>
               </tr>
               <tr>
                 <td><div class="blocked-user"><div class="blocked-avatar">ফ</div><div><div class="blocked-name">ফারহানা বেগম</div><div class="blocked-handle">@farhana_b · ৭ বার রিপোর্ট</div></div></div></td>
                 <td class="blocked-reason">পুনরাবৃত্ত স্প্যাম</td>
                 <td class="blocked-date">২০২৬-০৭-১০</td>
-                <td><button class="unblock-btn" onclick="showToast('ফারহানা বেগম আনব্লক করা হয়েছে')">আনব্লক</button></td>
+                <td><button class="unblock-btn" onclick="openUnblockModal('ফ','ফারহানা বেগম','@farhana_b','পুনরাবৃত্ত স্প্যাম')">আনব্লক</button></td>
               </tr>
             </tbody>
           </table>
@@ -784,6 +835,116 @@
   </main>
 </div>
 
+<!-- MODAL: Safety Report -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('reportModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">📊</span> ব্র্যান্ড নিরাপত্তা রিপোর্ট</div>
+    <div class="modal-field">
+      <label>রিপোর্টের ধরন</label>
+      <select>
+        <option>সম্পূর্ণ নিরাপত্তা রিপোর্ট</option>
+        <option>কীওয়ার্ড ব্লক রিপোর্ট</option>
+        <option>মডারেশন সারসংক্ষেপ</option>
+        <option>ব্লক করা ব্যবহারকারী রিপোর্ট</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>তারিখ পরিসীমা</label>
+      <select>
+        <option>গত ৭ দিন</option>
+        <option>গত ৩০ দিন</option>
+        <option>গত ৯০ দিন</option>
+        <option>সব সময়</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>ফরম্যাট</label>
+      <select>
+        <option>PDF</option>
+        <option>CSV</option>
+        <option>JSON</option>
+      </select>
+    </div>
+    <button class="modal-btn modal-btn-gold" onclick="closeModal('reportModal');showToast('রিপোর্ট ডাউনলোড শুরু হয়েছে!')">📥 রিপোর্ট ডাউনলোড করুন</button>
+  </div>
+</div>
+
+<!-- MODAL: Safety Scan -->
+<div class="modal-overlay" id="scanModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('scanModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">🛡️</span> নিরাপত্তা স্ক্যান</div>
+    <div class="modal-scan-icon" id="bsScanIcon">🛡️</div>
+    <div id="bsScanStatus" style="text-align:center;font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark);margin-bottom:10px">স্ক্যান শুরু করতে "স্ক্যান শুরু করুন" চাপুন</div>
+    <div class="modal-progress" id="bsScanProgress" style="display:none">
+      <div class="progress-bar"><div class="progress-fill" id="bsScanFill"></div></div>
+      <div class="modal-progress-text" id="bsScanText">০%</div>
+    </div>
+    <div id="bsScanResults" style="display:none"></div>
+    <button class="modal-btn modal-btn-primary" id="bsScanBtn" onclick="startBSScan()" style="margin-top:14px">🔍 স্ক্যান শুরু করুন</button>
+  </div>
+</div>
+
+<!-- MODAL: Bulk Import Keywords -->
+<div class="modal-overlay" id="importModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('importModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">📥</span> বাল্ক কীওয়ার্ড ইমপোর্ট</div>
+    <div class="modal-drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+      <div class="modal-drop-icon">📄</div>
+      <div class="modal-drop-text">CSV ফাইল ড্র্যাগ করুন অথবা ক্লিক করে সিলেক্ট করুন</div>
+      <div class="modal-drop-hint">ফাইলে প্রতিটি লাইনে একটি কীওয়ার্ড থাকতে হবে</div>
+      <input type="file" id="fileInput" accept=".csv,.txt" style="display:none" onchange="handleFileSelect(this)" />
+    </div>
+    <div id="filePreview" style="display:none;margin-top:14px">
+      <div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:6px">প্রিভিউ:</div>
+      <div id="filePreviewList" style="max-height:120px;overflow-y:auto;padding:10px;border-radius:var(--radius-sm);background:var(--off-white);font-family:var(--font-en);font-size:11px;color:var(--text-mid)"></div>
+      <div id="fileCount" style="font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:6px"></div>
+    </div>
+    <button class="modal-btn modal-btn-primary" onclick="confirmImport()" style="margin-top:14px">📥 ইমপোর্ট করুন</button>
+  </div>
+</div>
+
+<!-- MODAL: Add Block List Confirm -->
+<div class="modal-overlay" id="blockListModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('blockListModal')">✕</button>
+    <div class="modal-title" id="blockListTitle">🚫 ব্লক লিস্ট যোগ করুন</div>
+    <div class="modal-info" id="blockListMsg">আপনি কি নিশ্চিত এই প্রি-সেট ব্লক লিস্টটি আপনার কীওয়ার্ড ব্লকলিস্টে যোগ করতে চান?</div>
+    <div class="modal-warn-box" style="margin-top:12px">
+      <div class="modal-warn-text">এই কাজটি করলে সংশ্লিষ্ট সব কীওয়ার্ড আপনার ব্লকলিস্টে যোগ হয়ে যাবে।</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="modal-btn modal-btn-outline" onclick="closeModal('blockListModal')" style="flex:1">বাতিল</button>
+      <button class="modal-btn modal-btn-danger" id="blockListConfirmBtn" style="flex:1">✅ যোগ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Unblock Confirm -->
+<div class="modal-overlay" id="unblockModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('unblockModal')">✕</button>
+    <div class="modal-title">🔓 ব্যবহারকারী আনব্লক করুন</div>
+    <div class="modal-user-info">
+      <div class="modal-user-avatar" id="unblockAvatar">র</div>
+      <div>
+        <div class="modal-user-name" id="unblockName">রাকিব হাসান</div>
+        <div class="modal-user-handle" id="unblockHandle">@rakib_h</div>
+      </div>
+    </div>
+    <div class="modal-info">এই ব্যবহারকারীকে আনব্লক করলে তিনি আবার আপনার পেজে কমেন্ট করতে পারবেন।</div>
+    <div class="modal-warn-box" style="margin-top:12px">
+      <div class="modal-warn-text" id="unblockReason">কারণ: স্প্যাম কমেন্ট</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="modal-btn modal-btn-outline" onclick="closeModal('unblockModal')" style="flex:1">বাতিল</button>
+      <button class="modal-btn modal-btn-danger" id="unblockConfirmBtn" style="flex:1">🔓 আনব্লক করুন</button>
+    </div>
+  </div>
+</div>
+
 <!-- Toast -->
 <div id="toast"></div>
 
@@ -843,6 +1004,134 @@ function setProfLevel(btn) {
 document.getElementById('kwInput').addEventListener('keypress', function(e) {
   if (e.key === 'Enter') addKeyword();
 });
+
+/* Modal Functions */
+function openModal(id) {
+  document.getElementById(id).classList.add('active');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('active'); });
+});
+
+/* Safety Scan */
+function startBSScan() {
+  const btn = document.getElementById('bsScanBtn');
+  const wrap = document.getElementById('bsScanProgress');
+  const fill = document.getElementById('bsScanFill');
+  const text = document.getElementById('bsScanText');
+  const icon = document.getElementById('bsScanIcon');
+  const status = document.getElementById('bsScanStatus');
+  const results = document.getElementById('bsScanResults');
+
+  btn.style.display = 'none';
+  wrap.style.display = 'block';
+  results.style.display = 'none';
+  icon.classList.add('scanning');
+  status.textContent = 'স্ক্যান চলছে...';
+
+  const checks = [
+    { name: 'কীওয়ার্ড ব্লকলিস্ট', time: 800 },
+    { name: 'প্রফেনিটি ফিল্টার', time: 1200 },
+    { name: 'লিংক ফিল্টার', time: 1600 },
+    { name: 'মিডিয়া ফিল্টার', time: 2000 },
+    { name: 'নতুন অ্যাকাউন্ট ফিল্টার', time: 2400 },
+    { name: 'ব্লক করা ব্যবহারকারী', time: 2800 }
+  ];
+
+  let pct = 0;
+  const interval = setInterval(() => {
+    pct += Math.random() * 12;
+    if (pct >= 100) {
+      pct = 100;
+      clearInterval(interval);
+      fill.style.width = '100%';
+      text.textContent = '১০০%';
+      icon.classList.remove('scanning');
+      icon.innerHTML = '✅';
+      status.textContent = 'স্ক্যান সম্পন্ন!';
+      results.style.display = 'block';
+      results.innerHTML = checks.map(c =>
+        '<div class="modal-check-item"><div class="modal-check-icon done">✓</div><div class="modal-check-text">' + c.name + '</div><div class="modal-check-status" style="color:var(--teal)">OK</div></div>'
+      ).join('');
+      btn.style.display = 'block';
+      btn.textContent = '🔄 আবার স্ক্যান করুন';
+    } else {
+      text.textContent = Math.round(pct) + '%';
+      fill.style.width = pct + '%';
+    }
+  }, 250);
+}
+
+/* Bulk Import */
+function handleFileSelect(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const lines = e.target.result.split('\n').filter(l => l.trim());
+    document.getElementById('filePreview').style.display = 'block';
+    document.getElementById('filePreviewList').textContent = lines.slice(0, 10).join('\n') + (lines.length > 10 ? '\n...' : '');
+    document.getElementById('fileCount').textContent = lines.length + 'টি কীওয়ার্ড পাওয়া গেছে';
+  };
+  reader.readAsText(file);
+}
+
+function confirmImport() {
+  const preview = document.getElementById('filePreview');
+  if (preview.style.display === 'none') {
+    showToast('প্রথমে CSV ফাইল সিলেক্ট করুন!');
+    return;
+  }
+  const count = document.getElementById('fileCount').textContent;
+  closeModal('importModal');
+  document.getElementById('filePreview').style.display = 'none';
+  document.getElementById('fileInput').value = '';
+  showToast(count + ' কীওয়ার্ড সফলভাবে ইমপোর্ট করা হয়েছে!');
+}
+
+/* Drag and Drop */
+const dz = document.getElementById('dropZone');
+if (dz) {
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      document.getElementById('fileInput').files = e.dataTransfer.files;
+      handleFileSelect(document.getElementById('fileInput'));
+    }
+  });
+}
+
+/* Block List Confirm */
+function openBlockListModal(name, desc) {
+  document.getElementById('blockListTitle').textContent = '🚫 ' + name + ' যোগ করুন';
+  document.getElementById('blockListMsg').textContent = 'আপনি কি নিশ্চিত "' + name + '" (' + desc + ') ব্লক লিস্টটি আপনার কীওয়ার্ড ব্লকলিস্টে যোগ করতে চান?';
+  openModal('blockListModal');
+  document.getElementById('blockListConfirmBtn').onclick = function() {
+    closeModal('blockListModal');
+    showToast(name + ' ব্লক লিস্ট যোগ করা হয়েছে!');
+  };
+}
+
+/* Unblock Confirm */
+function openUnblockModal(avatar, name, handle, reason) {
+  document.getElementById('unblockAvatar').textContent = avatar;
+  document.getElementById('unblockName').textContent = name;
+  document.getElementById('unblockHandle').textContent = handle;
+  document.getElementById('unblockReason').textContent = 'কারণ: ' + reason;
+  openModal('unblockModal');
+  document.getElementById('unblockConfirmBtn').onclick = function() {
+    closeModal('unblockModal');
+    showToast(name + ' আনব্লক করা হয়েছে!');
+  };
+}
 </script>
 
 </body>

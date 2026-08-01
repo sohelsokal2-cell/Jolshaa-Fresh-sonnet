@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -356,6 +356,7 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
     <input type="text" placeholder="খুঁজুন..."/>
@@ -425,7 +426,7 @@
       </div>
     </div>
     <div class="ph-right">
-      <button class="btn-secondary" onclick="showToast('শেডিউল খুলছে...')">
+      <button class="btn-secondary" onclick="openScheduleModal()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/></svg>
         শেডিউল করুন
       </button>
@@ -505,10 +506,10 @@
             <button class="vc-btn" title="স্ক্রিন শেয়ার" onclick="this.classList.toggle('active');showToast(this.classList.contains('active')?'স্ক্রিন শেয়ার চালু':'স্ক্রিন শেয়ার বন্ধ')">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </button>
-            <button class="vc-btn" title="ওভারলে" onclick="showToast('ওভারলে সেটিংস খুলছে...')">
+            <button class="vc-btn" title="ওভারলে" onclick="openOverlayModal()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg>
             </button>
-            <button class="vc-btn" title="সেটিংস" onclick="showToast('সেটিংস খুলছে...')">
+            <button class="vc-btn" title="সেটিংস" onclick="openStreamSettingsModal()">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
             </button>
           </div>
@@ -982,6 +983,112 @@
   </div>
 </div>
 
+<!-- OVERLAY SETTINGS MODAL -->
+<div class="modal-overlay" id="overlayModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ওভারলে সেটিংস</div>
+      <button class="modal-close" onclick="closeOverlayModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-row">
+        <div><div class="settings-label">লোগো ওভারলে</div><div class="settings-label-en">Logo Overlay</div></div>
+        <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">ক্যাপশন</div><div class="settings-label-en">Live Captions</div></div>
+        <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">রিঅ্যাকশন</div><div class="settings-label-en">Reactions</div></div>
+        <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">স্পনসর ব্যানার</div><div class="settings-label-en">Sponsor Banner</div></div>
+        <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">থাম্বনেইল</div><div class="settings-label-en">Thumbnail</div></div>
+        <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">দর্শক সংখ্যা</div><div class="settings-label-en">Viewer Count</div></div>
+        <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">চ্যাট অভারলে</div><div class="settings-label-en">Chat Overlay</div></div>
+        <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeOverlayModal()">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeOverlayModal();showToast('ওভারলে সেটিংস সংরক্ষিত!')">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- STREAM SETTINGS MODAL -->
+<div class="modal-overlay" id="streamSettingsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">স্ট্রিম সেটিংস</div>
+      <button class="modal-close" onclick="closeStreamSettingsModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>রেজোলিউশন</label>
+        <select>
+          <option>480p SD</option>
+          <option selected>720p HD</option>
+          <option>1080p Full HD</option>
+          <option>1440p QHD</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>ফ্রেম রেট</label>
+        <select>
+          <option>24 FPS</option>
+          <option selected>30 FPS</option>
+          <option>60 FPS</option>
+        </select>
+      </div>
+      <div class="modal-field">
+        <label>বিটরেট</label>
+        <select>
+          <option>অটো (সুপারিশকৃত)</option>
+          <option>2,500 Kbps</option>
+          <option>4,000 Kbps</option>
+          <option>6,000 Kbps</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">প্রাইভেসি</div><div class="settings-label-en">Privacy</div></div>
+        <select class="settings-select">
+          <option>সবাই</option>
+          <option>বন্ধুরা</option>
+          <option>শুধু আমি</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">অটো-রেকর্ড</div><div class="settings-label-en">Auto Record</div></div>
+        <div class="toggle-switch on" onclick="this.classList.toggle('on')"></div>
+      </div>
+      <div class="settings-row">
+        <div><div class="settings-label">DVR (rewindable)</div><div class="settings-label-en">DVR Mode</div></div>
+        <div class="toggle-switch" onclick="this.classList.toggle('on')"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeStreamSettingsModal()">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeStreamSettingsModal();showToast('স্ট্রিম সেটিংস সংরক্ষিত!')">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
 <!-- GO LIVE SETUP OVERLAY -->
 <div class="golive-overlay" id="goLiveOverlay">
   <div class="golive-setup">
@@ -1253,6 +1360,30 @@ function closeScheduleModal() {
 
 document.getElementById('scheduleModal').addEventListener('click', function(e) {
   if (e.target === this) closeScheduleModal();
+});
+
+function openOverlayModal() {
+  document.getElementById('overlayModal').classList.add('show');
+}
+
+function closeOverlayModal() {
+  document.getElementById('overlayModal').classList.remove('show');
+}
+
+document.getElementById('overlayModal').addEventListener('click', function(e) {
+  if (e.target === this) closeOverlayModal();
+});
+
+function openStreamSettingsModal() {
+  document.getElementById('streamSettingsModal').classList.add('show');
+}
+
+function closeStreamSettingsModal() {
+  document.getElementById('streamSettingsModal').classList.remove('show');
+}
+
+document.getElementById('streamSettingsModal').addEventListener('click', function(e) {
+  if (e.target === this) closeStreamSettingsModal();
 });
 
 // Duration counter

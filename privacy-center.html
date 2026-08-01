@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -241,6 +241,37 @@
     /* Responsive */
     @media(max-width:860px){.data-grid{grid-template-columns:1fr}.controls-grid{grid-template-columns:1fr}.action-cards{grid-template-columns:1fr}.fh-inner{flex-direction:column;align-items:flex-start}.fh-badge{margin-left:0}.download-categories{grid-template-columns:1fr}}
     @media(max-width:600px){.nav-search{display:none}.nav-center{display:none}.nav-sahajjo span:last-child{display:none}.nav-sahajjo{padding:8px 12px}.feature-hero{padding:24px 16px 20px}.fh-title{font-size:22px}.content-wrap{padding:20px 14px 40px}.quick-nav{gap:6px}.qn-link{padding:7px 12px;font-size:11.5px}.download-options{flex-direction:column}.activity-actions{flex-direction:column}}
+
+    /* Modal Overlay */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center}
+    .modal-overlay.active{display:flex}
+    .modal-box{background:var(--card-bg);border-radius:var(--radius-lg);width:92%;max-width:460px;max-height:85vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+    .modal-box::-webkit-scrollbar{width:5px}
+    .modal-box::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+    .modal-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:none;background:var(--off-white);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+    .modal-close:hover{background:var(--coral-pale);color:var(--coral)}
+    .modal-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:16px}
+    .modal-title-icon{display:inline-block;margin-right:8px}
+    .modal-field{margin-bottom:14px}
+    .modal-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;background:var(--off-white);transition:border 0.15s}
+    .modal-field input:focus,.modal-field select:focus,.modal-field textarea:focus{outline:none;border-color:var(--teal)}
+    .modal-field textarea{resize:vertical;min-height:70px}
+    .modal-btn{width:100%;padding:11px;border-radius:var(--radius-sm);border:none;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s}
+    .modal-btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .modal-btn-primary:hover{opacity:0.9}
+    .modal-btn-danger{background:var(--coral-pale);color:var(--coral);border:1.5px solid var(--coral)}
+    .modal-btn-danger:hover{background:var(--coral);color:white}
+    .modal-btn-outline{background:var(--off-white);color:var(--text-mid);border:1.5px solid var(--border)}
+    .modal-btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+    .modal-divider{height:1px;background:var(--border-light);margin:16px 0}
+    .modal-info{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.6}
+    .modal-warn-box{padding:12px;border-radius:var(--radius-sm);background:var(--coral-pale);border:1px solid var(--coral);margin-top:12px}
+    .modal-warn-text{font-family:var(--font-bn);font-size:12px;color:var(--coral);line-height:1.6}
+    .modal-progress{margin-top:12px}
+    .modal-progress .progress-bar{height:6px;border-radius:3px;background:var(--off-white);overflow:hidden}
+    .modal-progress .progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--amber));border-radius:3px;transition:width 0.3s}
+    .modal-progress-text{font-family:var(--font-bn);font-size:11px;color:var(--text-mid);margin-top:5px;text-align:center}
   </style>
 </head>
 <body>
@@ -248,6 +279,7 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="খুঁজুন..." />
@@ -441,7 +473,7 @@
       <div class="ad-topics">
         <div class="ad-topics-header">
           <span>🚫 লুকানো বিজ্ঞাপন টপিক</span>
-          <button class="ad-add-btn" onclick="showToast('টপিক যোগ করুন')">+ যোগ করুন</button>
+          <button class="ad-add-btn" onclick="openModal('addTopicModal')">+ যোগ করুন</button>
         </div>
         <div class="ad-topic-list">
           <div class="ad-topic"><span>🎮 গেমিং</span><button onclick="this.parentElement.remove()">✕</button></div>
@@ -553,7 +585,7 @@
           <div class="security-item-content">
             <div class="security-item-title">পাসওয়ার্ড</div>
             <div class="security-item-desc">শেষ পরিবর্তন: ৩০ দিন আগে</div>
-            <button class="security-btn" onclick="showToast('পাসওয়ার্ড চেঞ্জ ফর্ম খোলা হয়েছে')">পাসওয়ার্ড পরিবর্তন</button>
+            <button class="security-btn" onclick="openModal('changePwModal')">পাসওয়ার্ড পরিবর্তন</button>
           </div>
         </div>
         <div class="security-item">
@@ -605,7 +637,7 @@
             <div class="cc-title">🗑️ অ্যাকাউন্ট মুছুন</div>
           </div>
           <div class="cc-desc">আপনার অ্যাকাউন্ট ও সব ডেটা স্থায়ীভাবে মুছে ফেলুন</div>
-          <button onclick="showToast('অ্যাকাউন্ট মুছে ফেলার অনুরোধ পাঠানো হয়েছে। ৩০ দিনের মধ্যে সম্পন্ন হবে।')" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--coral);background:var(--coral-pale);color:var(--coral);font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s">অ্যাকাউন্ট মুছুন</button>
+          <button onclick="openModal('deleteAcctModal')" style="width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--coral);background:var(--coral-pale);color:var(--coral);font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.18s">অ্যাকাউন্ট মুছুন</button>
         </div>
         <div class="control-card">
           <div class="cc-header">
@@ -709,7 +741,7 @@
         </div>
       </div>
       <div class="activity-actions">
-        <button onclick="showToast('লগ এক্সপোর্ট হচ্ছে...')">📤 এক্সপোর্ট</button>
+        <button onclick="openModal('exportLogModal')">📤 এক্সপোর্ট</button>
         <button onclick="showToast('সব লগ মুছে ফেলা হয়েছে')">🗑️ সব মুছুন</button>
       </div>
     </div>
@@ -813,15 +845,112 @@
 <!-- FOOTER -->
 <div class="page-footer">
   <div class="pf-links">
-    <a href="privacy-center.html" class="pf-link">গোপনীয়তা নীতি</a>
-    <a href="security-audit.html" class="pf-link">নিরাপত্তা ও অডিট লগ</a>
-    <a href="about.html" class="pf-link">শর্তাবলী</a>
-    <a href="sahajjo.html" class="pf-link">সাহায্য কেন্দ্র</a>
-    <a href="newsfeed.html" class="pf-link">হোম</a>
+    <a href="terms-of-service.html" class="pf-link">ব্যবহারের শর্তাবলী</a>
+    <a href="privacy-policy.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="privacy-center.html" class="pf-link" style="color:var(--teal);font-weight:600">গোপনীয়তা কেন্দ্র</a>
+    <a href="community-guidelines.html" class="pf-link">কমিউনিটি নীতিমালা</a>
+    <a href="cookie-policy.html" class="pf-link">কুকি নীতি</a>
+    <a href="help-support.html" class="pf-link">সাহায্য কেন্দ্র</a>
   </div>
   <div class="pf-copy">© ২০২৫ জলশা | Jolshaa — বাংলাদেশের সোশ্যাল মিডিয়া</div>
 </div>
 
+</div>
+
+<!-- MODAL: Add Topic -->
+<div class="modal-overlay" id="addTopicModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('addTopicModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">🏷️</span> বিজ্ঞাপন টপিক যোগ করুন</div>
+    <div class="modal-field">
+      <label>টপিকের নাম</label>
+      <input type="text" id="topicName" placeholder="যেমন: ফুটবল, সঙ্গীত, টেকনোলজি..." />
+    </div>
+    <div class="modal-field">
+      <label>বিবরণ (ঐচ্ছিক)</label>
+      <textarea id="topicDesc" placeholder="এই টপিক সম্পর্কে সংক্ষিপ্ত বিবরণ..."></textarea>
+    </div>
+    <button class="modal-btn modal-btn-primary" onclick="submitTopic()">✅ টপিক যোগ করুন</button>
+  </div>
+</div>
+
+<!-- MODAL: Change Password -->
+<div class="modal-overlay" id="changePwModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('changePwModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">🔑</span> পাসওয়ার্ড পরিবর্তন</div>
+    <div class="modal-field">
+      <label>বর্তমান পাসওয়ার্ড</label>
+      <input type="password" id="currentPw" placeholder="বর্তমান পাসওয়ার্ড লিখুন" />
+    </div>
+    <div class="modal-field">
+      <label>নতুন পাসওয়ার্ড</label>
+      <input type="password" id="newPw" placeholder="নতুন পাসওয়ার্ড লিখুন" />
+    </div>
+    <div class="modal-field">
+      <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+      <input type="password" id="confirmPw" placeholder="আবার নতুন পাসওয়ার্ড লিখুন" />
+    </div>
+    <div class="modal-info" style="margin-bottom:14px">পাসওয়ার্ড কমপক্ষে ৮ ক্যারেক্টার হতে হবে। বড় ও ছোট অক্ষর, সংখ্যা ও বিশেষ চিহ্ন থাকলে বেশি নিরাপদ।</div>
+    <button class="modal-btn modal-btn-primary" onclick="submitPassword()">🔑 পাসওয়ার্ড পরিবর্তন করুন</button>
+  </div>
+</div>
+
+<!-- MODAL: Delete Account -->
+<div class="modal-overlay" id="deleteAcctModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('deleteAcctModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">🗑️</span> অ্যাকাউন্ট মুছুন</div>
+    <div class="modal-warn-box">
+      <div class="modal-warn-text">⚠️ এই কাজটি পূর্বাপেক্ষী! অ্যাকাউন্ট মুছে ফেললে আপনার সব পোস্ট, ছবি, মেসেজ ও ডেটা স্থায়ীভাবে মুছে যাবে।</div>
+    </div>
+    <div class="modal-field" style="margin-top:14px">
+      <label>নিশ্চিত করতে আপনার ইমেইল লিখুন</label>
+      <input type="email" id="deleteEmail" placeholder="your@email.com" />
+    </div>
+    <div class="modal-info">অ্যাকাউন্ট মুছে ফেলার পর ৩০ দিনের মধ্যে সম্পন্ন হবে। এই সময়ে আপনি লগইন করে পুনরুদ্ধার করতে পারবেন।</div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="modal-btn modal-btn-outline" onclick="closeModal('deleteAcctModal')" style="flex:1">বাতিল</button>
+      <button class="modal-btn modal-btn-danger" onclick="confirmDelete()" style="flex:1">🗑️ স্থায়ীভাবে মুছুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Export Activity Log -->
+<div class="modal-overlay" id="exportLogModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('exportLogModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">📤</span> কার্যকলাপ লগ এক্সপোর্ট</div>
+    <div class="modal-field">
+      <label>তারিখ পরিসীমা</label>
+      <select id="exportRange">
+        <option>সব সময়</option>
+        <option>গত বছর</option>
+        <option>গত ৩০ দিন</option>
+        <option>গত ৭ দিন</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>ফরম্যাট</label>
+      <select id="exportFormat">
+        <option>HTML</option>
+        <option>JSON</option>
+        <option>CSV</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>ক্যাটাগরি</label>
+      <select id="exportCategory">
+        <option>সব</option>
+        <option>শুধু পোস্ট</option>
+        <option>শুধু কমেন্ট</option>
+        <option>শুধু লাইক</option>
+        <option>শুধু সার্চ</option>
+        <option>শুধু লগইন</option>
+      </select>
+    </div>
+    <button class="modal-btn modal-btn-primary" onclick="submitExport()">📤 এক্সপোর্ট শুরু করুন</button>
+  </div>
 </div>
 
 <!-- TOAST -->
@@ -966,6 +1095,80 @@
     document.querySelectorAll('.checkup-page').forEach(p => p.classList.remove('active'));
     document.querySelector('.checkup-page[data-step="' + currentStep + '"]').classList.add('active');
   }
+
+  /* Modal Functions */
+  function openModal(id) {
+    document.getElementById(id).classList.add('active');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+  }
+
+  function submitTopic() {
+    const name = document.getElementById('topicName').value.trim();
+    if (!name) {
+      showToast('টপিকের নাম লিখুন!');
+      return;
+    }
+    const desc = document.getElementById('topicDesc').value.trim();
+    const topicList = document.querySelector('.ad-topic-list');
+    const newTag = document.createElement('span');
+    newTag.className = 'ad-topic';
+    newTag.innerHTML = name + ' <button onclick="this.parentElement.remove()">✕</button>';
+    topicList.appendChild(newTag);
+    document.getElementById('topicName').value = '';
+    document.getElementById('topicDesc').value = '';
+    closeModal('addTopicModal');
+    showToast('টপিক যোগ করা হয়েছে: ' + name);
+  }
+
+  function submitPassword() {
+    const cur = document.getElementById('currentPw').value;
+    const npw = document.getElementById('newPw').value;
+    const cpw = document.getElementById('confirmPw').value;
+    if (!cur || !npw || !cpw) {
+      showToast('সব ফিল্ড পূরণ করুন!');
+      return;
+    }
+    if (npw.length < 8) {
+      showToast('নতুন পাসওয়ার্ড কমপক্ষে ৮ ক্যারেক্টার হতে হবে!');
+      return;
+    }
+    if (npw !== cpw) {
+      showToast('নতুন পাসওয়ার্ড মিলছে না!');
+      return;
+    }
+    document.getElementById('currentPw').value = '';
+    document.getElementById('newPw').value = '';
+    document.getElementById('confirmPw').value = '';
+    closeModal('changePwModal');
+    showToast('পাসওয়ার্ড সফলভাবে পরিবর্তন করা হয়েছে!');
+  }
+
+  function confirmDelete() {
+    const email = document.getElementById('deleteEmail').value.trim();
+    if (!email) {
+      showToast('ইমেইল লিখুন!');
+      return;
+    }
+    document.getElementById('deleteEmail').value = '';
+    closeModal('deleteAcctModal');
+    showToast('অ্যাকাউন্ট মুছে ফেলার অনুরোধ পাঠানো হয়েছে। ৩০ দিনের মধ্যে সম্পন্ন হবে।');
+  }
+
+  function submitExport() {
+    closeModal('exportLogModal');
+    showToast('এক্সপোর্ট শুরু হয়েছে! ইমেইলে পাবেন।');
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(ov => {
+    ov.addEventListener('click', e => {
+      if (e.target === ov) {
+        ov.classList.remove('active');
+      }
+    });
+  });
 
   /* Activity Log Filter */
   function filterActivity(type, btn) {

@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>পেজ পরিচালনা / Pages Management — Jolshaa</title>
-  <meta name="description" content="জলশায় তোমার পেজগুলো একজায়গায় পরিচালনা করো। Manage all your Jolshaa Pages in one place." />
+  <title>পেজ ব্যবস্থাপনা / Pages Management • Jolshaa</title>
+  <meta name="description" content="জলশার সব পেজ পরিচালনা করুন। Manage all your Jolshaa Pages in one place." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
@@ -81,6 +81,14 @@
       cursor: pointer; border: 2px solid var(--teal-pale); transition: all 0.2s;
     }
     .nav-avatar:hover { border-color: var(--teal); }
+
+    .nav-menu-btn {
+      display: none; width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border-light); background: var(--off-white);
+      align-items: center; justify-content: center; cursor: pointer;
+      color: var(--text-mid); flex-shrink: 0; transition: all 0.18s;
+    }
+    .nav-menu-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
 
     /* ===================== PAGE BODY ===================== */
     .page-body { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
@@ -316,7 +324,7 @@
     .dc-pmeta { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
     .btn-activate {
       margin-left: auto; padding: 6px 12px; border-radius: 9px;
-      border: 1.5px solid rgba(217,119,6,0.28); background: var(--amber-pale);
+      border: 1.5px solid var(--amber-border); background: var(--amber-pale);
       cursor: pointer; transition: all 0.18s; flex-shrink: 0;
       display: flex; flex-direction: column; align-items: center;
     }
@@ -346,14 +354,23 @@
     .ac-trend.up { color: #16a34a; }
     .ac-trend.dn { color: var(--coral-dark); }
 
+    /* ===================== FOOTER ===================== */
+    .page-footer { background: var(--card-bg); border-top: 1px solid var(--border-light); padding: 20px 28px; text-align: center; margin-left: var(--sidebar-w); }
+    .pf-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pf-link { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); text-decoration: none; transition: color 0.18s; }
+    .pf-link:hover { color: var(--teal); }
+    .pf-copy { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
     /* ===================== RESPONSIVE ===================== */
     @media (max-width: 1280px) { }
     @media (max-width: 1100px) { .pages-right { display: none; } }
     @media (max-width: 960px)  { }
     @media (max-width: 860px) {
-      .sidebar-left { transform: translateX(-100%); transition: transform 0.3s ease; }
+      .nav-menu-btn { display: flex; }
+      .sidebar-left { transform: translateX(-100%); transition: transform 0.3s ease; z-index: 250; background: var(--card-bg); box-shadow: var(--shadow-lg); }
       .sidebar-left.open { transform: translateX(0); }
       .main-content { margin-left: 0; }
+      .page-footer { margin-left: 0; }
     }
     @media (max-width: 620px) {
       .nav-wordmark { display: none; }
@@ -375,6 +392,10 @@
     <div class="nav-logo-badge"><span>জ</span></div>
     <span class="nav-wordmark">Jolshaa</span>
   </a>
+  <button class="nav-menu-btn" id="menuBtn" onclick="toggleSidebar()" aria-label="Toggle sidebar">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  </button>
+      <a href="sitemap.html" title="সব পেজ" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">🗺️</a>
   <div class="nav-search">
     <span class="nav-search-icon">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
@@ -390,7 +411,7 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg>
     </button>
     <!-- Watch -->
-    <button class="nav-icon-btn" title="ভিডিও / Watch" aria-label="Watch" onclick="window.location='watch.html'">
+    <button class="nav-icon-btn" title="ওয়াচ / Watch" aria-label="Watch" onclick="window.location='watch.html'">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
     </button>
     <!-- Events -->
@@ -401,8 +422,8 @@
       <div class="nav-badge">5</div>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/><circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/></svg>
     </button>
-    <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" onclick="window.location='notifications.html'">
-      <div class="nav-badge">৭</div>
+    <button class="nav-icon-btn" title="নোটিফিকেশন / Notifications" onclick="window.location='notifications.html'">
+      <div class="nav-badge">৫</div>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
     </button>
   </div>
@@ -411,7 +432,7 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
     <span>সাহায্য চাই</span>
   </button>
-  <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল">আ</div>
+  <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল">স</div>
 </nav>
 
 <div class="page-body">
@@ -428,7 +449,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </div>
       <div>
-        <div class="btn-cpage-bn">পেজ তৈরি করো</div>
+        <div class="btn-cpage-bn">নতুন পেজ তৈরি</div>
         <span class="btn-cpage-en">Create New Page</span>
       </div>
     </a>
@@ -442,7 +463,7 @@
           </svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">তুমি পরিচালনা করো</div>
+          <div class="sb-nav-text-bn">আপনি যে পেজ পরিচালনা</div>
           <div class="sb-nav-text-en">Pages You Manage</div>
         </div>
       </a>
@@ -453,7 +474,7 @@
           </svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">আবিষ্কার করো</div>
+          <div class="sb-nav-text-bn">আবিষ্কার পেজ</div>
           <div class="sb-nav-text-en">Discover Pages</div>
         </div>
       </a>
@@ -464,7 +485,7 @@
           </svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">ফলো করা পেজ</div>
+          <div class="sb-nav-text-bn">আপনি যে পেজ ফলো</div>
           <div class="sb-nav-text-en">Followed Pages</div>
         </div>
       </a>
@@ -476,10 +497,10 @@
           </svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">আমন্ত্রণ</div>
+          <div class="sb-nav-text-bn">পেজ আমন্ত্রণ</div>
           <div class="sb-nav-text-en">Page Invites</div>
         </div>
-        <div class="sb-badge">২</div>
+        <div class="sb-badge">৩</div>
       </a>
     </div>
   </aside>
@@ -487,23 +508,23 @@
   <!-- MAIN -->
   <main class="main-content">
     <div class="section-header">
-      <div class="section-title-bn">তুমি যেসব পেজ পরিচালনা করো</div>
+      <div class="section-title-bn">আপনি যে পেজ পরিচালনা করেন</div>
       <div class="section-title-en">Pages You Manage</div>
     </div>
 
     <div class="pages-layout">
       <div class="pages-list">
 
-        <!-- CARD 1 — dropdown OPEN demo -->
+        <!-- CARD 1 • dropdown OPEN demo -->
         <div class="page-card pc-teal">
           <div class="pc-main">
-            <div class="pc-thumb" style="background:linear-gradient(140deg,#1B6B5A,#4ECDC4)">📰</div>
+            <div class="pc-thumb" style="background:linear-gradient(140deg,#1B6B5A,#4ECDC4)">জল</div>
             <div class="pc-info">
-              <div class="pc-name">দৈনিক বাংলাদেশ টাইমস</div>
-              <div class="pc-type">সংবাদ ও মিডিয়া · News &amp; Media Page</div>
+              <div class="pc-name">জলশা সংবাদ মাধ্যম</div>
+              <div class="pc-type">সংবাদ ও মিডিয়া • News &amp; Media Page</div>
               <div class="pc-followers-row">
-                <span class="pc-fol-bn">৪৫,৮৩২ অনুসারী</span>
-                <span class="pc-fol-dot">·</span>
+                <span class="pc-fol-bn">৪৫,৮০০ অনুসরণকারী</span>
+                <span class="pc-fol-dot">•</span>
                 <span class="pc-fol-en">45.8K Followers</span>
               </div>
               <div class="pc-chips">
@@ -511,7 +532,7 @@
                   <div class="chip-icon-half">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
                   </div>
-                  <div class="chip-body"><span class="chip-num">৩</span><span class="chip-lbn">বিজ্ঞপ্তি</span><span class="chip-len">Notifs</span></div>
+                  <div class="chip-body"><span class="chip-num">৭</span><span class="chip-lbn">নোটিফিকেশন</span><span class="chip-len">Notifs</span></div>
                 </div>
                 <div class="pc-chip chip-msg">
                   <div class="chip-icon-half">
@@ -528,15 +549,15 @@
               <div class="pc-dropdown open" id="drop1" role="menu">
                 <div class="dd-item" role="menuitem">
                   <div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.828 2.828 0 014 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div>
-                  <div><div class="dd-item-bn">এখনই সুইচ করো</div><div class="dd-item-en">Switch to this Page</div></div>
+                  <div><div class="dd-item-bn">এই পেজে যান</div><div class="dd-item-en">Switch to this Page</div></div>
                 </div>
                 <div class="dd-item" role="menuitem">
                   <div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
-                  <div><div class="dd-item-bn">লিংক কপি করো</div><div class="dd-item-en">Copy Page Link</div></div>
+                  <div><div class="dd-item-bn">লিংক কপি করুন</div><div class="dd-item-en">Copy Page Link</div></div>
                 </div>
                 <div class="dd-item" role="menuitem">
                   <div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div>
-                  <div><div class="dd-item-bn">শেয়ার করো</div><div class="dd-item-en">Share this Page</div></div>
+                  <div><div class="dd-item-bn">শেয়ার করুন</div><div class="dd-item-en">Share this Page</div></div>
                 </div>
               </div>
             </div>
@@ -544,17 +565,17 @@
           <div class="pc-actions">
             <button class="btn-pc-post">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-              <div><div class="btn-pc-post-bn">পোস্ট তৈরি করো</div><div class="btn-pc-post-en">Create Post</div></div>
+              <div><div class="btn-pc-post-bn">নতুন পোস্ট করুন</div><div class="btn-pc-post-en">Create Post</div></div>
             </button>
             <button class="btn-pc-promote">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a4f00" stroke-width="2.2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              <div><div class="btn-pc-promote-bn">প্রচার করো</div><div class="btn-pc-promote-en">Promote</div></div>
+              <div><div class="btn-pc-promote-bn">বিজ্ঞাপন দিন</div><div class="btn-pc-promote-en">Promote</div></div>
             </button>
             <div class="pc-perf">
-              <span class="pc-perf-lbl">এ সপ্তাহে ·</span>
+              <span class="pc-perf-lbl">গত সপ্তাহ •</span>
               <div class="pc-reach-pill">
                 <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                <span class="pc-reach-val">৮.৩K</span><span class="pc-reach-en">reach</span>
+                <span class="pc-reach-val">৮.৫K</span><span class="pc-reach-en">reach</span>
               </div>
             </div>
           </div>
@@ -563,23 +584,23 @@
         <!-- CARD 2 -->
         <div class="page-card pc-coral">
           <div class="pc-main">
-            <div class="pc-thumb" style="background:linear-gradient(140deg,#f97316,#dc2626)">🍛</div>
+            <div class="pc-thumb" style="background:linear-gradient(140deg,#f97316,#dc2626)">রান্ন</div>
             <div class="pc-info">
-              <div class="pc-name">রান্নাঘর বাংলা</div>
-              <div class="pc-type">খাবার ও রেসিপি · Food &amp; Recipe Page</div>
+              <div class="pc-name">ঢাকার রান্নাঘর</div>
+              <div class="pc-type">খাদ্য ও রেসিপি • Food &amp; Recipe Page</div>
               <div class="pc-followers-row">
-                <span class="pc-fol-bn">১২,৪৯০ অনুসারী</span>
-                <span class="pc-fol-dot">·</span>
+                <span class="pc-fol-bn">১২,৫০০ অনুসরণকারী</span>
+                <span class="pc-fol-dot">•</span>
                 <span class="pc-fol-en">12.5K Followers</span>
               </div>
               <div class="pc-chips">
                 <div class="pc-chip chip-notif">
                   <div class="chip-icon-half"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
-                  <div class="chip-body"><span class="chip-num">৭</span><span class="chip-lbn">বিজ্ঞপ্তি</span><span class="chip-len">Notifs</span></div>
+                  <div class="chip-body"><span class="chip-num">২</span><span class="chip-lbn">নোটিফিকেশন</span><span class="chip-len">Notifs</span></div>
                 </div>
                 <div class="pc-chip chip-msg">
                   <div class="chip-icon-half"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-                  <div class="chip-body"><span class="chip-num">৪</span><span class="chip-lbn">বার্তা</span><span class="chip-len">Msgs</span></div>
+                  <div class="chip-body"><span class="chip-num">৫</span><span class="chip-lbn">বার্তা</span><span class="chip-len">Msgs</span></div>
                 </div>
               </div>
             </div>
@@ -588,35 +609,35 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
               </button>
               <div class="pc-dropdown" id="drop2" role="menu">
-                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.828 2.828 0 014 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div><div><div class="dd-item-bn">এখনই সুইচ করো</div><div class="dd-item-en">Switch to this Page</div></div></div>
-                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div><div class="dd-item-bn">লিংক কপি করো</div><div class="dd-item-en">Copy Page Link</div></div></div>
-                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div><div class="dd-item-bn">শেয়ার করো</div><div class="dd-item-en">Share this Page</div></div></div>
+                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.828 2.828 0 014 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div><div><div class="dd-item-bn">এই পেজে যান</div><div class="dd-item-en">Switch to this Page</div></div></div>
+                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div><div class="dd-item-bn">লিংক কপি করুন</div><div class="dd-item-en">Copy Page Link</div></div></div>
+                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div><div class="dd-item-bn">শেয়ার করুন</div><div class="dd-item-en">Share this Page</div></div></div>
               </div>
             </div>
           </div>
           <div class="pc-actions">
-            <button class="btn-pc-post"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div><div class="btn-pc-post-bn">পোস্ট তৈরি করো</div><div class="btn-pc-post-en">Create Post</div></div></button>
-            <button class="btn-pc-promote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a4f00" stroke-width="2.2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div><div class="btn-pc-promote-bn">প্রচার করো</div><div class="btn-pc-promote-en">Promote</div></div></button>
-            <div class="pc-perf"><span class="pc-perf-lbl">এ সপ্তাহে ·</span><div class="pc-reach-pill"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="pc-reach-val">৩.১K</span><span class="pc-reach-en">reach</span></div></div>
+            <button class="btn-pc-post"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div><div class="btn-pc-post-bn">নতুন পোস্ট করুন</div><div class="btn-pc-post-en">Create Post</div></div></button>
+            <button class="btn-pc-promote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a4f00" stroke-width="2.2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div><div class="btn-pc-promote-bn">বিজ্ঞাপন দিন</div><div class="btn-pc-promote-en">Promote</div></div></button>
+            <div class="pc-perf"><span class="pc-perf-lbl">গত সপ্তাহ •</span><div class="pc-reach-pill"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="pc-reach-val">৮.৫K</span><span class="pc-reach-en">reach</span></div></div>
           </div>
         </div>
 
         <!-- CARD 3 -->
         <div class="page-card pc-purple">
           <div class="pc-main">
-            <div class="pc-thumb" style="background:linear-gradient(140deg,#7c3aed,#a78bfa)">⚽</div>
+            <div class="pc-thumb" style="background:linear-gradient(140deg,#7c3aed,#a78bfa)">খে</div>
             <div class="pc-info">
-              <div class="pc-name">জলশা স্পোর্টস</div>
-              <div class="pc-type">ক্রীড়া · Sports &amp; Athletics Page</div>
+              <div class="pc-name">খেলাধুলা বাংলাদেশ</div>
+              <div class="pc-type">ক্রীড়া • Sports &amp; Athletics Page</div>
               <div class="pc-followers-row">
-                <span class="pc-fol-bn">৮,২৫৬ অনুসারী</span>
-                <span class="pc-fol-dot">·</span>
+                <span class="pc-fol-bn">৮,৩০০ অনুসরণকারী</span>
+                <span class="pc-fol-dot">•</span>
                 <span class="pc-fol-en">8.3K Followers</span>
               </div>
               <div class="pc-chips">
                 <div class="pc-chip chip-notif">
                   <div class="chip-icon-half"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
-                  <div class="chip-body"><span class="chip-num">১</span><span class="chip-lbn">বিজ্ঞপ্তি</span><span class="chip-len">Notifs</span></div>
+                  <div class="chip-body"><span class="chip-num">১</span><span class="chip-lbn">নোটিফিকেশন</span><span class="chip-len">Notifs</span></div>
                 </div>
                 <div class="pc-chip chip-msg" style="opacity:0.5">
                   <div class="chip-icon-half"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
@@ -629,16 +650,16 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
               </button>
               <div class="pc-dropdown" id="drop3" role="menu">
-                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.828 2.828 0 014 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div><div><div class="dd-item-bn">এখনই সুইচ করো</div><div class="dd-item-en">Switch to this Page</div></div></div>
-                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div><div class="dd-item-bn">লিংক কপি করো</div><div class="dd-item-en">Copy Page Link</div></div></div>
-                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div><div class="dd-item-bn">শেয়ার করো</div><div class="dd-item-en">Share this Page</div></div></div>
+                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.828 2.828 0 014 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg></div><div><div class="dd-item-bn">এই পেজে যান</div><div class="dd-item-en">Switch to this Page</div></div></div>
+                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div><div><div class="dd-item-bn">লিংক কপি করুন</div><div class="dd-item-en">Copy Page Link</div></div></div>
+                <div class="dd-item"><div class="dd-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-mid)" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></div><div><div class="dd-item-bn">শেয়ার করুন</div><div class="dd-item-en">Share this Page</div></div></div>
               </div>
             </div>
           </div>
           <div class="pc-actions">
-            <button class="btn-pc-post"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div><div class="btn-pc-post-bn">পোস্ট তৈরি করো</div><div class="btn-pc-post-en">Create Post</div></div></button>
-            <button class="btn-pc-promote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a4f00" stroke-width="2.2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div><div class="btn-pc-promote-bn">প্রচার করো</div><div class="btn-pc-promote-en">Promote</div></div></button>
-            <div class="pc-perf"><span class="pc-perf-lbl">এ সপ্তাহে ·</span><div class="pc-reach-pill"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="pc-reach-val">১.৮K</span><span class="pc-reach-en">reach</span></div></div>
+            <button class="btn-pc-post"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div><div class="btn-pc-post-bn">নতুন পোস্ট করুন</div><div class="btn-pc-post-en">Create Post</div></div></button>
+            <button class="btn-pc-promote"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7a4f00" stroke-width="2.2" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><div><div class="btn-pc-promote-bn">বিজ্ঞাপন দিন</div><div class="btn-pc-promote-en">Promote</div></div></button>
+            <div class="pc-perf"><span class="pc-perf-lbl">গত সপ্তাহ •</span><div class="pc-reach-pill"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="pc-reach-val">৮.৫K</span><span class="pc-reach-en">reach</span></div></div>
           </div>
         </div>
 
@@ -662,23 +683,23 @@
             </div>
           </div>
           <div class="dc-body">
-            <div class="dc-desc-bn">এই পেজগুলো এখন সবার কাছে দেখা যাচ্ছে না।</div>
+            <div class="dc-desc-bn">এই পেজগুলো এখন সার্বজনীনভাবে দৃশ্যমান নয়</div>
             <span class="dc-desc-en">These pages are not publicly visible at this time.</span>
           </div>
           <div class="dc-page-item">
-            <div class="dc-thumb" style="background:linear-gradient(135deg,#d1fae5,#6ee7b7)">📸</div>
+            <div class="dc-thumb" style="background:linear-gradient(135deg,#d1fae5,#6ee7b7)">ছবি</div>
             <div>
-              <div class="dc-pname-bn">ফটোগ্রাফি বাংলা</div>
-              <div class="dc-pmeta">Photography · 2.1K followers</div>
+              <div class="dc-pname-bn">প্রোফেশনাল ছবি</div>
+              <div class="dc-pmeta">Photography • 2.1K followers</div>
             </div>
             <button class="btn-activate">
-              <span class="btn-activate-bn">সক্রিয় করো</span>
+              <span class="btn-activate-bn">সক্রিয় করুন</span>
               <span class="btn-activate-en">Activate</span>
             </button>
           </div>
           <div class="dc-footer">
             <button class="dc-see-all">
-              সব দেখো · See all
+              সব দেখুন • See all
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
             </button>
           </div>
@@ -688,42 +709,42 @@
         <div class="analytics-card">
           <div class="ac-header">
             <div>
-              <div class="ac-title-bn">সামগ্রিক পরিসংখ্যান</div>
+              <div class="ac-title-bn">সম্মিলিত অ্যানালিটিক্স</div>
               <div class="ac-title-en">Combined Analytics</div>
             </div>
             <button class="ac-see-all">See all</button>
           </div>
           <div class="ac-grid">
             <div class="ac-stat">
-              <div class="ac-val">৫৬.৬K</div>
-              <div class="ac-lbn">মোট অনুসারী</div>
+              <div class="ac-val">৬৬.৬K</div>
+              <div class="ac-lbn">মোট অনুসরণকারী</div>
               <div class="ac-len">Total Followers</div>
               <div class="ac-trend up">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+২.৪%
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+৮.৫%
               </div>
             </div>
             <div class="ac-stat">
-              <div class="ac-val">১৩.২K</div>
-              <div class="ac-lbn">সাপ্তাহিক নাগাল</div>
+              <div class="ac-val">৬৬.৬K</div>
+              <div class="ac-lbn">সাপ্তাহিক পৌঁছানো</div>
               <div class="ac-len">Weekly Reach</div>
               <div class="ac-trend up">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+৫.১%
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+৮.৫%
               </div>
             </div>
             <div class="ac-stat">
-              <div class="ac-val">৩,২৮৭</div>
+              <div class="ac-val">৮,৩০০</div>
               <div class="ac-lbn">এনগেজমেন্ট</div>
               <div class="ac-len">Engagement</div>
               <div class="ac-trend dn">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>−১.২%
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>-৮.৫%
               </div>
             </div>
             <div class="ac-stat">
-              <div class="ac-val">৩১</div>
-              <div class="ac-lbn">এ মাসে পোস্ট</div>
+              <div class="ac-val">৪৫</div>
+              <div class="ac-lbn">এ মাসের পোস্ট</div>
               <div class="ac-len">Posts this month</div>
               <div class="ac-trend up">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+৮ new
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+৩ নতুন
               </div>
             </div>
           </div>
@@ -734,7 +755,22 @@
   </main>
 </div>
 
+<div class="page-footer">
+  <div class="pf-links">
+    <a href="terms-of-service.html" class="pf-link">ব্যবহারের শর্তাবলী</a>
+    <a href="privacy-policy.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="privacy-center.html" class="pf-link">গোপনীয়তা কেন্দ্র</a>
+    <a href="community-guidelines.html" class="pf-link">কমিউনিটি নীতিমালা</a>
+    <a href="cookie-policy.html" class="pf-link">কুকি নীতি</a>
+    <a href="help-support.html" class="pf-link">সাহায্য ও সাপোর্ট</a>
+  </div>
+  <div class="pf-copy">&copy; 2025 Jolshaa. All rights reserved. Bangladesh.</div>
+</div>
+
 <script>
+  function toggleSidebar() {
+    document.querySelector('.sidebar-left').classList.toggle('open');
+  }
   function toggleDropdown(dropId, btnId) {
     const drop = document.getElementById(dropId);
     const btn  = document.getElementById(btnId);

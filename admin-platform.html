@@ -233,6 +233,297 @@
 
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
+
+    /* ═══════════ MODAL STYLES ═══════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      width: 480px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-family: var(--font-en);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-light);
+      font-size: 18px;
+      transition: all 0.16s;
+    }
+    .modal-close:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: var(--coral-pale);
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+
+    /* Export Modal */
+    .export-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      transition: all 0.16s;
+    }
+    .export-option:hover {
+      border-color: rgba(27,107,90,0.3);
+      background: var(--teal-xpale);
+    }
+    .export-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .export-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .export-name {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .export-desc {
+      font-family: var(--font-en);
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    /* Health Check Modal */
+    .health-status {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .health-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+    .health-icon.running {
+      background: var(--teal);
+      animation: pulse 1.5s infinite;
+    }
+    .health-icon.success {
+      background: var(--green);
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+    }
+    .health-text {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+    }
+    .health-progress {
+      width: 200px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .health-progress-bar {
+      height: 100%;
+      background: var(--teal);
+      border-radius: 3px;
+      width: 0%;
+      transition: width 0.3s;
+    }
+    .health-results {
+      margin-top: 16px;
+    }
+    .health-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .health-item-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .health-item-icon.success {
+      background: var(--green);
+    }
+    .health-item-icon.warning {
+      background: var(--amber);
+    }
+    .health-item-icon.error {
+      background: var(--red);
+    }
+    .health-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .health-item-name {
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .health-item-detail {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 1px;
+    }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-en);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .badge-green {
+      background: var(--green-pale);
+      color: var(--green);
+    }
+    .badge-amber {
+      background: var(--amber-pale);
+      color: var(--amber);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      border: none;
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: white;
+    }
+    .btn-teal:hover {
+      background: var(--teal-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-dark);
+      color: var(--text-mid);
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: white;
+    }
+    .btn-coral:hover {
+      background: #d04a3a;
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-en);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .form-select, .form-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: var(--font-en);
+      font-size: 12px;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.16s;
+    }
+    .form-select:focus, .form-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(27,107,90,0.08);
+    }
+    .form-hint {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-xlight);
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -662,6 +953,169 @@
 
   <div id="toast" style="position:fixed;bottom:24px;left:calc(var(--sb-w) + 50%);transform:translateX(-50%) translateY(16px);background:#111;color:white;padding:9px 18px;border-radius:10px;font-family:'Inter',sans-serif;font-size:12.5px;z-index:9999;opacity:0;transition:all 0.28s;pointer-events:none;white-space:nowrap"></div>
 
+  <!-- ═══════════ EXPORT REPORT MODAL ═══════════ -->
+  <div id="exportModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Export Platform Report</div>
+        <button class="modal-close" onclick="closeModal('exportModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-option">
+          <div class="export-icon" style="background:var(--green-pale)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div class="export-info">
+            <div class="export-name">PDF Report</div>
+            <div class="export-desc">Full platform health report with charts</div>
+          </div>
+          <button class="btn btn-teal btn-sm" onclick="exportReport('pdf')">Export</button>
+        </div>
+        <div class="export-option">
+          <div class="export-icon" style="background:var(--blue-pale)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="export-info">
+            <div class="export-name">CSV Data</div>
+            <div class="export-desc">Raw metrics data for analysis</div>
+          </div>
+          <button class="btn btn-teal btn-sm" onclick="exportReport('csv')">Export</button>
+        </div>
+        <div class="export-option">
+          <div class="export-icon" style="background:var(--purple-pale)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2" stroke-linecap="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="export-info">
+            <div class="export-name">JSON Export</div>
+            <div class="export-desc">Structured data for API integration</div>
+          </div>
+          <button class="btn btn-teal btn-sm" onclick="exportReport('json')">Export</button>
+        </div>
+        <div class="modal-footer">
+          <div class="form-group" style="margin-bottom:0">
+            <label class="form-label">Date Range</label>
+            <select class="form-select">
+              <option>Last 24 hours</option>
+              <option selected>Last 7 days</option>
+              <option>Last 30 days</option>
+              <option>Custom range</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ HEALTH CHECK MODAL ═══════════ -->
+  <div id="healthModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Health Check Results</div>
+        <button class="modal-close" onclick="closeModal('healthModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="health-status" id="healthStatus">
+          <div class="health-icon running">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="health-text">Running health checks...</div>
+          <div class="health-progress">
+            <div class="health-progress-bar" id="healthProgressBar"></div>
+          </div>
+        </div>
+        <div class="health-results" id="healthResults" style="display:none">
+          <div class="health-item">
+            <div class="health-item-icon success">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="health-item-info">
+              <div class="health-item-name">API Server</div>
+              <div class="health-item-detail">Response: 42ms · Status: Healthy</div>
+            </div>
+            <span class="badge badge-green">Pass</span>
+          </div>
+          <div class="health-item">
+            <div class="health-item-icon success">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="health-item-info">
+              <div class="health-item-name">Database</div>
+              <div class="health-item-detail">Connection: 3.2ms · Status: Healthy</div>
+            </div>
+            <span class="badge badge-green">Pass</span>
+          </div>
+          <div class="health-item">
+            <div class="health-item-icon warning">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </div>
+            <div class="health-item-info">
+              <div class="health-item-name">Auth Service</div>
+              <div class="health-item-detail">Response: 128ms · High CPU usage</div>
+            </div>
+            <span class="badge badge-amber">Warning</span>
+          </div>
+          <div class="health-item">
+            <div class="health-item-icon success">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="health-item-info">
+              <div class="health-item-name">CDN</div>
+              <div class="health-item-detail">Cache Hit: 94.2% · Status: Healthy</div>
+            </div>
+            <span class="badge badge-green">Pass</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('healthModal')">Close</button>
+          <button class="btn btn-teal" onclick="runHealthCheck()">Run Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ STRESS TEST MODAL ═══════════ -->
+  <div id="stressModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Stress Test Configuration</div>
+        <button class="modal-close" onclick="closeModal('stressModal')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Test Type</label>
+          <select class="form-select" id="stressTestType">
+            <option>API Load Test</option>
+            <option>Database Stress Test</option>
+            <option>WebSocket Connections</option>
+            <option>Full Platform Test</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Concurrent Users</label>
+          <input class="form-input" type="number" value="1000" id="stressUsers"/>
+          <div class="form-hint">Number of simulated concurrent users</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Duration (minutes)</label>
+          <input class="form-input" type="number" value="5" id="stressDuration"/>
+          <div class="form-hint">How long to run the test</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ramp-up Time (seconds)</label>
+          <input class="form-input" type="number" value="30" id="stressRampup"/>
+          <div class="form-hint">Time to reach full load</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" onclick="closeModal('stressModal')">Cancel</button>
+          <button class="btn btn-coral" onclick="startStressTest()">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Start Stress Test
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 <script>
   /* ═══════════ SERVER STATUS DATA ═══════════ */
   const servers = [
@@ -891,6 +1345,79 @@
   });
 
   window.addEventListener('resize', () => { drawLineChart(); });
+
+  /* ═══════════ MODAL FUNCTIONS ═══════════ */
+  function openModal(id) {
+    document.getElementById(id).classList.add('show');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+
+  function exportReport(format) {
+    showToast(`Exporting ${format.toUpperCase()} report...`);
+    setTimeout(() => {
+      showToast(`${format.toUpperCase()} report downloaded successfully`);
+      closeModal('exportModal');
+    }, 1500);
+  }
+
+  function runHealthCheck() {
+    const status = document.getElementById('healthStatus');
+    const results = document.getElementById('healthResults');
+    const progressBar = document.getElementById('healthProgressBar');
+    
+    status.style.display = 'block';
+    results.style.display = 'none';
+    progressBar.style.width = '0%';
+    
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 10;
+      progressBar.style.width = progress + '%';
+      
+      if (progress >= 100) {
+        clearInterval(interval);
+        status.querySelector('.health-text').textContent = 'Health check completed';
+        setTimeout(() => {
+          status.style.display = 'none';
+          results.style.display = 'block';
+        }, 500);
+      }
+    }, 200);
+  }
+
+  function startStressTest() {
+    const type = document.getElementById('stressTestType').value;
+    const users = document.getElementById('stressUsers').value;
+    const duration = document.getElementById('stressDuration').value;
+    
+    showToast(`Starting ${type} with ${users} users for ${duration} minutes`);
+    closeModal('stressModal');
+    
+    setTimeout(() => {
+      showToast('Stress test completed successfully');
+    }, 3000);
+  }
+
+  // Update button onclick handlers
+  document.querySelector('.btn-export').onclick = function() {
+    openModal('exportModal');
+  };
+  
+  document.querySelectorAll('.btn-primary-sm').forEach(btn => {
+    if (btn.textContent.includes('Health Check')) {
+      btn.onclick = function() {
+        openModal('healthModal');
+        runHealthCheck();
+      };
+    } else if (btn.textContent.includes('Stress Test')) {
+      btn.onclick = function() {
+        openModal('stressModal');
+      };
+    }
+  });
 </script>
 </body>
 </html>

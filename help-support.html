@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -330,6 +330,47 @@
     }
     .recent-item:hover { background: var(--teal-pale); color: var(--teal); }
 
+    /* ════════════════════ MODALS ════════════════════ */
+    .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.45);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .modal-overlay.open{display:flex}
+    .help-modal{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,0.25);width:100%;max-width:480px;animation:helpModalIn 0.25s ease;max-height:85vh;overflow-y:auto}
+    @keyframes helpModalIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .hm-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border-light)}
+    .hm-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:8px}
+    .hm-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:background 0.15s}
+    .hm-close:hover{background:var(--border)}
+    .hm-body{padding:18px 20px}
+    .hm-field{margin-bottom:14px}
+    .hm-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .hm-field input,.hm-field textarea,.hm-field select{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;background:var(--off-white);transition:all 0.2s}
+    .hm-field input:focus,.hm-field textarea:focus,.hm-field select:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .hm-field textarea{resize:vertical;min-height:80px}
+    .hm-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--border-light)}
+    .hm-btn-cancel{padding:9px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .hm-btn-cancel:hover{background:var(--off-white)}
+    .hm-btn-submit{padding:9px 20px;border-radius:10px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.26);transition:all 0.2s}
+    .hm-btn-submit:hover{background:var(--teal-hover);transform:translateY(-1px)}
+    /* Forum categories */
+    .forum-cat-list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+    .forum-cat{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border-light);background:var(--off-white);cursor:pointer;transition:all 0.18s}
+    .forum-cat:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .forum-cat.selected{border-color:var(--teal);background:var(--teal-xpale)}
+    .forum-cat-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+    .forum-cat-info{flex:1}
+    .forum-cat-name{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .forum-cat-members{font-family:var(--font-en);font-size:11px;color:var(--text-light)}
+    .forum-cat-check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:10px;color:transparent;transition:all 0.2s}
+    .forum-cat.selected .forum-cat-check{border-color:var(--teal);background:var(--teal);color:white}
+    /* Chat status */
+    .chat-status{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:var(--teal-xpale);margin-bottom:14px}
+    .chat-status-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:chatDotPulse 1.5s infinite}
+    @keyframes chatDotPulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .chat-status-text{font-family:var(--font-bn);font-size:12px;color:var(--teal);font-weight:600}
+    /* Phone number display */
+    .phone-display{text-align:center;padding:20px 0}
+    .phone-number{font-family:var(--font-en);font-size:24px;font-weight:700;color:var(--teal);letter-spacing:1px;margin-bottom:6px}
+    .phone-label{font-family:var(--font-bn);font-size:12px;color:var(--text-light)}
+
     /* ════════════════════ TOAST ════════════════════ */
     .toast { position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
     .toast.show { opacity:1; visibility:visible; }
@@ -356,6 +397,7 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="Search..." />
@@ -749,7 +791,7 @@
         <div class="forum-title">কমিউনিটি ফোরামে যোগ দিন</div>
         <div class="forum-desc">অন্যান্য ব্যবহারকারীদের সাথে কথা বলুন, প্রশ্ন করুন, এবং সমাধান খুঁজুন। আমাদের সক্রিয় কমিউনিটি আপনাকে সাহায্য করবে।</div>
       </div>
-      <button class="forum-btn" onclick="showToast('ফোরামে যোগ দিচ্ছেন...')">ফোরামে যান</button>
+      <button class="forum-btn" onclick="openModal('forumJoinModal')">ফোরামে যান</button>
     </div>
 
     <!-- Contact Support -->
@@ -759,17 +801,17 @@
         <div><div class="section-title">যোগাযোগ করুন</div><div class="section-title-en">Contact Support</div></div>
       </div>
       <div class="contact-grid">
-        <div class="contact-card" onclick="showToast('লাইভ চ্যাট শুরু হচ্ছে...')">
+        <div class="contact-card" onclick="openModal('liveChatModal')">
           <div class="contact-icon" style="background:var(--teal-pale)">💬</div>
           <div class="contact-label">লাইভ চ্যাট</div>
           <div class="contact-desc">সরাসরি চ্যাটে কথা বলুন</div>
         </div>
-        <div class="contact-card" onclick="showToast('ইমেইল পাঠানো হচ্ছে...')">
+        <div class="contact-card" onclick="openModal('emailModal')">
           <div class="contact-icon" style="background:var(--coral-pale)">📧</div>
           <div class="contact-label">ইমেইল</div>
           <div class="contact-desc">support@jolshaa.com</div>
         </div>
-        <div class="contact-card" onclick="showToast('ফোন নম্বর কপি হয়েছে')">
+        <div class="contact-card" onclick="openModal('phoneModal')">
           <div class="contact-icon" style="background:var(--amber-pale)">📱</div>
           <div class="contact-label">ফোন</div>
           <div class="contact-desc">০৯৬০১-০০০০০০</div>
@@ -911,6 +953,62 @@
     }
   }
 
+  /* ─── Modal helpers ─── */
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ─── Forum Join ─── */
+  function toggleForumCat(el) { el.classList.toggle('selected'); }
+  function joinForum() {
+    const sel = document.querySelectorAll('.forum-cat.selected');
+    if (!sel.length) { showToast('⚠️ একটি ক্যাটাগরি নির্বাচন করুন'); return; }
+    const count = sel.length;
+    closeModal('forumJoinModal');
+    sel.forEach(s => s.classList.remove('selected'));
+    showToast('✅ ' + count + 'টি ফোরামে যোগ দেওয়া হয়েছে');
+  }
+
+  /* ─── Live Chat ─── */
+  function startLiveChat() {
+    const name = document.getElementById('chatName').value.trim();
+    const email = document.getElementById('chatEmail').value.trim();
+    const subject = document.getElementById('chatSubject').value;
+    const msg = document.getElementById('chatMsg').value.trim();
+    if (!name || !email || !msg) { showToast('⚠️ নাম, ইমেইল এবং বার্তা লিখুন'); return; }
+    closeModal('liveChatModal');
+    document.getElementById('chatName').value = '';
+    document.getElementById('chatEmail').value = '';
+    document.getElementById('chatSubject').value = '';
+    document.getElementById('chatMsg').value = '';
+    showToast('✅ চ্যাট সেশন শুরু হয়েছে — একজন এজেন্ট শীঘ্রই যোগাযোগ করবে');
+  }
+
+  /* ─── Email ─── */
+  function sendSupportEmail() {
+    const subject = document.getElementById('emailSubject').value.trim();
+    const body = document.getElementById('emailBody').value.trim();
+    if (!subject || !body) { showToast('⚠️ বিষয় এবং বার্তা লিখুন'); return; }
+    closeModal('emailModal');
+    document.getElementById('emailSubject').value = '';
+    document.getElementById('emailBody').value = '';
+    showToast('✅ ইমেইল পাঠানো হয়েছে — আমরা ২৪ ঘণ্টার মধ্যে উত্তর দেব');
+  }
+
+  /* ─── Phone ─── */
+  function copyPhone() {
+    navigator.clipboard.writeText('09601-000000').then(() => showToast('📋 নম্বর কপি হয়েছে'));
+  }
+  function callPhone() {
+    window.location.href = 'tel:+8809601000000';
+    showToast('📞 কল করা হচ্ছে...');
+  }
+
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
@@ -965,6 +1063,142 @@
     body.scrollTop = body.scrollHeight;
   }
 </script>
+
+<!-- ═══════ FORUM JOIN MODAL ═══════ -->
+<div class="modal-overlay" id="forumJoinModal" onclick="if(event.target===this)closeModal('forumJoinModal')">
+  <div class="help-modal">
+    <div class="hm-header">
+      <span class="hm-title">👥 ফোরামে যোগ দিন</span>
+      <button class="hm-close" onclick="closeModal('forumJoinModal')">&times;</button>
+    </div>
+    <div class="hm-body">
+      <p style="font-family:var(--font-bn);font-size:13px;color:var(--text-mid);margin-bottom:14px">কোন ক্যাটাগরিতে যোগ দিতে চান?</p>
+      <div class="forum-cat-list">
+        <div class="forum-cat" onclick="toggleForumCat(this)">
+          <div class="forum-cat-icon" style="background:var(--teal-pale)">🔧</div>
+          <div class="forum-cat-info"><div class="forum-cat-name">টেকনিক্যাল সাহায্য</div><div class="forum-cat-members">২,৪৫০ সদস্য</div></div>
+          <div class="forum-cat-check">✓</div>
+        </div>
+        <div class="forum-cat" onclick="toggleForumCat(this)">
+          <div class="forum-cat-icon" style="background:var(--coral-pale)">💡</div>
+          <div class="forum-cat-info"><div class="forum-cat-name">ফিচার অনুরোধ</div><div class="forum-cat-members">১,৮২০ সদস্য</div></div>
+          <div class="forum-cat-check">✓</div>
+        </div>
+        <div class="forum-cat" onclick="toggleForumCat(this)">
+          <div class="forum-cat-icon" style="background:var(--amber-pale)">🎯</div>
+          <div class="forum-cat-info"><div class="forum-cat-name">ক্রিয়েটর কমিউনিটি</div><div class="forum-cat-members">৩,১০০ সদস্য</div></div>
+          <div class="forum-cat-check">✓</div>
+        </div>
+        <div class="forum-cat" onclick="toggleForumCat(this)">
+          <div class="forum-cat-icon" style="background:#ede9fe">🛡️</div>
+          <div class="forum-cat-info"><div class="forum-cat-name">নিরাপত্তা ও গোপনীয়তা</div><div class="forum-cat-members">৯৮০ সদস্য</div></div>
+          <div class="forum-cat-check">✓</div>
+        </div>
+        <div class="forum-cat" onclick="toggleForumCat(this)">
+          <div class="forum-cat-icon" style="background:#fce7f3">💬</div>
+          <div class="forum-cat-info"><div class="forum-cat-name">সাধারণ আলোচনা</div><div class="forum-cat-members">৫,২০০ সদস্য</div></div>
+          <div class="forum-cat-check">✓</div>
+        </div>
+      </div>
+    </div>
+    <div class="hm-footer">
+      <button class="hm-btn-cancel" onclick="closeModal('forumJoinModal')">বাতিল</button>
+      <button class="hm-btn-submit" onclick="joinForum()">যোগ দিন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LIVE CHAT MODAL ═══════ -->
+<div class="modal-overlay" id="liveChatModal" onclick="if(event.target===this)closeModal('liveChatModal')">
+  <div class="help-modal">
+    <div class="hm-header">
+      <span class="hm-title">💬 লাইভ চ্যাট</span>
+      <button class="hm-close" onclick="closeModal('liveChatModal')">&times;</button>
+    </div>
+    <div class="hm-body">
+      <div class="chat-status">
+        <div class="chat-status-dot"></div>
+        <span class="chat-status-text">সাপোর্ট এজেন্ট অনলাইনে — গড় অপেক্ষা: ২ মিনিট</span>
+      </div>
+      <div class="hm-field">
+        <label>আপনার নাম</label>
+        <input type="text" id="chatName" placeholder="নাম লিখুন..." />
+      </div>
+      <div class="hm-field">
+        <label>ইমেইল</label>
+        <input type="email" id="chatEmail" placeholder="email@example.com" />
+      </div>
+      <div class="hm-field">
+        <label>বিষয়</label>
+        <select id="chatSubject">
+          <option value="">বিষয় নির্বাচন করুন...</option>
+          <option>অ্যাকাউন্ট সমস্যা</option>
+          <option>পেমেন্ট সমস্যা</option>
+          <option>টেকনিক্যাল বাগ</option>
+          <option>গোপনীয়তা সমস্যা</option>
+          <option>অন্যান্য</option>
+        </select>
+      </div>
+      <div class="hm-field">
+        <label>বার্তা</label>
+        <textarea id="chatMsg" placeholder="আপনার সমস্যা বিস্তারিত লিখুন..." rows="3"></textarea>
+      </div>
+    </div>
+    <div class="hm-footer">
+      <button class="hm-btn-cancel" onclick="closeModal('liveChatModal')">বাতিল</button>
+      <button class="hm-btn-submit" onclick="startLiveChat()">চ্যাট শুরু করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ EMAIL MODAL ═══════ -->
+<div class="modal-overlay" id="emailModal" onclick="if(event.target===this)closeModal('emailModal')">
+  <div class="help-modal">
+    <div class="hm-header">
+      <span class="hm-title">📧 ইমেইল পাঠান</span>
+      <button class="hm-close" onclick="closeModal('emailModal')">&times;</button>
+    </div>
+    <div class="hm-body">
+      <div class="hm-field">
+        <label>প্রাপক</label>
+        <input type="email" value="support@jolshaa.com" readonly style="background:var(--border-light);cursor:not-allowed" />
+      </div>
+      <div class="hm-field">
+        <label>বিষয়</label>
+        <input type="text" id="emailSubject" placeholder="ইমেইলের বিষয় লিখুন..." />
+      </div>
+      <div class="hm-field">
+        <label>বার্তা</label>
+        <textarea id="emailBody" placeholder="আপনার বার্তা লিখুন..." rows="5"></textarea>
+      </div>
+    </div>
+    <div class="hm-footer">
+      <button class="hm-btn-cancel" onclick="closeModal('emailModal')">বাতিল</button>
+      <button class="hm-btn-submit" onclick="sendSupportEmail()">পাঠান</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PHONE MODAL ═══════ -->
+<div class="modal-overlay" id="phoneModal" onclick="if(event.target===this)closeModal('phoneModal')">
+  <div class="help-modal" style="max-width:380px">
+    <div class="hm-header">
+      <span class="hm-title">📱 ফোন যোগাযোগ</span>
+      <button class="hm-close" onclick="closeModal('phoneModal')">&times;</button>
+    </div>
+    <div class="hm-body">
+      <div class="phone-display">
+        <div class="phone-number">০৯৬০১-০০০০০০</div>
+        <div class="phone-label">সাপোর্ট হটলাইন — শনি-বৃহস্পতি, ৯:০০ AM - ৮:০০ PM</div>
+      </div>
+      <p style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid);text-align:center;line-height:1.6">নম্বরটি কপি করতে নিচের বাটনে ক্লিক করুন। সরাসরি কল করতে "কল করুন" বাটন ব্যবহার করুন।</p>
+    </div>
+    <div class="hm-footer" style="justify-content:center;gap:10px">
+      <button class="hm-btn-cancel" onclick="copyPhone()">📋 কপি করুন</button>
+      <button class="hm-btn-submit" onclick="callPhone()">📞 কল করুন</button>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8"/>
@@ -330,6 +330,383 @@
       .main { margin-left: 0; }
     }
     @media (max-width: 500px) { .nav-wordmark { display: none; } }
+
+    /* ═══════════ MODAL STYLES ═══════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      width: 480px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-family: var(--font-bn);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-light);
+      font-size: 18px;
+      transition: all 0.16s;
+    }
+    .modal-close:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: var(--coral-pale);
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-bn);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      border: none;
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: white;
+    }
+    .btn-teal:hover {
+      background: var(--teal-hover);
+    }
+    .btn-gold {
+      background: linear-gradient(135deg,var(--gold),var(--gold-light));
+      color: #1a1200;
+    }
+    .btn-gold:hover {
+      box-shadow: 0 4px 14px rgba(212,160,23,0.45);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-mid);
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-bn);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: var(--font-en);
+      font-size: 13px;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.16s;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(27,107,90,0.08);
+    }
+    .form-textarea {
+      font-family: var(--font-bn);
+      resize: vertical;
+    }
+    .form-hint {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    /* Payout Modal */
+    .payout-balance-card {
+      background: linear-gradient(135deg,var(--teal-xpale),var(--gold-pale));
+      border: 1px solid rgba(212,160,23,0.20);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .pbc-label {
+      font-family: var(--font-bn);
+      font-size: 12px;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+    .pbc-amount {
+      font-family: var(--font-en);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .pbc-hint {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pm-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .pm-option:hover {
+      border-color: rgba(27,107,90,0.3);
+    }
+    .pm-option.selected {
+      border-color: var(--teal);
+      background: var(--teal-xpale);
+    }
+    .pm-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pm-info {
+      flex: 1;
+    }
+    .pm-name {
+      font-family: var(--font-bn);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .pm-desc {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 1px;
+    }
+    .pm-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.16s;
+    }
+    .pm-option.selected .pm-check {
+      opacity: 1;
+    }
+    .payout-summary {
+      background: var(--off-white);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .ps-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-bn);
+      font-size: 12px;
+      color: var(--text-mid);
+      margin-bottom: 6px;
+    }
+    .ps-row:last-child {
+      margin-bottom: 0;
+    }
+    .ps-total {
+      font-weight: 700;
+      color: var(--teal);
+      font-size: 14px;
+    }
+    .ps-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0;
+    }
+
+    /* Tier Modal */
+    .tier-icons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ti-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--card-bg);
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .ti-btn:hover {
+      border-color: var(--teal);
+    }
+    .ti-btn.selected {
+      border-color: var(--gold);
+      background: var(--gold-pale);
+    }
+    .color-options {
+      display: flex;
+      gap: 8px;
+    }
+    .co-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .co-btn:hover {
+      transform: scale(1.1);
+    }
+    .co-btn.selected {
+      border-color: var(--text-dark);
+      box-shadow: 0 0 0 2px white;
+    }
+
+    /* CSV Modal */
+    .date-range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .date-range-row .form-input {
+      flex: 1;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cb-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-bn);
+      font-size: 12px;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .cb-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal);
+    }
+    .format-options {
+      display: flex;
+      gap: 8px;
+    }
+    .fo-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .fo-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .fo-btn.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+    .export-preview {
+      background: var(--off-white);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .ep-title {
+      font-family: var(--font-bn);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+    .ep-info {
+      display: flex;
+      gap: 6px;
+      font-family: var(--font-en);
+      font-size: 11px;
+      color: var(--text-light);
+    }
   </style>
 </head>
 <body>
@@ -340,6 +717,7 @@
     <div class="nav-logo-badge"><span>জ</span></div>
     <span class="nav-wordmark">Jolshaa</span>
   </a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <span class="nav-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
     <input type="text" placeholder="খুঁজুন... / Search..." onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'"/>
@@ -495,7 +873,7 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           স্ট্যাটস শেয়ার
         </button>
-        <button class="btn-payout-main" onclick="showToast('উত্তোলনের অনুরোধ পাঠানো হয়েছে!')">
+        <button class="btn-payout-main" onclick="openModal('payoutModal')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg>
           উত্তোলনের অনুরোধ করো
         </button>
@@ -524,7 +902,7 @@
         <div class="sc-label-bn">উত্তোলনযোগ্য ব্যালেন্স</div>
         <div class="sc-label-en">AVAILABLE BALANCE</div>
         <div class="sc-amount"><span class="sc-currency">৳</span>18,450</div>
-        <button class="btn-card-payout" onclick="showToast('পেআউট অনুরোধ পাঠানো হচ্ছে...')">
+        <button class="btn-card-payout" onclick="openModal('payoutModal')">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.8" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg>
           উত্তোলনের অনুরোধ করো
         </button>
@@ -715,7 +1093,7 @@
         <div class="sech-bn">তোমার সাবস্ক্রিপশন টায়ার</div>
         <div class="sech-en">Your Subscription Tiers · Active plans</div>
       </div>
-      <button class="btn-new-tier" onclick="showToast('নতুন টায়ার তৈরির ফর্ম খুলছে...')">
+      <button class="btn-new-tier" onclick="createNewTier()">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         নতুন টায়ার / New Tier
       </button>
@@ -734,7 +1112,7 @@
           <div class="tcs-item"><div class="tcs-val">৳14k</div><div class="tcs-lbl">মাসিক আয়</div></div>
         </div>
         <div class="tc-earning">🔒 এক্সক্লুসিভ পোস্ট + আর্লি অ্যাক্সেস</div>
-        <button class="btn-edit-tier" onclick="showToast('টায়ার সম্পাদনা করছেন...')">
+        <button class="btn-edit-tier" onclick="editTier('ব্রোঞ্জ সদস্য', 99)">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg>
           সম্পাদনা করো
         </button>
@@ -751,7 +1129,7 @@
           <div class="tcs-item"><div class="tcs-val">৳14.4k</div><div class="tcs-lbl">মাসিক আয়</div></div>
         </div>
         <div class="tc-earning">🎬 লাইভ সেশন + Q&amp;A + ব্যাজ</div>
-        <button class="btn-edit-tier" onclick="showToast('টায়ার সম্পাদনা করছেন...')">
+        <button class="btn-edit-tier" onclick="editTier('সিলভার সদস্য', 249)">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg>
           সম্পাদনা করো
         </button>
@@ -768,7 +1146,7 @@
           <div class="tcs-item"><div class="tcs-val">৳14.4k</div><div class="tcs-lbl">মাসিক আয়</div></div>
         </div>
         <div class="tc-earning">⭐ সব কিছু + সরাসরি মেসেজ + শাউটআউট</div>
-        <button class="btn-edit-tier" onclick="showToast('টায়ার সম্পাদনা করছেন...')">
+        <button class="btn-edit-tier" onclick="editTier('গোল্ড সদস্য', 599)">
           <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4z"/></svg>
           সম্পাদনা করো
         </button>
@@ -783,7 +1161,7 @@
           <div class="txnh-bn">সাম্প্রতিক লেনদেন</div>
           <div class="txnh-en">Recent Transactions</div>
         </div>
-        <button class="btn-export" onclick="showToast('CSV ফাইল ডাউনলোড হচ্ছে...')">
+        <button class="btn-export" onclick="openModal('csvModal')">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           CSV রপ্তানি করো
         </button>
@@ -838,6 +1216,187 @@
 
 <!-- Toast -->
 <div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap"></div>
+
+<!-- ═══════════ PAYOUT REQUEST MODAL ═══════════ -->
+<div id="payoutModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">উত্তোলনের অনুরোধ / Payout Request</div>
+      <button class="modal-close" onclick="closeModal('payoutModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="payout-balance-card">
+        <div class="pbc-label">উত্তোলনযোগ্য ব্যালেন্স / Available Balance</div>
+        <div class="pbc-amount">৳18,450</div>
+        <div class="pbc-hint">সর্বন্যূন উত্তোলন: ৳500</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">উত্তোলনের পরিমাণ (BDT)</label>
+        <input class="form-input" type="number" value="5000" min="500" max="18450" id="payoutAmount"/>
+        <div class="form-hint">Available: ৳18,450 · Minimum: ৳500</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">পেমেন্ট পদ্ধতি / Payment Method</label>
+        <div class="payment-methods">
+          <div class="pm-option selected" onclick="selectPayment(this)">
+            <div class="pm-icon" style="background:linear-gradient(135deg,#ec4899,#be185d);color:white;font-weight:800">b</div>
+            <div class="pm-info">
+              <div class="pm-name">bKash</div>
+              <div class="pm-desc">01712345678</div>
+            </div>
+            <div class="pm-check">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="pm-option" onclick="selectPayment(this)">
+            <div class="pm-icon" style="background:linear-gradient(135deg,#f97316,#c2410c);color:white;font-weight:800">N</div>
+            <div class="pm-info">
+              <div class="pm-name">Nagad</div>
+              <div class="pm-desc">01812345678</div>
+            </div>
+            <div class="pm-check">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+          <div class="pm-option" onclick="selectPayment(this)">
+            <div class="pm-icon" style="background:linear-gradient(135deg,var(--blue),#0369a1);color:white;font-weight:800">🏦</div>
+            <div class="pm-info">
+              <div class="pm-name">Bank Transfer</div>
+              <div class="pm-desc">DBBL · •••4521</div>
+            </div>
+            <div class="pm-check">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="payout-summary">
+        <div class="ps-row"><span>উত্তোলনের পরিমাণ</span><span id="psAmount">৳5,000</span></div>
+        <div class="ps-row"><span>প্রক্রিয়াকরণ ফি (2%)</span><span id="psFee">−৳100</span></div>
+        <div class="ps-divider"></div>
+        <div class="ps-row ps-total"><span>প্রাপ্য পরিমাণ</span><span id="psTotal">৳4,900</span></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('payoutModal')">বাতিল</button>
+        <button class="btn btn-gold" onclick="submitPayout()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v14m0 0l-4-4m4 4l4-4M3 18h18"/></svg>
+          উত্তোলন করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ NEW/EDIT TIER MODAL ═══════════ -->
+<div id="tierModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title" id="tierModalTitle">নতুন টায়ার তৈরি করো / Create New Tier</div>
+      <button class="modal-close" onclick="closeModal('tierModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">টায়ারের নাম / Tier Name</label>
+        <input class="form-input" type="text" placeholder="e.g., Platinum, Diamond" id="tierName"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group" style="flex:1">
+          <label class="form-label">মাসিক মূল্য (BDT)</label>
+          <input class="form-input" type="number" placeholder="৳" id="tierPrice"/>
+        </div>
+        <div class="form-group" style="flex:1">
+          <label class="form-label">বার্ষিক মূল্য (BDT)</label>
+          <input class="form-input" type="number" placeholder="Optional" id="tierYearly"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">বোনাস/সুবিধা / Benefits</label>
+        <textarea class="form-textarea" rows="3" placeholder="e.g., এক্সক্লুসিভ পোস্ট, লাইভ সেশন, শাউটআউট" id="tierBenefits"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">টায়ার আইকন / Tier Icon</label>
+        <div class="tier-icons">
+          <button class="ti-btn selected" onclick="selectTierIcon(this)">🥉</button>
+          <button class="ti-btn" onclick="selectTierIcon(this)">🥈</button>
+          <button class="ti-btn" onclick="selectTierIcon(this)">🏆</button>
+          <button class="ti-btn" onclick="selectTierIcon(this)">💎</button>
+          <button class="ti-btn" onclick="selectTierIcon(this)">👑</button>
+          <button class="ti-btn" onclick="selectTierIcon(this)">⭐</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">রঙ / Color Theme</label>
+        <div class="color-options">
+          <button class="co-btn selected" style="background:linear-gradient(135deg,#cd7f32,#e8a857)" onclick="selectTierColor(this)"></button>
+          <button class="co-btn" style="background:linear-gradient(135deg,#9ca3af,#d1d5db)" onclick="selectTierColor(this)"></button>
+          <button class="co-btn" style="background:linear-gradient(135deg,#D4A017,#F0C040)" onclick="selectTierColor(this)"></button>
+          <button class="co-btn" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)" onclick="selectTierColor(this)"></button>
+          <button class="co-btn" style="background:linear-gradient(135deg,#1B6B5A,#2a9678)" onclick="selectTierColor(this)"></button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('tierModal')">বাতিল</button>
+        <button class="btn btn-teal" onclick="saveTier()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          সংরক্ষণ করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CSV EXPORT MODAL ═══════════ -->
+<div id="csvModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">CSV রপ্তানি / Export Transactions</div>
+      <button class="modal-close" onclick="closeModal('csvModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">সময়কাল / Date Range</label>
+        <div class="date-range-row">
+          <input class="form-input" type="date" value="2025-06-01" id="csvStartDate"/>
+          <span style="color:var(--text-light)">—</span>
+          <input class="form-input" type="date" value="2025-07-31" id="csvEndDate"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">লেনদেনের ধরন / Transaction Type</label>
+        <div class="checkbox-group">
+          <label class="cb-label"><input type="checkbox" checked/> বিজ্ঞাপন আয় / Ad Revenue</label>
+          <label class="cb-label"><input type="checkbox" checked/> সাবস্ক্রিপশন / Subscriptions</label>
+          <label class="cb-label"><input type="checkbox" checked/> উপহার / Gifts</label>
+          <label class="cb-label"><input type="checkbox" checked/> পেআউট / Payouts</label>
+          <label class="cb-label"><input type="checkbox" checked/> বোনাস / Bonuses</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ফরম্যাট / Format</label>
+        <div class="format-options">
+          <button class="fo-btn selected" onclick="selectFormat(this)">CSV</button>
+          <button class="fo-btn" onclick="selectFormat(this)">Excel</button>
+          <button class="fo-btn" onclick="selectFormat(this)">PDF</button>
+        </div>
+      </div>
+      <div class="export-preview">
+        <div class="ep-title">প্রিভিউ / Preview</div>
+        <div class="ep-info">
+          <span>12 transactions found</span>
+          <span>·</span>
+          <span>Total: ৳14,230</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('csvModal')">বাতিল</button>
+        <button class="btn btn-teal" onclick="downloadCSV()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ডাউনলোড করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
   /* ─── Tab switcher ─── */
@@ -953,6 +1512,86 @@
   }
 
   window.addEventListener('DOMContentLoaded', buildChart);
+
+  /* ═══════════ MODAL FUNCTIONS ═══════════ */
+  function openModal(id) {
+    document.getElementById(id).style.display = 'flex';
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  function selectPayment(el) {
+    document.querySelectorAll('.pm-option').forEach(opt => opt.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function selectTierIcon(el) {
+    document.querySelectorAll('.ti-btn').forEach(btn => btn.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function selectTierColor(el) {
+    document.querySelectorAll('.co-btn').forEach(btn => btn.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function selectFormat(el) {
+    document.querySelectorAll('.fo-btn').forEach(btn => btn.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function updatePayoutSummary() {
+    const amount = parseInt(document.getElementById('payoutAmount').value) || 0;
+    const fee = Math.round(amount * 0.02);
+    const total = amount - fee;
+    document.getElementById('psAmount').textContent = '৳' + amount.toLocaleString();
+    document.getElementById('psFee').textContent = '−৳' + fee.toLocaleString();
+    document.getElementById('psTotal').textContent = '৳' + total.toLocaleString();
+  }
+
+  function submitPayout() {
+    const amount = document.getElementById('payoutAmount').value;
+    const method = document.querySelector('.pm-option.selected .pm-name').textContent;
+    showToast(`উত্তোলনের অনুরোধ পাঠানো হয়েছে: ৳${amount} → ${method}`);
+    closeModal('payoutModal');
+  }
+
+  function editTier(name, price) {
+    document.getElementById('tierModalTitle').textContent = 'টায়ার সম্পাদনা / Edit Tier';
+    document.getElementById('tierName').value = name;
+    document.getElementById('tierPrice').value = price;
+    openModal('tierModal');
+  }
+
+  function createNewTier() {
+    document.getElementById('tierModalTitle').textContent = 'নতুন টায়ার তৈরি করো / Create New Tier';
+    document.getElementById('tierName').value = '';
+    document.getElementById('tierPrice').value = '';
+    document.getElementById('tierYearly').value = '';
+    document.getElementById('tierBenefits').value = '';
+    openModal('tierModal');
+  }
+
+  function saveTier() {
+    const name = document.getElementById('tierName').value;
+    const price = document.getElementById('tierPrice').value;
+    if (!name || !price) {
+      showToast('টায়ারের নাম এবং মূল্য আবশ্যক');
+      return;
+    }
+    showToast(`টায়ার সংরক্ষিত হয়েছে: ${name} — ৳${price}/মাস`);
+    closeModal('tierModal');
+  }
+
+  function downloadCSV() {
+    showToast('CSV ফাইল ডাউনলোড হচ্ছে...');
+    closeModal('csvModal');
+  }
+
+  // Update payout amount listener
+  document.getElementById('payoutAmount').addEventListener('input', updatePayoutSummary);
 
   /* ─── Toast ─── */
   function showToast(msg) {

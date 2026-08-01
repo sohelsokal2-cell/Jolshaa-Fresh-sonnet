@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -146,6 +146,46 @@
     .sb-insight{padding:10px;border-radius:var(--radius-sm);background:linear-gradient(135deg,var(--teal-xpale),var(--gold-pale));margin-bottom:8px}
     .sb-insight-title{font-family:var(--font-bn);font-size:11px;font-weight:700;color:var(--teal);margin-bottom:4px}
     .sb-insight-text{font-family:var(--font-bn);font-size:11px;color:var(--text-mid);line-height:1.4}
+
+    /* ════════════════════ REPORT MODAL ════════════════════ */
+    .am-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .am-overlay.open{display:flex}
+    .am-modal{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,0.25);width:100%;max-width:440px;animation:amIn 0.25s ease;overflow:hidden}
+    @keyframes amIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .am-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border-light)}
+    .am-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark)}
+    .am-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.15s;font-size:16px}
+    .am-close:hover{background:var(--border)}
+    .am-body{padding:20px}
+    .am-field{margin-bottom:14px}
+    .am-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .am-field select,.am-field input{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;background:var(--off-white);transition:all 0.2s;appearance:none}
+    .am-field select:focus,.am-field input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .am-format-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .am-format-opt{padding:12px 8px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);text-align:center;cursor:pointer;transition:all 0.18s}
+    .am-format-opt:hover{border-color:var(--teal)}
+    .am-format-opt.selected{border-color:var(--teal);background:rgba(27,107,90,0.06)}
+    .am-format-opt .am-f-icon{font-size:22px;margin-bottom:4px}
+    .am-format-opt .am-f-label{font-family:var(--font-bn);font-size:11px;font-weight:600;color:var(--text-dark)}
+    .am-summary{padding:12px 14px;border-radius:10px;background:var(--off-white);font-family:var(--font-bn);font-size:12px;color:var(--text-mid);line-height:1.5}
+    .am-summary strong{color:var(--text-dark)}
+    .am-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--border-light)}
+    .am-btn-cancel{padding:9px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .am-btn-cancel:hover{background:var(--off-white)}
+    .am-btn-submit{padding:9px 20px;border-radius:10px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.26);transition:all 0.2s}
+    .am-btn-submit:hover{background:var(--teal-hover);transform:translateY(-1px)}
+
+    /* ════════════════════ REFRESH MODAL ════════════════════ */
+    .am-refresh-body{text-align:center;padding:32px 20px}
+    .am-refresh-spinner{width:48px;height:48px;border:4px solid var(--border-light);border-top-color:var(--teal);border-radius:50%;animation:amSpin 0.8s linear infinite;margin:0 auto 16px}
+    @keyframes amSpin{to{transform:rotate(360deg)}}
+    .am-refresh-text{font-family:var(--font-bn);font-size:14px;color:var(--text-dark);font-weight:600;margin-bottom:4px}
+    .am-refresh-sub{font-family:var(--font-bn);font-size:12px;color:var(--text-light)}
+    .am-refresh-done{display:none;text-align:center;padding:24px 20px}
+    .am-refresh-done .am-done-icon{width:48px;height:48px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:24px}
+    .am-refresh-done .am-done-text{font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--text-dark)}
+    .am-refresh-done .am-done-sub{font-family:var(--font-bn);font-size:12px;color:var(--text-light);margin-top:4px}
+
     @media(max-width:1100px){.sidebar-right{display:none}}
     @media(max-width:780px){.sidebar-left{transform:translateX(-100%)}.main{margin-left:0}}
     @media(max-width:500px){.nav-wordmark{display:none}.nav-search{display:none}.nav-center{display:none}}
@@ -155,6 +195,7 @@
 
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
     <input type="text" placeholder="খুঁজুন..."/>
@@ -200,11 +241,11 @@
         </div>
       </div>
       <div class="ph-right">
-        <button class="btn-secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+        <button class="btn-secondary" onclick="openReportModal()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           রিপোর্ট
         </button>
-        <button class="btn-primary" onclick="showToast('রিফ্রেশ করছে...')">
+        <button class="btn-primary" onclick="openRefreshModal()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
           রিফ্রেশ
         </button>
@@ -478,9 +519,119 @@
   </aside>
 </div>
 
+<!-- ═══════ REPORT MODAL ═══════ -->
+<div class="am-overlay" id="reportModal" onclick="if(event.target===this)closeReportModal()">
+  <div class="am-modal">
+    <div class="am-header">
+      <span class="am-title">📊 অডিয়েন্স রিপোর্ট</span>
+      <button class="am-close" onclick="closeReportModal()">&times;</button>
+    </div>
+    <div class="am-body">
+      <div class="am-field">
+        <label>রিপোর্ট ফরম্যাট</label>
+        <div class="am-format-grid">
+          <div class="am-format-opt selected" onclick="selectFormat(this)" data-format="pdf">
+            <div class="am-f-icon">📄</div>
+            <div class="am-f-label">PDF</div>
+          </div>
+          <div class="am-format-opt" onclick="selectFormat(this)" data-format="csv">
+            <div class="am-f-icon">📊</div>
+            <div class="am-f-label">CSV</div>
+          </div>
+          <div class="am-format-opt" onclick="selectFormat(this)" data-format="xlsx">
+            <div class="am-f-icon">📈</div>
+            <div class="am-f-label">Excel</div>
+          </div>
+        </div>
+      </div>
+      <div class="am-field">
+        <label>তারিখ পরিসীমা</label>
+        <select id="reportRange" onchange="updateReportSummary()">
+          <option value="7">গত ৭ দিন</option>
+          <option value="30" selected>গত ৩০ দিন</option>
+          <option value="90">গত ৩ মাস</option>
+          <option value="180">গত ৬ মাস</option>
+          <option value="365">গত ১ বছর</option>
+        </select>
+      </div>
+      <div class="am-summary" id="reportSummary">
+        <strong>সারসংক্ষেপ:</strong> আপনার অডিয়েন্সের গত ৩০ দিনের ডেটা PDF ফরম্যাটে ডাউনলোড হবে।
+      </div>
+    </div>
+    <div class="am-footer">
+      <button class="am-btn-cancel" onclick="closeReportModal()">বাতিল</button>
+      <button class="am-btn-submit" onclick="downloadReport()">ডাউনলোড করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ REFRESH MODAL ═══════ -->
+<div class="am-overlay" id="refreshModal">
+  <div class="am-modal">
+    <div class="am-refresh-body" id="refreshLoading">
+      <div class="am-refresh-spinner"></div>
+      <div class="am-refresh-text">ডেটা রিফ্রেশ হচ্ছে...</div>
+      <div class="am-refresh-sub">অনুগ্রহ করে অপেক্ষা করুন</div>
+    </div>
+    <div class="am-refresh-done" id="refreshDone">
+      <div class="am-done-icon">✓</div>
+      <div class="am-done-text">রিফ্রেশ সম্পন্ন!</div>
+      <div class="am-done-sub">সকল ডেটা আপডেট হয়েছে</div>
+    </div>
+  </div>
+</div>
+
 <div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap"></div>
 
 <script>
+  /* ─── Report Modal ─── */
+  let selectedFormat = 'pdf';
+  function openReportModal() {
+    selectedFormat = 'pdf';
+    document.querySelectorAll('.am-format-opt').forEach(el => el.classList.remove('selected'));
+    document.querySelector('.am-format-opt[data-format="pdf"]').classList.add('selected');
+    document.getElementById('reportRange').value = '30';
+    updateReportSummary();
+    document.getElementById('reportModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeReportModal() {
+    document.getElementById('reportModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function selectFormat(el) {
+    document.querySelectorAll('.am-format-opt').forEach(e => e.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedFormat = el.dataset.format;
+    updateReportSummary();
+  }
+  function updateReportSummary() {
+    const range = document.getElementById('reportRange').value;
+    const rangeText = { '7': '৭ দিন', '30': '৩০ দিন', '90': '৩ মাস', '180': '৬ মাস', '365': '১ বছর' };
+    document.getElementById('reportSummary').innerHTML = '<strong>সারসংক্ষেপ:</strong> আপনার অডিয়েন্সের গত ' + rangeText[range] + 'ের ডেটা ' + selectedFormat.toUpperCase() + ' ফরম্যাটে ডাউনলোড হবে।';
+  }
+  function downloadReport() {
+    closeReportModal();
+    showToast('📊 রিপোর্ট ডাউনলোড শুরু হয়েছে');
+  }
+
+  /* ─── Refresh Modal ─── */
+  function openRefreshModal() {
+    document.getElementById('refreshLoading').style.display = 'block';
+    document.getElementById('refreshDone').style.display = 'none';
+    document.getElementById('refreshModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      document.getElementById('refreshLoading').style.display = 'none';
+      document.getElementById('refreshDone').style.display = 'block';
+      setTimeout(() => {
+        document.getElementById('refreshModal').classList.remove('open');
+        document.body.style.overflow = '';
+        showToast('✅ ডেটা সফলভাবে রিফ্রেশ হয়েছে');
+      }, 1500);
+    }, 2200);
+  }
+
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';

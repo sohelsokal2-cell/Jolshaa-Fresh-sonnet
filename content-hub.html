@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -235,6 +235,54 @@
     .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
     .toast.show{opacity:1;visibility:visible}
 
+    /* ════════════════════ MODAL ════════════════════ */
+    .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .modal-overlay.show{display:flex}
+    .modal{background:var(--card-bg);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);width:90%;max-width:520px;max-height:85vh;overflow-y:auto}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border-light)}
+    .modal-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark)}
+    .modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--off-white);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-mid);transition:all 0.18s}
+    .modal-close:hover{background:var(--coral-pale);color:var(--coral)}
+    .modal-body{padding:18px 22px}
+    .modal-field{margin-bottom:16px}
+    .modal-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);margin-bottom:6px}
+    .modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .modal-field input:focus,.modal-field select:focus,.modal-field textarea:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .modal-field textarea{resize:vertical;min-height:80px}
+    .modal-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%231B6B5A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:11px}
+    .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid var(--border-light)}
+    .modal-btn-cancel{padding:10px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .modal-btn-cancel:hover{border-color:var(--text-light);background:var(--off-white)}
+    .modal-btn-confirm{padding:10px 18px;border-radius:10px;border:none;background:var(--teal);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(27,107,90,0.25)}
+    .modal-btn-confirm:hover{background:var(--teal-hover)}
+    .modal-btn-danger{padding:10px 18px;border-radius:10px;border:none;background:var(--coral);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(232,92,74,0.25)}
+    .modal-btn-danger:hover{background:#d14e3e}
+    .modal-btn-warn{padding:10px 18px;border-radius:10px;border:none;background:var(--amber);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(217,119,6,0.25)}
+    .modal-btn-warn:hover{background:#b45309}
+    .modal-btn-purple{padding:10px 18px;border-radius:10px;border:none;background:var(--purple);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(124,58,237,0.25)}
+    .modal-btn-purple:hover{background:#6d28d9}
+    .modal-content-preview{background:var(--off-white);border-radius:var(--radius-sm);border:1px solid var(--border-light);padding:14px;margin-bottom:16px}
+    .modal-content-type{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+    .modal-content-text{font-family:var(--font-bn);font-size:13px;color:var(--text-mid);line-height:1.6}
+    .modal-user-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border-light);margin-bottom:12px}
+    .modal-user-row:last-child{border-bottom:none;margin-bottom:0}
+    .modal-user-av{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;flex-shrink:0}
+    .modal-user-name{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .modal-user-meta{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:1px}
+    .modal-stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border-light)}
+    .modal-stat-row:last-child{border-bottom:none}
+    .modal-stat-label{font-family:var(--font-bn);font-size:12px;color:var(--text-mid)}
+    .modal-stat-val{font-family:var(--font-en);font-size:13px;font-weight:700;color:var(--text-dark)}
+    .scan-progress{margin:16px 0}
+    .scan-bar{height:8px;border-radius:4px;background:var(--border-light);overflow:hidden}
+    .scan-fill{height:100%;border-radius:4px;background:linear-gradient(to right,var(--teal),var(--teal-light));transition:width 0.5s ease;width:0%}
+    .scan-items{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+    .scan-item{display:flex;align-items:center;gap:8px;font-family:var(--font-bn);font-size:12px;color:var(--text-mid)}
+    .scan-item-icon{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0}
+    .scan-done{background:var(--teal-pale);color:var(--teal)}
+    .scan-pending{background:var(--amber-pale);color:var(--amber)}
+
     /* ════════════════════ RESPONSIVE ════════════════════ */
     @media(max-width:1100px){.sidebar-left{display:none}.feed-center{margin-left:0}.sidebar-right{display:none}}
     @media(max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr)}.rules-grid{grid-template-columns:1fr}.filter-bar{flex-direction:column;align-items:stretch}.filter-search{min-width:0}}
@@ -246,6 +294,7 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="কনটেন্ট খুঁজুন..." />
@@ -316,11 +365,11 @@
       <div class="page-subtitle">কনটেন্ট পর্যালোচনা, রিপোর্ট পরিচালনা ও প্ল্যাটফর্ম নিরাপত্তা / Content review, report management & platform safety</div>
     </div>
     <div class="header-actions">
-      <button class="header-btn secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+      <button class="header-btn secondary" onclick="openModal('reportDownloadModal')">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         রিপোর্ট
       </button>
-      <button class="header-btn primary" onclick="showToast('অটো-মড স্ক্যান শুরু হয়েছে!')">
+      <button class="header-btn primary" onclick="openModal('autoModScanModal')">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
         অটো-মড স্ক্যান
       </button>
@@ -442,15 +491,15 @@
           <span class="qi-report-category">📁 প্রতারণা / Scam</span>
         </div>
         <div class="qi-actions">
-          <button class="qi-btn remove" onclick="showToast('কনটেন্ট সরিয়ে ফেলা হয়েছে')">
+          <button class="qi-btn remove" onclick="openActionModal('কনটেন্ট সরিয়ে ফেলুন','আপনি কি নিশ্চিত এই কনটেন্টটি সরিয়ে ফেলতে চান?','কনটেন্ট সরিয়ে ফেলা হয়েছে','danger','পোস্ট','Post #847291','এই পণ্যটি কিনুন — ১০০% আসল এবং সবচেয়ে সস্তা মূল্যে...','করিম উদ্দিন','@karim_uddin','linear-gradient(135deg,#E85C4A,#d14e3e)','ক')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             সরিয়ে ফেলুন
           </button>
-          <button class="qi-btn warn" onclick="showToast('ব্যবহারকার়কে সতর্ক করা হয়েছে')">
+          <button class="qi-btn warn" onclick="openActionModal('সতর্কতা পাঠান','আপনি কি নিশ্চিত এই ব্যবহারকার়কে সতর্কতা পাঠাতে চান?','সতর্কতা পাঠানো হয়েছে','warn','পোস্ট','Post #847291','এই পণ্যটি কিনুন — ১০০% আসল এবং সবচেয়ে সস্তা মূল্যে...','করিম উদ্দিন','@karim_uddin','linear-gradient(135deg,#E85C4A,#d14e3e)','ক')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             সতর্কতা
           </button>
-          <button class="qi-btn escalate" onclick="showToast('অ্যাডমিনের কাছে পাঠানো হয়েছে')">
+          <button class="qi-btn escalate" onclick="openActionModal('এসকেলেট করুন','আপনি কি নিশ্চিত এই কনটেন্টটি অ্যাডমিনের কাছে পাঠাতে চান?','অ্যাডমিনের কাছে পাঠানো হয়েছে','purple','পোস্ট','Post #847291','এই পণ্যটি কিনুন — ১০০% আসল এবং সবচেয়ে সস্তা মূল্যে...','করিম উদ্দিন','@karim_uddin','linear-gradient(135deg,#E85C4A,#d14e3e)','ক')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
             এসকেলেট
           </button>
@@ -488,11 +537,11 @@
           <span class="qi-report-category">📁 অনুপযুক্ত কনটেন্ট</span>
         </div>
         <div class="qi-actions">
-          <button class="qi-btn approve" onclick="showToast('কনটেন্ট অনুমোদিত হয়েছে')">
+          <button class="qi-btn approve" onclick="openActionModal('কনটেন্ট অনুমোদন','আপনি কি নিশ্চিত এই কনটেন্টটি অনুমোদন করতে চান?','কনটেন্ট অনুমোদিত হয়েছে','confirm','ছবি','Image #329184','এই ছবিতে একটি সম্ভাব্য নগ্নতা বা অনুপযুক্ত কনটেন্ট দেখা যাচ্ছে...','নাসরিন আক্তার','@nasrinakter','linear-gradient(135deg,#7c3aed,#6d28d9)','ন')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
             অনুমোদন
           </button>
-          <button class="qi-btn remove" onclick="showToast('কনটেন্ট সরিয়ে ফেলা হয়েছে')">
+          <button class="qi-btn remove" onclick="openActionModal('কনটেন্ট সরিয়ে ফেলুন','আপনি কি নিশ্চিত এই কনটেন্টটি সরিয়ে ফেলতে চান?','কনটেন্ট সরিয়ে ফেলা হয়েছে','danger','ছবি','Image #329184','এই ছবিতে একটি সম্ভাব্য নগ্নতা বা অনুপযুক্ত কনটেন্ট দেখা যাচ্ছে...','নাসরিন আক্তার','@nasrinakter','linear-gradient(135deg,#7c3aed,#6d28d9)','ন')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             সরিয়ে ফেলুন
           </button>
@@ -529,11 +578,11 @@
           <span class="qi-report-category">📁 ভুল তথ্য / Misinformation</span>
         </div>
         <div class="qi-actions">
-          <button class="qi-btn approve" onclick="showToast('কনটেন্ট অনুমোদিত হয়েছে')">
+          <button class="qi-btn approve" onclick="openActionModal('কনটেন্ট অনুমোদন','আপনি কি নিশ্চিত এই কনটেন্টটি অনুমোদন করতে চান?','কনটেন্ট অনুমোদিত হয়েছে','confirm','কমেন্ট','Comment #912847','এই পোস্টে অনেক ভুল তথ্য আছে...','তানভীর আহমেদ','@tanveer_ahmed','linear-gradient(135deg,#D97706,#b45309)','ত')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
             অনুমোদন
           </button>
-          <button class="qi-btn warn" onclick="showToast('ব্যবহারকার়কে সতর্ক করা হয়েছে')">
+          <button class="qi-btn warn" onclick="openActionModal('সতর্কতা পাঠান','আপনি কি নিশ্চিত এই ব্যবহারকার়কে সতর্কতা পাঠাতে চান?','সতর্কতা পাঠানো হয়েছে','warn','কমেন্ট','Comment #912847','এই পোস্টে অনেক ভুল তথ্য আছে...','তানভীর আহমেদ','@tanveer_ahmed','linear-gradient(135deg,#D97706,#b45309)','ত')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             সতর্কতা
           </button>
@@ -571,7 +620,7 @@
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">Post #847102</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">১০ মিনিট আগে</span></td>
               <td><span class="status-badge status-pending"><span class="status-dot"></span>Pending</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('রিভিউ...')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm danger" onclick="showToast('সরিয়ে ফেলা হয়েছে')" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openReviewModal('সাইফুল ইসলাম','@saiful_islam · Post #847102','স','linear-gradient(135deg,#E85C4A,#d14e3e)','পোস্ট','Post #847102','স্প্যাম কনটেন্ট — একই লিঙ্ক বারবার পোস্ট করা হয়েছে। ৭ জন ব্যবহারকারী রিপোর্ট করেছেন।','৭','স্প্যাম / Spam','হাই')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm danger" onclick="openActionModal('কনটেন্ট সরিয়ে ফেলুন','আপনি কি নিশ্চিত এই কনটেন্টটি সরিয়ে ফেলতে চান?','কনটেন্ট সরিয়ে ফেলা হয়েছে','danger','পোস্ট','Post #847102','স্প্যাম কনটেন্ট','সাইফুল ইসলাম','@saiful_islam','linear-gradient(135deg,#E85C4A,#d14e3e)','স')" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">র</div><span class="td-name">রিমা খানম</span></div></td>
@@ -579,7 +628,7 @@
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">Comment #912801</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">২৫ মিনিট আগে</span></td>
               <td><span class="status-badge status-pending"><span class="status-dot"></span>Pending</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('রিভিউ...')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm danger" onclick="showToast('সরিয়ে ফেলা হয়েছে')" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openReviewModal('রিমা খানম','@rima_khanom · Comment #912801','র','linear-gradient(135deg,#7c3aed,#6d28d9)','কমেন্ট','Comment #912801','হিংসামূলক মন্তব্য — সাম্প্রদায়িক বৈষম্যমূলক কথা বলা হয়েছে।','২','হিংসা / Hate Speech','মিডিয়াম')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="btn-icon-sm danger" onclick="openActionModal('কনটেন্ট সরিয়ে ফেলুন','আপনি কি নিশ্চিত এই কনটেন্টটি সরিয়ে ফেলতে চান?','কনটেন্ট সরিয়ে ফেলা হয়েছে','danger','কমেন্ট','Comment #912801','হিংসামূলক মন্তব্য','রিমা খানম','@rima_khanom','linear-gradient(135deg,#7c3aed,#6d28d9)','র')" title="Remove"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#D97706,#b45309)">আ</div><span class="td-name">আব্দুল হক</span></div></td>
@@ -587,7 +636,7 @@
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">Post #846988</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">১ ঘণ্টা আগে</span></td>
               <td><span class="status-badge status-approved"><span class="status-dot"></span>Approved</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('বিস্তারিত...')" title="Details"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openDetailsModal('আব্দুল হক','@abdul_hak','আ','linear-gradient(135deg,#D97706,#b45309)','প্রতারণা / Scam','Post #846988','১ ঘণ্টা আগে','Approved','ফেইক অফার পোস্ট — ১০০% আসল দাবি করে প্রতারণা করার চেষ্টা')" title="Details"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#1B6B5A,#2a9678)">ম</div><span class="td-name">মাহমুদা বেগম</span></div></td>
@@ -595,7 +644,7 @@
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">Image #329012</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">২ ঘণ্টা আগে</span></td>
               <td><span class="status-badge status-removed"><span class="status-dot"></span>Removed</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('বিস্তারিত...')" title="Details"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openDetailsModal('মাহমুদা বেগম','@mahmuda_begum','ম','linear-gradient(135deg,#1B6B5A,#2a9678)','নগ্নতা / Nudity','Image #329012','২ ঘণ্টা আগে','Removed','অনুপযুক্ত ছবি — অটো-মড দিয়ে সনাক্ত করা হয়েছে')" title="Details"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#ec4899,#db2777)">জ</div><span class="td-name">জাহাঙ্গীর আলম</span></div></td>
@@ -603,7 +652,7 @@
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">Post #846855</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">৩ ঘণ্টা আগে</span></td>
               <td><span class="status-badge status-escalated"><span class="status-dot"></span>Escalated</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('বিস্তারিত...')" title="Details"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openDetailsModal('জাহাঙ্গীর আলম','@jahangir_alam','জ','linear-gradient(135deg,#ec4899,#db2777)','ভুল তথ্য / Misinfo','Post #846855','৩ ঘণ্টা আগে','Escalated','ভুল তথ্য ছড়ানো — ফ্যাক্ট-চেকে খারিজ করা হয়েছে')" title="Details"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></button></div></td>
             </tr>
           </tbody>
         </table>
@@ -634,21 +683,21 @@
               <td style="font-family:var(--font-bn);font-size:12px">লিঙ্ক স্প্যাম</td>
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">15 comments · same link</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">অটো</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="showToast('ব্লক করা হয়েছে')" title="Block"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="showToast('রিভিউ...')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="openActionModal('ব্যবহারকারী ব্লক করুন','আপনি কি নিশ্চিত এই ব্যবহারকারীকে ব্লক করতে চান?','ব্যবহারকারী ব্লক করা হয়েছে','danger','প্রোফাইল','বিজ্ঞাপন বট #47','লিংক স্প্যাম — ১৫টি কমেন্টে একই লিঙ্ক','বিজ্ঞাপন বট #47','@bot_47','linear-gradient(135deg,#E85C4A,#d14e3e)','ব')" title="Block"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="openReviewModal('বিজ্ঞাপন বট #47','@bot_47 · 15 comments','ব','linear-gradient(135deg,#E85C4A,#d14e3e)','প্রোফাইল','বিজ্ঞাপন বট #47','লিংক স্প্যাম — একই লিঙ্ক ১৫বার পোস্ট করা হয়েছে।','১৫','লিংক স্প্যাম','হাই')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#D97706,#b45309)">স</div><span class="td-name">স্প্যাম অ্যাকাউন্ট #12</span></div></td>
               <td style="font-family:var(--font-bn);font-size:12px">পেজ প্রমোশন</td>
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">8 posts · identical text</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">অটো</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="showToast('ব্লক করা হয়েছে')" title="Block"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="showToast('রিভিউ...')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="openActionModal('ব্যবহারকারী ব্লক করুন','আপনি কি নিশ্চিত এই ব্যবহারকারীকে ব্লক করতে চান?','ব্যবহারকারী ব্লক করা হয়েছে','danger','প্রোফাইল','স্প্যাম অ্যাকাউন্ট #12','পেজ প্রমোশন — ৮টি পোস্টে একই টেক্সট','স্প্যাম অ্যাকাউন্ট #12','@spam_12','linear-gradient(135deg,#D97706,#b45309)','স')" title="Block"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="openReviewModal('স্প্যাম অ্যাকাউন্ট #12','@spam_12 · 8 posts','স','linear-gradient(135deg,#D97706,#b45309)','প্রোফাইল','স্প্যাম অ্যাকাউন্ট #12','পেজ প্রমোশন — একই টেক্সট ৮বার পোস্ট করা হয়েছে।','৮','পেজ প্রমোশন','মিডিয়াম')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#7c3aed,#6d28d9)">ফ</div><span class="td-name">ফেইক অ্যাকাউন্ট #8</span></div></td>
               <td style="font-family:var(--font-bn);font-size:12px">ফেইক আইডি</td>
               <td style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">Profile · no photo, spam bio</td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">ইউজার</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="showToast('ব্লক করা হয়েছে')" title="Block"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="showToast('রিভিউ...')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="openActionModal('ব্যবহারকারী ব্লক করুন','আপনি কি নিশ্চিত এই ব্যবহারকারীকে ব্লক করতে চান?','ব্যবহারকারী ব্লক করা হয়েছে','danger','প্রোফাইল','ফেইক অ্যাকাউন্ট #8','ফেইক আইডি — ছবি নেই, স্প্যাম বায়ো','ফেইক অ্যাকাউন্ট #8','@fake_8','linear-gradient(135deg,#7c3aed,#6d28d9)','ফ')" title="Block"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="openReviewModal('ফেইক অ্যাকাউন্ট #8','@fake_8 · Profile','ফ','linear-gradient(135deg,#7c3aed,#6d28d9)','প্রোফাইল','ফেইক অ্যাকাউন্ট #8','ফেইক আইডি — ছবি নেই, স্প্যাম বায়ো।','১','ফেইক আইডি','লো')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
             </tr>
           </tbody>
         </table>
@@ -682,7 +731,7 @@
               <td style="font-family:var(--font-bn);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">"তোমাকে শেষ করব..." — ডাইরেক্ট মেসেজে হুমকি</td>
               <td><span class="qi-priority high" style="font-size:9px">🔴 হাই</span></td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">১৫ মিনিট আগে</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="showToast('অ্যাকাউন্ট ব্যান করা হয়েছে')" title="Ban"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="showToast('রিভিউ...')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm danger" onclick="openActionModal('ব্যবহারকারী ব্যান করুন','আপনি কি নিশ্চিত এই ব্যবহারকারীকে ব্যান করতে চান? এটি চূড়ান্ত অ্যাকশন।','ব্যবহারকারী ব্যান করা হয়েছে','danger','ডাইরেক্ট মেসেজ','মোহাম্মদ রফিক','"তোমাকে শেষ করব..." — ডাইরেক্ট মেসেজে হুমকি','মোহাম্মদ রফিক','@mohammad_rافیk','linear-gradient(135deg,#E85C4A,#d14e3e)','ম')" title="Ban"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button><button class="btn-icon-sm" onclick="openReviewModal('মোহাম্মদ রফিক','@mohammad_rafik · DM','ম','linear-gradient(135deg,#E85C4A,#d14e3e)','ডাইরেক্ট মেসেজ','DM #58291','"তোমাকে শেষ করব..." — ডাইরেক্ট মেসেজে শারীরিক হুমকি দেওয়া হয়েছে।','১','হুমকি / Threat','হাই')" title="Review"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#D97706,#b45309)">ত</div><span class="td-name">তাসনিম রহমান</span></div></td>
@@ -690,7 +739,7 @@
               <td style="font-family:var(--font-bn);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">গ্রুপ পোস্টে সাম্প্রদায়িক মন্তব্য</td>
               <td><span class="qi-priority medium" style="font-size:9px">🟡 মিডিয়াম</span></td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">৪৫ মিনিট আগে</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('সতর্কতা পাঠানো হয়েছে')" title="Warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button><button class="btn-icon-sm danger" onclick="showToast('অ্যাকাউন্ট সাসপেন্ড করা হয়েছে')" title="Suspend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openActionModal('সতর্কতা পাঠান','আপনি কি নিশ্চিত এই ব্যবহারকার়কে সতর্কতা পাঠাতে চান?','সতর্কতা পাঠানো হয়েছে','warn','গ্রুপ পোস্ট','তাসনিম রহমান','গ্রুপ পোস্টে সাম্প্রদায়িক মন্তব্য','তাসনিম রহমান','@tasnim_rahman','linear-gradient(135deg,#D97706,#b45309)','ত')" title="Warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button><button class="btn-icon-sm danger" onclick="openActionModal('ব্যবহারকারী সাসপেন্ড করুন','আপনি কি নিশ্চিত এই ব্যবহারকারীকে সাসপেন্ড করতে চান?','ব্যবহারকারী সাসপেন্ড করা হয়েছে','danger','গ্রুপ পোস্ট','তাসনিম রহমান','গ্রুপ পোস্টে সাম্প্রদায়িক মন্তব্য','তাসনিম রহমান','@tasnim_rahman','linear-gradient(135deg,#D97706,#b45309)','ত')" title="Suspend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></button></div></td>
             </tr>
             <tr>
               <td><div class="td-user"><div class="td-av" style="background:linear-gradient(135deg,#1B6B5A,#2a9678)">শ</div><span class="td-name">শাহরিয়ার কবির</span></div></td>
@@ -698,7 +747,7 @@
               <td style="font-family:var(--font-bn);font-size:12px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">কমেন্টে ব্যক্তিগত আক্রমণ ও অপমান</td>
               <td><span class="qi-priority low" style="font-size:9px">🟢 লো</span></td>
               <td><span style="font-family:var(--font-en);font-size:11px;color:var(--text-light)">২ ঘণ্টা আগে</span></td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('কমেন্ট মুছে ফেলা হয়েছে')" title="Remove Comment"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button><button class="btn-icon-sm" onclick="showToast('সতর্কতা পাঠানো হয়েছে')" title="Warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openActionModal('কমেন্ট মুছে ফেলুন','আপনি কি নিশ্চিত এই কমেন্টটি মুছে ফেলতে চান?','কমেন্ট মুছে ফেলা হয়েছে','confirm','কমেন্ট','শাহরিয়ার কবির','কমেন্টে ব্যক্তিগত আক্রমণ ও অপমান','শাহরিয়ার কবির','@shahriar_kabir','linear-gradient(135deg,#1B6B5A,#2a9678)','শ')" title="Remove Comment"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg></button><button class="btn-icon-sm" onclick="openActionModal('সতর্কতা পাঠান','আপনি কি নিশ্চিত এই ব্যবহারকার়কে সতর্কতা পাঠাতে চান?','সতর্কতা পাঠানো হয়েছে','warn','কমেন্ট','শাহরিয়ার কবির','কমেন্টে ব্যক্তিগত আক্রমণ ও অপমান','শাহরিয়ার কবির','@shahriar_kabir','linear-gradient(135deg,#1B6B5A,#2a9678)','শ')" title="Warn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button></div></td>
             </tr>
           </tbody>
         </table>
@@ -868,6 +917,194 @@
 <!-- TOAST -->
 <div class="toast" id="toast">অ্যাকশন সম্পন্ন হয়েছে!</div>
 
+<!-- ACTION CONFIRMATION MODAL -->
+<div class="modal-overlay" id="actionModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <div class="modal-title" id="actionTitle">অ্যাকশন নিশ্চিত করুন</div>
+      <button class="modal-close" onclick="closeModal('actionModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-content-preview" id="actionContentPreview">
+        <div class="modal-content-type">
+          <span class="qi-type-badge qtb-post" id="actionContentType">পোস্ট</span>
+          <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)" id="actionContentId">Post #847291</span>
+        </div>
+        <div class="modal-content-text" id="actionContentText">কনটেন্ট বিবরণ এখানে দেখা যাবে...</div>
+      </div>
+      <div class="modal-user-row">
+        <div class="modal-user-av" style="background:linear-gradient(135deg,#E85C4A,#d14e3e)" id="actionUserAv">ক</div>
+        <div>
+          <div class="modal-user-name" id="actionUserName">করিম উদ্দিন</div>
+          <div class="modal-user-meta" id="actionUserHandle">@karim_uddin</div>
+        </div>
+      </div>
+      <div id="actionExtraFields"></div>
+    </div>
+    <div class="modal-footer" id="actionFooter">
+      <button class="modal-btn-cancel" onclick="closeModal('actionModal')">বাতিল</button>
+      <button class="modal-btn-danger" id="actionConfirmBtn" onclick="confirmAction()">নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW CONTENT MODAL -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">কনটেন্ট রিভিউ</div>
+      <button class="modal-close" onclick="closeModal('reviewModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-user-row">
+        <div class="modal-user-av" style="background:linear-gradient(135deg,#E85C4A,#d14e3e)" id="reviewUserAv">স</div>
+        <div>
+          <div class="modal-user-name" id="reviewUserName">সাইফুল ইসলাম</div>
+          <div class="modal-user-meta" id="reviewUserMeta">@saiful_islam · Post #847102</div>
+        </div>
+      </div>
+      <div class="modal-content-preview">
+        <div class="modal-content-type">
+          <span class="qi-type-badge qtb-post" id="reviewContentType">পোস্ট</span>
+          <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)" id="reviewContentId">Post #847102</span>
+        </div>
+        <div class="modal-content-text" id="reviewContentText">কনটেন্টের পূর্ণ টেক্স্ট এখানে দেখা যাবে...</div>
+        <div class="qi-content-img" id="reviewContentImg" style="display:none">🖼️ [ছবি প্রিভিউ]</div>
+      </div>
+      <div class="modal-stat-row"><span class="modal-stat-label">রিপোর্ট সংখ্যা</span><span class="modal-stat-val" id="reviewReportCount">৭</span></div>
+      <div class="modal-stat-row"><span class="modal-stat-label">ক্যাটাগরি</span><span class="modal-stat-val" id="reviewCategory">প্রতারণা / Scam</span></div>
+      <div class="modal-stat-row"><span class="modal-stat-label">প্রায়োরিটি</span><span class="modal-stat-val" id="reviewPriority">হাই</span></div>
+      <div class="modal-field" style="margin-top:14px">
+        <label>মডারেটর নোট (ঐচ্ছিক)</label>
+        <textarea rows="2" placeholder="অতিরিক্ত নোট লিখুন..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('reviewModal')">বাতিল</button>
+      <button class="modal-btn-warn" onclick="closeModal('reviewModal');showToast('সতর্কতা পাঠানো হয়েছে')">সতর্কতা</button>
+      <button class="modal-btn-danger" onclick="closeModal('reviewModal');showToast('কনটেন্ট সরিয়ে ফেলা হয়েছে')">সরিয়ে ফেলুন</button>
+      <button class="modal-btn-confirm" onclick="closeModal('reviewModal');showToast('কনটেন্ট অনুমোদিত হয়েছে')">অনুমোদন</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT DETAILS MODAL -->
+<div class="modal-overlay" id="detailsModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">রিপোর্ট বিস্তারিত</div>
+      <button class="modal-close" onclick="closeModal('detailsModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-user-row">
+        <div class="modal-user-av" style="background:linear-gradient(135deg,#E85C4A,#d14e3e)" id="detailsUserAv">স</div>
+        <div>
+          <div class="modal-user-name" id="detailsUserName">সাইফুল ইসলাম</div>
+          <div class="modal-user-meta" id="detailsUserMeta">@saiful_islam</div>
+        </div>
+      </div>
+      <div class="modal-stat-row"><span class="modal-stat-label">রিপোর্টের কারণ</span><span class="modal-stat-val" id="detailsReason">স্প্যাম / Spam</span></div>
+      <div class="modal-stat-row"><span class="modal-stat-label">কনটেন্ট টাইপ</span><span class="modal-stat-val" id="detailsType">Post #847102</span></div>
+      <div class="modal-stat-row"><span class="modal-stat-label">তারিখ</span><span class="modal-stat-val" id="detailsDate">১০ মিনিট আগে</span></div>
+      <div class="modal-stat-row"><span class="modal-stat-label">স্ট্যাটাস</span><span class="modal-stat-val" id="detailsStatus">Pending</span></div>
+      <div class="modal-content-preview" style="margin-top:14px">
+        <div class="modal-content-text" id="detailsContentText">কনটেন্টের বিবরণ এখানে দেখা যাবে...</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('detailsModal')">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT DOWNLOAD MODAL -->
+<div class="modal-overlay" id="reportDownloadModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <div class="modal-title">রিপোর্ট ডাউনলোড</div>
+      <button class="modal-close" onclick="closeModal('reportDownloadModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>রিপোর্টের ধরন</label>
+        <select>
+          <option>মডারেশন সারসংক্ষেপ</option>
+          <option>কনটেন্ট রিপোর্ট</option>
+          <option>ব্যবহারকারী রিপোর্ট</option>
+          <option>অটো-মড পারফরম্যান্স</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>শুরুর তারিখ</label>
+          <input type="date"/>
+        </div>
+        <div class="modal-field">
+          <label>শেষ তারিখ</label>
+          <input type="date"/>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>ফরম্যাট</label>
+        <div style="display:flex;gap:8px">
+          <span class="filter-chip active" onclick="this.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">PDF</span>
+          <span class="filter-chip" onclick="this.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">CSV</span>
+          <span class="filter-chip" onclick="this.parentElement.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));this.classList.add('active')">Excel</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('reportDownloadModal')">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeModal('reportDownloadModal');showToast('রিপোর্ট ডাউনলোড শুরু হয়েছে!')">ডাউনলোড করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTO-MOD SCAN MODAL -->
+<div class="modal-overlay" id="autoModScanModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title">অটো-মড স্ক্যান</div>
+      <button class="modal-close" onclick="closeModal('autoModScanModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div style="text-align:center;padding:10px 0">
+        <div style="font-size:40px;margin-bottom:10px">🤖</div>
+        <div style="font-family:var(--font-bn);font-size:14px;font-weight:600;color:var(--text-dark)" id="scanStatus">স্ক্যান চলছে...</div>
+        <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:4px" id="scanSub">Scanning content for violations</div>
+      </div>
+      <div class="scan-progress">
+        <div class="scan-bar"><div class="scan-fill" id="scanFill"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:6px">
+          <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)" id="scanPercent">0%</span>
+          <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light)" id="scanCount">0 / 247 items</span>
+        </div>
+      </div>
+      <div class="scan-items" id="scanItems">
+        <div class="scan-item"><div class="scan-item-icon scan-pending">⏳</div>স্প্যাম ডিটেকশন...</div>
+        <div class="scan-item"><div class="scan-item-icon scan-pending">⏳</div>হিংসামূলক কনটেন্ট...</div>
+        <div class="scan-item"><div class="scan-item-icon scan-pending">⏳</div>প্রতারণা সনাক্তকরণ...</div>
+        <div class="scan-item"><div class="scan-item-icon scan-pending">⏳</div>অনুপযুক্ত কনটেন্ট...</div>
+        <div class="scan-item"><div class="scan-item-icon scan-pending">⏳</div>ভুল তথ্য ফিল্টার...</div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('autoModScanModal')">বন্ধ করুন</button>
+      <button class="modal-btn-confirm" id="scanStartBtn" onclick="startScan()">স্ক্যান শুরু করুন</button>
+    </div>
+  </div>
+</div>
+
 <script>
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -902,6 +1139,122 @@
       label.textContent = 'নিষ্ক্রিয় / Inactive';
       showToast('নিয়ম নিষ্ক্রিয় করা হয়েছে');
     }
+  }
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('open');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(function(m) {
+    m.addEventListener('click', function(e) {
+      if (e.target === m) m.classList.remove('open');
+    });
+  });
+
+  function openReviewModal(name, handle, initial, gradient, type, id, desc, reports, category, severity) {
+    document.getElementById('rv-name').textContent = name;
+    document.getElementById('rv-handle').textContent = handle;
+    var av = document.getElementById('rv-avatar');
+    av.textContent = initial;
+    av.style.background = gradient;
+    document.getElementById('rv-content-type').textContent = type;
+    document.getElementById('rv-content-id').textContent = id;
+    document.getElementById('rv-content-desc').textContent = desc;
+    document.getElementById('rv-report-count').textContent = reports;
+    document.getElementById('rv-category').textContent = category;
+    var sev = document.getElementById('rv-severity');
+    sev.textContent = severity;
+    sev.className = 'qi-priority ' + (severity === 'হাই' ? 'high' : severity === 'মিডিয়াম' ? 'medium' : 'low');
+    openModal('reviewModal');
+  }
+
+  function openActionModal(title, message, confirmMsg, btnType, contentType, contentId, contentDesc, userName, userHandle, userGradient, userInitial) {
+    document.getElementById('act-title').textContent = title;
+    document.getElementById('act-message').textContent = message;
+    document.getElementById('act-confirm-msg').textContent = confirmMsg;
+    var btn = document.getElementById('act-confirm-btn');
+    btn.className = 'modal-action-btn ' + btnType;
+    btn.setAttribute('data-type', btnType);
+    var det = document.getElementById('act-content-detail');
+    det.innerHTML = '<div class="act-detail-row"><span class="act-detail-label">Content Type</span><span class="act-detail-value">' + contentType + '</span></div>' +
+      '<div class="act-detail-row"><span class="act-detail-label">Content ID</span><span class="act-detail-value">' + contentId + '</span></div>' +
+      '<div class="act-detail-row"><span class="act-detail-label">Content</span><span class="act-detail-value">' + contentDesc + '</span></div>' +
+      '<div class="act-detail-row"><span class="act-detail-label">User</span><span class="act-detail-value">' + userName + ' · ' + userHandle + '</span></div>';
+    var av = document.getElementById('act-avatar');
+    av.textContent = userInitial;
+    av.style.background = userGradient;
+    openModal('actionModal');
+  }
+
+  function openDetailsModal(name, handle, initial, gradient, category, id, time, status, desc) {
+    document.getElementById('dt-name').textContent = name;
+    document.getElementById('dt-handle').textContent = handle;
+    var av = document.getElementById('dt-avatar');
+    av.textContent = initial;
+    av.style.background = gradient;
+    document.getElementById('dt-category').textContent = category;
+    document.getElementById('dt-id').textContent = id;
+    document.getElementById('dt-time').textContent = time;
+    document.getElementById('dt-desc').textContent = desc;
+    var st = document.getElementById('dt-status');
+    st.textContent = status;
+    var statusClass = status === 'Removed' ? 'status-removed' : status === 'Approved' ? 'status-approved' : status === 'Escalated' ? 'status-escalated' : 'status-pending';
+    st.className = 'status-badge ' + statusClass;
+    openModal('detailsModal');
+  }
+
+  var scanInterval = null;
+  function startScan() {
+    var bar = document.getElementById('scan-progress');
+    var pct = document.getElementById('scan-pct');
+    var items = document.getElementById('scan-items');
+    bar.style.width = '0%';
+    pct.textContent = '0%';
+    items.innerHTML = '<div class="scan-item scan-active"><span class="scan-check" style="color:var(--accent)">⟳</span><span class="scan-label">স্ক্যান শুরু হচ্ছে...</span><span class="scan-status" style="color:var(--accent)">Scanning</span></div>';
+    if (scanInterval) clearInterval(scanInterval);
+    var progress = 0;
+    var sections = [
+      { label: 'পোস্ট স্ক্যান করা হচ্ছে...', pctVal: 30, items: ['স্প্যাম ডিটেকশন', 'হিংসামূলক কনটেন্ট', 'ভুল তথ্য চেক'] },
+      { label: 'কমেন্ট স্ক্যান করা হচ্ছে...', pctVal: 60, items: ['বুলিং / হুমকি', 'স্প্যাম লিঙ্ক', 'অনুপযুক্ত ছবি'] },
+      { label: 'ইমেজ/ভিডিও স্ক্যান করা হচ্ছে...', pctVal: 85, items: ['NSFW কনটেন্ট', 'কপিরাইট ভায়োলেশন'] },
+      { label: 'স্ক্যান সম্পন্ন', pctVal: 100, items: [] }
+    ];
+    var secIdx = 0;
+    scanInterval = setInterval(function() {
+      if (secIdx >= sections.length) { clearInterval(scanInterval); scanInterval = null; return; }
+      var sec = sections[secIdx];
+      bar.style.width = sec.pctVal + '%';
+      pct.textContent = sec.pctVal + '%';
+      var lastItem = items.querySelector('.scan-item.scan-active');
+      if (lastItem) {
+        lastItem.classList.remove('scan-active');
+        lastItem.querySelector('.scan-check').textContent = '✓';
+        lastItem.querySelector('.scan-status').textContent = 'Done';
+        lastItem.querySelector('.scan-status').style.color = '#10b981';
+      }
+      sec.items.forEach(function(item) {
+        var el = document.createElement('div');
+        el.className = 'scan-item scan-active';
+        el.innerHTML = '<span class="scan-check" style="color:var(--accent)">⟳</span><span class="scan-label">' + item + '</span><span class="scan-status" style="color:var(--accent)">Scanning</span>';
+        items.appendChild(el);
+      });
+      if (sec.items.length === 0) {
+        var done = document.createElement('div');
+        done.className = 'scan-item scan-active';
+        done.innerHTML = '<span class="scan-check" style="color:#10b981">✓</span><span class="scan-label">' + sec.label + '</span><span class="scan-status" style="color:#10b981">Done</span>';
+        items.appendChild(done);
+      }
+      secIdx++;
+    }, 800);
+  }
+
+  function confirmAction(toastMsg) {
+    closeModal('actionModal');
+    showToast(toastMsg);
   }
 </script>
 

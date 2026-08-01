@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -66,7 +66,7 @@
     .sb-sahajjo-sub{font-family:var(--font-en);font-size:10px;opacity:0.7;margin-top:1px}
 
     /* RIGHT SIDEBAR */
-    .sidebar-right{width:var(--sidebar-r);position:fixed;top:var(--nav-h);right:0;bottom:0;overflow-y:auto;padding:12px 10px 24px;background:transparent}
+    .sidebar-right{width:var(--sidebar-r);position:fixed;top:var(--nav-h);right:0;bottom:0;overflow-y:auto;padding:12px 10px 24px;background:var(--card-bg);border-left:1px solid var(--border-light);z-index:100}
     .sb-right-card{background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:14px;margin-bottom:6px}
     .sb-right-title{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);margin-bottom:10px}
     .sb-tip-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border-light)}
@@ -81,7 +81,7 @@
     .sb-campaign-stat{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
 
     /* FEED CENTER */
-    .feed-center{margin-left:var(--sidebar-l);flex:1;padding:22px 18px 60px;display:flex;justify-content:center}
+    .feed-center{margin-left:var(--sidebar-l);margin-right:var(--sidebar-r);flex:1;padding:22px 18px 60px;display:flex;justify-content:center}
     .feed-inner{width:100%;max-width:960px}
 
     /* PAGE HEADER */
@@ -231,6 +231,40 @@
     .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
     .toast.show{opacity:1;visibility:visible}
 
+    /* MODAL */
+    .modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .modal-overlay.show{display:flex}
+    .modal{background:var(--card-bg);border-radius:var(--radius-xl);box-shadow:var(--shadow-card);width:90%;max-width:520px;max-height:85vh;overflow-y:auto}
+    .modal-header{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--border-light)}
+    .modal-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark)}
+    .modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--off-white);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-mid);transition:all 0.18s}
+    .modal-close:hover{background:var(--coral-pale);color:var(--coral)}
+    .modal-body{padding:18px 22px}
+    .modal-field{margin-bottom:16px}
+    .modal-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);margin-bottom:6px}
+    .modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .modal-field input:focus,.modal-field select:focus,.modal-field textarea:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .modal-field textarea{resize:vertical;min-height:80px}
+    .modal-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5l5 5 5-5' stroke='%231B6B5A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:11px}
+    .modal-field select option{background:var(--card-bg);color:var(--text-dark)}
+    .modal-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .modal-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 22px;border-top:1px solid var(--border-light)}
+    .modal-btn-cancel{padding:10px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .modal-btn-cancel:hover{border-color:var(--text-light);background:var(--off-white)}
+    .modal-btn-confirm{padding:10px 18px;border-radius:10px;border:none;background:var(--teal);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(27,107,90,0.25)}
+    .modal-btn-confirm:hover{background:var(--teal-hover)}
+    .modal-btn-danger{padding:10px 18px;border-radius:10px;border:none;background:var(--coral);font-family:var(--font-bn);font-size:13px;font-weight:700;color:white;cursor:pointer;transition:all 0.18s;box-shadow:0 3px 10px rgba(232,92,74,0.25)}
+    .modal-btn-danger:hover{background:#d14e3e}
+    .upload-zone{border:2px dashed var(--border);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:all 0.2s;background:var(--off-white)}
+    .upload-zone:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .upload-zone-icon{font-size:36px;margin-bottom:10px}
+    .upload-zone-text{font-family:var(--font-bn);font-size:13px;color:var(--text-mid)}
+    .upload-zone-hint{font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:4px}
+    .modal-chip-group{display:flex;flex-wrap:wrap;gap:8px}
+    .modal-chip{padding:8px 14px;border-radius:50px;border:1.5px solid var(--border);background:white;font-family:var(--font-bn);font-size:12px;font-weight:500;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .modal-chip:hover{border-color:var(--teal);color:var(--teal)}
+    .modal-chip.selected{background:var(--teal);border-color:var(--teal);color:white}
+
     /* STEP PROGRESS */
     .step-progress{display:flex;align-items:center;gap:0;margin-bottom:24px;background:var(--card-bg);border-radius:var(--radius-lg);border:1px solid var(--border-light);box-shadow:var(--shadow-sm);padding:16px 20px;overflow-x:auto}
     .step-item{display:flex;align-items:center;gap:8px;flex-shrink:0}
@@ -255,6 +289,7 @@
 <!-- NAVBAR -->
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="Search ads..." />
@@ -313,7 +348,7 @@
       <div class="page-subtitle">বিজ্ঞাপন প্রচারণা পরিচালনা এবং আয় ট্র্যাক করুন / Manage campaigns & track earnings</div>
     </div>
     <div class="header-actions">
-      <button class="header-btn secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+      <button class="header-btn secondary" onclick="openModal('reportModal')">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
         রিপোর্ট
       </button>
@@ -429,7 +464,7 @@
             <svg class="table-search-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
             <input type="text" placeholder="ক্যাম্পেইন খুঁজুন..." />
           </div>
-          <button class="btn-primary-sm" onclick="showToast('নতুন ক্যাম্পেইন তৈরি হচ্ছে...')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> নতুন ক্যাম্পেইন</button>
+          <button class="btn-primary-sm" onclick="openModal('newCampaignModal')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> নতুন ক্যাম্পেইন</button>
         </div>
       </div>
       <div style="overflow-x:auto">
@@ -440,25 +475,25 @@
               <td><span class="campaign-name">জলশা প্রিমিয়াম প্রমোশন</span></td>
               <td><span class="status-badge status-active"><span class="status-dot"></span>Active</span></td>
               <td style="font-family:var(--font-en)">৳৫০,০০০</td><td style="font-family:var(--font-en)">৳৩২,৪৫০</td><td style="font-family:var(--font-en)">৪.৫M</td><td style="font-family:var(--font-en)">৩২,৪৫০</td><td style="font-family:var(--font-en)">০.৭২%</td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('সম্পাদনা...')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon-sm" onclick="showToast('বিরতি...')" title="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openModal('editCampaignModal')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon-sm" onclick="openPauseResume('বিরতি','আপনি কি নিশ্চিত এই ক্যাম্পেইনটি বিরতি দিতে চান? বিরতির সময় বিজ্ঞাপন দেখানো বন্ধ থাকবে।','ক্যাম্পেইন বিরতি দেওয়া হয়েছে!')" title="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button></div></td>
             </tr>
             <tr>
               <td><span class="campaign-name">নতুন ফিচার লঞ্চ অ্যাড</span></td>
               <td><span class="status-badge status-active"><span class="status-dot"></span>Active</span></td>
               <td style="font-family:var(--font-en)">৳৩০,০০০</td><td style="font-family:var(--font-en)">৳১৮,২০০</td><td style="font-family:var(--font-en)">২.৮M</td><td style="font-family:var(--font-en)">২১,৮০০</td><td style="font-family:var(--font-en)">০.৭৮%</td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('সম্পাদনা...')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon-sm" onclick="showToast('বিরতি...')" title="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openModal('editCampaignModal')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon-sm" onclick="openPauseResume('বিরতি','আপনি কি নিশ্চিত এই ক্যাম্পেইনটি বিরতি দিতে চান? বিরতির সময় বিজ্ঞাপন দেখানো বন্ধ থাকবে।','ক্যাম্পেইন বিরতি দেওয়া হয়েছে!')" title="Pause"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg></button></div></td>
             </tr>
             <tr>
               <td><span class="campaign-name">ইভেন্ট প্রমোশন — লোকসংগীত উৎসব</span></td>
               <td><span class="status-badge status-paused"><span class="status-dot"></span>Paused</span></td>
               <td style="font-family:var(--font-en)">৳২০,০০০</td><td style="font-family:var(--font-en)">৳১২,৮০০</td><td style="font-family:var(--font-en)">১.৫M</td><td style="font-family:var(--font-en)">১০,২০০</td><td style="font-family:var(--font-en)">০.৬৮%</td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('সম্পাদনা...')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon-sm" onclick="showToast('চালু...')" title="Resume"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openModal('editCampaignModal')" title="Edit"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button><button class="btn-icon-sm" onclick="openPauseResume('চালু করুন','আপনি কি নিশ্চিত এই ক্যাম্পেইনটি পুনরায় চালু করতে চান?','ক্যাম্পেইন পুনরায় চালু হয়েছে!')" title="Resume"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></button></div></td>
             </tr>
             <tr>
               <td><span class="campaign-name">ব্র্যান্ড অ্যাওয়্যারনেস — জলশা কমিউনিটি</span></td>
               <td><span class="status-badge status-ended"><span class="status-dot"></span>Ended</span></td>
               <td style="font-family:var(--font-en)">৳৪০,০০০</td><td style="font-family:var(--font-en)">৳৪০,০০০</td><td style="font-family:var(--font-en)">৩.৭M</td><td style="font-family:var(--font-en)">২০,৭৮০</td><td style="font-family:var(--font-en)">০.৫৬%</td>
-              <td><div class="td-action"><button class="btn-icon-sm" onclick="showToast('পুনরায় চালু...')" title="Restart"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button></div></td>
+              <td><div class="td-action"><button class="btn-icon-sm" onclick="openPauseResume('পুনরায় চালু করুন','আপনি কি নিশ্চিত এই ক্যাম্পেইনটি পুনরায় চালু করতে চান?','ক্যাম্পেইন পুনরায় চালু হয়েছে!')" title="Restart"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg></button></div></td>
             </tr>
           </tbody>
         </table>
@@ -659,7 +694,7 @@
   <div class="tab-panel" id="panel-creative">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
       <div class="chart-title">🖼️ ক্রিয়েটিভ লাইব্রেরি / Creative Library</div>
-      <button class="btn-primary-sm" onclick="showToast('নতুন ক্রিয়েটিভ আপলোড হচ্ছে...')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> আপলোড</button>
+      <button class="btn-primary-sm" onclick="openModal('uploadCreativeModal')"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> আপলোড</button>
     </div>
     <div class="creative-grid">
       <div class="creative-card">
@@ -819,6 +854,206 @@
 <!-- TOAST -->
 <div class="toast" id="toast">অ্যাকশন সম্পন্ন হয়েছে!</div>
 
+<!-- NEW CAMPAIGN MODAL -->
+<div class="modal-overlay" id="newCampaignModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">নতুন ক্যাম্পেইন তৈরি করুন</div>
+      <button class="modal-close" onclick="closeModal('newCampaignModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>ক্যাম্পেইনের নাম *</label>
+        <input type="text" id="campaignName" placeholder="যেমন: জলশা প্রিমিয়াম প্রমোশন"/>
+      </div>
+      <div class="modal-field">
+        <label>ক্যাম্পেইনের উদ্দেশ্য</label>
+        <select id="campaignObjective">
+          <option>ব্র্যান্ড অ্যাওয়্যারনেস</option>
+          <option>ওয়েবসাইট ভিজিট</option>
+          <option>লিড জেনারেশন</option>
+          <option>অ্যাপ ইনস্টল</option>
+          <option>ভিডিও ভিউ</option>
+          <option>এনগেজমেন্ট</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>দৈনিক বাজেট</label>
+          <input type="text" placeholder="৳১,৫০০"/>
+        </div>
+        <div class="modal-field">
+          <label>মোট বাজেট</label>
+          <input type="text" placeholder="৳৫০,০০০"/>
+        </div>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>শুরুর তারিখ</label>
+          <input type="date"/>
+        </div>
+        <div class="modal-field">
+          <label>শেষ তারিখ</label>
+          <input type="date"/>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('newCampaignModal')">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeModal('newCampaignModal');showToast('ক্যাম্পেইন তৈরি হয়েছে!')">ক্যাম্পেইন তৈরি করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT CAMPAIGN MODAL -->
+<div class="modal-overlay" id="editCampaignModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">ক্যাম্পেইন সম্পাদনা</div>
+      <button class="modal-close" onclick="closeModal('editCampaignModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>ক্যাম্পেইনের নাম</label>
+        <input type="text" id="editCampaignName" value="জলশা প্রিমিয়াম প্রমোশন"/>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>দৈনিক বাজেট</label>
+          <input type="text" value="৳১,৫০০"/>
+        </div>
+        <div class="modal-field">
+          <label>মোট বাজেট</label>
+          <input type="text" value="৳৫০,০০০"/>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>স্ট্যাটাস</label>
+        <select id="editCampaignStatus">
+          <option value="active">Active</option>
+          <option value="paused">Paused</option>
+          <option value="ended">Ended</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('editCampaignModal')">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeModal('editCampaignModal');showToast('ক্যাম্পেইন আপডেট হয়েছে!')">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSE/RESUME CONFIRMATION MODAL -->
+<div class="modal-overlay" id="pauseResumeModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <div class="modal-title" id="pauseResumeTitle">ক্যাম্পেইন বিরতি</div>
+      <button class="modal-close" onclick="closeModal('pauseResumeModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p style="font-family:var(--font-bn);font-size:14px;color:var(--text-dark);line-height:1.6" id="pauseResumeMsg">
+        আপনি কি নিশ্চিত এই ক্যাম্পেইনটি বিরতি দিতে চান? বিরতির সময় বিজ্ঞাপন দেখানো বন্ধ থাকবে।
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('pauseResumeModal')">বাতিল</button>
+      <button class="modal-btn-confirm" id="pauseResumeBtn" onclick="closeModal('pauseResumeModal');showToast('ক্যাম্পেইন বিরতি দেওয়া হয়েছে!')">নিশ্চিত করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- UPLOAD CREATIVE MODAL -->
+<div class="modal-overlay" id="uploadCreativeModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">নতুন ক্রিয়েটিভ আপলোড</div>
+      <button class="modal-close" onclick="closeModal('uploadCreativeModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>ক্রিয়েটিভের নাম *</label>
+        <input type="text" placeholder="যেমন: প্রিমিয়াম প্রমোশন ব্যানার"/>
+      </div>
+      <div class="modal-field">
+        <label>ক্রিয়েটিভের ধরন</label>
+        <div class="modal-chip-group">
+          <span class="modal-chip selected" onclick="selectModalChip(this)">ইমেজ</span>
+          <span class="modal-chip" onclick="selectModalChip(this)">ভিডিও</span>
+          <span class="modal-chip" onclick="selectModalChip(this)">ক্যারোসেল</span>
+          <span class="modal-chip" onclick="selectModalChip(this)">স্টোরি</span>
+          <span class="modal-chip" onclick="selectModalChip(this)">টেক্সট</span>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>ফাইল আপলোড</label>
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+          <div class="upload-zone-icon">📁</div>
+          <div class="upload-zone-text">ফাইল আপলোড করতে ক্লিক করুন</div>
+          <div class="upload-zone-hint">JPG, PNG, MP4 — সর্বোচ্চ 10MB</div>
+        </div>
+        <input type="file" id="fileInput" style="display:none" accept="image/*,video/*"/>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('uploadCreativeModal')">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeModal('uploadCreativeModal');showToast('ক্রিয়েটিভ আপলোড হয়েছে!')">আপলোড করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- REPORT DOWNLOAD MODAL -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-header">
+      <div class="modal-title">রিপোর্ট ডাউনলোড</div>
+      <button class="modal-close" onclick="closeModal('reportModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-field">
+        <label>রিপোর্টের ধরন</label>
+        <select>
+          <option>সাপ্তাহিক পারফরম্যান্স</option>
+          <option>মাসিক আয়</option>
+          <option>অডিয়েন্স ইনসাইটস</option>
+          <option>ক্রিয়েটিভ পারফরম্যান্স</option>
+        </select>
+      </div>
+      <div class="modal-row">
+        <div class="modal-field">
+          <label>শুরুর তারিখ</label>
+          <input type="date"/>
+        </div>
+        <div class="modal-field">
+          <label>শেষ তারিখ</label>
+          <input type="date"/>
+        </div>
+      </div>
+      <div class="modal-field">
+        <label>ফরম্যাট</label>
+        <div class="modal-chip-group">
+          <span class="modal-chip selected" onclick="selectModalChip(this)">PDF</span>
+          <span class="modal-chip" onclick="selectModalChip(this)">CSV</span>
+          <span class="modal-chip" onclick="selectModalChip(this)">Excel</span>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-btn-cancel" onclick="closeModal('reportModal')">বাতিল</button>
+      <button class="modal-btn-confirm" onclick="closeModal('reportModal');showToast('রিপোর্ট ডাউনলোড শুরু হয়েছে!')">ডাউনলোড করুন</button>
+    </div>
+  </div>
+</div>
+
 <script>
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -884,6 +1119,34 @@
         // allow deselect for single select
       }
       this.classList.toggle('selected');
+    });
+  });
+
+  function openModal(id) {
+    document.getElementById(id).classList.add('show');
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+  }
+
+  function openPauseResume(title, msg, toastMsg) {
+    document.getElementById('pauseResumeTitle').textContent = title;
+    document.getElementById('pauseResumeMsg').textContent = msg;
+    const btn = document.getElementById('pauseResumeBtn');
+    btn.textContent = 'নিশ্চিত করুন';
+    btn.onclick = function() { closeModal('pauseResumeModal'); showToast(toastMsg); };
+    openModal('pauseResumeModal');
+  }
+
+  function selectModalChip(el) {
+    el.parentElement.querySelectorAll('.modal-chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) this.classList.remove('show');
     });
   });
 </script>

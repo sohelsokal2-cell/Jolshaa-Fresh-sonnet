@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -220,6 +220,55 @@
 
     /* Toast */
     #toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap}
+
+    /* Modal Overlay */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:900;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center}
+    .modal-overlay.active{display:flex}
+    .modal-box{background:var(--card-bg);border-radius:var(--radius-lg);width:92%;max-width:480px;max-height:85vh;overflow-y:auto;padding:24px;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.3)}
+    .modal-box::-webkit-scrollbar{width:5px}
+    .modal-box::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px}
+    .modal-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;border:none;background:var(--off-white);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:background 0.15s}
+    .modal-close:hover{background:var(--coral-pale);color:var(--coral)}
+    .modal-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark);margin-bottom:16px}
+    .modal-title-icon{display:inline-block;margin-right:8px}
+    .modal-field{margin-bottom:14px}
+    .modal-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .modal-field input,.modal-field select,.modal-field textarea{width:100%;padding:10px 12px;border-radius:var(--radius-sm);border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;background:var(--off-white);transition:border 0.15s}
+    .modal-field input:focus,.modal-field select:focus{outline:none;border-color:var(--teal)}
+    .modal-btn{width:100%;padding:11px;border-radius:var(--radius-sm);border:none;font-family:var(--font-bn);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.15s}
+    .modal-btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;box-shadow:0 2px 8px rgba(27,107,90,0.25)}
+    .modal-btn-primary:hover{opacity:0.9}
+    .modal-btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#1a1200;box-shadow:0 2px 8px rgba(212,160,23,0.3)}
+    .modal-btn-gold:hover{opacity:0.9}
+    .modal-btn-outline{background:var(--off-white);color:var(--text-mid);border:1.5px solid var(--border)}
+    .modal-btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+    .modal-info{font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.6}
+    .modal-divider{height:1px;background:var(--border-light);margin:16px 0}
+
+    /* Plan Comparison Table */
+    .compare-table{width:100%;border-collapse:collapse;margin-top:14px}
+    .compare-table th{font-family:var(--font-bn);font-size:12px;font-weight:700;color:var(--text-dark);padding:10px 8px;border-bottom:2px solid var(--border-light);text-align:center}
+    .compare-table th:first-child{text-align:left}
+    .compare-table td{padding:9px 8px;border-bottom:1px solid var(--border-light);font-family:var(--font-bn);font-size:12px;color:var(--text-mid);text-align:center}
+    .compare-table td:first-child{text-align:left;font-weight:600;color:var(--text-dark)}
+    .compare-table tr:last-child td{border-bottom:none}
+    .compare-check{color:var(--teal);font-weight:700}
+    .compare-cross{color:var(--coral);font-weight:700}
+    .compare-highlight{background:var(--gold-pale)}
+
+    /* Billing History Modal */
+    .bh-item{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--radius-sm);border:1px solid var(--border-light);background:var(--off-white);margin-bottom:10px}
+    .bh-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .bh-info{flex:1}
+    .bh-title{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark)}
+    .bh-meta{font-family:var(--font-en);font-size:10.5px;color:var(--text-light);margin-top:2px}
+    .bh-amount{font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark);flex-shrink:0}
+    .bh-status{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:12px;font-family:var(--font-en);font-size:9px;font-weight:700;flex-shrink:0}
+    .bh-status.paid{background:var(--green-pale);color:var(--green)}
+    .bh-status.pending{background:var(--amber-pale);color:var(--amber)}
+    .bh-status.refunded{background:var(--blue-pale);color:var(--blue)}
+    .bh-download{padding:4px 8px;border-radius:6px;border:1px solid var(--border-light);background:var(--card-bg);font-family:var(--font-en);font-size:9px;font-weight:600;cursor:pointer;flex-shrink:0;transition:all 0.15s}
+    .bh-download:hover{border-color:var(--teal);color:var(--teal)}
   </style>
 </head>
 <body>
@@ -230,6 +279,7 @@
     <div class="nav-logo-badge"><span>জ</span></div>
     <div class="nav-wordmark">Jolshaa</div>
   </a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="Search Jolshaa..." />
@@ -278,11 +328,11 @@
         </div>
       </div>
       <div class="ph-right">
-        <button class="btn-secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+        <button class="btn-secondary" onclick="openModal2('reportModal')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           রিপোর্ট
         </button>
-        <button class="btn-primary" onclick="showToast('প্রিমিয়াম প্ল্যানে আপগ্রেড করুন!')">
+        <button class="btn-primary" onclick="selectPlan('Pro','199')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           আপগ্রেড
         </button>
@@ -299,11 +349,11 @@
         <div class="ss-title">বর্তমান প্ল্যান: ফ্রি</div>
         <div class="ss-desc">আপনি এখন ফ্রি প্ল্যানে আছেন। প্রিমিয়াম ফিচার আনলক করতে আপগ্রেড করুন।</div>
         <div class="ss-actions">
-          <button class="ss-action-btn gold" onclick="showToast('প্রিমিয়াম প্ল্যান দেখুন...')">
+          <button class="ss-action-btn gold" onclick="selectPlan('Pro','199')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             প্রিমিয়ামে আপগ্রেড
           </button>
-          <button class="ss-action-btn" onclick="showToast('প্ল্যান তুলনা দেখুন...')">
+          <button class="ss-action-btn" onclick="openModal2('compareModal')">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
             প্ল্যান তুলনা
           </button>
@@ -499,7 +549,7 @@
             <div class="sc-title-en">Billing History</div>
           </div>
         </div>
-        <button class="ss-action-btn" onclick="showToast('সব বিলিং দেখাচ্ছে...')">সব দেখুন</button>
+        <button class="ss-action-btn" onclick="openModal2('billingHistModal')">সব দেখুন</button>
       </div>
       <div class="sc-body" style="padding:0;overflow-x:auto">
         <table class="billing-table">
@@ -574,6 +624,128 @@
     </div>
 
   </main>
+</div>
+
+<!-- MODAL: Billing Report -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal2('reportModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">📊</span> বিলিং রিপোর্ট</div>
+    <div class="modal-field">
+      <label>রিপোর্টের ধরন</label>
+      <select>
+        <option>সম্পূর্ণ বিলিং রিপোর্ট</option>
+        <option>পেমেন্ট হিস্ট্রি</option>
+        <option>ইনভয়েস রিপোর্ট</option>
+        <option>সাবস্ক্রিপশন সারসংক্ষেপ</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>তারিখ পরিসীমা</label>
+      <select>
+        <option>গত ৩০ দিন</option>
+        <option>গত ৯০ দিন</option>
+        <option>গত বছর</option>
+        <option>সব সময়</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>ফরম্যাট</label>
+      <select>
+        <option>PDF</option>
+        <option>CSV</option>
+        <option>Excel</option>
+      </select>
+    </div>
+    <button class="modal-btn modal-btn-gold" onclick="closeModal2('reportModal');showToast('রিপোর্ট ডাউনলোড শুরু হয়েছে!')">📥 রিপোর্ট ডাউনলোড করুন</button>
+  </div>
+</div>
+
+<!-- MODAL: Plan Comparison -->
+<div class="modal-overlay" id="compareModal">
+  <div class="modal-box" style="max-width:560px">
+    <button class="modal-close" onclick="closeModal2('compareModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">📋</span> প্ল্যান তুলনা</div>
+    <div class="modal-info" style="margin-bottom:10px">সব প্ল্যানের ফিচার তুলনা করে আপনার জন্য সেরা প্ল্যান বেছে নিন।</div>
+    <div style="overflow-x:auto">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>ফিচার</th>
+            <th>ফ্রি</th>
+            <th class="compare-highlight">প্রো ⭐</th>
+            <th>বিজনেস 💼</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>মাসিক খরচ</td><td>৳০</td><td class="compare-highlight">৳১৯৯</td><td>৳৪৯৯</td></tr>
+          <tr><td>বন্ধু সীমা</td><td>৫ জন</td><td class="compare-highlight"><span class="compare-check">✓</span> অসীমিত</td><td><span class="compare-check">✓</span> অসীমিত</td></tr>
+          <tr><td>পোস্টিং</td><td>বেসিক</td><td class="compare-highlight"><span class="compare-check">✓</span> আনলিমিটেড</td><td><span class="compare-check">✓</span> আনলিমিটেড</td></tr>
+          <tr><td>প্রিমিয়াম কনটেন্ট</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>বিজ্ঞাপনমুক্ত</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>HD ভিডিও কল</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-check">✓</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>ব্যবসায়িক অ্যাকাউন্ট</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-cross">✕</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>অ্যানালিটিক্স</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-cross">✕</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>API অ্যাক্সেস</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-cross">✕</span></td><td><span class="compare-check">✓</span></td></tr>
+          <tr><td>অগ্রাধিকার সাপোর্ট</td><td><span class="compare-cross">✕</span></td><td class="compare-highlight"><span class="compare-cross">✕</span></td><td><span class="compare-check">✓</span> ২৪/৭</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="modal-btn modal-btn-outline" onclick="closeModal2('compareModal')" style="flex:1">বন্ধ করুন</button>
+      <button class="modal-btn modal-btn-gold" onclick="closeModal2('compareModal');selectPlan('Pro','199')" style="flex:1">⭐ প্রোতে আপগ্রেড</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Full Billing History -->
+<div class="modal-overlay" id="billingHistModal">
+  <div class="modal-box" style="max-width:520px">
+    <button class="modal-close" onclick="closeModal2('billingHistModal')">✕</button>
+    <div class="modal-title"><span class="modal-title-icon">📋</span> সম্পূর্ণ বিলিং ইতিহাস</div>
+    <div class="modal-field">
+      <label>ফিল্টার</label>
+      <select id="histFilter">
+        <option>সব</option>
+        <option>শুধু পেইড</option>
+        <option>শুধু পেন্ডিং</option>
+        <option>শুধু রিফান্ডেড</option>
+      </select>
+    </div>
+    <div id="billingHistList">
+      <div class="bh-item">
+        <div class="bh-icon" style="background:var(--teal-pale)">🆓</div>
+        <div class="bh-info">
+          <div class="bh-title">ফ্রি প্ল্যান</div>
+          <div class="bh-meta">২৯ জুলাই ২০২৬ · INV-001</div>
+        </div>
+        <div class="bh-amount">৳০</div>
+        <div class="bh-status paid">✓ Active</div>
+        <button class="bh-download" onclick="showToast('ইনভয়েস ডাউনলোড হচ্ছে...')">↓</button>
+      </div>
+      <div class="bh-item">
+        <div class="bh-icon" style="background:var(--gold-pale)">⭐</div>
+        <div class="bh-info">
+          <div class="bh-title">প্রো প্ল্যান (ডেমো)</div>
+          <div class="bh-meta">১ জুন ২০২৬ · INV-002</div>
+        </div>
+        <div class="bh-amount">৳১৯৯</div>
+        <div class="bh-status paid">✓ Paid</div>
+        <button class="bh-download" onclick="showToast('ইনভয়েস ডাউনলোড হচ্ছে...')">↓</button>
+      </div>
+      <div class="bh-item">
+        <div class="bh-icon" style="background:var(--amber-pale)">⏳</div>
+        <div class="bh-info">
+          <div class="bh-title">প্রো প্ল্যান (ডেমো)</div>
+          <div class="bh-meta">১ মে ২০২৬ · INV-003</div>
+        </div>
+        <div class="bh-amount">৳১৯৯</div>
+        <div class="bh-status pending">⏳ Pending</div>
+        <button class="bh-download" onclick="showToast('ইনভয়েস ডাউনলোড হচ্ছে...')">↓</button>
+      </div>
+    </div>
+    <button class="modal-btn modal-btn-outline" onclick="closeModal2('billingHistModal')" style="margin-top:10px">বন্ধ করুন</button>
+  </div>
 </div>
 
 <!-- Add Payment Method Modal -->
@@ -789,6 +961,19 @@ function confirmUpgrade() {
 function downloadInvoice(id) {
   showToast('ইনভয়েস #' + id + ' ডাউনলোড হচ্ছে...');
 }
+
+// New Modal Functions
+function openModal2(id) {
+  document.getElementById(id).classList.add('active');
+}
+function closeModal2(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+// Click outside to close all modal-overlays
+document.querySelectorAll('.modal-overlay').forEach(ov => {
+  ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('active'); });
+});
 
 // Update Stats
 function updateStats() {

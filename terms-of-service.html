@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ব্যবহারের শর্তাবলী — জলশা | Jolshaa Terms of Service</title>
+  <meta name="description" content="জলশা ব্যবহারের শর্তাবলী — প্ল্যাটফর্ম ব্যবহারের নিয়মকানুন, অধিকার ও দায়িত্ব।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* ════════════════════ NAVBAR ════════════════════ */
+    .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px; }
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    /* ════════════════════ PAGE BODY ════════════════════ */
+    .page-body { padding-top: var(--nav-h); }
+
+    /* ════════════════════ FEATURE HERO ════════════════════ */
+    .feature-hero {
+      background: linear-gradient(160deg, #f0fdf4 0%, #fef9ec 40%, #f5f0ff 70%, #f2f9f7 100%);
+      border-bottom: 1px solid var(--border-light); padding: 32px 28px 28px;
+      position: relative; overflow: hidden;
+    }
+    .feature-hero::before { content:''; position:absolute; right:-60px; top:-60px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(27,107,90,0.07) 0%, transparent 65%); }
+    .feature-hero::after  { content:''; position:absolute; left:5%; bottom:-80px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%); }
+    .fh-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .fh-icon {
+      width: 76px; height: 76px; border-radius: 22px; flex-shrink: 0;
+      background: white; border: 1.5px solid var(--border-light);
+      box-shadow: 0 6px 24px rgba(27,107,90,0.12), 0 2px 8px rgba(0,0,0,0.06);
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .fh-icon::after { content:''; position:absolute; inset:-4px; border-radius:26px; background: linear-gradient(135deg, rgba(27,107,90,0.10), rgba(124,58,237,0.08), rgba(232,92,74,0.08)); z-index:-1; filter:blur(4px); }
+    .fh-text { flex: 1; min-width: 220px; }
+    .fh-title { font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+    .fh-title-en { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--teal); display: block; margin-top: 2px; margin-bottom: 7px; }
+    .fh-sub { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; max-width: 500px; }
+    .fh-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-left: auto; flex-shrink: 0; }
+    .fh-badge-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .fh-badge-text { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--teal); }
+    .fh-badge-sub { font-family: var(--font-en); font-size: 9px; color: var(--text-light); margin-top: 1px; }
+
+    /* ════════════════════ BREADCRUMBS ════════════════════ */
+    .breadcrumbs { padding: 10px 20px; max-width: 1100px; margin: 0 auto; }
+    .breadcrumbs a { font-family: var(--font-bn); font-size: 12px; color: var(--teal); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .breadcrumbs span { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin: 0 6px; }
+
+    /* ════════════════════ CONTENT LAYOUT ════════════════════ */
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    /* Quick nav */
+    .quick-nav { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .qn-link { display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); text-decoration: none; font-family: var(--font-bn); font-size: 12.5px; font-weight: 500; color: var(--text-mid); transition: all 0.18s; box-shadow: var(--shadow-xs); }
+    .qn-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .qn-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+    /* Section card */
+    .section-card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+    .sc-header { display: flex; align-items: center; gap: 12px; padding: 20px 22px 16px; border-bottom: 1px solid var(--border-light); }
+    .sc-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .sci-1 { background: linear-gradient(135deg, var(--teal-pale), #d1fae5); }
+    .sci-2 { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+    .sci-3 { background: linear-gradient(135deg, var(--amber-pale), #fde68a); }
+    .sci-4 { background: linear-gradient(135deg, var(--purple-pale), #ddd6fe); }
+    .sci-5 { background: linear-gradient(135deg, var(--coral-pale), #fecdd3); }
+    .sci-6 { background: linear-gradient(135deg, #fce7f3, #fbcfe8); }
+    .sci-7 { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
+    .sci-8 { background: linear-gradient(135deg, #e0e7ff, #c7d2fe); }
+    .sci-9 { background: linear-gradient(135deg, #fef3c7, #fde68a); }
+    .sci-10 { background: linear-gradient(135deg, #f0fdf4, #d1fae5); }
+    .sc-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .sc-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .sc-body { padding: 18px 22px 22px; }
+    .sc-desc { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+
+    /* Info list */
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .info-item-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--teal-pale); }
+    .info-item-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .info-item-text strong { color: var(--text-dark); }
+
+    /* Clause list */
+    .clause-list { display: flex; flex-direction: column; gap: 14px; }
+    .clause-item { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .clause-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: var(--teal); color: white; font-family: var(--font-en); font-size: 12px; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+    .clause-title { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); display: inline; }
+    .clause-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-top: 8px; padding-left: 34px; }
+
+    /* Highlight box */
+    .highlight-box { padding: 16px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--teal); background: var(--teal-xpale); margin-bottom: 16px; }
+    .highlight-box.warning { border-left-color: var(--amber); background: var(--amber-pale); }
+    .highlight-box.danger { border-left-color: var(--coral); background: var(--coral-pale); }
+    .highlight-title { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .highlight-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+    /* Table */
+    .tos-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .tos-table th { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); text-align: left; padding: 10px 14px; background: var(--off-white); border-bottom: 2px solid var(--border); }
+    .tos-table td { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); padding: 10px 14px; border-bottom: 1px solid var(--border-light); }
+    .tos-table tr:last-child td { border-bottom: none; }
+    .tos-table tr:hover td { background: var(--teal-xpale); }
+
+    /* Accordion */
+    .accordion-item { border-bottom: 1px solid var(--border-light); }
+    .accordion-item:last-child { border-bottom: none; }
+    .accordion-trigger {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 22px; cursor: pointer; transition: background 0.15s; gap: 12px; width: 100%; border: none; background: transparent; text-align: left;
+    }
+    .accordion-trigger:hover { background: var(--off-white); }
+    .accordion-q-text { font-family: var(--font-bn); font-size: 14px; font-weight: 500; color: var(--text-dark); flex: 1; }
+    .accordion-arrow {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--off-white);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .accordion-item.open .accordion-arrow { background: var(--teal-pale); transform: rotate(180deg); }
+    .accordion-body {
+      max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+    }
+    .accordion-item.open .accordion-body { max-height: 800px; }
+    .accordion-inner {
+      padding: 0 22px 16px 22px;
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.7;
+    }
+
+    /* Effective date badge */
+    .effective-badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-bottom: 20px; }
+    .effective-badge-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .effective-badge-text { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--teal); }
+    .effective-badge-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    /* Print button */
+    .print-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); font-family: var(--font-bn); font-size: 12px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .print-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+
+    /* Footer */
+    .page-footer { background: var(--card-bg); border-top: 1px solid var(--border-light); padding: 20px 28px; text-align: center; }
+    .pf-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pf-link { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); text-decoration: none; transition: color 0.18s; }
+    .pf-link:hover { color: var(--teal); }
+    .pf-copy { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
+    /* Toast */
+    .toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;font-family:var(--font-bn);font-size:13px;padding:10px 20px;border-radius:50px;box-shadow:0 6px 20px rgba(0,0,0,0.25);z-index:1000;opacity:0;visibility:hidden;transition:all 0.3s}
+    .toast.show{opacity:1;visibility:visible}
+
+    /* Responsive */
+    @media(max-width:860px){.fh-inner{flex-direction:column;align-items:flex-start}.fh-badge{margin-left:0}.clause-text{padding-left:0}}
+    @media(max-width:600px){.nav-search{display:none}.nav-center{display:none}.nav-sahajjo span:last-child{display:none}.nav-sahajjo{padding:8px 12px}.feature-hero{padding:24px 16px 20px}.fh-title{font-size:22px}.content-wrap{padding:20px 14px 40px}.quick-nav{gap:6px}.qn-link{padding:7px 12px;font-size:11.5px}.tos-table{font-size:12px}.tos-table th,.tos-table td{padding:8px 10px}}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <a href="sitemap.html" title="সব পেজ" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">🗺️</a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="খুঁজুন..." />
+  </div>
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="friends.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-badge">3</span></a>
+    <a href="watch.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></a>
+    <a href="marketplace.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a href="groups.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></a>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span><span>সাহায্য চাই</span></a>
+  <div class="nav-right">
+    <a href="messenger.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-badge">2</span></a>
+    <a href="notifications.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-badge">5</span></a>
+    <div class="nav-avatar" onclick="window.location='profile.html'">স</div>
+  </div>
+</nav>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+<!-- FEATURE HERO -->
+<div class="feature-hero">
+  <div class="fh-inner">
+    <div class="fh-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    </div>
+    <div class="fh-text">
+      <div class="fh-title">ব্যবহারের শর্তাবলী<div class="fh-title-en">Terms of Service</div></div>
+      <div class="fh-sub">জলশা প্ল্যাটফর্ম ব্যবহার করে আপনি নিচের শর্তাবলী মেনে নিচ্ছেন। অনুগ্রহ করে মনোযোগ দিয়ে পড়ুন।</div>
+    </div>
+    <div class="fh-badge">
+      <div class="fh-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="fh-badge-text">আইনি নথি</div><div class="fh-badge-sub">Legal Document</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- BREADCRUMBS -->
+<div class="breadcrumbs">
+  <a href="newsfeed.html">হোম</a><span>›</span>
+  <a href="privacy-center.html">গোপনীয়তা ও নীতি</a><span>›</span>
+  <span style="color:var(--text-mid)">ব্যবহারের শর্তাবলী</span>
+</div>
+
+<!-- CONTENT -->
+<div class="content-wrap">
+
+  <!-- Effective Date -->
+  <div class="effective-badge">
+    <div class="effective-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+    <div><div class="effective-badge-text">কার্যকর তারিখ: ১ জানুয়ারি ২০২৫</div><div class="effective-badge-sub">Last Updated: January 1, 2025</div></div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div class="effective-badge" style="margin-bottom:0">
+      <div class="effective-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></div>
+      <div><div class="effective-badge-text">শর্তাবলী সংক্ষেপে</div><div class="effective-badge-sub">সারসংক্ষেপ দেখতে নিচে স্ক্রল করুন</div></div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+  </div>
+
+  <!-- Quick Nav -->
+  <div class="quick-nav">
+    <a href="#acceptance" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">✅</div>গ্রহণযোগ্যতা</a>
+    <a href="#eligibility" class="qn-link"><div class="qn-icon" style="background:#e0f2fe">👤</div>যোগ্যতা</a>
+    <a href="#account" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">🔑</div>অ্যাকাউন্ট</a>
+    <a href="#conduct" class="qn-link"><div class="qn-icon" style="background:var(--purple-pale)">⚖️</div>আচরণ</a>
+    <a href="#content" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">📝</div>কনটেন্ট</a>
+    <a href="#ip" class="qn-link"><div class="qn-icon" style="background:#fce7f3">💡</div>বৌদ্ধিক সম্পদ</a>
+    <a href="#liability" class="qn-link"><div class="qn-icon" style="background:#dcfce7">🛡️</div>দায়মুক্তি</a>
+    <a href="#termination" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">🚫</div>বিলোপন</a>
+    <a href="#disputes" class="qn-link"><div class="qn-icon" style="background:#e0e7ff">🏛️</div>বিরোধ সমাধান</a>
+    <a href="#changes" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">🔄</div>পরিবর্তন</a>
+    <a href="#contact" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">📞</div>যোগাযোগ</a>
+  </div>
+
+  <!-- Section 1: Acceptance -->
+  <div class="section-card" id="acceptance">
+    <div class="sc-header">
+      <div class="sc-icon sci-1">✅</div>
+      <div><div class="sc-title">১. শর্তাবলী গ্রহণযোগ্যতা</div><div class="sc-title-en">1. Acceptance of Terms</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box">
+        <div class="highlight-title">গুরুত্বপূর্ণ তথ্য</div>
+        <div class="highlight-text">জলশা ("প্ল্যাটফর্ম") ব্যবহার করে আপনি এই ব্যবহারের শর্তাবলী ("শর্তাবলী") সম্পূর্ণরূপে গ্রহণ ও সম্মত হচ্ছেন। আপনি যদি এই শর্তাবলীর কোনো অংশে সম্মত না হন, তাহলে অনুগ্রহ করে জলশা ব্যবহার করবেন না।</div>
+      </div>
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">1.1</span><span class="clause-title">সম্মতি</span></div>
+          <div class="clause-text">এই শর্তাবলী আপনার এবং জলশা ("আমরা", "আমাদের") এর মধ্যে একটি আইনি চুক্তি। জলশা অ্যাক্সেস বা ব্যবহার করে আপনি এই চুক্তির পক্ষ হচ্ছেন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">1.2</span><span class="clause-title">বয়সের সীমাবদ্ধতা</span></div>
+          <div class="clause-text">আপনাকে অবশ্যই ১৩ বছর বা তার বেশি বয়সী হতে হবে। ১৩ বছরের কম বয়সী ব্যবহারকারীদের অভিভাবকের সম্মতি প্রয়োজন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">1.3</span><span class="clause-title">বাংলাদেশ আইন</span></div>
+          <div class="clause-text">এই শর্তাবলী বাংলাদেশের আইন অনুযায়ী পরিচালিত হবে। কোনো বিরোধ হলে ঢাকার আদালতের একচেটিয়া এখতিয়ার থাকবে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Eligibility -->
+  <div class="section-card" id="eligibility">
+    <div class="sc-header">
+      <div class="sc-icon sci-2">👤</div>
+      <div><div class="sc-title">২. ব্যবহারকারীর যোগ্যতা</div><div class="sc-title-en">2. User Eligibility</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-item-icon">🎂</div>
+          <div class="info-item-text"><strong>বয়স:</strong> আপনাকে অবশ্যই কমপক্ষে ১৩ বছর বয়সী হতে হবে। ১৮ বছরের কম বয়সী ব্যবহারকারীদের অভিভাবকের অনুমতি প্রয়োজন।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">📋</div>
+          <div class="info-item-text"><strong>সত্য তথ্য:</strong> সাইনআপের সময় সঠিক ও সত্য তথ্য প্রদান করতে হবে। মিথ্যা তথ্য দিলে অ্যাকাউন্ট বিলোপ করা হতে পারে।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">⚖️</div>
+          <div class="info-item-text"><strong>আইনি ক্ষমতা:</strong> আপনাকে অবশ্যই আইনি ভাবে চুক্তি করার ক্ষমতাসম্পন্ন হতে হবে।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">🚫</div>
+          <div class="info-item-text"><strong>নিষিদ্ধ ব্যক্তি:</strong> যাদের আমাদের পূর্ববর্তী অ্যাকাউন্ট বিলোপ করা হয়েছে, তারা নতুন অ্যাকাউন্ট তৈরি করতে পারবেন না।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Account -->
+  <div class="section-card" id="account">
+    <div class="sc-header">
+      <div class="sc-icon sci-3">🔑</div>
+      <div><div class="sc-title">৩. অ্যাকাউন্ট দায়িত্ব</div><div class="sc-title-en">3. Account Responsibilities</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">3.1</span><span class="clause-title">পাসওয়ার্ড সুরক্ষা</span></div>
+          <div class="clause-text">আপনার পাসওয়ার্ড গোপনীয় রাখুন। আপনার অ্যাকাউন্টে অননুমোদিত ব্যবহার হলে আমাদের অবহিত করুন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">3.2</span><span class="clause-title">অ্যাকাউন্ট নিরাপত্তা</span></div>
+          <div class="clause-text">আপনার অ্যাকাউন্টের সমস্ত কার্যকলাপের দায়িত্ব আপনার। দুই-ফ্যাক্টর অথেনটিকেশন চালু করার পরামর্শ দেওয়া হচ্ছে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">3.3</span><span class="clause-title">একটি মাত্র অ্যাকাউন্ট</span></div>
+          <div class="clause-text">প্রতিটি ব্যবহারকারী শুধুমাত্র একটি অ্যাকাউন্ট রাখতে পারবেন। একাধিক অ্যাকাউন্ট তৈরি করলে সবগুলো বিলোপ করা হবে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">3.4</span><span class="clause-title">তথ্য হালনাগাদ</span></div>
+          <div class="clause-text">আপনার প্রোফাইল তথ্য সর্বদা আপডেট রাখুন। পুরনো বা মিথ্যা তথ্য থাকলে অ্যাকাউন্ট বন্ধ হতে পারে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Conduct -->
+  <div class="section-card" id="conduct">
+    <div class="sc-header">
+      <div class="sc-icon sci-4">⚖️</div>
+      <div><div class="sc-title">৪. অনুমোদিত ও নিষিদ্ধ আচরণ</div><div class="sc-title-en">4. Acceptable & Prohibited Conduct</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box">
+        <div class="highlight-title">নিষিদ্ধ কার্যকলাপ</div>
+        <div class="highlight-text">নিচের যেকোনো কার্যকলাপ করলে আপনার অ্যাকাউন্ড স্থায়ীভাবে বিলোপ করা হবে এবং আইনানুগ ব্যবস্থা নেওয়া হতে পারে।</div>
+      </div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🚫</div>
+          <div class="info-item-text"><strong>হুমকি ও হয়রানি:</strong> অন্যকে হুমকি দেওয়া, হয়রানি করা, ভয় দেখানো বা অপমান করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🔞</div>
+          <div class="info-item-text"><strong>অশ্লীল কনটেন্ট:</strong> অনুমতি ছাড়া অশ্লীল, যৌন বা সহিংস কনটেন্ট পোস্ট করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🎭</div>
+          <div class="info-item-text"><strong>প্রতারণা:</strong> ভুয়া অ্যাকাউন্ড তৈরি, অন্যের ছবি ব্যবহার, পরিচয় জালিয়াতি করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">📢</div>
+          <div class="info-item-text"><strong>স্প্যাম:</strong> অবাঞ্ছিত বিজ্ঞাপন, লিংক বা বার্তা প্রেরণ করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">⚖️</div>
+          <div class="info-item-text"><strong>আইন লঙ্ঘন:</strong> বাংলাদেশ বা আন্তর্জাতিক আইন লঙ্ঘনকারী কনটেন্ট পোস্ট করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🔓</div>
+          <div class="info-item-text"><strong>নিরাপত্তা লঙ্ঘন:</strong> হ্যাকিং, ভাইরাস ছড়ানো, সিস্টেমে অনুমতি ছাড়া প্রবেশ করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🔫</div>
+          <div class="info-item-text"><strong>অস্ত্র ও মাদক:</strong> অস্ত্র, মাদক বা বেআইনি পণ্যের প্রচার করা।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🏴</div>
+          <div class="info-item-text"><strong>সাম্প্রদায়িক উসকানি:</strong> জাতি, ধর্ম, লিঙ্গ বা বর্ণের ভিত্তিতে ঘৃণা ছড়ানো।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: Content -->
+  <div class="section-card" id="content">
+    <div class="sc-header">
+      <div class="sc-icon sci-5">📝</div>
+      <div><div class="sc-title">৫. কনটেন্ট সম্পর্কিত শর্তাবলী</div><div class="sc-title-en">5. Content Terms</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">5.1</span><span class="clause-title">কনটেন্টের মালিকানা</span></div>
+          <div class="clause-text">আপনি যে কনটেন্ট পোস্ট করেন তার মালিক আপনি। জলশা আপনার কনটেন্টের মালিকানা দাবি করে না। তবে প্ল্যাটফর্মে পোস্ট করে আপনি আমাদের সীমিত লাইসেন্স প্রদান করছেন (নিচে ৫.২ দেখুন)।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">5.2</span><span class="clause-title">লাইসেন্স</span></div>
+          <div class="clause-text">জলশা ব্যবহার করে আপনি আমাদের একটি বিশ্বব্যাপী, রয়্যালটিমুক্ত, স্থানান্তরযোগ্য লাইসেন্স প্রদান করছেন যাতে আপনার কনটেন্ট প্ল্যাটফর্মে প্রদর্শন, বিতরণ ও প্রচার করা যায়। আপনি যেকোনো সময় কনটেন্ট মুছে ফেলতে পারেন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">5.3</span><span class="clause-title">কনটেন্ট মডারেশন</span></div>
+          <div class="clause-text">আমরা শর্তাবলী লঙ্ঘনকারী কনটেন্ট সরিয়ে ফেলার অধিকার রাখি। তবে আমরা সব কনটেন্ট পর্যালোচনা করার দায়িত্ব নিই না।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">5.4</span><span class="clause-title">রিপোর্টিং</span></div>
+          <div class="clause-text">কোনো কনটেন্ট যদি শর্তাবলী লঙ্ঘন করে, তাহলে রিপোর্ট বাটনে ক্লিক করে জানাতে পারেন। আমরা ২৪ ঘণ্টার মধ্যে রিপোর্ট পর্যালোচনা করবো।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: Intellectual Property -->
+  <div class="section-card" id="ip">
+    <div class="sc-header">
+      <div class="sc-icon sci-6">💡</div>
+      <div><div class="sc-title">৬. বৌদ্ধিক সম্পদ অধিকার</div><div class="sc-title-en">6. Intellectual Property Rights</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">6.1</span><span class="clause-title">জলশার সম্পদ</span></div>
+          <div class="clause-text">জলশার লোগো, ডিজাইন, কোড, ফিচার এবং সমস্ত সফটওয়্যার জলশার বৌদ্ধিক সম্পদ। এগুলো কপি, পুনরুৎপাদন বা পরিবর্তন করা নিষিদ্ধ।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">6.2</span><span class="clause-title">কপিরাইট লঙ্ঘন</span></div>
+          <div class="clause-text">অন্যের কপিরাইটযুক্ত কনটেন্ট অনুমতি ছাড়া ব্যবহার করা যাবে না। কপিরাইট লঙ্ঘনের রিপোর্ট পেলে আমরা DMCA-অনুরূপ ব্যবস্থা গ্রহণ করবো।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">6.3</span><span class="clause-title">ফিডব্যাক</span></div>
+          <div class="clause-text">আপনি যদি জলশাকে পরামর্শ বা ফিডব্যাক দেন, সেটা আমাদের বিনামূল্যে ব্যবহার করার অধিকার থাকবে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: Liability -->
+  <div class="section-card" id="liability">
+    <div class="sc-header">
+      <div class="sc-icon sci-7">🛡️</div>
+      <div><div class="sc-title">৭. দায়মুক্তি ও সীমাবদ্ধতা</div><div class="sc-title-en">7. Disclaimer & Limitation of Liability</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box warning">
+        <div class="highlight-title">⚠️ গুরুত্বপূর্ণ সীমাবদ্ধতা</div>
+        <div class="highlight-text">জলশা "যেমন আছে" এবং "যেমন পাওয়া যায়" ভিত্তিতে প্রদান করা হয়। আমরা কোনো প্রকার গ্যারান্টি প্রদান করি না।</div>
+      </div>
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">7.1</span><span class="clause-title">সেবার অবস্থা</span></div>
+          <div class="clause-text">আমরা ২৪/৭ সেবা প্রদানের চেষ্টা করি, তবে রক্ষণাবেক্ষণ, আপডেট বা প্রযুক্তিগত সমস্যায় সাময়িক বিঘ্ন ঘটতে পারে। এতে আমরা দায়ী নই।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.2</span><span class="clause-title">তৃতীয় পক্ষের লিংক</span></div>
+          <div class="clause-text">জলশায় তৃতীয় পক্ষের ওয়েবসাইট বা সেবার লিংক থাকতে পারে। সেগুলোর জন্য আমরা দায়ী নই।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.3</span><span class="clause-title">ক্ষতিপূরণ</span></div>
+          <div class="clause-text">জলশা ব্যবহার করে আপনি যদি ক্ষতিগ্রস্ত হন (ডেটা হারানো, মানসিক ক্ষতি, অর্থনৈতিক ক্ষতি), আমরা সরাসরি বা পরোক্ষভাবে দায়ী নই।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.4</span><span class="clause-title">সর্বোচ্চ দায়</span></div>
+          <div class="clause-text">কোনো পরিস্থিতিতে জলশার সর্বোচ্চ দায় আপনার শেষ ১২ মাসের পেইড সাবস্ক্রিপশনের পরিমাণের চেয়ে বেশি হবে না।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 8: Termination -->
+  <div class="section-card" id="termination">
+    <div class="sc-header">
+      <div class="sc-icon sci-5">🚫</div>
+      <div><div class="sc-title">৮. অ্যাকাউন্ট বিলোপন ও সমাপ্তি</div><div class="sc-title-en">8. Account Termination</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">8.1</span><span class="clause-title">আপনি বিলোপ করতে পারেন</span></div>
+          <div class="clause-text">সেটিংস > অ্যাকাউন্ট > অ্যাকাউন্ট ডিলিট থেকে আপনি যেকোনো সময় আপনার অ্যাকাউন্ট স্থায়ীভাবে বিলোপ করতে পারবেন। ডিলিটের আগে ডেটা ডাউনলোড করে নিন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">8.2</span><span class="clause-title">জলশা বিলোপ করতে পারে</span></div>
+          <div class="clause-text">নিচের কোনো কারণে জলশা আপনার অ্যাকাউন্ড সতর্কতা ছাড়াই বিলোপ করতে পারে:<br>• শর্তাবলী গুরুতরভাবে লঙ্ঘন<br>• অন্যকে হুমকি দেওয়া বা ক্ষতি করা<br>• প্রতারণা বা জালিয়াতি<br>• ৬ মাসের বেশি নিষ্ক্রিয় থাকা</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">8.3</span><span class="clause-title">বিলোপনের পর</span></div>
+          <div class="clause-text">অ্যাকাউন্ট বিলোপ হলে আপনার সমস্ত ডেটা ৩০ দিনের মধ্যে মুছে যাবে। তবে কিছু তথ্য আইনি উদ্দেশ্যে সংরক্ষিত থাকতে পারে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">8.4</span><span class="clause-title">আপিল</span></div>
+          <div class="clause-text">ভুল বিলোপন হলে support@jolshaa.com-এ ইমেইল করে ১৫ দিনের মধ্যে আপিল করতে পারেন।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9: Disputes -->
+  <div class="section-card" id="disputes">
+    <div class="sc-header">
+      <div class="sc-icon sci-8">🏛️</div>
+      <div><div class="sc-title">৯. বিরোধ সমাধান</div><div class="sc-title-en">9. Dispute Resolution</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">9.1</span><span class="clause-title">আলোচনা</span></div>
+          <div class="clause-text">কোনো বিরোধ হলে প্রথমে support@jolshaa.com-এ ইমেইল করে আমাদের সাথে সমাধানের চেষ্টা করুন। আমরা ১৫ কর্মদিবসের মধ্যে উত্তর দেবো।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">9.2</span><span class="clause-title">মধ্যস্থতা</span></div>
+          <div class="clause-text">আলোচনায় সমাধান না হলে ঢাকায় মধ্যস্থতার মাধ্যমে সমাধান করা যেতে পারে। মধ্যস্থতার খরচ উভয় পক্ষ বহন করবে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">9.3</span><span class="clause-title">আদালত</span></div>
+          <div class="clause-text">মধ্যস্থতায়ও সমাধান না হলে বিষয়টি ঢাকার জেলা আদালতে নেওয়া যেতে পারে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 10: Changes -->
+  <div class="section-card" id="changes">
+    <div class="sc-header">
+      <div class="sc-icon sci-9">🔄</div>
+      <div><div class="sc-title">১০. শর্তাবলীর পরিবর্তন</div><div class="sc-title-en">10. Changes to Terms</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">10.1</span><span class="clause-title">আপডেট</span></div>
+          <div class="clause-text">আমরা যেকোনো সময় এই শর্তাবলী আপডেট করতে পারি। গুরুত্বপূর্ণ পরিবর্তন হলে ইমেইল বা প্ল্যাটফর্মে নোটিশ দেওয়া হবে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">10.2</span><span class="clause-title">কার্যকরী তারিখ</span></div>
+          <div class="clause-text">পরিবর্তনগুলো পোস্ট করার ৭ দিন পর কার্যকর হবে। এই সময়ের মধ্যে শর্তাবলী পড়ে নিতে পারেন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">10.3</span><span class="clause-title">অব্যাহতি</span></div>
+          <div class="clause-text">পরিবর্তন মানতে না চাইলে আপনার অ্যাকাউন্ট ডিলিট করার অধিকার রয়েছে। পরিবর্তনের পরও জলশা ব্যবহার করলে নতুন শর্তাবলী মান্য হবে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 11: Contact -->
+  <div class="section-card" id="contact">
+    <div class="sc-header">
+      <div class="sc-icon sci-10">📞</div>
+      <div><div class="sc-title">১১. যোগাযোগ তথ্য</div><div class="sc-title-en">11. Contact Information</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">এই শর্তাবলী সম্পর্কে কোনো প্রশ্ন থাকলে নিচের মাধ্যমে যোগাযোগ করুন:</div>
+      <table class="tos-table">
+        <thead>
+          <tr>
+            <th>বিষয়</th>
+            <th>তথ্য</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ইমেইল</strong></td>
+            <td>support@jolshaa.com</td>
+          </tr>
+          <tr>
+            <td><strong>আইনি বিভাগ</strong></td>
+            <td>legal@jolshaa.com</td>
+          </tr>
+          <tr>
+            <td><strong>গোপনীয়তা প্রশ্ন</strong></td>
+            <td>privacy@jolshaa.com</td>
+          </tr>
+          <tr>
+            <td><strong>ঠিকানা</strong></td>
+            <td>ঢাকা, বাংলাদেশ</td>
+          </tr>
+          <tr>
+            <td><strong>ওয়েবসাইট</strong></td>
+            <td>www.jolshaa.com</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Summary Box -->
+  <div class="highlight-box" style="margin-top:24px">
+    <div class="highlight-title">সারসংক্ষেপ</div>
+    <div class="highlight-text">
+      এই শর্তাবলীর মূল কথাগুলো হলো:<br><br>
+      ✅ জলশা ব্যবহার করে আপনি এই শর্তাবলী মেনে নিচ্ছেন<br>
+      ✅ কমপক্ষে ১৩ বছর বয়সী হতে হবে<br>
+      ✅ সত্য তথ্য দিতে হবে, একটি মাত্র অ্যাকাউন্ট রাখতে হবে<br>
+      ✅ হুমকি, হয়রানি, প্রতারণা, স্প্যাম করা যাবে না<br>
+      ✅ আপনার কনটেন্টের মালিক আপনি, তবে জলশাকে সীমিত লাইসেন্স দিচ্ছেন<br>
+      ✅ জলশা "যেমন আছে" ভিত্তিতে প্রদান করা হয়<br>
+      ✅ আপনি যেকোনো সময় অ্যাকাউন্ট ডিলিট করতে পারবেন<br>
+      ✅ বিরোধ হলে প্রথমে ইমেইল, তারপর মধ্যস্থতা, শেষে আদালত
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="pf-links">
+    <a href="terms-of-service.html" class="pf-link" style="color:var(--teal);font-weight:600">ব্যবহারের শর্তাবলী</a>
+    <a href="privacy-policy.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="privacy-center.html" class="pf-link">গোপনীয়তা কেন্দ্র</a>
+    <a href="community-guidelines.html" class="pf-link">কমিউনিটি নীতিমালা</a>
+    <a href="cookie-policy.html" class="pf-link">কুকি নীতি</a>
+    <a href="help-support.html" class="pf-link">সাহায্য ও সাপোর্ট</a>
+    <a href="newsfeed.html" class="pf-link">হোম</a>
+  </div>
+  <div class="pf-copy">&copy; 2025 Jolshaa. All rights reserved. Bangladesh.</div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+
+// Print
+document.querySelector('.print-btn').addEventListener('click', function() {
+  window.print();
+});
+</script>
+
+</body>
+</html>

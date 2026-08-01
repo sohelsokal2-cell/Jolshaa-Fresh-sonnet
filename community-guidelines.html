@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কমিউনিটি নীতিমালা — জলশা | Jolshaa Community Guidelines</title>
+  <meta name="description" content="জলশা কমিউনিটি নীতিমালা — নিরাপদ, সম্মানজনক ও অন্তর্ভুক্তিমূলক কমিউনিটি গড়ে তুলতে আমাদের নিয়মকানুন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px; }
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    .page-body { padding-top: var(--nav-h); }
+
+    .feature-hero {
+      background: linear-gradient(160deg, #f0fdf4 0%, #fef9ec 40%, #f5f0ff 70%, #f2f9f7 100%);
+      border-bottom: 1px solid var(--border-light); padding: 32px 28px 28px;
+      position: relative; overflow: hidden;
+    }
+    .feature-hero::before { content:''; position:absolute; right:-60px; top:-60px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(27,107,90,0.07) 0%, transparent 65%); }
+    .feature-hero::after  { content:''; position:absolute; left:5%; bottom:-80px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%); }
+    .fh-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .fh-icon { width: 76px; height: 76px; border-radius: 22px; flex-shrink: 0; background: white; border: 1.5px solid var(--border-light); box-shadow: 0 6px 24px rgba(27,107,90,0.12), 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; position: relative; }
+    .fh-icon::after { content:''; position:absolute; inset:-4px; border-radius:26px; background: linear-gradient(135deg, rgba(27,107,90,0.10), rgba(124,58,237,0.08), rgba(232,92,74,0.08)); z-index:-1; filter:blur(4px); }
+    .fh-text { flex: 1; min-width: 220px; }
+    .fh-title { font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+    .fh-title-en { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--teal); display: block; margin-top: 2px; margin-bottom: 7px; }
+    .fh-sub { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; max-width: 500px; }
+    .fh-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-left: auto; flex-shrink: 0; }
+    .fh-badge-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .fh-badge-text { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--teal); }
+    .fh-badge-sub { font-family: var(--font-en); font-size: 9px; color: var(--text-light); margin-top: 1px; }
+
+    .breadcrumbs { padding: 10px 20px; max-width: 1100px; margin: 0 auto; }
+    .breadcrumbs a { font-family: var(--font-bn); font-size: 12px; color: var(--teal); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .breadcrumbs span { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin: 0 6px; }
+
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    .quick-nav { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .qn-link { display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); text-decoration: none; font-family: var(--font-bn); font-size: 12.5px; font-weight: 500; color: var(--text-mid); transition: all 0.18s; box-shadow: var(--shadow-xs); }
+    .qn-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .qn-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+    .section-card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+    .sc-header { display: flex; align-items: center; gap: 12px; padding: 20px 22px 16px; border-bottom: 1px solid var(--border-light); }
+    .sc-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .sci-1{background:linear-gradient(135deg,var(--teal-pale),#d1fae5)}.sci-2{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}.sci-3{background:linear-gradient(135deg,var(--amber-pale),#fde68a)}.sci-4{background:linear-gradient(135deg,var(--purple-pale),#ddd6fe)}.sci-5{background:linear-gradient(135deg,var(--coral-pale),#fecdd3)}.sci-6{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}.sci-7{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}.sci-8{background:linear-gradient(135deg,#e0e7ff,#c7d2fe)}.sci-9{background:linear-gradient(135deg,#fef3c7,#fde68a)}.sci-10{background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
+    .sc-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .sc-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .sc-body { padding: 18px 22px 22px; }
+    .sc-desc { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .info-item-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--teal-pale); }
+    .info-item-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .info-item-text strong { color: var(--text-dark); }
+
+    .clause-list { display: flex; flex-direction: column; gap: 14px; }
+    .clause-item { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .clause-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: var(--teal); color: white; font-family: var(--font-en); font-size: 12px; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+    .clause-title { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); display: inline; }
+    .clause-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-top: 8px; padding-left: 34px; }
+
+    .highlight-box { padding: 16px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--teal); background: var(--teal-xpale); margin-bottom: 16px; }
+    .highlight-box.warning { border-left-color: var(--amber); background: var(--amber-pale); }
+    .highlight-box.danger { border-left-color: var(--coral); background: var(--coral-pale); }
+    .highlight-title { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .highlight-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+    .effective-badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-bottom: 20px; }
+    .effective-badge-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .effective-badge-text { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--teal); }
+    .effective-badge-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    .print-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); font-family: var(--font-bn); font-size: 12px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .print-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+
+    .tos-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .tos-table th { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); text-align: left; padding: 10px 14px; background: var(--off-white); border-bottom: 2px solid var(--border); }
+    .tos-table td { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); padding: 10px 14px; border-bottom: 1px solid var(--border-light); }
+    .tos-table tr:last-child td { border-bottom: none; }
+    .tos-table tr:hover td { background: var(--teal-xpale); }
+
+    .severity-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 50px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .sev-zero { background: #dcfce7; color: #16a34a; }
+    .sev-low { background: #fef3c7; color: #d97706; }
+    .sev-mid { background: #fed7aa; color: #ea580c; }
+    .sev-high { background: #fecdd3; color: #dc2626; }
+    .sev-crit { background: #fee2e2; color: #991b1b; }
+
+    .page-footer { background: var(--card-bg); border-top: 1px solid var(--border-light); padding: 20px 28px; text-align: center; }
+    .pf-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pf-link { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); text-decoration: none; transition: color 0.18s; }
+    .pf-link:hover { color: var(--teal); }
+    .pf-copy { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
+    @media(max-width:860px){.fh-inner{flex-direction:column;align-items:flex-start}.fh-badge{margin-left:0}.clause-text{padding-left:0}}
+    @media(max-width:600px){.nav-search{display:none}.nav-center{display:none}.nav-sahajjo span:last-child{display:none}.nav-sahajjo{padding:8px 12px}.feature-hero{padding:24px 16px 20px}.fh-title{font-size:22px}.content-wrap{padding:20px 14px 40px}.quick-nav{gap:6px}.qn-link{padding:7px 12px;font-size:11.5px}.tos-table th,.tos-table td{padding:8px 10px}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <a href="sitemap.html" title="সব পেজ" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">🗺️</a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="খুঁজুন..." />
+  </div>
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="friends.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-badge">3</span></a>
+    <a href="watch.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg></a>
+    <a href="marketplace.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a href="groups.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></a>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span><span>সাহায্য চাই</span></a>
+  <div class="nav-right">
+    <a href="messenger.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-badge">2</span></a>
+    <a href="notifications.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-badge">5</span></a>
+    <div class="nav-avatar" onclick="window.location='profile.html'">স</div>
+  </div>
+</nav>
+
+<div class="page-body">
+
+<div class="feature-hero">
+  <div class="fh-inner">
+    <div class="fh-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+    </div>
+    <div class="fh-text">
+      <div class="fh-title">কমিউনিটি নীতিমালা<div class="fh-title-en">Community Guidelines</div></div>
+      <div class="fh-sub">নিরাপদ, সম্মানজনক ও অন্তর্ভুক্তিমূলক কমিউনিটি গড়ে তুলতে আমাদের শেয়ারকৃত মূল্যবোধ ও নিয়মকানুন।</div>
+    </div>
+    <div class="fh-badge">
+      <div class="fh-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="fh-badge-text">কমিউনিটি সুরক্ষা</div><div class="fh-badge-sub">Community Safety</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumbs">
+  <a href="newsfeed.html">হোম</a><span>›</span>
+  <span style="color:var(--text-mid)">কমিউনিটি নীতিমালা</span>
+</div>
+
+<div class="content-wrap">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div class="effective-badge" style="margin-bottom:0">
+      <div class="effective-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div><div class="effective-badge-text">কার্যকর তারিখ: ১ জানুয়ারি ২০২৫</div><div class="effective-badge-sub">Last Updated: January 1, 2025</div></div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+  </div>
+
+  <div class="quick-nav">
+    <a href="#mission" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">🎯</div>আমাদের মিশন</a>
+    <a href="#respect" class="qn-link"><div class="qn-icon" style="background:#e0f2fe">🤝</div>সম্মান</a>
+    <a href="#safety" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">🛡️</div>নিরাপত্তা</a>
+    <a href="#hate" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">🚫</div>ঘৃণা ও হয়রানি</a>
+    <a href="#violence" class="qn-link"><div class="qn-icon" style="background:#fecdd3">⚔️</div>সহিংসতা</a>
+    <a href="#spam" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">📢</div>স্প্যাম ও প্রতারণা</a>
+    <a href="#ip" class="qn-link"><div class="qn-icon" style="background:var(--purple-pale)">💡</div>বৌদ্ধিক সম্পদ</a>
+    <a href="#enforcement" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">⚖️</div>বাস্তবায়ন</a>
+    <a href="#appeal" class="qn-link"><div class="qn-icon" style="background:#dcfce7">📝</div>আপিল</a>
+    <a href="#report" class="qn-link"><div class="qn-icon" style="background:#e0e7ff">🚩</div>রিপোর্ট</a>
+    <a href="#contact" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">📞</div>যোগাযোগ</a>
+  </div>
+
+  <!-- Mission -->
+  <div class="section-card" id="mission">
+    <div class="sc-header">
+      <div class="sc-icon sci-1">🎯</div>
+      <div><div class="sc-title">১. আমাদের মিশন</div><div class="sc-title-en">1. Our Mission</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box">
+        <div class="highlight-title">জলশার স্বপ্ন</div>
+        <div class="highlight-text">জলশা হলো বাংলাদেশের মানুষদের জন্য একটি নিরাপদ, সম্মানজনক ও অন্তর্ভুক্তিমূলক প্ল্যাটফর্ম। এখানে প্রতিটি মানুষ নিজের মতো করে কথা বলতে, সংযোগ স্থাপন করতে এবং কমিউনিটির অংশ হতে পারে — সবার জন্য সম্মান ও নিরাপত্তা নিশ্চিত করে।</div>
+      </div>
+      <div class="sc-desc">এই নীতিমালা সবার জন্য প্রযোজ্য — ব্যবহারকারী, গ্রুপ অ্যাডমিন, কনটেন্ট ক্রিয়েটর এবং জলশা টিম সদস্য।</div>
+    </div>
+  </div>
+
+  <!-- Respect -->
+  <div class="section-card" id="respect">
+    <div class="sc-header">
+      <div class="sc-icon sci-2">🤝</div>
+      <div><div class="sc-title">২. পারস্পরিক সম্মান</div><div class="sc-title-en">2. Mutual Respect</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">2.1</span><span class="clause-title">মতভেদে সম্মান</span></div>
+          <div class="clause-text">জলশায় বিভিন্ন মতামত, বিশ্বাস ও সংস্কৃতির মানুষ একসাথে থাকে। মতভেদ থাকতে পারে, তবে পারস্পরিক সম্মান অবশ্যই বজায় থাকতে হবে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">2.2</span><span class="clause-title">ব্যক্তিগত আক্রমণ নয়</span></div>
+          <div class="clause-text">কোনো বিষয়ে অসম্মত হলেও ব্যক্তিগতভাবে আক্রমণ করা যাবে না। মতামত দিতে পারেন, কিন্তু অপমান করবেন না।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">2.3</span><span class="clause-title">বৈচিত্র্যের সম্মান</span></div>
+          <div class="clause-text">জাতি, ধর্ম, লিঙ্গ, বয়স, অক্ষমতা, যৌন অভিমুখীতা, রাজনৈতিক মতাদর্শ — সব ধরনের বৈচিত্র্যকে সম্মান করুন।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safety -->
+  <div class="section-card" id="safety">
+    <div class="sc-header">
+      <div class="sc-icon sci-7">🛡️</div>
+      <div><div class="sc-title">৩. নিরাপত্তা</div><div class="sc-title-en">3. Safety</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box">
+        <div class="highlight-title">মূল নীতি: কাউকে ক্ষতি করবেন না</div>
+        <div class="highlight-text">জলশায় কোনো কাজ করার আগে ভাবুন: "এটা কি অন্য কাউকে ক্ষতি করতে পারে?" যদি হ্যাঁ, তাহলে করবেন না।</div>
+      </div>
+      <div class="sc-desc">নিরাপত্তা সম্পর্কে আমাদের সম্পূর্ণ নীতি <a href="report-center.html" style="color:var(--teal);font-weight:600">রিপোর্ট সেন্টারে</a> দেখুন।</div>
+    </div>
+  </div>
+
+  <!-- Hate -->
+  <div class="section-card" id="hate">
+    <div class="sc-header">
+      <div class="sc-icon sci-5">🚫</div>
+      <div><div class="sc-title">৪. ঘৃণা ভাষা ও হয়রানি</div><div class="sc-title-en">4. Hate Speech & Harassment</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box danger">
+        <div class="highlight-title">সম্পূর্ণ নিষিদ্ধ</div>
+        <div class="highlight-text">ঘৃণা ভাষা, হয়রানি এবং বৈষম্যমূলক আচরণ জলশায় কোনোভাবেই গ্রহণযোগ্য নয়। এগুলো করলে অ্যাকাউন্ড স্থায়ীভাবে বিলোপ করা হবে।</div>
+      </div>
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🚫</div>
+          <div class="info-item-text"><strong>ঘৃণা ভাষা:</strong> জাতি, ধর্ম, লিঙ্গ, বর্ণ, অক্ষমতা, যৌন অভিমুখীতা বা জাতীয়তা নিয়ে আক্রমণ, অপমান বা ঘৃণা ছড়ানো।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🚫</div>
+          <div class="info-item-text"><strong>হয়রানি:</strong> কাউকে ক্রমাগত অনুসরণ, অবাঞ্ছিত যোগাযোগ, ভয় দেখানো, ব্ল্যাকমেইল বা অশ্লীল মেসেজ পাঠানো।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon" style="background:var(--coral-pale)">🚫</div>
+          <div class="info-item-text"><strong>বৈষম্যমূলক আক্রমণ:</strong> কোনো গোষ্ঠী বা ব্যক্তির বিরুদ্ধে ঘৃণা উসকানি দেওয়া।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Violence -->
+  <div class="section-card" id="violence">
+    <div class="sc-header">
+      <div class="sc-icon sci-5">⚔️</div>
+      <div><div class="sc-title">৫. সহিংসতা ও ক্ষতিকর কনটেন্ট</div><div class="sc-title-en">5. Violence & Harmful Content</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">5.1</span><span class="clause-title">সহিংসতার প্রচার</span></div>
+          <div class="clause-text">হিংসা, আত্মঘাতী আচরণ, সশস্ত্র সংঘাত বা সন্ত্রাসবাদের প্রচার, নির্দেশনা বা সমর্থন করা সম্পূর্ণ নিষিদ্ধ।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">5.2</span><span class="clause-title">ক্ষতিকর পণ্য</span></div>
+          <div class="clause-text">মাদক, অস্ত্র, বেআইনি পণ্য, মানবপাচার বা শিশু শোষণের কনটেন্ট — এগুলো নিষিদ্ধ এবং আইনানুগ ব্যবস্থা নেওয়া হবে।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">5.3</span><span class="clause-title">স্বাস্থ্য বিপদ</span></div>
+          <div class="clause-text">ক্ষতিকর চিকিৎসা পরামর্শ, বিষাক্ত রেসিপি বা আত্মক্ষতির প্রচার — এগুলো সরিয়ে ফেলা হবে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spam -->
+  <div class="section-card" id="spam">
+    <div class="sc-header">
+      <div class="sc-icon sci-3">📢</div>
+      <div><div class="sc-title">৬. স্প্যাম ও প্রতারণা</div><div class="sc-title-en">6. Spam & Fraud</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">6.1</span><span class="clause-title">স্প্যাম</span></div>
+          <div class="clause-text">অবাঞ্ছিত বিজ্ঞাপন, লিংক, বার্তা বা কনটেন্ট প্রেরণ করা। একই কনটেন্ট বারবার পোস্ট করা। ফেক অ্যাকাউন্ট দিয়ে প্রচার করা।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">6.2</span><span class="clause-title">প্রতারণা</span></div>
+          <div class="clause-text">ভুয়া অ্যাকাউন্ড, নকল প্রোফাইল, অন্যের ছবি ব্যবহার, পরিচয় জালিয়াতি, স্ক্যাম লিংক শেয়ার করা।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">6.3</span><span class="clause-title">ম্যানিপুলেশন</span></div>
+          <div class="clause-text">লাইক, ফলোয়ার বা ভিউ বাড়াতে কৃত্রিম উপায় ব্যবহার করা (বট, স্ক্রিপ্ট, এক্সচেঞ্জ গ্রুপ)।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IP -->
+  <div class="section-card" id="ip">
+    <div class="sc-header">
+      <div class="sc-icon sci-4">💡</div>
+      <div><div class="sc-title">৭. বৌদ্ধিক সম্পদ ও কপিরাইট</div><div class="sc-title-en">7. Intellectual Property & Copyright</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">7.1</span><span class="clause-title">কপিরাইট সম্মান</span></div>
+          <div class="clause-text">অন্যের ছবি, ভিডিও, সঙ্গীত, লেখা বা অন্য যেকোনো কনটেন্ট অনুমতি ছাড়া ব্যবহার করবেন না।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.2</span><span class="clause-title">নকল পেজ/অ্যাকাউন্ট</span></div>
+          <div class="clause-text">অন্যের নাম, ব্র্যান্ড বা পরিচয় জালিয়াতি করে পেজ বা অ্যাকাউন্ট তৈরি করা নিষিদ্ধ।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.3</span><span class="clause-title">DMCA</span></div>
+          <div class="clause-text">কপিরাইট লঙ্ঘনের রিপোর্ট পেলে আমরা DMCA-অনুরূপ প্রক্রিয়া অনুসরণ করবো। ভুল রিপোর্ট দিলে আপনার অ্যাকাউন্ড বন্ধ হতে পারে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enforcement -->
+  <div class="section-card" id="enforcement">
+    <div class="sc-header">
+      <div class="sc-icon sci-5">⚖️</div>
+      <div><div class="sc-title">৮. বাস্তবায়ন ও শাস্তি</div><div class="sc-title-en">8. Enforcement & Penalties</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">নীতিমালা লঙ্ঘনের তীব্রতা অনুযায়ী নিচের ব্যবস্থা নেওয়া হবে:</div>
+      <table class="tos-table">
+        <thead><tr><th>পর্যায়</th><th>কার্যকলাপ</th><th>শাস্তি</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="severity-badge sev-low">পর্যায় ১</span></td>
+            <td>প্রথমবারের মতো সামান্য লঙ্ঘন</td>
+            <td>সতর্কতা ও কনটেন্ট সরানো</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge sev-mid">পর্যায় ২</span></td>
+            <td>পুনরাবৃত্ত লঙ্ঘন</td>
+            <td>৭ দিনের জন্য সাসপেন্ড</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge sev-high">পর্যায় ৩</span></td>
+            <td>গুরুতর লঙ্ঘন</td>
+            <td>৩০ দিনের জন্য সাসপেন্ড</td>
+          </tr>
+          <tr>
+            <td><span class="severity-badge sev-crit">পর্যায় ৪</span></td>
+            <td>সম্পূর্ণ নিষিদ্ধ কনটেন্ট</td>
+            <td>স্থায়ী অ্যাকাউন্ট বিলোপ + আইনানুগ ব্যবস্থা</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="highlight-box warning">
+        <div class="highlight-title">বিশেষ পরিস্থিতি</div>
+        <div class="highlight-text">শিশু শোষণ, সন্ত্রাসবাদ, মানবপাচার — এগুলো সরাসরি পর্যায় ৪-এ যাবে এবং আইনানুগ কর্তৃপক্ষকে জানানো হবে।</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Appeal -->
+  <div class="section-card" id="appeal">
+    <div class="sc-header">
+      <div class="sc-icon sci-7">📝</div>
+      <div><div class="sc-title">৯. আপিল প্রক্রিয়া</div><div class="sc-title-en">9. Appeal Process</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">9.1</span><span class="clause-title">আপিল করুন</span></div>
+          <div class="clause-text">ভুলভাবে শাস্তি পেলে support@jolshaa.com-এ "আপিল" বিষয়ে ইমেইল করুন। আপনার অ্যাকাউন্ট ID, ঘটনার তারিখ এবং ব্যাখ্যা দিন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">9.2</span><span class="clause-title">পর্যালোচনা</span></div>
+          <div class="clause-text">আমরা ৪৮ ঘণ্টার মধ্যে আপনার আপিল পর্যালোচনা করবো এবং সিদ্ধান্ত জানাবো।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">9.3</span><span class="clause-title">চূড়ান্ত সিদ্ধান্ত</span></div>
+          <div class="clause-text">আমাদের সিদ্ধান্ত চূড়ান্ত। তবে বাংলাদেশের আইন অনুযায়ী আপনার আদালতে যাওয়ার অধিকার রয়েছে।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Report -->
+  <div class="section-card" id="report">
+    <div class="sc-header">
+      <div class="sc-icon sci-8">🚩</div>
+      <div><div class="sc-title">১০. কীভাবে রিপোর্ট করবেন</div><div class="sc-title-en">10. How to Report</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="info-list">
+        <div class="info-item">
+          <div class="info-item-icon">📌</div>
+          <div class="info-item-text"><strong>পোস্ট/কমেন্ট রিপোর্ট:</strong> তিনটি ডট (⋮) মেনু > "রিপোর্ট করুন" এ ক্লিক করুন।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">👤</div>
+          <div class="info-item-text"><strong>অ্যাকাউন্ট রিপোর্ট:</strong> প্রোফাইলে গিয়ে তিনটি ডট (⋮) মেনু > "রিপোর্ট করুন"।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">💬</div>
+          <div class="info-item-text"><strong>মেসেজ রিপোর্ট:</strong> মেসেজে দীর্ঘ প্রেস > "রিপোর্ট করুন"।</div>
+        </div>
+        <div class="info-item">
+          <div class="info-item-icon">📧</div>
+          <div class="info-item-text"><strong>ইমেইল:</strong> report@jolshaa.com-এ স্ক্রিনশটসহ ইমেইল পাঠান।</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section-card" id="contact">
+    <div class="sc-header">
+      <div class="sc-icon sci-10">📞</div>
+      <div><div class="sc-title">১১. যোগাযোগ</div><div class="sc-title-en">11. Contact Us</div></div>
+    </div>
+    <div class="sc-body">
+      <table class="tos-table">
+        <thead><tr><th>বিষয়</th><th>তথ্য</th></tr></thead>
+        <tbody>
+          <tr><td><strong>রিপোর্ট</strong></td><td>report@jolshaa.com</td></tr>
+          <tr><td><strong>সাপোর্ট</strong></td><td>support@jolshaa.com</td></tr>
+          <tr><td><strong>আইনি বিভাগ</strong></td><td>legal@jolshaa.com</td></tr>
+          <tr><td><strong>ঠিকানা</strong></td><td>ঢাকা, বাংলাদেশ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <div class="pf-links">
+    <a href="terms-of-service.html" class="pf-link">ব্যবহারের শর্তাবলী</a>
+    <a href="privacy-policy.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="privacy-center.html" class="pf-link">গোপনীয়তা কেন্দ্র</a>
+    <a href="community-guidelines.html" class="pf-link" style="color:var(--teal);font-weight:600">কমিউনিটি নীতিমালা</a>
+    <a href="cookie-policy.html" class="pf-link">কুকি নীতি</a>
+    <a href="help-support.html" class="pf-link">সাহায্য ও সাপোর্ট</a>
+  </div>
+  <div class="pf-copy">&copy; 2025 Jolshaa. All rights reserved. Bangladesh.</div>
+</div>
+
+</body>
+</html>

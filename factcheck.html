@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -244,6 +244,24 @@
     .btn-submit { padding:9px 20px;border-radius:10px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.26);transition:all 0.2s }
     .btn-submit:hover { background:var(--teal-hover);transform:translateY(-1px) }
 
+    /* ═══ SOURCE / SHARE / REPORT MODALS ═══ */
+    .src-preview-url{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;background:var(--off-white);border:1px solid var(--border-light);margin-bottom:14px}
+    .src-preview-icon{width:36px;height:36px;border-radius:10px;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .src-preview-link{flex:1;font-family:var(--font-en);font-size:12px;color:var(--teal);word-break:break-all}
+    .src-preview-copy{padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);background:white;cursor:pointer;font-family:var(--font-en);font-size:11px;font-weight:600;color:var(--text-mid);transition:all 0.18s}
+    .src-preview-copy:hover{border-color:var(--teal);color:var(--teal)}
+    .share-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .share-option{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border-radius:var(--radius-md);border:1.5px solid var(--border-light);background:var(--off-white);cursor:pointer;transition:all 0.18s}
+    .share-option:hover{border-color:var(--teal);background:var(--teal-xpale);transform:translateY(-2px)}
+    .share-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+    .share-label{font-family:var(--font-bn);font-size:11px;font-weight:600;color:var(--text-mid)}
+    .report-reasons{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+    .report-reason{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--off-white);cursor:pointer;transition:all 0.18s}
+    .report-reason:hover{border-color:var(--coral);background:var(--coral-pale)}
+    .report-reason.selected{border-color:var(--coral);background:var(--coral-pale);color:var(--coral)}
+    .report-reason-icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+    .report-reason-text{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)}
+
     /* Source input rows */
     .source-rows { display:flex;flex-direction:column;gap:6px }
     .source-row { display:flex;gap:6px;align-items:center }
@@ -271,6 +289,7 @@
     <div class="nav-logo-badge"><span>জ</span></div>
     <span class="nav-wordmark">Jolshaa</span>
   </a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <span class="nav-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
     <input type="text" placeholder="খুঁজুন... / Search..." onkeydown="if(event.key==='Enter'&&this.value.trim())showToast('সার্চ ফলাফল দেখাচ্ছে...')" />
@@ -429,11 +448,11 @@
           <div class="claim-category">🏛️ রাজনীতি / Politics</div>
           <div class="claim-text">শুনলাম নতুন আইনে এখন থেকে মোবাইল নম্বর ছাড়া ফেসবুক ব্যবহার করা যাবে না এবং সব অ্যাকাউন্ট সরকারি ডেটাবেজে যুক্ত হবে। এটা কি সত্যি?</div>
           <div class="claim-sources">
-            <a class="claim-source" href="#" onclick="showToast('সোর্স খুলছে...');return false">
+            <a class="claim-source" href="#" onclick="openSourceModal(this);return false">
               <div class="claim-source-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
               btrc.gov.bd/registration-2024
             </a>
-            <a class="claim-source" href="#" onclick="showToast('সোর্স খুলছে...');return false">
+            <a class="claim-source" href="#" onclick="openSourceModal(this);return false">
               <div class="claim-source-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
               prothomalo.com/telecom-regulation
             </a>
@@ -458,8 +477,8 @@
           <div class="claim-actions">
             <button class="ca-btn" onclick="toggleDiscussion(this)">💬 আলোচনা (১২)</button>
             <button class="ca-btn" onclick="showToast('সেভ করা হয়েছে!')">⭐ সেভ</button>
-            <button class="ca-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
-            <button class="ca-btn" onclick="showToast('রিপোর্ট ফর্ম খুলছে...')">🚩 রিপোর্ট</button>
+            <button class="ca-btn" onclick="openShareModal()">↗️ শেয়ার</button>
+            <button class="ca-btn" onclick="openReportModal()">🚩 রিপোর্ট</button>
           </div>
         </div>
         <div class="claim-discussion" id="disc-1">
@@ -506,7 +525,7 @@
           </div>
           <div class="claim-text">ঈদের পরদিন থেকে নতুন বাস রুট চালু হচ্ছে — BRTC অফিশিয়াল বিজ্ঞপ্তি অনুযায়ী। ঢাকা-চট্টগ্রাম এক্সপ্রেস রুটও যুক্ত হবে।</div>
           <div class="claim-sources">
-            <a class="claim-source" href="#" onclick="showToast('সোর্স খুলছে...');return false">
+            <a class="claim-source" href="#" onclick="openSourceModal(this);return false">
               <div class="claim-source-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
               brtc.gov.bd/new-routes-eid-2024
             </a>
@@ -531,7 +550,7 @@
           <div class="claim-actions">
             <button class="ca-btn" onclick="toggleDiscussion(this)">💬 আলোচনা (৮)</button>
             <button class="ca-btn" onclick="showToast('সেভ করা হয়েছে!')">⭐ সেভ</button>
-            <button class="ca-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+            <button class="ca-btn" onclick="openShareModal()">↗️ শেয়ার</button>
           </div>
         </div>
         <div class="claim-discussion" id="disc-2">
@@ -570,7 +589,7 @@
           </div>
           <div class="claim-text">বাংলাদেশে মোবাইল ইন্টারনেট আগামীকাল থেকে সম্পূর্ণ বন্ধ করে দেওয়া হবে — সরকারি সিদ্ধান্ত।</div>
           <div class="claim-sources">
-            <a class="claim-source" href="#" onclick="showToast('সোর্স খুলছে...');return false">
+            <a class="claim-source" href="#" onclick="openSourceModal(this);return false">
               <div class="claim-source-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
               btrc.gov.bd — কোনো ঘোষণা পাওয়া যায়নি
             </a>
@@ -595,8 +614,8 @@
           <div class="claim-actions">
             <button class="ca-btn" onclick="toggleDiscussion(this)">💬 আলোচনা (২৩)</button>
             <button class="ca-btn" onclick="showToast('সেভ করা হয়েছে!')">⭐ সেভ</button>
-            <button class="ca-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
-            <button class="ca-btn" onclick="showToast('রিপোর্ট ফর্ম খুলছে...')">🚩 রিপোর্ট</button>
+            <button class="ca-btn" onclick="openShareModal()">↗️ শেয়ার</button>
+            <button class="ca-btn" onclick="openReportModal()">🚩 রিপোর্ট</button>
           </div>
         </div>
         <div class="claim-discussion" id="disc-3">
@@ -643,7 +662,7 @@
           </div>
           <div class="claim-text">ঢাকার সব স্কুল আগামীকাল থেকে বন্ধ থাকবে — সরকারি সিদ্ধান্ত।</div>
           <div class="claim-sources">
-            <a class="claim-source" href="#" onclick="showToast('সোর্স খুলছে...');return false">
+            <a class="claim-source" href="#" onclick="openSourceModal(this);return false">
               <div class="claim-source-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
               education.gov.bd — শুধু নির্দিষ্ট এলাকায় প্রযোজ্য
             </a>
@@ -668,7 +687,7 @@
           <div class="claim-actions">
             <button class="ca-btn" onclick="toggleDiscussion(this)">💬 আলোচনা (৫)</button>
             <button class="ca-btn" onclick="showToast('সেভ করা হয়েছে!')">⭐ সেভ</button>
-            <button class="ca-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
+            <button class="ca-btn" onclick="openShareModal()">↗️ শেয়ার</button>
           </div>
         </div>
         <div class="claim-discussion" id="disc-4">
@@ -703,7 +722,7 @@
           <div class="claim-category">💰 অর্থনীতি / Economy</div>
           <div class="claim-text">বাংলাদেশ ব্যাংক আগামীকাল থেকে নতুন নোট মুদ্রণ করবে — ৫০০ টাকার নতুন নোট আসছে।</div>
           <div class="claim-sources">
-            <a class="claim-source" href="#" onclick="showToast('সোর্স খুলছে...');return false">
+            <a class="claim-source" href="#" onclick="openSourceModal(this);return false">
               <div class="claim-source-icon"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg></div>
               bangladesh-bank.org.bd — যাচাই করা হচ্ছে
             </a>
@@ -728,8 +747,8 @@
           <div class="claim-actions">
             <button class="ca-btn" onclick="toggleDiscussion(this)">💬 আলোচনা (২)</button>
             <button class="ca-btn" onclick="showToast('সেভ করা হয়েছে!')">⭐ সেভ</button>
-            <button class="ca-btn" onclick="showToast('শেয়ার অপশন...')">↗️ শেয়ার</button>
-            <button class="ca-btn" onclick="showToast('রিপোর্ট ফর্ম খুলছে...')">🚩 রিপোর্ট</button>
+            <button class="ca-btn" onclick="openShareModal()">↗️ শেয়ার</button>
+            <button class="ca-btn" onclick="openReportModal()">🚩 রিপোর্ট</button>
           </div>
         </div>
         <div class="claim-discussion" id="disc-5">
@@ -846,6 +865,94 @@
 
     </aside>
 
+  </div>
+</div>
+
+<!-- ═══════ SOURCE PREVIEW MODAL ═══════ -->
+<div class="modal-overlay" id="sourceModal" onclick="if(event.target===this)closeModal('sourceModal')">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">🔗 সোর্স লিংক</div>
+      <span class="close" onclick="closeModal('sourceModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="src-preview-url">
+        <div class="src-preview-icon">🌐</div>
+        <div class="src-preview-link" id="sourceUrl"></div>
+        <button class="src-preview-copy" onclick="copySourceLink()">কপি</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-mid);margin-bottom:6px">এই লিংকটি বহিরাগত সাইটে নিয়ে যাবে। যাচাই করে খুলুন।</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('sourceModal')">বন্ধ করুন</button>
+      <button class="btn-submit" onclick="openSourceTab()">নতুন ট্যাবে খুলুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ SHARE MODAL ═══════ -->
+<div class="modal-overlay" id="shareModal" onclick="if(event.target===this)closeModal('shareModal')">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-header">
+      <div class="modal-title">📢 শেয়ার করুন</div>
+      <span class="close" onclick="closeModal('shareModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <div class="share-grid">
+        <div class="share-option" onclick="shareVia('copy')">
+          <div class="share-icon" style="background:var(--off-white)">📋</div>
+          <span class="share-label">লিংক কপি</span>
+        </div>
+        <div class="share-option" onclick="shareVia('fb')">
+          <div class="share-icon" style="background:#e7f3ff">📘</div>
+          <span class="share-label">Facebook</span>
+        </div>
+        <div class="share-option" onclick="shareVia('messenger')">
+          <div class="share-icon" style="background:#e8f0fe">💬</div>
+          <span class="share-label">Messenger</span>
+        </div>
+        <div class="share-option" onclick="shareVia('whatsapp')">
+          <div class="share-icon" style="background:#e6f9ee">📱</div>
+          <span class="share-label">WhatsApp</span>
+        </div>
+        <div class="share-option" onclick="shareVia('twitter')">
+          <div class="share-icon" style="background:#f0f7ff">🐦</div>
+          <span class="share-label">X / Twitter</span>
+        </div>
+        <div class="share-option" onclick="shareVia('embed')">
+          <div class="share-icon" style="background:var(--off-white)">📝</div>
+          <span class="share-label">Embed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ REPORT MODAL ═══════ -->
+<div class="modal-overlay" id="reportModal" onclick="if(event.target===this)closeModal('reportModal')">
+  <div class="modal" style="max-width:460px">
+    <div class="modal-header">
+      <div class="modal-title">🚨 রিপোর্ট করুন</div>
+      <span class="close" onclick="closeModal('reportModal')">&times;</span>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12px;color:var(--text-mid);margin-bottom:10px">কেন রিপোর্ট করছেন?</p>
+      <div class="report-reasons">
+        <div class="report-reason" onclick="selectReportReason(this)"><span class="report-reason-icon">🚫</span><span class="report-reason-text">মিথ্যা তথ্য / ভুল তথ্য</span></div>
+        <div class="report-reason" onclick="selectReportReason(this)"><span class="report-reason-icon">⚠️</span><span class="report-reason-text">ক্ষতিকর বা বিপজ্জনক কনটেন্ট</span></div>
+        <div class="report-reason" onclick="selectReportReason(this)"><span class="report-reason-icon">📢</span><span class="report-reason-text">স্প্যাম বা প্রচারণা</span></div>
+        <div class="report-reason" onclick="selectReportReason(this)"><span class="report-reason-icon">🔗</span><span class="report-reason-text">ভুল উৎস / লিংক</span></div>
+        <div class="report-reason" onclick="selectReportReason(this)"><span class="report-reason-icon">📝</span><span class="report-reason-text">অন্যান্য</span></div>
+      </div>
+      <div class="modal-field">
+        <label>বিস্তারিত (ঐচ্ছিক)</label>
+        <textarea placeholder="আপনার কোনো অতিরিক্ত মতামত আছে?" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('reportModal')">বাতিল</button>
+      <button class="btn-submit" onclick="submitReport()" style="background:var(--coral);box-shadow:0 3px 12px rgba(220,38,38,0.26)">রিপোর্ট পাঠান</button>
+    </div>
   </div>
 </div>
 
@@ -1009,6 +1116,75 @@
         card.style.display = card.dataset.status === 'mislead' ? '' : 'none';
       }
     });
+  }
+
+  /* ─── Generic Modal ─── */
+  function openModal(id) {
+    document.getElementById(id).classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('show');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(o => {
+    o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('show'); document.body.style.overflow = ''; });
+  });
+
+  /* ─── Source Preview ─── */
+  let _sourceUrl = '';
+  function openSourceModal(el) {
+    const href = el.getAttribute('href') || '#';
+    _sourceUrl = href === '#' ? 'https://example.com/source' : href;
+    document.getElementById('sourceUrl').textContent = _sourceUrl;
+    openModal('sourceModal');
+  }
+  function copySourceLink() {
+    navigator.clipboard.writeText(_sourceUrl).then(() => showToast('📋 লিংক কপি হয়েছে'));
+  }
+  function openSourceTab() {
+    window.open(_sourceUrl, '_blank');
+    closeModal('sourceModal');
+  }
+
+  /* ─── Share Modal ─── */
+  function openShareModal() { openModal('shareModal'); }
+  function shareVia(type) {
+    const url = window.location.href;
+    const text = 'এই ফ্যাক্টচেকটি দেখুন: ' + url;
+    const urls = {
+      copy: null,
+      fb: 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url),
+      messenger: 'https://www.facebook.com/dialog/send?link=' + encodeURIComponent(url),
+      whatsapp: 'https://api.whatsapp.com/send?text=' + encodeURIComponent(text),
+      twitter: 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(text),
+      embed: null
+    };
+    if (type === 'copy') {
+      navigator.clipboard.writeText(url).then(() => showToast('📋 লিংক কপি হয়েছে'));
+    } else if (type === 'embed') {
+      navigator.clipboard.writeText('<iframe src="' + url + '"></iframe>').then(() => showToast('📝 Embed কোড কপি হয়েছে'));
+    } else {
+      window.open(urls[type], '_blank', 'width=600,height=400');
+    }
+    closeModal('shareModal');
+    showToast('✅ শেয়ার করা হয়েছে');
+  }
+
+  /* ─── Report Modal ─── */
+  function openReportModal() {
+    document.querySelectorAll('.report-reason').forEach(r => r.classList.remove('selected'));
+    openModal('reportModal');
+  }
+  function selectReportReason(el) {
+    document.querySelectorAll('.report-reason').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  function submitReport() {
+    const sel = document.querySelector('.report-reason.selected');
+    if (!sel) { showToast('⚠️ একটি কারণ নির্বাচন করুন'); return; }
+    closeModal('reportModal');
+    showToast('🚨 রিপোর্ট সফলভাবে জমা হয়েছে');
   }
 
   /* ─── Toast ─── */

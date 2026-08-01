@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -204,12 +204,376 @@
     @media(max-width:900px){.content-type-grid{grid-template-columns:repeat(2,1fr)!important}}
     @media(max-width:780px){.sidebar-left{transform:translateX(-100%)}.main{margin-left:0}}
     @media(max-width:500px){.nav-wordmark{display:none}.nav-search{display:none}.nav-center{display:none}.content-type-grid{grid-template-columns:1fr!important}}
+
+    /* ═══════════ MODAL STYLES ═══════════ */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+    .modal-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      width: 480px;
+      max-width: 95vw;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-md);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title {
+      font-family: var(--font-bn);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+    .modal-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-light);
+      font-size: 18px;
+      transition: all 0.16s;
+    }
+    .modal-close:hover {
+      border-color: var(--coral);
+      color: var(--coral);
+      background: var(--coral-pale);
+    }
+    .modal-body {
+      padding: 20px;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-bn);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s;
+      border: none;
+    }
+    .btn-teal {
+      background: var(--teal);
+      color: white;
+    }
+    .btn-teal:hover {
+      background: var(--teal-hover);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-mid);
+    }
+    .btn-outline:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 11px;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-bn);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 5px;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: var(--font-en);
+      font-size: 13px;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.16s;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(27,107,90,0.08);
+    }
+    .form-textarea {
+      font-family: var(--font-bn);
+      resize: vertical;
+    }
+    .date-range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .date-range-row .form-input {
+      flex: 1;
+    }
+    .format-options {
+      display: flex;
+      gap: 8px;
+    }
+    .fo-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: var(--font-en);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .fo-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .fo-btn.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+    .content-type-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .ct-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 8px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .ct-btn:hover {
+      border-color: var(--teal);
+      background: var(--teal-xpale);
+    }
+    .ct-btn.selected {
+      border-color: var(--teal);
+      background: var(--teal-xpale);
+    }
+    .ct-icon {
+      font-size: 20px;
+    }
+    .ct-name {
+      font-family: var(--font-bn);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .schedule-options {
+      display: flex;
+      gap: 8px;
+    }
+    .sch-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--card-bg);
+      font-family: var(--font-bn);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .sch-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .sch-btn.selected {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+    .checkbox-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .cb-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-bn);
+      font-size: 12px;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+    .cb-label input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--teal);
+    }
+    .manage-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .ms-item {
+      text-align: center;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--off-white);
+    }
+    .ms-val {
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .ms-label {
+      font-family: var(--font-bn);
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .tier-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .tier-icon {
+      font-size: 20px;
+    }
+    .tier-info {
+      flex: 1;
+    }
+    .tier-name {
+      font-family: var(--font-bn);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .tier-sub {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-light);
+    }
+    .history-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hs-item {
+      text-align: center;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: var(--off-white);
+    }
+    .hs-val {
+      font-family: var(--font-en);
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+    .hs-label {
+      font-family: var(--font-bn);
+      font-size: 10px;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+    .hi-icon {
+      font-size: 18px;
+    }
+    .hi-info {
+      flex: 1;
+    }
+    .hi-name {
+      font-family: var(--font-bn);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    .hi-desc {
+      font-family: var(--font-bn);
+      font-size: 10px;
+      color: var(--text-light);
+    }
+    .hi-amount {
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .hi-time {
+      font-family: var(--font-en);
+      font-size: 10px;
+      color: var(--text-light);
+    }
   </style>
 </head>
 <body>
 
 <nav class="navbar">
   <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
     <input type="text" placeholder="খুঁজুন..."/>
@@ -272,11 +636,11 @@
         </div>
       </div>
       <div class="ph-right">
-        <button class="btn-secondary" onclick="showToast('রিপোর্ট ডাউনলোড হচ্ছে...')">
+        <button class="btn-secondary" onclick="openModal('reportModal')">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           রিপোর্ট
         </button>
-        <button class="btn-primary" onclick="showToast('নতুন কনটেন্ট তৈরি করছে...')">
+        <button class="btn-primary" onclick="openModal('newContentModal')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1a1200" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           নতুন কনটেন্ট
         </button>
@@ -426,9 +790,9 @@
     <!-- MONETIZATION TAB -->
     <div class="tab-panel" id="panel-monetization">
       <div class="money-grid">
-        <div class="money-card"><div class="mc-icon ads">📢</div><div class="mc-title">বিজ্ঞাপন আয়</div><div class="mc-title-en">Ad Revenue</div><div class="mc-amount">৳4,857</div><div class="mc-change">+15.3% vs last month</div><button class="mc-btn" onclick="showToast('সেটিংস খুলছে...')">সেটিংস</button></div>
-        <div class="money-card"><div class="mc-icon sub">👥</div><div class="mc-title">সাবস্ক্রিপশন</div><div class="mc-title-en">Subscriptions</div><div class="mc-amount">৳3,269</div><div class="mc-change">+8.7% vs last month</div><button class="mc-btn" onclick="showToast('ম্যানেজমেন্ট খুলছে...')">ম্যানেজ</button></div>
-        <div class="money-card"><div class="mc-icon gift">🎁</div><div class="mc-title">উপহার / গিফট</div><div class="mc-title-en">Gifts & Tips</div><div class="mc-amount">৳1,214</div><div class="mc-change">+22.1% vs last month</div><button class="mc-btn" onclick="showToast('হিস্ট্রি খুলছে...')">হিস্ট্রি</button></div>
+        <div class="money-card"><div class="mc-icon ads">📢</div><div class="mc-title">বিজ্ঞাপন আয়</div><div class="mc-title-en">Ad Revenue</div><div class="mc-amount">৳4,857</div><div class="mc-change">+15.3% vs last month</div><button class="mc-btn" onclick="openModal('settingsModal')">সেটিংস</button></div>
+        <div class="money-card"><div class="mc-icon sub">👥</div><div class="mc-title">সাবস্ক্রিপশন</div><div class="mc-title-en">Subscriptions</div><div class="mc-amount">৳3,269</div><div class="mc-change">+8.7% vs last month</div><button class="mc-btn" onclick="openModal('manageModal')">ম্যানেজ</button></div>
+        <div class="money-card"><div class="mc-icon gift">🎁</div><div class="mc-title">উপহার / গিফট</div><div class="mc-title-en">Gifts & Tips</div><div class="mc-amount">৳1,214</div><div class="mc-change">+22.1% vs last month</div><button class="mc-btn" onclick="openModal('historyModal')">হিস্ট্রি</button></div>
       </div>
       <div class="chart-card">
         <div class="cc-header">
@@ -512,7 +876,7 @@
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
             <div style="font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--text-dark)">আসন্ন কনটেন্ট</div>
-            <button style="display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:11px;font-weight:600;cursor:pointer" onclick="showToast('নতুন কনটেন্ট যোগ করছে...')">
+            <button style="display:flex;align-items:center;gap:4px;padding:6px 12px;border-radius:8px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:11px;font-weight:600;cursor:pointer" onclick="openModal('addContentModal')">
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
               যোগ করুন
             </button>
@@ -677,6 +1041,333 @@
 
 <div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap"></div>
 
+<!-- ═══════════ REPORT MODAL ═══════════ -->
+<div id="reportModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">রিপোর্ট তৈরি করো / Generate Report</div>
+      <button class="modal-close" onclick="closeModal('reportModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">রিপোর্টের ধরন / Report Type</label>
+        <select class="form-select" id="reportType">
+          <option>Analytics Overview</option>
+          <option>Revenue Report</option>
+          <option>Subscriber Growth</option>
+          <option>Content Performance</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">সময়কাল / Date Range</label>
+        <div class="date-range-row">
+          <input class="form-input" type="date" value="2026-06-01"/>
+          <span style="color:var(--text-light)">—</span>
+          <input class="form-input" type="date" value="2026-07-31"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ফরম্যাট / Format</label>
+        <div class="format-options">
+          <button class="fo-btn selected" onclick="selectFormat(this)">PDF</button>
+          <button class="fo-btn" onclick="selectFormat(this)">Excel</button>
+          <button class="fo-btn" onclick="selectFormat(this)">CSV</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('reportModal')">বাতিল</button>
+        <button class="btn btn-teal" onclick="generateReport()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          ডাউনলোড করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ NEW CONTENT MODAL ═══════════ -->
+<div id="newContentModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">নতুন কনটেন্ট তৈরি করো / Create New Content</div>
+      <button class="modal-close" onclick="closeModal('newContentModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">কনটেন্টের ধরন / Content Type</label>
+        <div class="content-type-grid">
+          <button class="ct-btn selected" onclick="selectContentType(this)">
+            <span class="ct-icon">📝</span>
+            <span class="ct-name">পোস্ট</span>
+          </button>
+          <button class="ct-btn" onclick="selectContentType(this)">
+            <span class="ct-icon">🎞️</span>
+            <span class="ct-name">রিলস</span>
+          </button>
+          <button class="ct-btn" onclick="selectContentType(this)">
+            <span class="ct-icon">🎬</span>
+            <span class="ct-name">ভিডিও</span>
+          </button>
+          <button class="ct-btn" onclick="selectContentType(this)">
+            <span class="ct-icon">🔴</span>
+            <span class="ct-name">লাইভ</span>
+          </button>
+          <button class="ct-btn" onclick="selectContentType(this)">
+            <span class="ct-icon">📖</span>
+            <span class="ct-name">স্টোরি</span>
+          </button>
+          <button class="ct-btn" onclick="selectContentType(this)">
+            <span class="ct-icon">📋</span>
+            <span class="ct-name">ব্লগ</span>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">শিরোনাম / Title</label>
+        <input class="form-input" type="text" placeholder="কনটেন্টের শিরোনাম লিখুন..." id="contentTitle"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">বিবরণ / Description</label>
+        <textarea class="form-textarea" rows="3" placeholder="কনটেন্টের বিবরণ লিখুন..." id="contentDesc"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">শেডিউল / Schedule</label>
+        <div class="schedule-options">
+          <button class="sch-btn selected" onclick="selectSchedule(this)">এখনই পোস্ট করো</button>
+          <button class="sch-btn" onclick="selectSchedule(this)">পরে শেডিউল করো</button>
+          <button class="sch-btn" onclick="selectSchedule(this)">ড্রাফট রাখো</button>
+        </div>
+      </div>
+      <div class="form-group" id="scheduleTimeGroup" style="display:none">
+        <label class="form-label">শেডিউল সময় / Schedule Time</label>
+        <input class="form-input" type="datetime-local" id="scheduleTime"/>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('newContentModal')">বাতিল</button>
+        <button class="btn btn-teal" onclick="createContent()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          তৈরি করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SETTINGS MODAL ═══════════ -->
+<div id="settingsModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">বিজ্ঞাপন সেটিংস / Ad Settings</div>
+      <button class="modal-close" onclick="closeModal('settingsModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">বিজ্ঞাপনের ধরন / Ad Type</label>
+        <select class="form-select" id="adType">
+          <option>Auto (Recommended)</option>
+          <option>Sponsored Posts Only</option>
+          <option>Display Ads Only</option>
+          <option>Video Ads Only</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">ফ্রিকোয়েন্সি / Frequency Cap</label>
+        <select class="form-select" id="adFreq">
+          <option>Low (1 ad per 3 posts)</option>
+          <option selected>Medium (1 ad per 2 posts)</option>
+          <option>High (Every post)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">টার্গেটিং / Targeting</label>
+        <div class="checkbox-group">
+          <label class="cb-label"><input type="checkbox" checked/> বাংলাদেশ</label>
+          <label class="cb-label"><input type="checkbox"/> ভারত</label>
+          <label class="cb-label"><input type="checkbox"/> পাকিস্তান</label>
+          <label class="cb-label"><input type="checkbox"/> Global</label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('settingsModal')">বাতিল</button>
+        <button class="btn btn-teal" onclick="saveSettings()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          সংরক্ষণ করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MANAGE MODAL ═══════════ -->
+<div id="manageModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">সাবস্ক্রিপশন ম্যানেজ / Manage Subscriptions</div>
+      <button class="modal-close" onclick="closeModal('manageModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="manage-stats">
+        <div class="ms-item">
+          <div class="ms-val">12,847</div>
+          <div class="ms-label">মোট সাবস্ক্রাইবার</div>
+        </div>
+        <div class="ms-item">
+          <div class="ms-val">৳3,269</div>
+          <div class="ms-label">মাসিক আয়</div>
+        </div>
+        <div class="ms-item">
+          <div class="ms-val">+234</div>
+          <div class="ms-label">নতুন এই মাসে</div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">টায়ার ম্যানেজমেন্ট / Tier Management</label>
+        <div class="tier-list">
+          <div class="tier-item">
+            <div class="tier-icon">🥉</div>
+            <div class="tier-info">
+              <div class="tier-name">ব্রোঞ্জ — ৳99/মাস</div>
+              <div class="tier-sub">142 subscribers</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('টায়ার সম্পাদনা')">Edit</button>
+          </div>
+          <div class="tier-item">
+            <div class="tier-icon">🥈</div>
+            <div class="tier-info">
+              <div class="tier-name">সিলভার — ৳249/মাস</div>
+              <div class="tier-sub">58 subscribers</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('টায়ার সম্পাদনা')">Edit</button>
+          </div>
+          <div class="tier-item">
+            <div class="tier-icon">🏆</div>
+            <div class="tier-info">
+              <div class="tier-name">গোল্ড — ৳599/মাস</div>
+              <div class="tier-sub">24 subscribers</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="showToast('টায়ার সম্পাদনা')">Edit</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('manageModal')">বন্ধ করো</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HISTORY MODAL ═══════════ -->
+<div id="historyModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">গিফট হিস্ট্রি / Gift History</div>
+      <button class="modal-close" onclick="closeModal('historyModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="history-summary">
+        <div class="hs-item">
+          <div class="hs-val">৳1,214</div>
+          <div class="hs-label">এই মাসে</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-val">৳8,450</div>
+          <div class="hs-label">সর্বকালের</div>
+        </div>
+        <div class="hs-item">
+          <div class="hs-val">89</div>
+          <div class="hs-label">মোট গিফট</div>
+        </div>
+      </div>
+      <div class="history-list">
+        <div class="history-item">
+          <div class="hi-icon">🎁</div>
+          <div class="hi-info">
+            <div class="hi-name">রহিম উদ্দিন</div>
+            <div class="hi-desc">লাইভ সেশন — "বাউল সন্ধ্যা"</div>
+          </div>
+          <div class="hi-amount">+৳500</div>
+          <div class="hi-time">2h ago</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-icon">🎁</div>
+          <div class="hi-info">
+            <div class="hi-name">ফাতেমা খানম</div>
+            <div class="hi-desc">রিলস — "ঢাকার রাতের বাজার"</div>
+          </div>
+          <div class="hi-amount">+৳200</div>
+          <div class="hi-time">5h ago</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-icon">🎁</div>
+          <div class="hi-info">
+            <div class="hi-name">কামরুজ্জামান</div>
+            <div class="hi-desc">পোস্ট — "চা ও কথা"</div>
+          </div>
+          <div class="hi-amount">+৳100</div>
+          <div class="hi-time">1d ago</div>
+        </div>
+        <div class="history-item">
+          <div class="hi-icon">🎁</div>
+          <div class="hi-info">
+            <div class="hi-name">নাসরিন আক্তার</div>
+            <div class="hi-desc">ভিডিও — "সন্ধ্যার রান্না"</div>
+          </div>
+          <div class="hi-amount">+৳300</div>
+          <div class="hi-time">2d ago</div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('historyModal')">বন্ধ করো</button>
+        <button class="btn btn-teal" onclick="exportHistory()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          এক্সপোর্ট
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ ADD CONTENT MODAL ═══════════ -->
+<div id="addContentModal" class="modal-overlay" style="display:none">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">নতুন কনটেন্ট যোগ করো / Add Content</div>
+      <button class="modal-close" onclick="closeModal('addContentModal')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">কনটেন্টের ধরন / Content Type</label>
+        <select class="form-select" id="addContentType">
+          <option>পোস্ট / Post</option>
+          <option>রিলস / Reel</option>
+          <option>ভিডিও / Video</option>
+          <option>লাইভ / Live</option>
+          <option>স্টোরি / Story</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">শিরোনাম / Title</label>
+        <input class="form-input" type="text" placeholder="কনটেন্টের শিরোনাম..." id="addTitle"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">বিবরণ / Description</label>
+        <textarea class="form-textarea" rows="2" placeholder="সংক্ষিপ্ত বিবরণ..." id="addDesc"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">শেডিউল সময় / Schedule Time</label>
+        <input class="form-input" type="datetime-local" id="addSchedule"/>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('addContentModal')">বাতিল</button>
+        <button class="btn btn-teal" onclick="addContent()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          যোগ করো
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 function switchTab(tab) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -695,6 +1386,71 @@ function showToast(msg) {
   t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
   clearTimeout(window._tt);
   window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2600);
+}
+
+/* ═══════════ MODAL FUNCTIONS ═══════════ */
+function openModal(id) {
+  document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = 'none';
+}
+
+function selectFormat(el) {
+  document.querySelectorAll('.fo-btn').forEach(btn => btn.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectContentType(el) {
+  document.querySelectorAll('.ct-btn').forEach(btn => btn.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectSchedule(el) {
+  document.querySelectorAll('.sch-btn').forEach(btn => btn.classList.remove('selected'));
+  el.classList.add('selected');
+  const scheduleTimeGroup = document.getElementById('scheduleTimeGroup');
+  if (el.textContent.includes('শেডিউল')) {
+    scheduleTimeGroup.style.display = 'block';
+  } else {
+    scheduleTimeGroup.style.display = 'none';
+  }
+}
+
+function generateReport() {
+  showToast('রিপোর্ট ডাউনলোড হচ্ছে...');
+  closeModal('reportModal');
+}
+
+function createContent() {
+  const title = document.getElementById('contentTitle').value;
+  if (!title) {
+    showToast('শিরোনাম আবশ্যক');
+    return;
+  }
+  showToast('কনটেন্ট তৈরি হয়েছে!');
+  closeModal('newContentModal');
+}
+
+function saveSettings() {
+  showToast('সেটিংস সংরক্ষিত হয়েছে!');
+  closeModal('settingsModal');
+}
+
+function exportHistory() {
+  showToast('হিস্ট্রি এক্সপোর্ট হচ্ছে...');
+  closeModal('historyModal');
+}
+
+function addContent() {
+  const title = document.getElementById('addTitle').value;
+  if (!title) {
+    showToast('শিরোনাম আবশ্যক');
+    return;
+  }
+  showToast('কনটেন্ট যোগ হয়েছে!');
+  closeModal('addContentModal');
 }
 </script>
 </body>

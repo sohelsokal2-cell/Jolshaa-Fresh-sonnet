@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8"/>
@@ -346,6 +346,42 @@
     .av-value { font-family: var(--font-en); font-size: 11.5px; color: var(--teal); font-weight: 700; margin-top: 2px; }
     .av-note  { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 3px; }
 
+    /* ════════════════════ CHANGE PASSWORD MODAL ════════════════════ */
+    .pw-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .pw-overlay.open{display:flex}
+    .pw-modal{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,0.25);width:100%;max-width:440px;animation:pwIn 0.25s ease;overflow:hidden}
+    @keyframes pwIn{from{opacity:0;transform:scale(0.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .pw-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border-light)}
+    .pw-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:8px}
+    .pw-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.15s;font-size:16px}
+    .pw-close:hover{background:var(--border)}
+    .pw-body{padding:20px}
+    .pw-field{margin-bottom:14px}
+    .pw-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .pw-field-wrap{position:relative}
+    .pw-field input{width:100%;padding:10px 40px 10px 14px;border-radius:10px;border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;background:var(--off-white);transition:all 0.2s}
+    .pw-field input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .pw-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:transparent;cursor:pointer;color:var(--text-light);padding:4px;transition:color 0.15s}
+    .pw-toggle:hover{color:var(--teal)}
+    .pw-strength{display:flex;gap:4px;margin-top:6px}
+    .pw-strength-bar{flex:1;height:4px;border-radius:2px;background:var(--border-light);transition:all 0.3s}
+    .pw-strength-bar.active{background:var(--coral)}
+    .pw-strength-bar.medium{background:var(--amber)}
+    .pw-strength-bar.strong{background:var(--teal)}
+    .pw-strength-text{font-family:var(--font-bn);font-size:11px;color:var(--text-light);margin-top:4px}
+    .pw-requirements{padding:12px 14px;border-radius:10px;background:var(--off-white);margin-bottom:14px}
+    .pw-req-title{font-family:var(--font-bn);font-size:11px;font-weight:600;color:var(--text-mid);margin-bottom:6px}
+    .pw-req-item{font-family:var(--font-bn);font-size:11px;color:var(--text-light);display:flex;align-items:center;gap:6px;margin-bottom:3px}
+    .pw-req-item.met{color:var(--teal)}
+    .pw-req-item .pw-check{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:8px;flex-shrink:0;transition:all 0.2s}
+    .pw-req-item.met .pw-check{border-color:var(--teal);background:var(--teal);color:white}
+    .pw-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--border-light)}
+    .pw-btn-cancel{padding:9px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .pw-btn-cancel:hover{background:var(--off-white)}
+    .pw-btn-submit{padding:9px 20px;border-radius:10px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.26);transition:all 0.2s}
+    .pw-btn-submit:hover{background:var(--teal-hover);transform:translateY(-1px)}
+    .pw-btn-submit:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+
     /* Responsive */
     @media (max-width: 1100px) { .lang-panel { display: none; } }
     @media (max-width: 780px) { .sidebar-left { transform: translateX(-100%); } .content-area { margin-left: 0; } }
@@ -360,6 +396,7 @@
     <div class="nav-logo-badge"><span>জ</span></div>
     <span class="nav-wordmark">Jolshaa</span>
   </a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
   <div class="nav-search">
     <span class="nav-search-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></span>
     <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search" onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'"/>
@@ -634,7 +671,7 @@
         </div>
 
         <!-- Password action row -->
-        <div class="action-row" onclick="showToast('পাসওয়ার্ড পরিবর্তনের পেজ খুলছে...')">
+        <div class="action-row" onclick="openPwModal()">
           <div class="ar-icon" style="background:var(--amber-pale)">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
           </div>
@@ -907,6 +944,56 @@
 </div><!-- /page-body -->
 
 <!-- Toast notification -->
+<!-- ═══════ CHANGE PASSWORD MODAL ═══════ -->
+<div class="pw-overlay" id="changePwModal" onclick="if(event.target===this)closePwModal()">
+  <div class="pw-modal">
+    <div class="pw-header">
+      <span class="pw-title">🔒 পাসওয়ার্ড পরিবর্তন</span>
+      <button class="pw-close" onclick="closePwModal()">&times;</button>
+    </div>
+    <div class="pw-body">
+      <div class="pw-field">
+        <label>বর্তমান পাসওয়ার্ড</label>
+        <div class="pw-field-wrap">
+          <input type="password" id="currentPw" placeholder="বর্তমান পাসওয়ার্ড লিখুন..." />
+          <button class="pw-toggle" onclick="togglePwVisibility('currentPw',this)">👁</button>
+        </div>
+      </div>
+      <div class="pw-field">
+        <label>নতুন পাসওয়ার্ড</label>
+        <div class="pw-field-wrap">
+          <input type="password" id="newPw" placeholder="নতুন পাসওয়ার্ড লিখুন..." oninput="checkPwStrength(this.value)" />
+          <button class="pw-toggle" onclick="togglePwVisibility('newPw',this)">👁</button>
+        </div>
+        <div class="pw-strength">
+          <div class="pw-strength-bar" id="pwBar1"></div>
+          <div class="pw-strength-bar" id="pwBar2"></div>
+          <div class="pw-strength-bar" id="pwBar3"></div>
+        </div>
+        <div class="pw-strength-text" id="pwStrengthText"></div>
+      </div>
+      <div class="pw-field">
+        <label>নতুন পাসওয়ার্ড নিশ্চিত করুন</label>
+        <div class="pw-field-wrap">
+          <input type="password" id="confirmPw" placeholder="আবার নতুন পাসওয়ার্ড লিখুন..." oninput="checkPwMatch()" />
+          <button class="pw-toggle" onclick="togglePwVisibility('confirmPw',this)">👁</button>
+        </div>
+      </div>
+      <div class="pw-requirements">
+        <div class="pw-req-title">পাসওয়ার্ডের চাহিদা:</div>
+        <div class="pw-req-item" id="pwReqLen"><span class="pw-check">✓</span> কমপক্ষে ৮ ক্যারেক্টার</div>
+        <div class="pw-req-item" id="pwReqUpper"><span class="pw-check">✓</span> একটি বড় হাতের অক্ষর (A-Z)</div>
+        <div class="pw-req-item" id="pwReqLower"><span class="pw-check">✓</span> একটি ছোট হাতের অক্ষর (a-z)</div>
+        <div class="pw-req-item" id="pwReqNum"><span class="pw-check">✓</span> একটি সংখ্যা (0-9)</div>
+      </div>
+    </div>
+    <div class="pw-footer">
+      <button class="pw-btn-cancel" onclick="closePwModal()">বাতিল</button>
+      <button class="pw-btn-submit" id="pwSaveBtn" disabled onclick="savePassword()">সংরক্ষণ করুন</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast" style="position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:white;padding:10px 20px;border-radius:12px;font-family:'Hind Siliguri',sans-serif;font-size:13px;z-index:9999;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap"></div>
 
 <script>
@@ -969,6 +1056,83 @@
     hasChanges = false;
     document.getElementById('saveBar').style.display = 'none';
     showToast('সেটিংস সফলভাবে সংরক্ষিত হয়েছে ✓');
+  }
+
+  /* ─── Change Password Modal ─── */
+  function openPwModal() {
+    document.getElementById('currentPw').value = '';
+    document.getElementById('newPw').value = '';
+    document.getElementById('confirmPw').value = '';
+    resetPwStrength();
+    document.getElementById('pwSaveBtn').disabled = true;
+    document.getElementById('changePwModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePwModal() {
+    document.getElementById('changePwModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function togglePwVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.textContent = '🙈';
+    } else {
+      input.type = 'password';
+      btn.textContent = '👁';
+    }
+  }
+  function checkPwStrength(pw) {
+    let score = 0;
+    if (pw.length >= 8) score++;
+    if (/[A-Z]/.test(pw)) score++;
+    if (/[a-z]/.test(pw)) score++;
+    if (/[0-9]/.test(pw)) score++;
+    const bars = [document.getElementById('pwBar1'), document.getElementById('pwBar2'), document.getElementById('pwBar3')];
+    const text = document.getElementById('pwStrengthText');
+    bars.forEach(b => { b.className = 'pw-strength-bar'; });
+    if (pw.length === 0) {
+      text.textContent = '';
+    } else if (score <= 1) {
+      bars[0].classList.add('active');
+      text.textContent = 'দুর্বল';
+      text.style.color = 'var(--coral)';
+    } else if (score <= 2) {
+      bars[0].classList.add('medium');
+      bars[1].classList.add('medium');
+      text.textContent = 'মাঝারি';
+      text.style.color = 'var(--amber)';
+    } else if (score <= 3) {
+      bars.forEach(b => b.classList.add('strong'));
+      text.textContent = 'ভালো';
+      text.style.color = 'var(--teal)';
+    } else {
+      bars.forEach(b => b.classList.add('strong'));
+      text.textContent = 'শক্তিশালী';
+      text.style.color = 'var(--teal)';
+    }
+    // Requirements
+    document.getElementById('pwReqLen').className = 'pw-req-item' + (pw.length >= 8 ? ' met' : '');
+    document.getElementById('pwReqUpper').className = 'pw-req-item' + (/[A-Z]/.test(pw) ? ' met' : '');
+    document.getElementById('pwReqLower').className = 'pw-req-item' + (/[a-z]/.test(pw) ? ' met' : '');
+    document.getElementById('pwReqNum').className = 'pw-req-item' + (/[0-9]/.test(pw) ? ' met' : '');
+    checkPwMatch();
+  }
+  function checkPwMatch() {
+    const newPw = document.getElementById('newPw').value;
+    const confirmPw = document.getElementById('confirmPw').value;
+    const currentPw = document.getElementById('currentPw').value;
+    const allMet = newPw.length >= 8 && /[A-Z]/.test(newPw) && /[a-z]/.test(newPw) && /[0-9]/.test(newPw);
+    document.getElementById('pwSaveBtn').disabled = !(currentPw && allMet && confirmPw && newPw === confirmPw);
+  }
+  function resetPwStrength() {
+    ['pwBar1','pwBar2','pwBar3'].forEach(id => { document.getElementById(id).className = 'pw-strength-bar'; });
+    document.getElementById('pwStrengthText').textContent = '';
+    ['pwReqLen','pwReqUpper','pwReqLower','pwReqNum'].forEach(id => { document.getElementById(id).className = 'pw-req-item'; });
+  }
+  function savePassword() {
+    closePwModal();
+    showToast('🔒 পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে');
   }
 
   /* ─── Toast ─── */

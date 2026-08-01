@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সব পেজ — জলশা | Jolshaa Sitemap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    /* Navbar */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px}
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-center{flex:1;display:flex;justify-content:center}
+    .nav-center a{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);text-decoration:none;padding:8px 18px;border-radius:8px;transition:all 0.18s}
+    .nav-center a:hover,.nav-center a.active{background:rgba(27,107,90,0.08);color:var(--teal)}
+
+    /* Main */
+    .page-wrap{max-width:900px;margin:0 auto;padding:90px 20px 60px}
+    .page-header{text-align:center;margin-bottom:36px}
+    .page-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:26px;box-shadow:0 4px 16px rgba(27,107,90,0.25)}
+    .page-title{font-family:var(--font-bn);font-size:24px;font-weight:700;color:var(--text-dark);margin-bottom:4px}
+    .page-subtitle{font-family:var(--font-en);font-size:13px;color:var(--text-light);font-weight:500}
+
+    /* Search */
+    .search-box{position:relative;max-width:400px;margin:0 auto 32px}
+    .search-box input{width:100%;padding:12px 16px 12px 42px;border-radius:12px;border:1.5px solid var(--border);background:var(--card-bg);font-family:var(--font-bn);font-size:14px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .search-box input:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .search-box input::placeholder{color:var(--text-light)}
+    .search-icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+
+    /* Stats */
+    .stats-bar{display:flex;justify-content:center;gap:24px;margin-bottom:32px;flex-wrap:wrap}
+    .stat-pill{padding:6px 16px;border-radius:20px;background:var(--card-bg);border:1px solid var(--border-light);font-family:var(--font-bn);font-size:12px;color:var(--text-mid);display:flex;align-items:center;gap:6px}
+    .stat-pill strong{color:var(--teal);font-weight:700}
+
+    /* Category */
+    .cat-section{margin-bottom:28px}
+    .cat-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-light)}
+    .cat-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+    .cat-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark)}
+    .cat-count{font-family:var(--font-en);font-size:11px;color:var(--text-light);background:var(--off-white);padding:2px 8px;border-radius:10px}
+
+    /* Page Grid */
+    .page-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+    .page-card{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:var(--card-bg);border:1px solid var(--border-light);text-decoration:none;transition:all 0.2s;cursor:pointer}
+    .page-card:hover{border-color:var(--teal);box-shadow:0 2px 12px rgba(27,107,90,0.1);transform:translateY(-1px)}
+    .pc-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+    .pc-info{overflow:hidden}
+    .pc-name{font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pc-en{font-family:var(--font-en);font-size:10px;color:var(--text-light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* Category Colors */
+    .cat-core .cat-icon{background:rgba(27,107,90,0.1);color:var(--teal)}
+    .cat-core .pc-icon{background:rgba(27,107,90,0.08)}
+    .cat-social .cat-icon{background:rgba(255,107,107,0.1);color:var(--coral)}
+    .cat-social .pc-icon{background:rgba(255,107,107,0.08)}
+    .cat-comms .cat-icon{background:rgba(245,166,35,0.1);color:var(--amber)}
+    .cat-comms .pc-icon{background:rgba(245,166,35,0.08)}
+    .cat-creator .cat-icon{background:rgba(139,92,246,0.1);color:#8B5CF6}
+    .cat-creator .pc-icon{background:rgba(139,92,246,0.08)}
+    .cat-admin .cat-icon{background:rgba(239,68,68,0.1);color:#EF4444}
+    .cat-admin .pc-icon{background:rgba(239,68,68,0.08)}
+    .cat-profile .cat-icon{background:rgba(59,130,246,0.1);color:#3B82F6}
+    .cat-profile .pc-icon{background:rgba(59,130,246,0.08)}
+    .cat-groups .cat-icon{background:rgba(16,185,129,0.1);color:#10B981}
+    .cat-groups .pc-icon{background:rgba(16,185,129,0.08)}
+    .cat-events .cat-icon{background:rgba(244,114,182,0.1);color:#F472B6}
+    .cat-events .pc-icon{background:rgba(244,114,182,0.08)}
+    .cat-commerce .cat-icon{background:rgba(245,158,11,0.1);color:#F59E0B}
+    .cat-commerce .pc-icon{background:rgba(245,158,11,0.08)}
+    .cat-security .cat-icon{background:rgba(239,68,68,0.1);color:#EF4444}
+    .cat-security .pc-icon{background:rgba(239,68,68,0.08)}
+    .cat-auth .cat-icon{background:rgba(99,102,241,0.1);color:#6366F1}
+    .cat-auth .pc-icon{background:rgba(99,102,241,0.08)}
+    .cat-error .cat-icon{background:rgba(107,114,128,0.1);color:#6B7280}
+    .cat-error .pc-icon{background:rgba(107,114,128,0.08)}
+
+    /* No Results */
+    .no-results{display:none;text-align:center;padding:40px 20px;color:var(--text-light);font-family:var(--font-bn);font-size:14px}
+    .no-results.show{display:block}
+
+    @media(max-width:780px){.page-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}.nav-center{display:none}}
+    @media(max-width:500px){.nav-wordmark{display:none}.page-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo">
+    <div class="nav-logo-badge"><span>জ</span></div>
+    <div class="nav-wordmark">Jolshaa</div>
+  </a>
+      <a href="sitemap.html" title="সব দেখুন" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">সব দেখুন</a>
+  <div class="nav-center">
+    <a href="newsfeed.html">ফিড</a>
+    <a href="friends.html">বন্ধু</a>
+    <a href="messenger.html">মেসেঞ্জার</a>
+    <a href="groups.html">গ্রুপ</a>
+    <a href="watch.html">ওয়াচ</a>
+    <a href="marketplace.html">মার্কেটপ্লেস</a>
+    <a href="events.html">ইভেন্ট</a>
+    <a href="pages.html">পেজ</a>
+  </div>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <div class="page-icon">🗺️</div>
+    <div class="page-title">সব পেজ</div>
+    <div class="page-subtitle">Jolshaa — All Pages Sitemap</div>
+  </div>
+
+  <div class="search-box">
+    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" id="searchInput" placeholder="পেজ খুঁজুন... (e.g. admin, profile, settings)" oninput="filterPages(this.value)" />
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-pill">📄 মোট পেজ: <strong>78</strong></div>
+    <div class="stat-pill">📁 ক্যাটাগরি: <strong>12</strong></div>
+    <div class="stat-pill" id="visibleCount">👁 দেখাচ্ছে: <strong>78</strong></div>
+  </div>
+
+  <!-- ═══ CORE / MAIN ═══ -->
+  <div class="cat-section cat-core" data-cat="core">
+    <div class="cat-header">
+      <div class="cat-icon">🏠</div>
+      <div class="cat-title">কোর / Main</div>
+      <div class="cat-count">8</div>
+    </div>
+    <div class="page-grid">
+      <a href="landing.html" class="page-card" data-name="landing landing page home">
+        <div class="pc-icon">🏠</div>
+        <div class="pc-info"><div class="pc-name">ল্যান্ডিং পেজ</div><div class="pc-en">landing.html</div></div>
+      </a>
+      <a href="newsfeed.html" class="page-card" data-name="newsfeed feed news">
+        <div class="pc-icon">📰</div>
+        <div class="pc-info"><div class="pc-name">নিউজ ফিড</div><div class="pc-en">newsfeed.html</div></div>
+      </a>
+      <a href="search.html" class="page-card" data-name="search">
+        <div class="pc-icon">🔍</div>
+        <div class="pc-info"><div class="pc-name">সার্চ</div><div class="pc-en">search.html</div></div>
+      </a>
+      <a href="notifications.html" class="page-card" data-name="notifications notification">
+        <div class="pc-icon">🔔</div>
+        <div class="pc-info"><div class="pc-name">নোটিফিকেশন</div><div class="pc-en">notifications.html</div></div>
+      </a>
+      <a href="saved.html" class="page-card" data-name="saved save bookmark">
+        <div class="pc-icon">🔖</div>
+        <div class="pc-info"><div class="pc-name">সেভড</div><div class="pc-en">saved.html</div></div>
+      </a>
+      <a href="memories.html" class="page-card" data-name="memories memory">
+        <div class="pc-icon">⏳</div>
+        <div class="pc-info"><div class="pc-name">মেমোরিজ</div><div class="pc-en">memories.html</div></div>
+      </a>
+      <a href="post-detail.html" class="page-card" data-name="post detail">
+        <div class="pc-icon">📝</div>
+        <div class="pc-info"><div class="pc-name">পোস্ট ডিটেইল</div><div class="pc-en">post-detail.html</div></div>
+      </a>
+      <a href="checkins.html" class="page-card" data-name="checkin checkin">
+        <div class="pc-icon">📍</div>
+        <div class="pc-info"><div class="pc-name">চেক-ইন</div><div class="pc-en">checkins.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ SOCIAL ═══ -->
+  <div class="cat-section cat-social" data-cat="social">
+    <div class="cat-header">
+      <div class="cat-icon">💬</div>
+      <div class="cat-title">সোশ্যাল / Social</div>
+      <div class="cat-count">5</div>
+    </div>
+    <div class="page-grid">
+      <a href="friends.html" class="page-card" data-name="friends friend">
+        <div class="pc-icon">👥</div>
+        <div class="pc-info"><div class="pc-name">বন্ধু</div><div class="pc-en">friends.html</div></div>
+      </a>
+      <a href="birthdays.html" class="page-card" data-name="birthday">
+        <div class="pc-icon">🎂</div>
+        <div class="pc-info"><div class="pc-name">জন্মদিন</div><div class="pc-en">birthdays.html</div></div>
+      </a>
+      <a href="stories.html" class="page-card" data-name="stories story">
+        <div class="pc-icon">📖</div>
+        <div class="pc-info"><div class="pc-name">স্টোরিজ</div><div class="pc-en">stories.html</div></div>
+      </a>
+      <a href="reels.html" class="page-card" data-name="reels reel">
+        <div class="pc-icon">🎬</div>
+        <div class="pc-info"><div class="pc-name">রিলস</div><div class="pc-en">reels.html</div></div>
+      </a>
+      <a href="about.html" class="page-card" data-name="about">
+        <div class="pc-icon">ℹ️</div>
+        <div class="pc-info"><div class="pc-name">সম্পর্কে</div><div class="pc-en">about.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ COMMS ═══ -->
+  <div class="cat-section cat-comms" data-cat="comms">
+    <div class="cat-header">
+      <div class="cat-icon">✉️</div>
+      <div class="cat-title">যোগাযোগ / Communication</div>
+      <div class="cat-count">4</div>
+    </div>
+    <div class="page-grid">
+      <a href="messenger.html" class="page-card" data-name="messenger chat message">
+        <div class="pc-icon">💬</div>
+        <div class="pc-info"><div class="pc-name">মেসেঞ্জার</div><div class="pc-en">messenger.html</div></div>
+      </a>
+      <a href="messenger-search.html" class="page-card" data-name="messenger search">
+        <div class="pc-icon">🔍</div>
+        <div class="pc-info"><div class="pc-name">মেসেঞ্জার সার্চ</div><div class="pc-en">messenger-search.html</div></div>
+      </a>
+      <a href="message-requests.html" class="page-card" data-name="message request">
+        <div class="pc-icon">📨</div>
+        <div class="pc-info"><div class="pc-name">মেসেজ রিকোয়েস্ট</div><div class="pc-en">message-requests.html</div></div>
+      </a>
+      <a href="video-call.html" class="page-card" data-name="video call">
+        <div class="pc-icon">📹</div>
+        <div class="pc-info"><div class="pc-name">ভিডিও কল</div><div class="pc-en">video-call.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ PROFILE ═══ -->
+  <div class="cat-section cat-profile" data-cat="profile">
+    <div class="cat-header">
+      <div class="cat-icon">👤</div>
+      <div class="cat-title">প্রোফাইল / Profile</div>
+      <div class="cat-count">9</div>
+    </div>
+    <div class="page-grid">
+      <a href="profile.html" class="page-card" data-name="profile">
+        <div class="pc-icon">👤</div>
+        <div class="pc-info"><div class="pc-name">প্রোফাইল</div><div class="pc-en">profile.html</div></div>
+      </a>
+      <a href="profile-friends.html" class="page-card" data-name="profile friends">
+        <div class="pc-icon">👥</div>
+        <div class="pc-info"><div class="pc-name">বন্ধু তালিকা</div><div class="pc-en">profile-friends.html</div></div>
+      </a>
+      <a href="profile-photos.html" class="page-card" data-name="profile photos">
+        <div class="pc-icon">📷</div>
+        <div class="pc-info"><div class="pc-name">ছবি</div><div class="pc-en">profile-photos.html</div></div>
+      </a>
+      <a href="profile-reels.html" class="page-card" data-name="profile reels">
+        <div class="pc-icon">🎬</div>
+        <div class="pc-info"><div class="pc-name">রিলস</div><div class="pc-en">profile-reels.html</div></div>
+      </a>
+      <a href="profile-groups.html" class="page-card" data-name="profile groups">
+        <div class="pc-icon">👨‍👩‍👧‍👦</div>
+        <div class="pc-info"><div class="pc-name">গ্রুপ</div><div class="pc-en">profile-groups.html</div></div>
+      </a>
+      <a href="profile-events.html" class="page-card" data-name="profile events">
+        <div class="pc-icon">📅</div>
+        <div class="pc-info"><div class="pc-name">ইভেন্ট</div><div class="pc-en">profile-events.html</div></div>
+      </a>
+      <a href="profile-reviews.html" class="page-card" data-name="profile reviews">
+        <div class="pc-icon">⭐</div>
+        <div class="pc-info"><div class="pc-name">রিভিউ</div><div class="pc-en">profile-reviews.html</div></div>
+      </a>
+      <a href="profile-lock.html" class="page-card" data-name="profile lock">
+        <div class="pc-icon">🔒</div>
+        <div class="pc-info"><div class="pc-name">প্রোফাইল লক</div><div class="pc-en">profile-lock.html</div></div>
+      </a>
+      <a href="profile-manage-sections.html" class="page-card" data-name="profile manage sections">
+        <div class="pc-icon">⚙️</div>
+        <div class="pc-info"><div class="pc-name">সেকশন ম্যানেজ</div><div class="pc-en">profile-manage-sections.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ GROUPS ═══ -->
+  <div class="cat-section cat-groups" data-cat="groups">
+    <div class="cat-header">
+      <div class="cat-icon">👨‍👩‍👧‍👦</div>
+      <div class="cat-title">গ্রুপ / Groups</div>
+      <div class="cat-count">5</div>
+    </div>
+    <div class="page-grid">
+      <a href="groups.html" class="page-card" data-name="groups">
+        <div class="pc-icon">👨‍👩‍👧‍👦</div>
+        <div class="pc-info"><div class="pc-name">গ্রুপ</div><div class="pc-en">groups.html</div></div>
+      </a>
+      <a href="group-create.html" class="page-card" data-name="group create">
+        <div class="pc-icon">➕</div>
+        <div class="pc-info"><div class="pc-name">গ্রুপ তৈরি</div><div class="pc-en">group-create.html</div></div>
+      </a>
+      <a href="group-detail.html" class="page-card" data-name="group detail">
+        <div class="pc-icon">📋</div>
+        <div class="pc-info"><div class="pc-name">গ্রুপ ডিটেইল</div><div class="pc-en">group-detail.html</div></div>
+      </a>
+      <a href="group-members.html" class="page-card" data-name="group members">
+        <div class="pc-icon">👥</div>
+        <div class="pc-info"><div class="pc-name">গ্রুপ মেম্বার</div><div class="pc-en">group-members.html</div></div>
+      </a>
+      <a href="group-settings.html" class="page-card" data-name="group settings">
+        <div class="pc-icon">⚙️</div>
+        <div class="pc-info"><div class="pc-name">গ্রুপ সেটিংস</div><div class="pc-en">group-settings.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ EVENTS ═══ -->
+  <div class="cat-section cat-events" data-cat="events">
+    <div class="cat-header">
+      <div class="cat-icon">📅</div>
+      <div class="cat-title">ইভেন্ট / Events</div>
+      <div class="cat-count">2</div>
+    </div>
+    <div class="page-grid">
+      <a href="events.html" class="page-card" data-name="events">
+        <div class="pc-icon">📅</div>
+        <div class="pc-info"><div class="pc-name">ইভেন্ট</div><div class="pc-en">events.html</div></div>
+      </a>
+      <a href="event-create.html" class="page-card" data-name="event create">
+        <div class="pc-icon">➕</div>
+        <div class="pc-info"><div class="pc-name">ইভেন্ট তৈরি</div><div class="pc-en">event-create.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ PAGES / BUSINESS ═══ -->
+  <div class="cat-section cat-commerce" data-cat="pages">
+    <div class="cat-header">
+      <div class="cat-icon">📄</div>
+      <div class="cat-title">পেজ / Pages & Business</div>
+      <div class="cat-count">3</div>
+    </div>
+    <div class="page-grid">
+      <a href="pages.html" class="page-card" data-name="pages">
+        <div class="pc-icon">📄</div>
+        <div class="pc-info"><div class="pc-name">পেজ</div><div class="pc-en">pages.html</div></div>
+      </a>
+      <a href="page-analytics.html" class="page-card" data-name="page analytics">
+        <div class="pc-icon">📊</div>
+        <div class="pc-info"><div class="pc-name">পেজ অ্যানালিটিক্স</div><div class="pc-en">page-analytics.html</div></div>
+      </a>
+      <a href="marketplace.html" class="page-card" data-name="marketplace shop">
+        <div class="pc-icon">🛒</div>
+        <div class="pc-info"><div class="pc-name">মার্কেটপ্লেস</div><div class="pc-en">marketplace.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ CREATOR ═══ -->
+  <div class="cat-section cat-creator" data-cat="creator">
+    <div class="cat-header">
+      <div class="cat-icon">🎬</div>
+      <div class="cat-title">ক্রিয়েটর / Creator</div>
+      <div class="cat-count">4</div>
+    </div>
+    <div class="page-grid">
+      <a href="creator.html" class="page-card" data-name="creator dashboard">
+        <div class="pc-icon">🎬</div>
+        <div class="pc-info"><div class="pc-name">ক্রিয়েটর ড্যাশবোর্ড</div><div class="pc-en">creator.html</div></div>
+      </a>
+      <a href="creator-studio.html" class="page-card" data-name="creator studio">
+        <div class="pc-icon">🎭</div>
+        <div class="pc-info"><div class="pc-name">ক্রিয়েটর স্টুডিও</div><div class="pc-en">creator-studio.html</div></div>
+      </a>
+      <a href="creator-earnings.html" class="page-card" data-name="creator earnings">
+        <div class="pc-icon">💰</div>
+        <div class="pc-info"><div class="pc-name">আয়</div><div class="pc-en">creator-earnings.html</div></div>
+      </a>
+      <a href="creator-subscribers.html" class="page-card" data-name="creator subscribers">
+        <div class="pc-icon">⭐</div>
+        <div class="pc-info"><div class="pc-name">সাবস্ক্রাইবার</div><div class="pc-en">creator-subscribers.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ ADMIN ═══ -->
+  <div class="cat-section cat-admin" data-cat="admin">
+    <div class="cat-header">
+      <div class="cat-icon">🛡️</div>
+      <div class="cat-title">অ্যাডমিন / Admin</div>
+      <div class="cat-count">9</div>
+    </div>
+    <div class="page-grid">
+      <a href="admin.html" class="page-card" data-name="admin dashboard">
+        <div class="pc-icon">🛡️</div>
+        <div class="pc-info"><div class="pc-name">অ্যাডমিন ড্যাশবোর্ড</div><div class="pc-en">admin.html</div></div>
+      </a>
+      <a href="admin-ads.html" class="page-card" data-name="admin ads">
+        <div class="pc-icon">📢</div>
+        <div class="pc-info"><div class="pc-name">অ্যাড ম্যানেজমেন্ট</div><div class="pc-en">admin-ads.html</div></div>
+      </a>
+      <a href="admin-creators.html" class="page-card" data-name="admin creators">
+        <div class="pc-icon">🎬</div>
+        <div class="pc-info"><div class="pc-name">ক্রিয়েটর ম্যানেজমেন্ট</div><div class="pc-en">admin-creators.html</div></div>
+      </a>
+      <a href="admin-finance.html" class="page-card" data-name="admin finance">
+        <div class="pc-icon">💰</div>
+        <div class="pc-info"><div class="pc-name">ফিনান্স</div><div class="pc-en">admin-finance.html</div></div>
+      </a>
+      <a href="admin-moderation.html" class="page-card" data-name="admin moderation">
+        <div class="pc-icon">⚠️</div>
+        <div class="pc-info"><div class="pc-name">মডারেশন</div><div class="pc-en">admin-moderation.html</div></div>
+      </a>
+      <a href="admin-pages.html" class="page-card" data-name="admin pages">
+        <div class="pc-icon">📄</div>
+        <div class="pc-info"><div class="pc-name">পেজ ম্যানেজমেন্ট</div><div class="pc-en">admin-pages.html</div></div>
+      </a>
+      <a href="admin-platform.html" class="page-card" data-name="admin platform">
+        <div class="pc-icon">🖥️</div>
+        <div class="pc-info"><div class="pc-name">প্ল্যাটফর্ম</div><div class="pc-en">admin-platform.html</div></div>
+      </a>
+      <a href="admin-system.html" class="page-card" data-name="admin system">
+        <div class="pc-icon">⚙️</div>
+        <div class="pc-info"><div class="pc-name">সিস্টেম</div><div class="pc-en">admin-system.html</div></div>
+      </a>
+      <a href="audience-manager.html" class="page-card" data-name="audience manager">
+        <div class="pc-icon">👥</div>
+        <div class="pc-info"><div class="pc-name">অডিয়েন্স ম্যানেজার</div><div class="pc-en">audience-manager.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ CONTENT / ADS ═══ -->
+  <div class="cat-section cat-commerce" data-cat="content">
+    <div class="cat-header">
+      <div class="cat-icon">📦</div>
+      <div class="cat-title">কন্টেন্ট / Content & Ads</div>
+      <div class="cat-count">5</div>
+    </div>
+    <div class="page-grid">
+      <a href="ad-center.html" class="page-card" data-name="ad center">
+        <div class="pc-icon">📢</div>
+        <div class="pc-info"><div class="pc-name">অ্যাড সেন্টার</div><div class="pc-en">ad-center.html</div></div>
+      </a>
+      <a href="content-hub.html" class="page-card" data-name="content hub moderation">
+        <div class="pc-icon">📦</div>
+        <div class="pc-info"><div class="pc-name">কন্টেন্ট হাব</div><div class="pc-en">content-hub.html</div></div>
+      </a>
+      <a href="brand-safety.html" class="page-card" data-name="brand safety">
+        <div class="pc-icon">🛡️</div>
+        <div class="pc-info"><div class="pc-name">ব্র্যান্ড সেফটি</div><div class="pc-en">brand-safety.html</div></div>
+      </a>
+      <a href="lead-gen-form.html" class="page-card" data-name="lead gen form">
+        <div class="pc-icon">📋</div>
+        <div class="pc-info"><div class="pc-name">লিড জেন ফর্ম</div><div class="pc-en">lead-gen-form.html</div></div>
+      </a>
+      <a href="watch.html" class="page-card" data-name="watch video">
+        <div class="pc-icon">▶️</div>
+        <div class="pc-info"><div class="pc-name">ওয়াচ</div><div class="pc-en">watch.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ LIVE / STREAMING ═══ -->
+  <div class="cat-section cat-creator" data-cat="live">
+    <div class="cat-header">
+      <div class="cat-icon">📡</div>
+      <div class="cat-title">লাইভ / Live & Streaming</div>
+      <div class="cat-count">2</div>
+    </div>
+    <div class="page-grid">
+      <a href="live-stream-dashboard.html" class="page-card" data-name="live stream dashboard">
+        <div class="pc-icon">📡</div>
+        <div class="pc-info"><div class="pc-name">লাইভ স্ট্রিম</div><div class="pc-en">live-stream-dashboard.html</div></div>
+      </a>
+      <a href="factcheck.html" class="page-card" data-name="factcheck fact check">
+        <div class="pc-icon">✅</div>
+        <div class="pc-info"><div class="pc-name">ফ্যাক্টচেক</div><div class="pc-en">factcheck.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ SECURITY / PRIVACY ═══ -->
+  <div class="cat-section cat-security" data-cat="security">
+    <div class="cat-header">
+      <div class="cat-icon">🔐</div>
+      <div class="cat-title">নিরাপত্তা / Security & Privacy</div>
+      <div class="cat-count">10</div>
+    </div>
+    <div class="page-grid">
+      <a href="settings.html" class="page-card" data-name="settings">
+        <div class="pc-icon">⚙️</div>
+        <div class="pc-info"><div class="pc-name">সেটিংস</div><div class="pc-en">settings.html</div></div>
+      </a>
+      <a href="privacy-center.html" class="page-card" data-name="privacy center">
+        <div class="pc-icon">🔒</div>
+        <div class="pc-info"><div class="pc-name">প্রাইভেসি সেন্টার</div><div class="pc-en">privacy-center.html</div></div>
+      </a>
+      <a href="security-audit.html" class="page-card" data-name="security audit">
+        <div class="pc-icon">🛡️</div>
+        <div class="pc-info"><div class="pc-name">সিকিউরিটি অডিট</div><div class="pc-en">security-audit.html</div></div>
+      </a>
+      <a href="billing-payment.html" class="page-card" data-name="billing payment">
+        <div class="pc-icon">💳</div>
+        <div class="pc-info"><div class="pc-name">বিলিং ও পেমেন্ট</div><div class="pc-en">billing-payment.html</div></div>
+      </a>
+      <a href="payment-methods.html" class="page-card" data-name="payment methods">
+        <div class="pc-icon">💰</div>
+        <div class="pc-info"><div class="pc-name">পেমেন্ট মেথড</div><div class="pc-en">payment-methods.html</div></div>
+      </a>
+      <a href="verification-center.html" class="page-card" data-name="verification center">
+        <div class="pc-icon">✅</div>
+        <div class="pc-info"><div class="pc-name">ভেরিফিকেশন সেন্টার</div><div class="pc-en">verification-center.html</div></div>
+      </a>
+      <a href="terms-of-service.html" class="page-card" data-name="terms of service tos শর্তাবলী">
+        <div class="pc-icon">📄</div>
+        <div class="pc-info"><div class="pc-name">ব্যবহারের শর্তাবলী</div><div class="pc-en">terms-of-service.html</div></div>
+      </a>
+      <a href="privacy-policy.html" class="page-card" data-name="privacy policy গোপনীয়তা নীতি">
+        <div class="pc-icon">🔒</div>
+        <div class="pc-info"><div class="pc-name">গোপনীয়তা নীতি</div><div class="pc-en">privacy-policy.html</div></div>
+      </a>
+      <a href="community-guidelines.html" class="page-card" data-name="community guidelines কমিউনিটি নীতিমালা">
+        <div class="pc-icon">🤝</div>
+        <div class="pc-info"><div class="pc-name">কমিউনিটি নীতিমালা</div><div class="pc-en">community-guidelines.html</div></div>
+      </a>
+      <a href="cookie-policy.html" class="page-card" data-name="cookie policy কুকি নীতি">
+        <div class="pc-icon">🍪</div>
+        <div class="pc-info"><div class="pc-name">কুকি নীতি</div><div class="pc-en">cookie-policy.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ REPORT / SUPPORT ═══ -->
+  <div class="cat-section cat-events" data-cat="support">
+    <div class="cat-header">
+      <div class="cat-icon">🆘</div>
+      <div class="cat-title">সাপোর্ট / Support & Reports</div>
+      <div class="cat-count">4</div>
+    </div>
+    <div class="page-grid">
+      <a href="help-support.html" class="page-card" data-name="help support">
+        <div class="pc-icon">❓</div>
+        <div class="pc-info"><div class="pc-name">সাহায্য</div><div class="pc-en">help-support.html</div></div>
+      </a>
+      <a href="sahajjo.html" class="page-card" data-name="sahajjo help">
+        <div class="pc-icon">🤝</div>
+        <div class="pc-info"><div class="pc-name">সহায়ো</div><div class="pc-en">sahajjo.html</div></div>
+      </a>
+      <a href="report-center.html" class="page-card" data-name="report center">
+        <div class="pc-icon">🚩</div>
+        <div class="pc-info"><div class="pc-name">রিপোর্ট সেন্টার</div><div class="pc-en">report-center.html</div></div>
+      </a>
+      <a href="emergency.html" class="page-card" data-name="emergency">
+        <div class="pc-icon">🚨</div>
+        <div class="pc-info"><div class="pc-name">জরুরি</div><div class="pc-en">emergency.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ AUTH ═══ -->
+  <div class="cat-section cat-auth" data-cat="auth">
+    <div class="cat-header">
+      <div class="cat-icon">🔑</div>
+      <div class="cat-title">অথ / Authentication</div>
+      <div class="cat-count">5</div>
+    </div>
+    <div class="page-grid">
+      <a href="signup.html" class="page-card" data-name="signup register">
+        <div class="pc-icon">📝</div>
+        <div class="pc-info"><div class="pc-name">সাইন আপ</div><div class="pc-en">signup.html</div></div>
+      </a>
+      <a href="onboarding.html" class="page-card" data-name="onboarding">
+        <div class="pc-icon">🚀</div>
+        <div class="pc-info"><div class="pc-name">অনবোর্ডিং</div><div class="pc-en">onboarding.html</div></div>
+      </a>
+      <a href="forgot-password.html" class="page-card" data-name="forgot password">
+        <div class="pc-icon">🔑</div>
+        <div class="pc-info"><div class="pc-name">পাসওয়ার্ড ভুলে গেছেন</div><div class="pc-en">forgot-password.html</div></div>
+      </a>
+      <a href="reset-password.html" class="page-card" data-name="reset password">
+        <div class="pc-icon">🔄</div>
+        <div class="pc-info"><div class="pc-name">পাসওয়ার্ড রিসেট</div><div class="pc-en">reset-password.html</div></div>
+      </a>
+      <a href="email-verification.html" class="page-card" data-name="email verification">
+        <div class="pc-icon">📧</div>
+        <div class="pc-info"><div class="pc-name">ইমেইল ভেরিফিকেশন</div><div class="pc-en">email-verification.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ CREATOR EARNINGS / TAX ═══ -->
+  <div class="cat-section cat-creator" data-cat="earnings">
+    <div class="cat-header">
+      <div class="cat-icon">💰</div>
+      <div class="cat-title">আয় / Earnings & Tax</div>
+      <div class="cat-count">2</div>
+    </div>
+    <div class="page-grid">
+      <a href="tax-documents.html" class="page-card" data-name="tax documents">
+        <div class="pc-icon">📄</div>
+        <div class="pc-info"><div class="pc-name">ট্যাক্স ডকুমেন্ট</div><div class="pc-en">tax-documents.html</div></div>
+      </a>
+      <a href="profile-lock.html" class="page-card" data-name="profile lock security">
+        <div class="pc-icon">🔒</div>
+        <div class="pc-info"><div class="pc-name">প্রোফাইল লক</div><div class="pc-en">profile-lock.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ═══ ERROR PAGES ═══ -->
+  <div class="cat-section cat-error" data-cat="error">
+    <div class="cat-header">
+      <div class="cat-icon">⚠️</div>
+      <div class="cat-title">এরর / Error Pages</div>
+      <div class="cat-count">2</div>
+    </div>
+    <div class="page-grid">
+      <a href="404.html" class="page-card" data-name="404 not found">
+        <div class="pc-icon">🚫</div>
+        <div class="pc-info"><div class="pc-name">৪০৪ — পাওয়া যায়নি</div><div class="pc-en">404.html</div></div>
+      </a>
+      <a href="500.html" class="page-card" data-name="500 server error">
+        <div class="pc-icon">💥</div>
+        <div class="pc-info"><div class="pc-name">৫০০ — সার্ভার এরর</div><div class="pc-en">500.html</div></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="no-results" id="noResults">
+    🔍 কোনো পেজ পাওয়া যায়নি...
+  </div>
+</div>
+
+<script>
+function filterPages(query) {
+  const q = query.toLowerCase().trim();
+  const cards = document.querySelectorAll('.page-card');
+  const cats = document.querySelectorAll('.cat-section');
+  let visible = 0;
+
+  cats.forEach(cat => {
+    const catCards = cat.querySelectorAll('.page-card');
+    let catVisible = 0;
+    catCards.forEach(card => {
+      const name = (card.dataset.name || '') + ' ' + card.textContent.toLowerCase();
+      if (!q || name.includes(q)) {
+        card.style.display = 'flex';
+        catVisible++;
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    cat.style.display = catVisible > 0 ? 'block' : 'none';
+  });
+
+  document.getElementById('noResults').classList.toggle('show', visible === 0);
+  document.getElementById('visibleCount').querySelector('strong').textContent = visible;
+}
+</script>
+
+</body>
+</html>

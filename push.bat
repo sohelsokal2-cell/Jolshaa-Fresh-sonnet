@@ -4,14 +4,13 @@ echo   Jolshaa GitHub Push
 echo ==============================
 echo.
 
-git status
+git status --short
 echo.
 
 set /p msg="Commit message: "
 if "%msg%"=="" (
-    echo No message entered. Exiting.
-    pause
-    exit /b 1
+    echo No message entered. Using default: "update files"
+    set msg=update files
 )
 
 git add -A

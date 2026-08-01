@@ -561,6 +561,39 @@
     }
     .modal-textarea::placeholder { color: var(--text-light); }
 
+    /* ─── New Message Modal ─── */
+    .msg-compose-modal { background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; max-width: 440px; animation: modalIn 0.25s ease; max-height: 80vh; display: flex; flex-direction: column; }
+    .msg-compose-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border-light); }
+    .msg-compose-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .msg-compose-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--off-white); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-mid); transition: background 0.15s; }
+    .msg-compose-close:hover { background: var(--border); }
+    .msg-compose-to { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--border-light); }
+    .msg-compose-to-label { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-mid); flex-shrink: 0; }
+    .msg-compose-search { flex: 1; }
+    .msg-compose-search input { width: 100%; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); outline: none; background: var(--off-white); transition: all 0.2s; }
+    .msg-compose-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .msg-compose-search input::placeholder { color: var(--text-light); }
+    .msg-compose-contacts { flex: 1; overflow-y: auto; max-height: 220px; padding: 6px 0; }
+    .msg-compose-contact { display: flex; align-items: center; gap: 10px; padding: 8px 18px; cursor: pointer; transition: background 0.15s; }
+    .msg-compose-contact:hover { background: var(--off-white); }
+    .msg-compose-contact.selected { background: var(--teal-xpale); }
+    .msg-compose-contact-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white; flex-shrink: 0; }
+    .msg-compose-contact-info { flex: 1; min-width: 0; }
+    .msg-compose-contact-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .msg-compose-contact-status { font-family: var(--font-bn); font-size: 11px; color: var(--text-mid); }
+    .msg-compose-contact-check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+    .msg-compose-contact.selected .msg-compose-contact-check { border-color: var(--teal); background: var(--teal); color: white; }
+    .msg-compose-textarea { width: 100%; min-height: 80px; padding: 12px 18px; border: none; outline: none; font-family: var(--font-bn); font-size: 14px; color: var(--text-dark); resize: none; background: transparent; border-top: 1px solid var(--border-light); }
+    .msg-compose-textarea::placeholder { color: var(--text-light); }
+    .msg-compose-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 18px; border-top: 1px solid var(--border-light); }
+    .msg-compose-send { padding: 8px 18px; border-radius: var(--radius-sm); background: var(--teal); border: none; color: white; font-family: var(--font-bn); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(27,107,90,0.25); transition: all 0.2s; }
+    .msg-compose-send:hover { background: var(--teal-hover); transform: translateY(-1px); }
+    .msg-compose-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+    .msg-compose-selected-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 8px; }
+    .msg-compose-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 10px; border-radius: 50px; background: var(--teal-xpale); font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--teal); }
+    .msg-compose-tag-remove { width: 16px; height: 16px; border-radius: 50%; border: none; background: rgba(27,107,90,0.15); color: var(--teal); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: background 0.15s; }
+    .msg-compose-tag-remove:hover { background: rgba(27,107,90,0.3); }
+
     /* Add to your post box */
     .modal-add-box {
       margin: 0 18px; padding: 10px 14px;
@@ -877,6 +910,118 @@
       .nav-search { max-width: 160px; }
       .feed-center { padding: 12px 8px 32px; }
     }
+/* ─── Popup Overlay & Card ─── */
+    .popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:3000; display:flex; align-items:center; justify-content:center; padding:16px; animation:fadeIn 0.2s ease; }
+    .popup-card { background:var(--card-bg); border-radius:var(--radius-lg); box-shadow:0 8px 40px rgba(0,0,0,0.25); width:100%; max-width:400px; max-height:80vh; display:flex; flex-direction:column; animation:modalIn 0.25s ease; overflow:hidden; }
+    .popup-card-lg { max-width:480px; }
+    .popup-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border-light); flex-shrink:0; }
+    .popup-header h3 { font-family:var(--font-bn); font-size:18px; font-weight:700; color:var(--text-dark); margin:0; }
+    .popup-close-btn { width:32px; height:32px; border-radius:50%; border:none; background:var(--off-white); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-mid); transition:all 0.15s; }
+    .popup-close-btn:hover { background:var(--border); color:var(--text-dark); }
+    .popup-search-wrap { display:flex; align-items:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-light); }
+    .popup-search { flex:1; border:none; background:var(--off-white); border-radius:24px; padding:10px 16px; font-size:14px; font-family:var(--font-bn); color:var(--text-dark); outline:none; }
+    .popup-search:focus { box-shadow:0 0 0 2px var(--teal); }
+    .popup-tabs { display:flex; border-bottom:1px solid var(--border-light); flex-shrink:0; }
+    .popup-tab { flex:1; padding:12px; border:none; background:transparent; font-family:var(--font-bn); font-size:14px; font-weight:600; color:var(--text-light); cursor:pointer; transition:all 0.15s; border-bottom:2px solid transparent; }
+    .popup-tab.active { color:var(--teal); border-bottom-color:var(--teal); }
+    .popup-tab:hover:not(.active) { background:var(--off-white); }
+    .popup-body { flex:1; overflow-y:auto; }
+    .popup-tab-content { display:none; padding:12px 20px; }
+    .popup-tab-content.active { display:block; }
+    .popup-list { flex:1; overflow-y:auto; max-height:300px; padding:8px 12px; }
+    .popup-list-item { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:var(--radius-sm); cursor:pointer; transition:background 0.15s; }
+    .popup-list-item:hover { background:var(--off-white); }
+    .popup-list-left { display:flex; align-items:center; gap:12px; }
+    .popup-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--teal-light)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0; position:relative; }
+    .popup-avatar-online::after { content:''; position:absolute; bottom:1px; right:1px; width:10px; height:10px; border-radius:50%; background:#22c55e; border:2px solid var(--card-bg); }
+    .popup-item-name { font-family:var(--font-bn); font-size:14px; font-weight:500; color:var(--text-dark); }
+    .popup-checkbox { width:20px; height:20px; accent-color:var(--teal); cursor:pointer; }
+    .popup-footer { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--border-light); flex-shrink:0; }
+    .popup-cancel-btn { padding:8px 16px; border:none; border-radius:var(--radius-sm); background:var(--off-white); font-family:var(--font-bn); font-size:13px; font-weight:600; color:var(--text-dark); cursor:pointer; transition:background 0.15s; }
+    .popup-cancel-btn:hover { background:var(--border); }
+    .popup-done-btn { padding:8px 20px; border:none; border-radius:var(--radius-sm); background:var(--teal); font-family:var(--font-bn); font-size:13px; font-weight:600; color:white; cursor:pointer; transition:all 0.15s; }
+    .popup-done-btn:hover { background:var(--teal-hover); }
+    .popup-done-btn:disabled { background:var(--border); color:var(--text-light); cursor:default; }
+    /* Tagged chips preview */
+    .tagged-preview { display:none; flex-wrap:wrap; gap:6px; padding:4px 20px 8px; }
+    .tagged-chip { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:20px; background:var(--off-white); border:1px solid var(--border-light); font-family:var(--font-bn); font-size:12px; font-weight:500; color:var(--text-dark); }
+    .tagged-chip-avatar { width:20px; height:20px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }
+    .tagged-chip-remove { border:none; background:transparent; color:var(--text-light); cursor:pointer; font-size:16px; line-height:1; padding:0 2px; }
+    .tagged-chip-remove:hover { color:var(--coral); }
+    .feeling-chip { background:#fef3c7; border-color:#fbbf24; }
+    .activity-chip { background:#dbeafe; border-color:#3b82f6; }
+    .checkin-chip { background:#fee2e2; border-color:#ef4444; }
+    .gif-chip { background:#ede9fe; border-color:#8b5cf6; }
+    /* Feeling grid */
+    .feeling-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+    .feeling-item { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 4px; border:none; background:var(--off-white); border-radius:var(--radius-sm); cursor:pointer; transition:all 0.15s; }
+    .feeling-item:hover { background:var(--border); transform:scale(1.05); }
+    .feeling-item.selected { background:var(--teal-pale); box-shadow:0 0 0 2px var(--teal); }
+    .feeling-emoji { font-size:28px; }
+    .feeling-label { font-family:var(--font-bn); font-size:11px; color:var(--text-mid); }
+    /* Activity list */
+    .activity-list { display:flex; flex-direction:column; gap:2px; }
+    .activity-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border:none; background:transparent; border-radius:var(--radius-sm); cursor:pointer; transition:background 0.15s; text-align:left; }
+    .activity-item:hover { background:var(--off-white); }
+    .activity-item.selected { background:var(--teal-pale); }
+    .activity-emoji { font-size:24px; }
+    .activity-label { font-family:var(--font-bn); font-size:14px; color:var(--text-dark); }
+    /* Check-in */
+    .checkin-map-preview { padding:12px 20px; border-bottom:1px solid var(--border-light); }
+    .checkin-map-placeholder { display:flex; align-items:center; justify-content:center; gap:8px; height:80px; background:var(--off-white); border-radius:var(--radius-sm); color:var(--text-light); font-family:var(--font-bn); font-size:13px; }
+    .checkin-place-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border:none; background:transparent; border-radius:var(--radius-sm); cursor:pointer; transition:background 0.15s; width:100%; text-align:left; }
+    .checkin-place-item:hover { background:var(--off-white); }
+    .checkin-place-item.selected { background:var(--teal-pale); }
+    .checkin-place-icon { width:36px; height:36px; border-radius:50%; background:var(--off-white); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+    .checkin-place-info { flex:1; }
+    .checkin-place-name { font-family:var(--font-bn); font-size:14px; font-weight:500; color:var(--text-dark); }
+    .checkin-place-type { font-family:var(--font-bn); font-size:12px; color:var(--text-light); }
+    /* GIF grid */
+    .gif-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+    .gif-item { border:none; background:transparent; border-radius:var(--radius-sm); overflow:hidden; cursor:pointer; aspect-ratio:1; transition:transform 0.15s; }
+    .gif-item:hover { transform:scale(1.03); }
+    .gif-item.selected { box-shadow:0 0 0 3px var(--teal); }
+    .gif-item img { width:100%; height:100%; object-fit:cover; display:block; }
+    /* Sticker grid */
+    .sticker-grid { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; }
+    .sticker-item { border:none; background:transparent; font-size:28px; padding:8px; border-radius:var(--radius-sm); cursor:pointer; transition:all 0.15s; }
+    .sticker-item:hover { background:var(--off-white); transform:scale(1.15); }
+    .sticker-item.selected { background:var(--teal-pale); box-shadow:0 0 0 2px var(--teal); }
+    /* Post metadata tags */
+    .post-feeling-tag, .post-checkin-tag, .post-tags-tag { padding:4px 16px 0; font-family:var(--font-bn); font-size:13px; color:var(--text-mid); }
+    .post-feeling-tag { color:#d97706; }
+    .post-checkin-tag { color:#ef4444; }
+    .post-tags-tag { color:var(--text-mid); }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    /* ─── Story Viewer (Facebook Style) ─── */
+    .story-viewer-overlay { display:none; position:fixed; inset:0; z-index:5000; background:rgba(0,0,0,0.92); align-items:center; justify-content:center; animation:fadeIn 0.2s ease; }
+    .story-viewer-overlay.open { display:flex; }
+    .story-viewer-container { position:relative; width:100%; max-width:420px; height:90vh; max-height:750px; border-radius:20px; overflow:hidden; background:#111; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
+    .story-progress-bars { position:absolute; top:8px; left:10px; right:10px; display:flex; gap:4px; z-index:10; }
+    .story-progress-bar { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,0.35); overflow:hidden; }
+    .story-progress-bar-fill { height:100%; width:0; background:white; border-radius:2px; transition:width 0.1s linear; }
+    .story-user-info { position:absolute; top:20px; left:14px; right:14px; display:flex; align-items:center; gap:10px; z-index:10; }
+    .story-user-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--teal-light)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; border:2px solid white; flex-shrink:0; }
+    .story-user-name { font-family:var(--font-bn); font-size:14px; font-weight:600; color:white; text-shadow:0 1px 4px rgba(0,0,0,0.5); }
+    .story-user-time { font-family:var(--font-en); font-size:11px; color:rgba(255,255,255,0.7); }
+    .story-content { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
+    .story-content-inner { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:48px; color:white; text-align:center; padding:40px; }
+    .story-nav-btn { position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:none; background:rgba(255,255,255,0.15); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; z-index:10; }
+    .story-nav-btn:hover { background:rgba(255,255,255,0.3); }
+    .story-nav-prev { left:8px; }
+    .story-nav-next { right:8px; }
+    .story-close-btn { position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(0,0,0,0.4); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; transition:all 0.2s; }
+    .story-close-btn:hover { background:rgba(0,0,0,0.7); }
+    .story-actions { position:absolute; bottom:0; left:0; right:0; display:flex; align-items:center; gap:8px; padding:14px; background:linear-gradient(transparent,rgba(0,0,0,0.6)); z-index:10; }
+    .story-reply-wrap { flex:1; }
+    .story-reply-input { width:100%; padding:10px 16px; border:1px solid rgba(255,255,255,0.3); border-radius:24px; background:rgba(255,255,255,0.1); backdrop-filter:blur(8px); color:white; font-family:var(--font-bn); font-size:13px; outline:none; }
+    .story-reply-input::placeholder { color:rgba(255,255,255,0.6); }
+    .story-reply-input:focus { border-color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.15); }
+    .story-action-btn { width:40px; height:40px; border-radius:50%; border:none; background:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform 0.2s; flex-shrink:0; }
+    .story-action-btn:hover { transform:scale(1.15); }
+    @media (max-width:480px) {
+      .story-viewer-container { border-radius:0; max-width:100%; height:100vh; max-height:none; }
+    }
   </style>
 </head>
 <body>
@@ -938,7 +1083,7 @@
         <div class="msg-panel-header">
           <div class="msg-panel-title">বার্তা</div>
           <div class="msg-panel-actions">
-            <button class="msg-action-btn" title="নতুন বার্তা" onclick="showToast('নতুন বার্তা...')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+            <button class="msg-action-btn" title="নতুন বার্তা" onclick="openNewMsgModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
           </div>
         </div>
         <div class="msg-search">
@@ -1384,7 +1529,7 @@
             <span class="stories-bar-title-bn">স্টোরি</span>
             <span class="stories-bar-title-en">· Stories</span>
           </div>
-          <button class="stories-see-all" aria-label="See all stories">See all</button>
+          <button class="stories-see-all" aria-label="See all stories" onclick="window.location.href='stories.html'">See all</button>
         </div>
         <div class="stories-scroll" role="list">
 
@@ -1398,7 +1543,7 @@
           </div>
 
           <!-- Stories with freshness rings -->
-          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="রাহেলা বেগমের স্টোরি — ১ ঘণ্টা আগে">
+          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="রাহেলা বেগমের স্টোরি — ১ ঘণ্টা আগে" onclick="openStoryViewer(0)">
             <div class="story-bg story-grad-1" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1406,7 +1551,7 @@
             </div>
           </div>
 
-          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="করিম ভাইয়ের স্টোরি — ২ ঘণ্টা আগে">
+          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="করিম ভাইয়ের স্টোরি — ২ ঘণ্টা আগে" onclick="openStoryViewer(1)">
             <div class="story-bg story-grad-5" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1414,7 +1559,7 @@
             </div>
           </div>
 
-          <div class="story-card recent" role="listitem" tabindex="0" aria-label="নিলুফারের স্টোরি — ৪ ঘণ্টা আগে">
+          <div class="story-card recent" role="listitem" tabindex="0" aria-label="নিলুফারের স্টোরি — ৪ ঘণ্টা আগে" onclick="openStoryViewer(2)">
             <div class="story-bg story-grad-2" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1422,7 +1567,7 @@
             </div>
           </div>
 
-          <div class="story-card recent" role="listitem" tabindex="0" aria-label="তানভীর আহমেদের স্টোরি — ৫ ঘণ্টা আগে">
+          <div class="story-card recent" role="listitem" tabindex="0" aria-label="তানভীর আহমেদের স্টোরি — ৫ ঘণ্টা আগে" onclick="openStoryViewer(3)">
             <div class="story-bg story-grad-3" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1430,7 +1575,7 @@
             </div>
           </div>
 
-          <div class="story-card older" role="listitem" tabindex="0" aria-label="ফারহানের স্টোরি — ৮ ঘণ্টা আগে">
+          <div class="story-card older" role="listitem" tabindex="0" aria-label="ফারহানের স্টোরি — ৮ ঘণ্টা আগে" onclick="openStoryViewer(4)">
             <div class="story-bg story-grad-4" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1438,7 +1583,7 @@
             </div>
           </div>
 
-          <div class="story-card older" role="listitem" tabindex="0" aria-label="সুমাইয়ার স্টোরি — ১০ ঘণ্টা আগে">
+          <div class="story-card older" role="listitem" tabindex="0" aria-label="সুমাইয়ার স্টোরি — ১০ ঘণ্টা আগে" onclick="openStoryViewer(5)">
             <div class="story-bg" style="background:linear-gradient(145deg,#f472b6,#9333ea);height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -2000,8 +2145,14 @@
     </div>
     <textarea class="modal-textarea" id="modalTextarea" placeholder="কী মনে হচ্ছে, আমিনুল? · What's on your mind?" autofocus></textarea>
 
-    <!-- Hidden file input for video -->
+    <!-- Hidden file inputs -->
+    <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none" />
     <input type="file" id="videoFileInput" accept="video/*" style="display:none" />
+
+    <!-- Photo preview area (hidden by default) -->
+    <div id="photoPreviewArea" style="display:none;padding:0 18px 10px;">
+      <div id="photoPreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;"></div>
+    </div>
 
     <!-- Video preview area (hidden by default) -->
     <div id="videoPreviewArea" style="display:none;padding:0 18px 10px;">
@@ -2015,7 +2166,7 @@
     </div>
 
     <!-- Add to your post box -->
-    <div class="modal-add-box">
+<div class="modal-add-box" id="modalAddBox">
       <span class="modal-add-label">পোস্টে যোগ করুন · Add to your post</span>
       <div class="modal-add-row">
         <button class="modal-add-btn" id="modalPhotoBtn" title="ফটো/ভিডিও · Photo/Video">
@@ -2033,7 +2184,7 @@
         <button class="modal-add-btn" title="জিফ/স্টিকার · GIF/Sticker">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
         </button>
-        <button class="modal-add-btn" title="সাহায্য চাই · Request Help">
+        <button class="modal-add-btn" title="সাহায্য চাই · Request Help" onclick="resetModal();window.location.href='sahajjo.html'">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
       </div>
@@ -2063,7 +2214,11 @@
   const modalPhotoBtn = document.getElementById('modalPhotoBtn');
   const uploadToast = document.getElementById('uploadToast');
 
+  const photoFileInput = document.getElementById('photoFileInput');
+  const photoPreviewArea = document.getElementById('photoPreviewArea');
+  const photoPreviewGrid = document.getElementById('photoPreviewGrid');
   let selectedVideoFile = null;
+  let selectedPhotos = [];
 
   /* ─── Notification Panel ─── */
   function toggleNotifPanel(e) {
@@ -2105,17 +2260,546 @@
     }
   });
 
+  /* ─── New Message Modal ─── */
+  let selectedMsgContacts = [];
+  function openNewMsgModal() {
+    selectedMsgContacts = [];
+    document.querySelectorAll('.msg-compose-contact').forEach(c => c.classList.remove('selected'));
+    document.getElementById('msgSelectedTags').innerHTML = '';
+    document.getElementById('msgRecipientInput').value = '';
+    document.getElementById('msgComposeText').value = '';
+    document.getElementById('msgContactsList').style.display = '';
+    updateSendBtn();
+    document.getElementById('newMsgModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeNewMsgModal() {
+    document.getElementById('newMsgModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('newMsgModal').addEventListener('click', function(e) {
+    if (e.target === this) closeNewMsgModal();
+  });
+  function toggleMsgContact(el, name, initial) {
+    const idx = selectedMsgContacts.findIndex(c => c.name === name);
+    if (idx >= 0) {
+      selectedMsgContacts.splice(idx, 1);
+      el.classList.remove('selected');
+    } else {
+      selectedMsgContacts.push({ name, initial });
+      el.classList.add('selected');
+    }
+    renderMsgTags();
+    updateSendBtn();
+  }
+  function removeMsgContact(name) {
+    selectedMsgContacts = selectedMsgContacts.filter(c => c.name !== name);
+    document.querySelectorAll('.msg-compose-contact').forEach(c => {
+      if (c.dataset.name === name) c.classList.remove('selected');
+    });
+    renderMsgTags();
+    updateSendBtn();
+  }
+  function renderMsgTags() {
+    const container = document.getElementById('msgSelectedTags');
+    container.innerHTML = selectedMsgContacts.map(c =>
+      '<span class="msg-compose-tag">' + c.name + ' <button class="msg-compose-tag-remove" onclick="removeMsgContact(\'' + c.name + '\')">&times;</button></span>'
+    ).join('');
+  }
+  function filterMsgContacts(query) {
+    const q = query.toLowerCase();
+    document.querySelectorAll('.msg-compose-contact').forEach(c => {
+      const name = c.dataset.name.toLowerCase();
+      c.style.display = name.includes(q) ? '' : 'none';
+    });
+  }
+  function updateSendBtn() {
+    const btn = document.getElementById('msgSendBtn');
+    const text = document.getElementById('msgComposeText').value.trim();
+    btn.disabled = !(selectedMsgContacts.length > 0 && text);
+  }
+  function sendNewMessage() {
+    const text = document.getElementById('msgComposeText').value.trim();
+    if (!text || !selectedMsgContacts.length) return;
+    const names = selectedMsgContacts.map(c => c.name).join(', ');
+    closeNewMsgModal();
+    showToast('✅ ' + selectedMsgContacts.length + ' জনকে বার্তা পাঠানো হয়েছে');
+  }
+
   function showToast(msg) {
     uploadToast.textContent = msg;
     uploadToast.style.display = 'block';
     setTimeout(() => { uploadToast.style.display = 'none'; }, 3500);
   }
 
-  function formatDuration(s) {
+function formatDuration(s) {
     const m = Math.floor(s / 60);
     const sec = Math.floor(s % 60);
     return m + ':' + (sec < 10 ? '0' : '') + sec;
   }
+
+  // Feeling/Activity selector
+  const feelingOptions = [
+    { emoji: '😊', label: 'সুখী', labelEn: 'Happy' },
+    { emoji: '😢', label: 'দুঃখী', labelEn: 'Sad' },
+    { emoji: '🤔', label: 'চিন্তিত', labelEn: 'Thoughtful' },
+    { emoji: '❤️', label: 'ভালোবাসা', labelEn: 'Loved' },
+    { emoji: '😄', label: 'হাস্যকর', labelEn: 'Amused' },
+    { emoji: '😴', label: 'ক্লান্ত', labelEn: 'Tired' },
+    { emoji: '🎉', label: 'উত্সাহিত', labelEn: 'Excited' },
+    { emoji: '😇', label: 'কৃতজ্ঞ', labelEn: 'Grateful' },
+    { emoji: '🤔', label: 'বিচলিত', labelEn: 'Confused' },
+    { emoji: '😎', label: 'স্টাইলিশ', labelEn: 'Cool' }
+  ];
+  const activityOptions = [
+    { emoji: '🍽️', label: 'খাচ্ছে', labelEn: 'eating' },
+    { emoji: '☕', label: 'পান করছে', labelEn: 'drinking' },
+    { emoji: '🎬', label: 'দেখছে', labelEn: 'watching' },
+    { emoji: '🎮', label: 'খেলছে', labelEn: 'playing' },
+    { emoji: '🎵', label: 'শুনছে', labelEn: 'listening to' },
+    { emoji: '📖', label: 'পড়ছে', labelEn: 'reading' },
+    { emoji: '🏃', label: 'ব্যায়াম করছে', labelEn: 'working out' },
+    { emoji: '✈️', label: 'ভ্রমণ করছে', labelEn: 'traveling' },
+    { emoji: '🛒', label: 'কেনাকাটা করছে', labelEn: 'shopping' },
+    { emoji: '💻', label: 'কাজ করছে', labelEn: 'working' }
+  ];
+  let selectedFeeling = null;
+  let selectedActivity = null;
+  function openFeelingPicker() {
+    const wrap = document.createElement('div');
+    wrap.className = 'popup-overlay';
+    wrap.innerHTML = `
+      <div class="popup-card popup-card-lg">
+        <div class="popup-header">
+          <h3>অনুভূতি / কার্যকলাপ বাছাই করুন</h3>
+          <button class="popup-close-btn" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="popup-tabs">
+          <button class="popup-tab active" data-tab="feelings">অনুভূতি</button>
+          <button class="popup-tab" data-tab="activities">কার্যকলাপ</button>
+        </div>
+        <div class="popup-body">
+          <div class="popup-tab-content active" id="feelingsTab">
+            <div class="feeling-grid">
+              ${feelingOptions.map((f, i) => `
+                <button class="feeling-item" data-index="${i}">
+                  <span class="feeling-emoji">${f.emoji}</span>
+                  <span class="feeling-label">${f.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="popup-tab-content" id="activitiesTab">
+            <div class="activity-list">
+              ${activityOptions.map((a, i) => `
+                <button class="activity-item" data-index="${i}">
+                  <span class="activity-emoji">${a.emoji}</span>
+                  <span class="activity-label">— ${a.labelEn}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="popup-footer">
+          <button class="popup-cancel-btn" id="feelingCancel">বাতিল</button>
+          <button class="popup-done-btn" id="feelingDone" disabled>সম্পন্ন</button>
+        </div>
+      </div>
+    `;
+    wrap.querySelectorAll('.popup-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        wrap.querySelectorAll('.popup-tab').forEach(t => t.classList.remove('active'));
+        wrap.querySelectorAll('.popup-tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        wrap.querySelector('#' + this.dataset.tab + 'Tab').classList.add('active');
+      });
+    });
+    wrap.querySelectorAll('.feeling-item').forEach(item => {
+      item.addEventListener('click', function() {
+        wrap.querySelectorAll('.feeling-item').forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedFeeling = feelingOptions[this.dataset.index];
+        selectedActivity = null;
+        wrap.querySelector('#feelingDone').disabled = false;
+      });
+    });
+    wrap.querySelectorAll('.activity-item').forEach(item => {
+      item.addEventListener('click', function() {
+        wrap.querySelectorAll('.activity-item').forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedActivity = activityOptions[this.dataset.index];
+        selectedFeeling = null;
+        wrap.querySelector('#feelingDone').disabled = false;
+      });
+    });
+    wrap.querySelector('#feelingCancel').addEventListener('click', () => document.body.removeChild(wrap));
+    wrap.querySelector('#feelingDone').addEventListener('click', () => {
+      updateFeelingPreview();
+      document.body.removeChild(wrap);
+    });
+    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
+    document.body.appendChild(wrap);
+  }
+  function updateFeelingPreview() {
+    let preview = document.getElementById('feelingPreview');
+    if (!preview) {
+      preview = document.createElement('div');
+      preview.id = 'feelingPreview';
+      preview.className = 'tagged-preview';
+      const textarea = document.getElementById('modalTextarea');
+      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
+    }
+    if (selectedFeeling) {
+      preview.style.display = 'flex';
+      preview.innerHTML = `<span class="tagged-chip feeling-chip"><span class="tagged-chip-avatar">${selectedFeeling.emoji}</span> ${selectedFeeling.label} / ${selectedFeeling.labelEn}<button class="tagged-chip-remove" id="removeFeeling">&times;</button></span>`;
+      preview.querySelector('#removeFeeling').addEventListener('click', () => { selectedFeeling = null; preview.style.display = 'none'; });
+    } else if (selectedActivity) {
+      preview.style.display = 'flex';
+      preview.innerHTML = `<span class="tagged-chip activity-chip"><span class="tagged-chip-avatar">${selectedActivity.emoji}</span> — ${selectedActivity.labelEn}<button class="tagged-chip-remove" id="removeActivity">&times;</button></span>`;
+      preview.querySelector('#removeActivity').addEventListener('click', () => { selectedActivity = null; preview.style.display = 'none'; });
+    } else {
+      preview.style.display = 'none';
+    }
+  }
+
+  // Tag Friends
+  let taggedFriends = [];
+  function openTagFriends() {
+    const friends = [
+      { name: 'রহিম আহমেদ', avatar: 'র', status: 'online' },
+      { name: 'ফাতেমা খানম', avatar: 'ফ', status: 'online' },
+      { name: 'করিম উদ্দিন', avatar: 'ক', status: 'offline' },
+      { name: 'সামিয়া আক্তার', avatar: 'স', status: 'online' },
+      { name: 'নাবিলা হোসেন', avatar: 'না', status: 'offline' },
+      { name: 'তানভীর রহমান', avatar: 'ত', status: 'online' },
+      { name: 'আইনুল ইসলাম', avatar: 'আ', status: 'offline' },
+      { name: 'মাহমুদা বেগম', avatar: 'ম', status: 'online' }
+    ];
+    const wrap = document.createElement('div');
+    wrap.className = 'popup-overlay';
+    wrap.innerHTML = `
+      <div class="popup-card popup-card-lg">
+        <div class="popup-header">
+          <h3>বন্ধুদের ট্যাগ করুন</h3>
+          <button class="popup-close-btn" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="popup-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="popup-search" id="tagFriendSearch" placeholder="বন্ধু খুঁজুন..." autofocus />
+        </div>
+        <div class="popup-list" id="tagFriendList"></div>
+        <div class="popup-footer">
+          <button class="popup-cancel-btn" id="tagFriendCancel">বাতিল</button>
+          <button class="popup-done-btn" id="tagFriendDone">সম্পন্ন</button>
+        </div>
+      </div>
+    `;
+    const listEl = wrap.querySelector('#tagFriendList');
+    function renderFriends(filter = '') {
+      listEl.innerHTML = '';
+      const filtered = friends.filter(f => f.name.toLowerCase().includes(filter.toLowerCase()));
+      filtered.forEach(f => {
+        const isTagged = taggedFriends.some(t => t.name === f.name);
+        const item = document.createElement('label');
+        item.className = 'popup-list-item';
+        item.innerHTML = `
+          <div class="popup-list-left">
+            <div class="popup-avatar ${f.status === 'online' ? 'popup-avatar-online' : ''}">${f.avatar}</div>
+            <span class="popup-item-name">${f.name}</span>
+          </div>
+          <input type="checkbox" class="popup-checkbox" ${isTagged ? 'checked' : ''} data-name="${f.name}" data-avatar="${f.avatar}" />
+        `;
+        item.querySelector('.popup-checkbox').addEventListener('change', function() {
+          if (this.checked) {
+            if (!taggedFriends.some(t => t.name === f.name)) taggedFriends.push(f);
+          } else {
+            taggedFriends = taggedFriends.filter(t => t.name !== f.name);
+          }
+          updateTagPreview();
+        });
+        listEl.appendChild(item);
+      });
+    }
+    renderFriends();
+    wrap.querySelector('#tagFriendSearch').addEventListener('input', function() {
+      renderFriends(this.value);
+    });
+    wrap.querySelector('#tagFriendCancel').addEventListener('click', () => document.body.removeChild(wrap));
+    wrap.querySelector('#tagFriendDone').addEventListener('click', () => {
+      updateTagPreview();
+      document.body.removeChild(wrap);
+    });
+    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
+    document.body.appendChild(wrap);
+  }
+  function updateTagPreview() {
+    let preview = document.getElementById('taggedFriendsPreview');
+    if (!preview) {
+      preview = document.createElement('div');
+      preview.id = 'taggedFriendsPreview';
+      preview.className = 'tagged-preview';
+      const textarea = document.getElementById('modalTextarea');
+      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
+    }
+    if (taggedFriends.length === 0) {
+      preview.style.display = 'none';
+      preview.innerHTML = '';
+      return;
+    }
+    preview.style.display = 'flex';
+    preview.innerHTML = taggedFriends.map(f => `
+      <span class="tagged-chip">
+        <span class="tagged-chip-avatar">${f.avatar}</span>
+        ${f.name}
+        <button class="tagged-chip-remove" data-name="${f.name}">&times;</button>
+      </span>
+    `).join('');
+    preview.querySelectorAll('.tagged-chip-remove').forEach(btn => {
+      btn.addEventListener('click', function() {
+        taggedFriends = taggedFriends.filter(t => t.name !== this.dataset.name);
+        updateTagPreview();
+      });
+    });
+  }
+
+  // Check In
+  let selectedCheckIn = null;
+  function openCheckIn() {
+    const nearbyPlaces = [
+      { name: 'মোহাম্মদপুর ক্লাব', type: '🏢 ক্লাব', dist: '0.5 কিমি' },
+      { name: 'ধানমন্ডি 27 নং রোড', type: '📍 এলাকা', dist: '1.2 কিমি' },
+      { name: 'শাহবাগ স্কয়ার', type: '🏙️ ল্যান্ডমার্ক', dist: '2.1 কিমি' },
+      { name: 'উদয়ন সিনেমা', type: '🎬 সিনেমা হল', dist: '3.0 কিমি' },
+      { name: 'বনানী মার্কেট', type: '🛍️ মার্কেট', dist: '3.5 কিমি' },
+      { name: 'গুলশান ডায়াগনাল', type: '📍 এলাকা', dist: '4.2 কিমি' },
+      { name: 'সোনারগাঁও মসজিদ', type: '🕌 মসজিদ', dist: '5.0 কিমি' },
+      { name: 'কক্সবাজার সমুদ্র সৈকত', type: '🏖️ সৈকত', dist: '380 কিমি' }
+    ];
+    const wrap = document.createElement('div');
+    wrap.className = 'popup-overlay';
+    wrap.innerHTML = `
+      <div class="popup-card popup-card-lg">
+        <div class="popup-header">
+          <h3>চেক ইন করুন</h3>
+          <button class="popup-close-btn" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="popup-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="popup-search" id="checkInSearch" placeholder="এলাকা বা স্থান খুঁজুন..." autofocus />
+        </div>
+        <div class="checkin-map-preview">
+          <div class="checkin-map-placeholder">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>মানচিত্র লোড হচ্ছে...</span>
+          </div>
+        </div>
+        <div class="popup-list" id="checkInList">
+          ${nearbyPlaces.map((p, i) => `
+            <button class="checkin-place-item" data-index="${i}">
+              <div class="checkin-place-icon">${p.type.split(' ')[0]}</div>
+              <div class="checkin-place-info">
+                <div class="checkin-place-name">${p.name}</div>
+                <div class="checkin-place-type">${p.type.split(' ').slice(1).join(' ')} · ${p.dist}</div>
+              </div>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          `).join('')}
+        </div>
+        <div class="popup-footer">
+          <button class="popup-cancel-btn" id="checkInCancel">বাতিল</button>
+          <button class="popup-done-btn" id="checkInDone" disabled>সম্পন্ন</button>
+        </div>
+      </div>
+    `;
+    wrap.querySelectorAll('.checkin-place-item').forEach(item => {
+      item.addEventListener('click', function() {
+        wrap.querySelectorAll('.checkin-place-item').forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedCheckIn = nearbyPlaces[this.dataset.index];
+        wrap.querySelector('#checkInDone').disabled = false;
+      });
+    });
+    wrap.querySelector('#checkInSearch').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      wrap.querySelectorAll('.checkin-place-item').forEach(item => {
+        const name = item.querySelector('.checkin-place-name').textContent.toLowerCase();
+        item.style.display = name.includes(q) ? 'flex' : 'none';
+      });
+    });
+    wrap.querySelector('#checkInCancel').addEventListener('click', () => { selectedCheckIn = null; document.body.removeChild(wrap); });
+    wrap.querySelector('#checkInDone').addEventListener('click', () => {
+      updateCheckInPreview();
+      document.body.removeChild(wrap);
+    });
+    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
+    document.body.appendChild(wrap);
+  }
+  function updateCheckInPreview() {
+    let preview = document.getElementById('checkinPreview');
+    if (!preview) {
+      preview = document.createElement('div');
+      preview.id = 'checkinPreview';
+      preview.className = 'tagged-preview';
+      const textarea = document.getElementById('modalTextarea');
+      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
+    }
+    if (selectedCheckIn) {
+      preview.style.display = 'flex';
+      preview.innerHTML = `<span class="tagged-chip checkin-chip"><span class="tagged-chip-avatar">📍</span> ${selectedCheckIn.name}<button class="tagged-chip-remove" id="removeCheckin">&times;</button></span>`;
+      preview.querySelector('#removeCheckin').addEventListener('click', () => { selectedCheckIn = null; preview.style.display = 'none'; });
+    } else {
+      preview.style.display = 'none';
+    }
+  }
+
+// GIF/Sticker
+  let selectedGif = null;
+  const stickerEmojis = ['😀','😂','🥲','😍','🥳','😎','🤩','😴','🤔','😏','🙄','😤','😱','🥺','😭','🤣','😇','🤩','💀','👻','🤡','💩','🔥','💯','❤️','💔','👍','👎','👏','🙏','💪','🎉','🎊','🌈','☀️','🌙','⭐','🎵','🎶','🍳','🍕','🍔','☕','🍺','🎮','⚽','🏀','🏆','✈️','🚗','🏠','💻','📱','📚','✈️','🌍','🌺','🌸','🌺','💐','🦋','🐱','🐶','🦄'];
+  function openGifSticker() {
+    const gifData = [
+      { url: 'https://media.giphy.com/media/3o7abKhOpu0NwenHtO/giphy.gif', title: 'Happy Dance' },
+      { url: 'https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif', title: 'Thumbs Up' },
+      { url: 'https://media.giphy.com/media/26BRBKqUiq586bRVm/giphy.gif', title: 'LOL' },
+      { url: 'https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif', title: 'Mind Blown' },
+      { url: 'https://media.giphy.com/media/xT9IgG50Fb7Mi0prBC/giphy.gif', title: 'Party' },
+      { url: 'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif', title: 'Applause' },
+      { url: 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif', title: 'Heart Eyes' },
+      { url: 'https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif', title: 'Shrug' },
+      { url: 'https://media.giphy.com/media/26BoD8PfWTJPOaT20/giphy.gif', title: 'High Five' },
+      { url: 'https://media.giphy.com/media/l0HlvtIPzPdt2usKs/giphy.gif', title: 'Cool' },
+      { url: 'https://media.giphy.com/media/26BROrSHlmyzzHf3g/giphy.gif', title: 'Cheers' },
+      { url: 'https://media.giphy.com/media/xT9IgzoKnwFm4P8gFG/giphy.gif', title: 'Fire' }
+    ];
+    const wrap = document.createElement('div');
+    wrap.className = 'popup-overlay';
+    wrap.innerHTML = `
+      <div class="popup-card popup-card-lg">
+        <div class="popup-header">
+          <h3>GIF / স্টিকার বাছাই করুন</h3>
+          <button class="popup-close-btn" aria-label="Close">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="popup-tabs">
+          <button class="popup-tab active" data-tab="gifs">GIF</button>
+          <button class="popup-tab" data-tab="stickers">স্টিকার</button>
+        </div>
+        <div class="popup-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" class="popup-search" id="gifSearch" placeholder="GIF খুঁজুন..." />
+        </div>
+        <div class="popup-body">
+          <div class="popup-tab-content active" id="gifsTab">
+            <div class="gif-grid">
+              ${gifData.map((g, i) => `
+                <button class="gif-item" data-index="${i}">
+                  <img src="${g.url}" alt="${g.title}" loading="lazy" />
+                </button>
+              `).join('')}
+            </div>
+          </div>
+          <div class="popup-tab-content" id="stickersTab">
+            <div class="sticker-grid">
+              ${stickerEmojis.map((s, i) => `
+                <button class="sticker-item" data-emoji="${s}">${s}</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="popup-footer">
+          <button class="popup-cancel-btn" id="gifCancel">বাতিল</button>
+          <button class="popup-done-btn" id="gifDone" disabled>সম্পন্ন</button>
+        </div>
+      </div>
+    `;
+    wrap.querySelectorAll('.popup-tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        wrap.querySelectorAll('.popup-tab').forEach(t => t.classList.remove('active'));
+        wrap.querySelectorAll('.popup-tab-content').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        wrap.querySelector('#' + this.dataset.tab + 'Tab').classList.add('active');
+      });
+    });
+    wrap.querySelectorAll('.gif-item').forEach(item => {
+      item.addEventListener('click', function() {
+        wrap.querySelectorAll('.gif-item').forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedGif = gifData[this.dataset.index];
+        wrap.querySelector('#gifDone').disabled = false;
+      });
+    });
+    wrap.querySelectorAll('.sticker-item').forEach(item => {
+      item.addEventListener('click', function() {
+        wrap.querySelectorAll('.sticker-item').forEach(i => i.classList.remove('selected'));
+        this.classList.add('selected');
+        selectedGif = { type: 'sticker', emoji: this.dataset.emoji };
+        wrap.querySelector('#gifDone').disabled = false;
+      });
+    });
+    wrap.querySelector('#gifSearch').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      wrap.querySelectorAll('.gif-item').forEach(item => {
+        const title = gifData[item.dataset.index].title.toLowerCase();
+        item.style.display = title.includes(q) ? '' : 'none';
+      });
+    });
+    wrap.querySelector('#gifCancel').addEventListener('click', () => { selectedGif = null; document.body.removeChild(wrap); });
+    wrap.querySelector('#gifDone').addEventListener('click', () => {
+      updateGifPreview();
+      document.body.removeChild(wrap);
+    });
+    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
+    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
+    document.body.appendChild(wrap);
+  }
+  function updateGifPreview() {
+    let preview = document.getElementById('gifPreview');
+    if (!preview) {
+      preview = document.createElement('div');
+      preview.id = 'gifPreview';
+      preview.className = 'tagged-preview';
+      const textarea = document.getElementById('modalTextarea');
+      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
+    }
+    if (selectedGif) {
+      preview.style.display = 'flex';
+      if (selectedGif.type === 'sticker') {
+        preview.innerHTML = `<span class="tagged-chip gif-chip"><span class="tagged-chip-avatar" style="font-size:24px;">${selectedGif.emoji}</span> স্টিকার যোগ করা হয়েছে<button class="tagged-chip-remove" id="removeGif">&times;</button></span>`;
+      } else {
+        preview.innerHTML = `<span class="tagged-chip gif-chip"><span class="tagged-chip-avatar">🎬</span> GIF যোগ করা হয়েছে<button class="tagged-chip-remove" id="removeGif">&times;</button></span>`;
+      }
+      preview.querySelector('#removeGif').addEventListener('click', () => { selectedGif = null; preview.style.display = 'none'; });
+    } else {
+      preview.style.display = 'none';
+    }
+  }
+
+  // Modal add buttons handlers
+  document.querySelectorAll('#modalAddBox button').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const title = btn.getAttribute('title') || '';
+      if (title.includes('Tag Friends')) openTagFriends();
+      else if (title.includes('Check In')) openCheckIn();
+      else if (title.includes('GIF/Sticker')) openGifSticker();
+      else if (title.includes('Feeling/Activity')) openFeelingPicker();
+    });
+  });
+
+  // Request Help button in modal
+  document.querySelector('.modal-add-btn[title*="Request Help"]').addEventListener('click', (e) => {
+    e.preventDefault();
+    window.location.href = 'sahajjo.html';
+  });
 
   function resetModal() {
     modal.classList.remove('open');
@@ -2125,9 +2809,46 @@
     videoPreviewEl.src = '';
     videoPreviewArea.style.display = 'none';
     videoFileInput.value = '';
+    selectedPhotos = [];
+    photoPreviewGrid.innerHTML = '';
+    photoPreviewArea.style.display = 'none';
+    photoFileInput.value = '';
+    selectedFeeling = null;
+    selectedActivity = null;
+    selectedCheckIn = null;
+    selectedGif = null;
+    taggedFriends = [];
+    ['taggedFriendsPreview','feelingPreview','checkinPreview','gifPreview'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) { el.style.display = 'none'; el.innerHTML = ''; }
+    });
   }
 
-  modalPhotoBtn.addEventListener('click', () => videoFileInput.click());
+  modalPhotoBtn.addEventListener('click', () => photoFileInput.click());
+
+  photoFileInput.addEventListener('change', function() {
+    const files = Array.from(this.files);
+    if (!files.length) return;
+    files.forEach(file => {
+      if (!file.type.startsWith('image/')) return;
+      if (selectedPhotos.length >= 8) { showToast('সর্বোচ্চ ৮টি ছবি যোগ করা যাবে'); return; }
+      selectedPhotos.push(file);
+      const url = URL.createObjectURL(file);
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1;';
+      wrap.innerHTML = `<img src="${url}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Preview"/><button style="position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(0,0,0,0.6);color:white;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;" aria-label="Remove photo">✕</button>`;
+      wrap.querySelector('button').addEventListener('click', () => {
+        selectedPhotos = selectedPhotos.filter(p => p !== file);
+        wrap.remove();
+        if (selectedPhotos.length === 0) photoPreviewArea.style.display = 'none';
+        modalPostBtn.disabled = modalTextarea.value.trim() === '' && selectedPhotos.length === 0 && !selectedVideoFile;
+      });
+      photoPreviewGrid.appendChild(wrap);
+    });
+    photoPreviewArea.style.display = 'block';
+    modalPostBtn.disabled = false;
+    photoFileInput.value = '';
+  });
 
   videoFileInput.addEventListener('change', function() {
     const file = this.files[0];
@@ -2164,15 +2885,16 @@
   modal.addEventListener('click', (e) => { if (e.target === modal) resetModal(); });
 
   modalTextarea.addEventListener('input', () => {
-    modalPostBtn.disabled = modalTextarea.value.trim() === '' && !selectedVideoFile;
+    modalPostBtn.disabled = modalTextarea.value.trim() === '' && selectedPhotos.length === 0 && !selectedVideoFile;
   });
 
   modalPostBtn.addEventListener('click', () => {
     const text = modalTextarea.value.trim();
+    const postTime = new Date().toISOString();
 
     if (selectedVideoFile) {
       const dur = videoPreviewEl.duration;
-      const videoData = { name: selectedVideoFile.name, size: selectedVideoFile.size, duration: dur, caption: text, time: new Date().toISOString(), user: 'আমিনুল হক' };
+      const videoData = { name: selectedVideoFile.name, size: selectedVideoFile.size, duration: dur, caption: text, time: postTime, user: 'আমিনুল হক' };
 
       if (dur <= 60) {
         const reels = JSON.parse(localStorage.getItem('jolshaa_new_reels') || '[]');
@@ -2185,7 +2907,6 @@
         localStorage.setItem('jolshaa_new_watch', JSON.stringify(watch));
         showToast('✅ আপনার ভিডিও Watch এ যোগ হয়েছে! (> ১ মিনিট)');
       }
-      // Also save to profile posts
       const allPosts = JSON.parse(localStorage.getItem('jolshaa_posts') || '[]');
       allPosts.push(videoData);
       localStorage.setItem('jolshaa_posts', JSON.stringify(allPosts));
@@ -2196,15 +2917,46 @@
       videoFileInput.value = '';
     }
 
-    if (text) {
-      // Save to localStorage for profile page
+    if (selectedPhotos.length > 0) {
+      const photosData = { photos: selectedPhotos.map(p => p.name), text: text, time: postTime, user: 'আমিনুল হক', hasPhotos: true };
       const allPosts = JSON.parse(localStorage.getItem('jolshaa_posts') || '[]');
-      allPosts.push({ text: text, time: new Date().toISOString(), user: 'আমিনুল হক' });
+      allPosts.push(photosData);
       localStorage.setItem('jolshaa_posts', JSON.stringify(allPosts));
+      showToast('✅ ছবি সহ পোস্ট তৈরি হয়েছে!');
+    }
+
+    if (text || selectedPhotos.length > 0) {
       const feedInner = document.querySelector('.feed-inner');
       const firstPost = feedInner.querySelector('.post-card');
       const newPost = document.createElement('article');
       newPost.className = 'post-card';
+      let mediaHTML = '';
+      if (selectedPhotos.length > 0) {
+        const gridCols = selectedPhotos.length === 1 ? '1fr' : selectedPhotos.length <= 4 ? 'repeat(2,1fr)' : 'repeat(3,1fr)';
+        mediaHTML = `<div style="display:grid;grid-template-columns:${gridCols};gap:3px;border-radius:var(--radius-sm);overflow:hidden;margin-top:10px;">${selectedPhotos.map(p => `<img src="${URL.createObjectURL(p)}" style="width:100%;aspect-ratio:1;object-fit:cover;" alt="Post photo"/>`).join('')}</div>`;
+      }
+      let gifHTML = '';
+      if (selectedGif) {
+        if (selectedGif.type === 'sticker') {
+          gifHTML = `<div style="text-align:center;padding:20px;font-size:64px;">${selectedGif.emoji}</div>`;
+        } else {
+          gifHTML = `<div style="border-radius:var(--radius-sm);overflow:hidden;margin-top:10px;"><img src="${selectedGif.url}" style="width:100%;display:block;" alt="GIF"/></div>`;
+        }
+      }
+      let feelingHTML = '';
+      if (selectedFeeling) {
+        feelingHTML = `<div class="post-feeling-tag">${selectedFeeling.emoji} feeling ${selectedFeeling.labelEn}</div>`;
+      } else if (selectedActivity) {
+        feelingHTML = `<div class="post-feeling-tag">${selectedActivity.emoji} is ${selectedActivity.labelEn}</div>`;
+      }
+      let checkinHTML = '';
+      if (selectedCheckIn) {
+        checkinHTML = `<div class="post-checkin-tag">📍 ${selectedCheckIn.name}</div>`;
+      }
+      let tagsHTML = '';
+      if (taggedFriends.length > 0) {
+        tagsHTML = `<div class="post-tags-tag">— with ${taggedFriends.map(f => f.name).join(', ')}</div>`;
+      }
       newPost.innerHTML = `
         <div class="post-header">
           <div class="post-header-left">
@@ -2225,7 +2977,9 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
           </button>
         </div>
-        <p class="post-text">${text.replace(/\n/g, '<br/>')}</p>
+        ${feelingHTML}${checkinHTML}${tagsHTML}
+        ${text ? `<p class="post-text">${text.replace(/\n/g, '<br/>')}</p>` : ''}
+        ${mediaHTML}${gifHTML}
         <div class="post-react-summary">
           <div class="flex-center">
             <div class="post-react-emojis">
@@ -2255,6 +3009,11 @@
           </button>
         </div>`;
       feedInner.insertBefore(newPost, firstPost);
+      if (!selectedVideoFile && selectedPhotos.length === 0) {
+        const allPosts = JSON.parse(localStorage.getItem('jolshaa_posts') || '[]');
+        allPosts.push({ text: text, time: postTime, user: 'আমিনুল হক', feeling: selectedFeeling, activity: selectedActivity, checkin: selectedCheckIn, gif: selectedGif, tags: taggedFriends });
+        localStorage.setItem('jolshaa_posts', JSON.stringify(allPosts));
+      }
     }
 
     resetModal();
@@ -2329,7 +3088,209 @@
       this.disabled = true;
     });
   });
+
+  // ─── Story Viewer (Facebook Style) ───
+  const stories = [
+    { name: 'রাহেলা বেগম', avatar: 'র', time: '১ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#0d9488,#06b6d4)', emoji: '🌅', caption: 'সুন্দর সকাল!' },
+    { name: 'করিম ভাই', avatar: 'ক', time: '২ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#7c3aed,#2563eb)', emoji: '☕', caption: 'চায়ের সাথে কথা' },
+    { name: 'নিলুফার', avatar: 'নি', time: '৪ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎵', caption: 'গান শুনছি' },
+    { name: 'তানভীর আহমেদ', avatar: 'ত', time: '৫ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#10b981,#3b82f6)', emoji: '🏃', caption: 'মর্নিং ওয়াক' },
+    { name: 'ফারহান', avatar: 'ফ', time: '৮ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '🎮', caption: 'গেমিং টাইম' },
+    { name: 'সুমাইয়া', avatar: 'সু', time: '১০ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#f472b6,#9333ea)', emoji: '🌸', caption: 'ফুলের বাগান' }
+  ];
+  let currentStory = 0;
+  let storyTimer = null;
+  let storyProgress = 0;
+
+  function openStoryViewer(idx) {
+    currentStory = idx;
+    const viewer = document.getElementById('storyViewer');
+    viewer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderStory();
+    document.addEventListener('keydown', storyKeyHandler);
+  }
+
+  function renderStory() {
+    const story = stories[currentStory];
+    // Progress bars
+    const barsHTML = stories.map((_, i) => {
+      const fill = i < currentStory ? '100' : i === currentStory ? '0' : '0';
+      return `<div class="story-progress-bar"><div class="story-progress-bar-fill" id="pb${i}" style="width:${fill}%"></div></div>`;
+    }).join('');
+    document.getElementById('storyProgressBars').innerHTML = barsHTML;
+    // User info
+    document.getElementById('storyUserInfo').innerHTML = `
+      <div class="story-user-avatar">${story.avatar}</div>
+      <div>
+        <div class="story-user-name">${story.name}</div>
+        <div class="story-user-time">${story.time}</div>
+      </div>
+    `;
+    // Content
+    document.getElementById('storyContent').innerHTML = `
+      <div class="story-content-inner" style="background:${story.gradient}">
+        <div>
+          <div style="font-size:64px;margin-bottom:16px;">${story.emoji}</div>
+          <div style="font-family:var(--font-bn);font-size:20px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.3);">${story.caption}</div>
+        </div>
+      </div>
+    `;
+    // Auto-advance
+    storyProgress = 0;
+    clearInterval(storyTimer);
+    storyTimer = setInterval(() => {
+      storyProgress += 2;
+      const pb = document.getElementById('pb' + currentStory);
+      if (pb) pb.style.width = storyProgress + '%';
+      if (storyProgress >= 100) {
+        clearInterval(storyTimer);
+        nextStory();
+      }
+    }, 100);
+  }
+
+  function nextStory() {
+    if (currentStory < stories.length - 1) {
+      currentStory++;
+      renderStory();
+    } else {
+      closeStoryViewer();
+    }
+  }
+
+  function prevStory() {
+    if (currentStory > 0) {
+      currentStory--;
+      renderStory();
+    }
+  }
+
+  function closeStoryViewer(e) {
+    if (e && e.target !== document.getElementById('storyViewer')) return;
+    clearInterval(storyTimer);
+    document.getElementById('storyViewer').classList.remove('open');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', storyKeyHandler);
+  }
+
+  function storyKeyHandler(e) {
+    if (e.key === 'ArrowRight') nextStory();
+    else if (e.key === 'ArrowLeft') prevStory();
+    else if (e.key === 'Escape') closeStoryViewer();
+  }
 </script>
+
+<!-- ====== STORY VIEWER (Facebook Style) ====== -->
+<div id="storyViewer" class="story-viewer-overlay" onclick="closeStoryViewer(event)">
+  <div class="story-viewer-container" onclick="event.stopPropagation()">
+    <!-- Progress bars -->
+    <div id="storyProgressBars" class="story-progress-bars"></div>
+    <!-- User info -->
+    <div id="storyUserInfo" class="story-user-info"></div>
+    <!-- Story content -->
+    <div id="storyContent" class="story-content"></div>
+    <!-- Nav arrows -->
+    <button class="story-nav-btn story-nav-prev" onclick="prevStory()" aria-label="Previous story">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button class="story-nav-btn story-nav-next" onclick="nextStory()" aria-label="Next story">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <!-- Close button -->
+    <button class="story-close-btn" onclick="closeStoryViewer(event)" aria-label="Close story">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <!-- Bottom actions -->
+    <div class="story-actions">
+      <div class="story-reply-wrap">
+        <input type="text" class="story-reply-input" placeholder="মেসেজ পাঠান..." onkeydown="if(event.key==='Enter'){showToast('মেসেজ পাঠানো হয়েছে!');this.value='';}" />
+      </div>
+      <button class="story-action-btn" onclick="showToast('হৃদয় পাঠানো হয়েছে!')" aria-label="Send heart">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      </button>
+      <button class="story-action-btn" onclick="showToast('মন্তব্য বক্স খোলা হয়েছে!')" aria-label="Comment">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </button>
+      <button class="story-action-btn" onclick="showToast('শেয়ার অপশন খোলা হয়েছে!')" aria-label="Share">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ NEW MESSAGE MODAL ═══════ -->
+<div class="modal-overlay" id="newMsgModal">
+  <div class="msg-compose-modal">
+    <div class="msg-compose-header">
+      <span class="msg-compose-title">নতুন বার্তা</span>
+      <button class="msg-compose-close" onclick="closeNewMsgModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="msg-compose-to">
+      <span class="msg-compose-to-label">প্রাপক:</span>
+      <div class="msg-compose-search">
+        <input type="text" id="msgRecipientInput" placeholder="নাম লিখুন বা খুঁজুন..." oninput="filterMsgContacts(this.value)" />
+      </div>
+    </div>
+    <div class="msg-compose-selected-tags" id="msgSelectedTags"></div>
+    <div class="msg-compose-contacts" id="msgContactsList">
+      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'রহিম উদ্দিন','র')" data-name="রহিম উদ্দিন">
+        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
+        <div class="msg-compose-contact-info">
+          <div class="msg-compose-contact-name">রহিম উদ্দিন</div>
+          <div class="msg-compose-contact-status">অনলাইনে</div>
+        </div>
+        <div class="msg-compose-contact-check">✓</div>
+      </div>
+      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'সাবরিনা','স')" data-name="সাবরিনা">
+        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#f472b6,var(--coral))">স</div>
+        <div class="msg-compose-contact-info">
+          <div class="msg-compose-contact-name">সাবরিনা</div>
+          <div class="msg-compose-contact-status">অনলাইনে</div>
+        </div>
+        <div class="msg-compose-contact-check">✓</div>
+      </div>
+      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'করিম সাহেব','ক')" data-name="করিম সাহেব">
+        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#a78bfa,var(--purple))">ক</div>
+        <div class="msg-compose-contact-info">
+          <div class="msg-compose-contact-name">করিম সাহেব</div>
+          <div class="msg-compose-contact-status">৩০ মিনিট আগে</div>
+        </div>
+        <div class="msg-compose-contact-check">✓</div>
+      </div>
+      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'নাদিম','ন')" data-name="নাদিম">
+        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ন</div>
+        <div class="msg-compose-contact-info">
+          <div class="msg-compose-contact-name">নাদিম</div>
+          <div class="msg-compose-contact-status">১ ঘণ্টা আগে</div>
+        </div>
+        <div class="msg-compose-contact-check">✓</div>
+      </div>
+      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'তানিয়া','ত')" data-name="তানিয়া">
+        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ত</div>
+        <div class="msg-compose-contact-info">
+          <div class="msg-compose-contact-name">তানিয়া</div>
+          <div class="msg-compose-contact-status">৩ ঘণ্টা আগে</div>
+        </div>
+        <div class="msg-compose-contact-check">✓</div>
+      </div>
+      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'জাহিদ','জ')" data-name="জাহিদ">
+        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">জ</div>
+        <div class="msg-compose-contact-info">
+          <div class="msg-compose-contact-name">জাহিদ</div>
+          <div class="msg-compose-contact-status">গতকাল</div>
+        </div>
+        <div class="msg-compose-contact-check">✓</div>
+      </div>
+    </div>
+    <textarea class="msg-compose-textarea" id="msgComposeText" placeholder="বার্তা লিখুন..." oninput="updateSendBtn()"></textarea>
+    <div class="msg-compose-footer">
+      <button class="msg-compose-send" id="msgSendBtn" disabled onclick="sendNewMessage()">পাঠান</button>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>

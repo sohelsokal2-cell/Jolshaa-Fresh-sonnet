@@ -222,6 +222,57 @@
     }
     .toast.show { opacity: 1; visibility: visible; }
 
+    /* ===================== CALL MODALS ===================== */
+    .call-modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);z-index:80;display:none;align-items:center;justify-content:center}
+    .call-modal-overlay.open{display:flex}
+    .call-modal{background:rgba(30,30,40,0.95);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.5);width:100%;max-width:400px;animation:callModalIn 0.25s ease;overflow:hidden}
+    @keyframes callModalIn{from{opacity:0;transform:scale(0.92) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .cm-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.08)}
+    .cm-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:white;display:flex;align-items:center;gap:8px}
+    .cm-close{width:32px;height:32px;border-radius:50%;border:none;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;cursor:pointer;color:rgba(255,255,255,0.7);transition:all 0.15s;font-size:16px}
+    .cm-close:hover{background:rgba(255,255,255,0.2);color:white}
+    .cm-body{padding:18px 20px}
+    .cm-field{margin-bottom:14px}
+    .cm-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);margin-bottom:6px}
+    .cm-field input{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.06);font-family:var(--font-bn);font-size:13px;color:white;outline:none;transition:all 0.2s}
+    .cm-field input::placeholder{color:rgba(255,255,255,0.35)}
+    .cm-field input:focus{border-color:var(--teal);background:rgba(255,255,255,0.1)}
+    .cm-contacts{max-height:200px;overflow-y:auto;margin-bottom:14px}
+    .cm-contact{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;cursor:pointer;transition:all 0.15s}
+    .cm-contact:hover{background:rgba(255,255,255,0.08)}
+    .cm-contact.selected{background:rgba(27,107,90,0.3)}
+    .cm-contact-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:14px;font-weight:700;color:white;flex-shrink:0}
+    .cm-contact-info{flex:1}
+    .cm-contact-name{font-family:var(--font-bn);font-size:13px;font-weight:600;color:white}
+    .cm-contact-status{font-family:var(--font-bn);font-size:11px;color:rgba(255,255,255,0.5)}
+    .cm-contact-check{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:10px;color:transparent;transition:all 0.2s}
+    .cm-contact.selected .cm-contact-check{border-color:var(--teal);background:var(--teal);color:white}
+    .cm-invite-link{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px dashed rgba(255,255,255,0.2);margin-bottom:14px}
+    .cm-invite-link span{flex:1;font-family:var(--font-en);font-size:12px;color:rgba(255,255,255,0.6);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .cm-invite-copy{padding:5px 12px;border-radius:8px;border:none;background:var(--teal);color:white;font-family:var(--font-bn);font-size:11px;font-weight:600;cursor:pointer;transition:all 0.15s}
+    .cm-invite-copy:hover{background:var(--teal-hover)}
+    /* Screen share options */
+    .cm-share-options{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+    .cm-share-opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);cursor:pointer;transition:all 0.18s}
+    .cm-share-opt:hover{border-color:var(--teal);background:rgba(27,107,90,0.15)}
+    .cm-share-opt.selected{border-color:var(--teal);background:rgba(27,107,90,0.2)}
+    .cm-share-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .cm-share-text{font-family:var(--font-bn);font-size:13px;font-weight:600;color:white}
+    .cm-share-desc{font-family:var(--font-bn);font-size:11px;color:rgba(255,255,255,0.5)}
+    /* Camera options */
+    .cm-cam-options{display:flex;flex-direction:column;gap:8px}
+    .cm-cam-opt{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.04);cursor:pointer;transition:all 0.18s}
+    .cm-cam-opt:hover{border-color:var(--teal);background:rgba(27,107,90,0.15)}
+    .cm-cam-opt.selected{border-color:var(--teal);background:rgba(27,107,90,0.2)}
+    .cm-cam-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+    .cm-cam-text{font-family:var(--font-bn);font-size:13px;font-weight:600;color:white}
+    .cm-cam-desc{font-family:var(--font-bn);font-size:11px;color:rgba(255,255,255,0.5)}
+    .cm-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid rgba(255,255,255,0.08)}
+    .cm-btn-cancel{padding:9px 18px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.2);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:rgba(255,255,255,0.7);cursor:pointer;transition:all 0.18s}
+    .cm-btn-cancel:hover{background:rgba(255,255,255,0.1)}
+    .cm-btn-submit{padding:9px 20px;border-radius:10px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.3);transition:all 0.2s}
+    .cm-btn-submit:hover{background:var(--teal-hover);transform:translateY(-1px)}
+
     /* ===================== MOBILE ===================== */
     @media (max-width: 600px) {
       .pip-container { width: 120px; right: 12px; top: 12px; }
@@ -255,10 +306,10 @@
       </div>
     </div>
     <div class="call-header-actions">
-      <button class="header-action-btn" onclick="showToast('👤 যোগ করা হয়েছে')">
+      <button class="header-action-btn" onclick="openCallModal('addPersonModal')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
       </button>
-      <button class="header-action-btn" onclick="showToast('🖥️ স্ক্রিন শেয়ার বন্ধ')">
+      <button class="header-action-btn" onclick="openCallModal('screenShareModal')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </button>
       <button class="header-action-btn" onclick="toggleFullscreen()">
@@ -272,7 +323,7 @@
     <div class="pip-video">
       <div class="pip-avatar">র</div>
     </div>
-    <div class="pip-flip" onclick="showToast('📷 ক্যামেরা ফ্লিপ')">
+    <div class="pip-flip" onclick="openCallModal('cameraFlipModal')">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M23 20v-6h-6"/><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"/></svg>
     </div>
   </div>
@@ -345,6 +396,108 @@
     </div>
   </div>
 
+  <!-- ═══════ ADD PERSON MODAL ═══════ -->
+  <div class="call-modal-overlay" id="addPersonModal" onclick="if(event.target===this)closeCallModal('addPersonModal')">
+    <div class="call-modal">
+      <div class="cm-header">
+        <span class="cm-title">👤 ব্যক্তি যোগ করুন</span>
+        <button class="cm-close" onclick="closeCallModal('addPersonModal')">&times;</button>
+      </div>
+      <div class="cm-body">
+        <div class="cm-field">
+          <input type="text" placeholder="নাম বা ইমেইল দিয়ে খুঁজুন..." oninput="filterCallContacts(this.value)" />
+        </div>
+        <div class="cm-invite-link">
+          <span>https://jolshaa.com/invite/call-x7k2m</span>
+          <button class="cm-invite-copy" onclick="copyInviteLink()">কপি</button>
+        </div>
+        <div class="cm-contacts" id="callContactsList">
+          <div class="cm-contact" onclick="toggleCallContact(this)" data-name="রহিম উদ্দিন">
+            <div class="cm-contact-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
+            <div class="cm-contact-info"><div class="cm-contact-name">রহিম উদ্দিন</div><div class="cm-contact-status">অনলাইনে</div></div>
+            <div class="cm-contact-check">✓</div>
+          </div>
+          <div class="cm-contact" onclick="toggleCallContact(this)" data-name="নাদিম">
+            <div class="cm-contact-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ন</div>
+            <div class="cm-contact-info"><div class="cm-contact-name">নাদিম</div><div class="cm-contact-status">অনলাইনে</div></div>
+            <div class="cm-contact-check">✓</div>
+          </div>
+          <div class="cm-contact" onclick="toggleCallContact(this)" data-name="তানিয়া">
+            <div class="cm-contact-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ত</div>
+            <div class="cm-contact-info"><div class="cm-contact-name">তানিয়া</div><div class="cm-contact-status">অফলাইনে</div></div>
+            <div class="cm-contact-check">✓</div>
+          </div>
+          <div class="cm-contact" onclick="toggleCallContact(this)" data-name="জাহিদ">
+            <div class="cm-contact-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">জ</div>
+            <div class="cm-contact-info"><div class="cm-contact-name">জাহিদ</div><div class="cm-contact-status">অনলাইনে</div></div>
+            <div class="cm-contact-check">✓</div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-footer">
+        <button class="cm-btn-cancel" onclick="closeCallModal('addPersonModal')">বাতিল</button>
+        <button class="cm-btn-submit" onclick="addPersonToCall()">যোগ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ SCREEN SHARE MODAL ═══════ -->
+  <div class="call-modal-overlay" id="screenShareModal" onclick="if(event.target===this)closeCallModal('screenShareModal')">
+    <div class="call-modal">
+      <div class="cm-header">
+        <span class="cm-title">🖥️ স্ক্রিন শেয়ার</span>
+        <button class="cm-close" onclick="closeCallModal('screenShareModal')">&times;</button>
+      </div>
+      <div class="cm-body">
+        <p style="font-family:var(--font-bn);font-size:12px;color:rgba(255,255,255,0.5);margin-bottom:14px">কী শেয়ার করতে চান?</p>
+        <div class="cm-share-options">
+          <div class="cm-share-opt selected" onclick="selectShareOpt(this)" data-type="screen">
+            <div class="cm-share-icon" style="background:rgba(27,107,90,0.3)">🖥️</div>
+            <div><div class="cm-share-text">পুরো স্ক্রিন</div><div class="cm-share-desc">আপনার সম্পূর্ণ ডেস্কটপ দেখাবে</div></div>
+          </div>
+          <div class="cm-share-opt" onclick="selectShareOpt(this)" data-type="window">
+            <div class="cm-share-icon" style="background:rgba(124,58,237,0.3)">🪟</div>
+            <div><div class="cm-share-text">উইন্ডো</div><div class="cm-share-desc">একটি নির্দিষ্ট উইন্ডো নির্বাচন করুন</div></div>
+          </div>
+          <div class="cm-share-opt" onclick="selectShareOpt(this)" data-type="tab">
+            <div class="cm-share-icon" style="background:rgba(251,191,36,0.3)">🌐</div>
+            <div><div class="cm-share-text">ব্রাউজার ট্যাব</div><div class="cm-share-desc">একটি নির্দিষ্ট ট্যাব শেয়ার করুন</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-footer">
+        <button class="cm-btn-cancel" onclick="closeCallModal('screenShareModal')">বাতিল</button>
+        <button class="cm-btn-submit" onclick="startScreenShare()">শেয়ার শুরু করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ CAMERA FLIP MODAL ═══════ -->
+  <div class="call-modal-overlay" id="cameraFlipModal" onclick="if(event.target===this)closeCallModal('cameraFlipModal')">
+    <div class="call-modal" style="max-width:360px">
+      <div class="cm-header">
+        <span class="cm-title">📷 ক্যামেরা নির্বাচন</span>
+        <button class="cm-close" onclick="closeCallModal('cameraFlipModal')">&times;</button>
+      </div>
+      <div class="cm-body">
+        <div class="cm-cam-options">
+          <div class="cm-cam-opt selected" onclick="selectCamOpt(this)" data-cam="front">
+            <div class="cm-cam-icon" style="background:rgba(27,107,90,0.3)">🤳</div>
+            <div><div class="cm-cam-text">সামনের ক্যামেরা</div><div class="cm-cam-desc">সেলফি মোড — ফ্রন্ট ফেসিং</div></div>
+          </div>
+          <div class="cm-cam-opt" onclick="selectCamOpt(this)" data-cam="back">
+            <div class="cm-cam-icon" style="background:rgba(124,58,237,0.3)">📸</div>
+            <div><div class="cm-cam-text">পেছনের ক্যামেরা</div><div class="cm-cam-desc">রিয়ার ফেসিং — পরিবেশ দেখান</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="cm-footer">
+        <button class="cm-btn-cancel" onclick="closeCallModal('cameraFlipModal')">বাতিল</button>
+        <button class="cm-btn-submit" onclick="flipCamera()">পরিবর্তন করুন</button>
+      </div>
+    </div>
+  </div>
+
   <!-- TOAST -->
   <div class="toast" id="toast">কাজ সফল!</div>
 
@@ -352,6 +505,64 @@
     let micOn = true;
     let camOn = true;
     let screenOn = false;
+
+    /* ─── Call Modals ─── */
+    function openCallModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCallModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ─── Add Person ─── */
+    function toggleCallContact(el) { el.classList.toggle('selected'); }
+    function filterCallContacts(query) {
+      const q = query.toLowerCase();
+      document.querySelectorAll('#callContactsList .cm-contact').forEach(c => {
+        c.style.display = c.dataset.name.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+    function copyInviteLink() {
+      navigator.clipboard.writeText('https://jolshaa.com/invite/call-x7k2m').then(() => showToast('📋 লিংক কপি হয়েছে'));
+    }
+    function addPersonToCall() {
+      const sel = document.querySelectorAll('#callContactsList .cm-contact.selected');
+      if (!sel.length) { showToast('⚠️ একজন ব্যক্তি নির্বাচন করুন'); return; }
+      const count = sel.length;
+      closeCallModal('addPersonModal');
+      sel.forEach(s => s.classList.remove('selected'));
+      showToast('👤 ' + count + ' জনকে কলে যোগ করা হয়েছে');
+    }
+
+    /* ─── Screen Share ─── */
+    function selectShareOpt(el) {
+      document.querySelectorAll('.cm-share-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function startScreenShare() {
+      const sel = document.querySelector('.cm-share-opt.selected');
+      if (!sel) return;
+      const type = sel.dataset.type;
+      closeCallModal('screenShareModal');
+      screenOn = true;
+      document.getElementById('screenBtn').classList.add('active');
+      const labels = { screen: 'পুরো স্ক্রিন', window: 'উইন্ডো', tab: 'ট্যাব' };
+      showToast('🖥️ ' + labels[type] + ' শেয়ার চালু');
+    }
+
+    /* ─── Camera Flip ─── */
+    function selectCamOpt(el) {
+      document.querySelectorAll('.cm-cam-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+    function flipCamera() {
+      const sel = document.querySelector('.cm-cam-opt.selected');
+      if (!sel) return;
+      closeCallModal('cameraFlipModal');
+      showToast('📷 ' + (sel.dataset.cam === 'front' ? 'সামনের' : 'পেছনের') + ' ক্যামেরায় পরিবর্তন হয়েছে');
+    }
 
     function showToast(msg) {
       const t = document.getElementById('toast');

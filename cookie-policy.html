@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>কুকি নীতি — জলশা | Jolshaa Cookie Policy</title>
+  <meta name="description" content="জলশা কুকি নীতি — আমরা কুকি কীভাবে ব্যবহার করি এবং আপনি কীভাবে নিয়ন্ত্রণ করতে পারেন।" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="variables.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d0c8be; border-radius: 4px; }
+
+    .navbar { position:fixed;top:0;left:0;right:0;z-index:300;height:var(--nav-h);background:var(--card-bg);border-bottom:1px solid var(--border-light);box-shadow:var(--shadow-sm);display:flex;align-items:center;padding:0 16px;gap:10px; }
+    .nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;flex-shrink:0}
+    .nav-logo-badge{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(27,107,90,0.28);flex-shrink:0}
+    .nav-logo-badge span{font-family:var(--font-bn);font-size:20px;font-weight:700;color:white;line-height:1}
+    .nav-wordmark{font-family:var(--font-en);font-size:18px;font-weight:700;color:var(--teal);letter-spacing:-0.3px}
+    .nav-search{flex:1;max-width:280px;position:relative;margin-left:4px}
+    .nav-search input{width:100%;padding:9px 16px 9px 38px;border-radius:50px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-en);font-size:13px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .nav-search input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .nav-search input::placeholder{color:var(--text-light)}
+    .nav-search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-light);pointer-events:none}
+    .nav-center{flex:1;display:flex;align-items:center;justify-content:center;gap:4px}
+    .nav-icon-btn{position:relative;display:flex;align-items:center;justify-content:center;width:52px;height:46px;border-radius:var(--radius-sm);border:none;background:transparent;cursor:pointer;color:var(--text-light);transition:all 0.2s;text-decoration:none}
+    .nav-icon-btn:hover{background:var(--off-white);color:var(--teal)}
+    .nav-badge{position:absolute;top:5px;right:7px;background:var(--coral);color:white;font-family:var(--font-en);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:2px solid white}
+    .nav-sahajjo{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:50px;background:var(--coral);color:white;border:none;cursor:pointer;flex-shrink:0;font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:0 3px 12px rgba(232,92,74,0.35);transition:all 0.2s}
+    .nav-sahajjo:hover{transform:translateY(-1px)}
+    .nav-sahajjo-dot{width:7px;height:7px;border-radius:50%;background:white;animation:dotPulse 1.5s ease-in-out infinite}
+    @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+    .nav-right{display:flex;align-items:center;gap:6px;margin-left:auto}
+    .nav-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4ECDC4,var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:15px;font-weight:700;color:white;cursor:pointer;border:2px solid var(--teal-pale)}
+
+    .page-body { padding-top: var(--nav-h); }
+
+    .feature-hero {
+      background: linear-gradient(160deg, #f0fdf4 0%, #fef9ec 40%, #f5f0ff 70%, #f2f9f7 100%);
+      border-bottom: 1px solid var(--border-light); padding: 32px 28px 28px;
+      position: relative; overflow: hidden;
+    }
+    .feature-hero::before { content:''; position:absolute; right:-60px; top:-60px; width:280px; height:280px; border-radius:50%; background: radial-gradient(circle, rgba(27,107,90,0.07) 0%, transparent 65%); }
+    .feature-hero::after  { content:''; position:absolute; left:5%; bottom:-80px; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(124,58,237,0.05) 0%, transparent 65%); }
+    .fh-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .fh-icon { width: 76px; height: 76px; border-radius: 22px; flex-shrink: 0; background: white; border: 1.5px solid var(--border-light); box-shadow: 0 6px 24px rgba(27,107,90,0.12), 0 2px 8px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; position: relative; }
+    .fh-icon::after { content:''; position:absolute; inset:-4px; border-radius:26px; background: linear-gradient(135deg, rgba(27,107,90,0.10), rgba(124,58,237,0.08), rgba(232,92,74,0.08)); z-index:-1; filter:blur(4px); }
+    .fh-text { flex: 1; min-width: 220px; }
+    .fh-title { font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: var(--text-dark); line-height: 1.2; }
+    .fh-title-en { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--teal); display: block; margin-top: 2px; margin-bottom: 7px; }
+    .fh-sub { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; max-width: 500px; }
+    .fh-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 10px; background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-left: auto; flex-shrink: 0; }
+    .fh-badge-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .fh-badge-text { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--teal); }
+    .fh-badge-sub { font-family: var(--font-en); font-size: 9px; color: var(--text-light); margin-top: 1px; }
+
+    .breadcrumbs { padding: 10px 20px; max-width: 1100px; margin: 0 auto; }
+    .breadcrumbs a { font-family: var(--font-bn); font-size: 12px; color: var(--teal); text-decoration: none; }
+    .breadcrumbs a:hover { text-decoration: underline; }
+    .breadcrumbs span { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); margin: 0 6px; }
+
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+    .quick-nav { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .qn-link { display: flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); text-decoration: none; font-family: var(--font-bn); font-size: 12.5px; font-weight: 500; color: var(--text-mid); transition: all 0.18s; box-shadow: var(--shadow-xs); }
+    .qn-link:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .qn-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+
+    .section-card { background: var(--card-bg); border-radius: var(--radius-lg); border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); margin-bottom: 20px; overflow: hidden; }
+    .sc-header { display: flex; align-items: center; gap: 12px; padding: 20px 22px 16px; border-bottom: 1px solid var(--border-light); }
+    .sc-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .sci-1{background:linear-gradient(135deg,var(--teal-pale),#d1fae5)}.sci-2{background:linear-gradient(135deg,#e0f2fe,#bae6fd)}.sci-3{background:linear-gradient(135deg,var(--amber-pale),#fde68a)}.sci-4{background:linear-gradient(135deg,var(--purple-pale),#ddd6fe)}.sci-5{background:linear-gradient(135deg,var(--coral-pale),#fecdd3)}.sci-6{background:linear-gradient(135deg,#fce7f3,#fbcfe8)}.sci-7{background:linear-gradient(135deg,#dcfce7,#bbf7d0)}.sci-8{background:linear-gradient(135deg,#e0e7ff,#c7d2fe)}.sci-9{background:linear-gradient(135deg,#fef3c7,#fde68a)}.sci-10{background:linear-gradient(135deg,#f0fdf4,#d1fae5)}
+    .sc-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .sc-title-en { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .sc-body { padding: 18px 22px 22px; }
+    .sc-desc { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.7; margin-bottom: 16px; }
+
+    .info-list { display: flex; flex-direction: column; gap: 10px; }
+    .info-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .info-item-icon { width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--teal-pale); }
+    .info-item-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+    .info-item-text strong { color: var(--text-dark); }
+
+    .clause-list { display: flex; flex-direction: column; gap: 14px; }
+    .clause-item { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--off-white); }
+    .clause-num { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: var(--teal); color: white; font-family: var(--font-en); font-size: 12px; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+    .clause-title { font-family: var(--font-bn); font-size: 14px; font-weight: 600; color: var(--text-dark); display: inline; }
+    .clause-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.7; margin-top: 8px; padding-left: 34px; }
+
+    .highlight-box { padding: 16px 18px; border-radius: var(--radius-md); border-left: 4px solid var(--teal); background: var(--teal-xpale); margin-bottom: 16px; }
+    .highlight-box.warning { border-left-color: var(--amber); background: var(--amber-pale); }
+    .highlight-box.danger { border-left-color: var(--coral); background: var(--coral-pale); }
+    .highlight-title { font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+    .highlight-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+    .effective-badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--radius-sm); background: var(--teal-pale); border: 1.5px solid rgba(27,107,90,0.15); margin-bottom: 20px; }
+    .effective-badge-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--teal); display: flex; align-items: center; justify-content: center; }
+    .effective-badge-text { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--teal); }
+    .effective-badge-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    .print-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: var(--radius-sm); background: var(--card-bg); border: 1.5px solid var(--border-light); font-family: var(--font-bn); font-size: 12px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .print-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+
+    .tos-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+    .tos-table th { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); text-align: left; padding: 10px 14px; background: var(--off-white); border-bottom: 2px solid var(--border); }
+    .tos-table td { font-family: var(--font-bn); font-size: 13px; color: var(--text-mid); padding: 10px 14px; border-bottom: 1px solid var(--border-light); }
+    .tos-table tr:last-child td { border-bottom: none; }
+    .tos-table tr:hover td { background: var(--teal-xpale); }
+
+    .cookie-cat-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 50px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .cc-essential { background: #dcfce7; color: #16a34a; }
+    .cc-performance { background: #e0f2fe; color: #0284c7; }
+    .cc-functional { background: #fef3c7; color: #d97706; }
+    .cc-advertising { background: #fecdd3; color: #dc2626; }
+
+    .page-footer { background: var(--card-bg); border-top: 1px solid var(--border-light); padding: 20px 28px; text-align: center; }
+    .pf-links { display: flex; justify-content: center; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pf-link { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); text-decoration: none; transition: color 0.18s; }
+    .pf-link:hover { color: var(--teal); }
+    .pf-copy { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
+    @media(max-width:860px){.fh-inner{flex-direction:column;align-items:flex-start}.fh-badge{margin-left:0}.clause-text{padding-left:0}}
+    @media(max-width:600px){.nav-search{display:none}.nav-center{display:none}.nav-sahajjo span:last-child{display:none}.nav-sahajjo{padding:8px 12px}.feature-hero{padding:24px 16px 20px}.fh-title{font-size:22px}.content-wrap{padding:20px 14px 40px}.quick-nav{gap:6px}.qn-link{padding:7px 12px;font-size:11.5px}.tos-table th,.tos-table td{padding:8px 10px}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="newsfeed.html" class="nav-logo"><div class="nav-logo-badge"><span>জ</span></div><span class="nav-wordmark">Jolshaa</span></a>
+  <a href="sitemap.html" title="সব পেজ" style="width:32px;height:32px;border-radius:50%;background:var(--off-white);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:14px;flex-shrink:0;border:1px solid var(--border-light);transition:all 0.18s" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderColor='var(--border-light)'">🗺️</a>
+  <div class="nav-search">
+    <svg class="nav-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="খুঁজুন..." />
+  </div>
+  <div class="nav-center">
+    <a href="newsfeed.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+    <a href="friends.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg><span class="nav-badge">3</span></a>
+    <a href="watch.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x1="1" y1="5" width="15" height="14" rx="2"/></svg></a>
+    <a href="marketplace.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></a>
+    <a href="groups.html" class="nav-icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></a>
+  </div>
+  <a href="sahajjo.html" class="nav-sahajjo"><span class="nav-sahajjo-dot"></span><span>সাহায্য চাই</span></a>
+  <div class="nav-right">
+    <a href="messenger.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="nav-badge">2</span></a>
+    <a href="notifications.html" class="nav-icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg><span class="nav-badge">5</span></a>
+    <div class="nav-avatar" onclick="window.location='profile.html'">স</div>
+  </div>
+</nav>
+
+<div class="page-body">
+
+<div class="feature-hero">
+  <div class="fh-inner">
+    <div class="fh-icon">
+      <span style="font-size:36px">🍪</span>
+    </div>
+    <div class="fh-text">
+      <div class="fh-title">কুকি নীতি<div class="fh-title-en">Cookie Policy</div></div>
+      <div class="fh-sub">আমরা কুকি কীভাবে ব্যবহার করি, কেন ব্যবহার করি এবং আপনি কীভাবে নিয়ন্ত্রণ করতে পারেন — সব কিছু বিস্তারিত।</div>
+    </div>
+    <div class="fh-badge">
+      <div class="fh-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="fh-badge-text">GDPR কমপ্লায়েন্ট</div><div class="fh-badge-sub">ePrivacy Compliant</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="breadcrumbs">
+  <a href="newsfeed.html">হোম</a><span>›</span>
+  <span style="color:var(--text-mid)">কুকি নীতি</span>
+</div>
+
+<div class="content-wrap">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div class="effective-badge" style="margin-bottom:0">
+      <div class="effective-badge-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <div><div class="effective-badge-text">কার্যকর তারিখ: ১ জানুয়ারি ২০২৫</div><div class="effective-badge-sub">Last Updated: January 1, 2025</div></div>
+    </div>
+    <button class="print-btn" onclick="window.print()">🖨️ প্রিন্ট করুন</button>
+  </div>
+
+  <div class="quick-nav">
+    <a href="#what" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">❓</div>কুকি কী?</a>
+    <a href="#types" class="qn-link"><div class="qn-icon" style="background:#e0f2fe">📋</div>ধরনসমূহ</a>
+    <a href="#essential" class="qn-link"><div class="qn-icon" style="background:#dcfce7">🔑</div>অত্যাবশ্যক</a>
+    <a href="#performance" class="qn-link"><div class="qn-icon" style="background:#e0f2fe">📊</div>পারফরম্যান্স</a>
+    <a href="#functional" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">⚙️</div>ফাংশনাল</a>
+    <a href="#advertising" class="qn-link"><div class="qn-icon" style="background:var(--coral-pale)">📢</div>বিজ্ঞাপন</a>
+    <a href="#manage" class="qn-link"><div class="qn-icon" style="background:var(--purple-pale)">🎛️</div>নিয়ন্ত্রণ</a>
+    <a href="#thirdparty" class="qn-link"><div class="qn-icon" style="background:#fce7f3">🔗</div>তৃতীয় পক্ষ</a>
+    <a href="#changes" class="qn-link"><div class="qn-icon" style="background:var(--amber-pale)">🔄</div>পরিবর্তন</a>
+    <a href="#contact" class="qn-link"><div class="qn-icon" style="background:var(--teal-pale)">📞</div>যোগাযোগ</a>
+  </div>
+
+  <!-- What are cookies -->
+  <div class="section-card" id="what">
+    <div class="sc-header">
+      <div class="sc-icon sci-1">❓</div>
+      <div><div class="sc-title">১. কুকি কী?</div><div class="sc-title-en">1. What Are Cookies?</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box">
+        <div class="highlight-title">সহজ ভাষায়</div>
+        <div class="highlight-text">কুকি হলো ছোট ছোট টেক্সট ফাইল যা আপনার ব্রাউজারে সংরক্ষিত হয়। এগুলো আপনাকে চিনতে সাহায্য করে — যেমন লগইন থাকা, ভাষা মনে রাখা, পছন্দ সংরক্ষণ করা।</div>
+      </div>
+      <div class="clause-text" style="padding-left:0">কুকি ছাড়াও ওয়েব ব্রাউজারে "Local Storage" এবং "Session Storage" ব্যবহার করা হয়। এই নীতিতে "কুকি" বলতে এগুলোও অন্তর্ভুক্ত।</div>
+    </div>
+  </div>
+
+  <!-- Types -->
+  <div class="section-card" id="types">
+    <div class="sc-header">
+      <div class="sc-icon sci-2">📋</div>
+      <div><div class="sc-title">২. কুকির ধরনসমূহ</div><div class="sc-title-en">2. Types of Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">আমরা ৪ ধরনের কুকি ব্যবহার করি:</div>
+      <table class="tos-table">
+        <thead><tr><th>ধরন</th><th>উদ্দেশ্য</th><th>সময়কাল</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="cookie-cat-badge cc-essential">অত্যাবশ্যক</span></td>
+            <td>সাইট কাজ করার জন্য প্রয়োজনীয়</td>
+            <td>সেশন</td>
+          </tr>
+          <tr>
+            <td><span class="cookie-cat-badge cc-performance">পারফরম্যান্স</span></td>
+            <td>সাইটের কার্যক্ষমতা পর্যবেক্ষণ</td>
+            <td>৯০ দিন</td>
+          </tr>
+          <tr>
+            <td><span class="cookie-cat-badge cc-functional">ফাংশনাল</span></td>
+            <td>ব্যবহারকারীর পছন্দ সংরক্ষণ</td>
+            <td>১ বছর</td>
+          </tr>
+          <tr>
+            <td><span class="cookie-cat-badge cc-advertising">বিজ্ঞাপন</span></td>
+            <td>নির্দিষ্ট বিজ্ঞাপন দেখানো</td>
+            <td>৯০ দিন</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Essential -->
+  <div class="section-card" id="essential">
+    <div class="sc-header">
+      <div class="sc-icon sci-7">🔑</div>
+      <div><div class="sc-title">৩. অত্যাবশ্যক কুকি</div><div class="sc-title-en">3. Essential Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box">
+        <div class="highlight-title">এগুলো ছাড়া সাইট কাজ করবে না</div>
+        <div class="highlight-text">অত্যাবশ্যক কুকি বন্ধ করলে জলশা ব্যবহার করা সম্ভব হবে না। এগুলো অবশ্যই চালু থাকতে হবে।</div>
+      </div>
+      <table class="tos-table">
+        <thead><tr><th>কুকির নাম</th><th>উদ্দেশ্য</th><th>সময়কাল</th></tr></thead>
+        <tbody>
+          <tr><td><strong>j_session</strong></td><td>লগইন সেশন ট্র্যাক করা</td><td>সেশন</td></tr>
+          <tr><td><strong>j_csrf</strong></td><td>ক্রস-সাইট রিকোয়েস্ট ফর্জারি প্রতিরোধ</td><td>সেশন</td></tr>
+          <tr><td><strong>j_auth</strong></td><td>প্রমাণীকরণ টোকেন সংরক্ষণ</td><td>৭ দিন</td></tr>
+          <tr><td><strong>j_consent</strong></td><td>কুকি সম্মতির রেকর্ড</td><td>১ বছর</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Performance -->
+  <div class="section-card" id="performance">
+    <div class="sc-header">
+      <div class="sc-icon sci-2">📊</div>
+      <div><div class="sc-title">৪. পারফরম্যান্স কুকি</div><div class="sc-title-en">4. Performance Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">এগুলো সাইট কতটা ভালো কাজ করছে তা জানতে সাহায্য করে। কোন পেজ ধীরে লোড হয়, কোথায় এরর হয় — এগুলো ট্র্যাক করে।</div>
+      <table class="tos-table">
+        <thead><tr><th>কুকির নাম</th><th>উদ্দেশ্য</th><th>সময়কাল</th></tr></thead>
+        <tbody>
+          <tr><td><strong>j_analytics</strong></td><td>পেজ ভিউ ও ব্যবহারের প্যাটার্ন</td><td>৯০ দিন</td></tr>
+          <tr><td><strong>j_perf</strong></td><td>পেজ লোড স্পিড ও কার্যক্ষমতা</td><td>৯০ দিন</td></tr>
+          <tr><td><strong>j_error</strong></td><td>ব্রাউজার এরর লগ সংগ্রহ</td><td>৩০ দিন</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Functional -->
+  <div class="section-card" id="functional">
+    <div class="sc-header">
+      <div class="sc-icon sci-3">⚙️</div>
+      <div><div class="sc-title">৫. ফাংশনাল কুকি</div><div class="sc-title-en">5. Functional Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">এগুলো আপনার পছন্দ মনে রাখে — ভাষা, থিম, ডিসপ্লে সেটিংস। বন্ধ করলে প্রতিবার নতুন করে সেট করতে হবে।</div>
+      <table class="tos-table">
+        <thead><tr><th>কুকির নাম</th><th>উদ্দেশ্য</th><th>সময়কাল</th></tr></thead>
+        <tbody>
+          <tr><td><strong>j_lang</strong></td><td>ভাষা পছন্দ</td><td>১ বছর</td></tr>
+          <tr><td><strong>j_theme</strong></td><td>থিম/ডার্ক মোড সেটিংস</td><td>১ বছর</td></tr>
+          <tr><td><strong>j_font</strong></td><td>ফন্ট সাইজ পছন্দ</td><td>১ বছর</td></tr>
+          <tr><td><strong>j_notif</strong></td><td>নোটিফিকেশন প্রেফারেন্স</td><td>১ বছর</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Advertising -->
+  <div class="section-card" id="advertising">
+    <div class="sc-header">
+      <div class="sc-icon sci-5">📢</div>
+      <div><div class="sc-title">৬. বিজ্ঞাপন কুকি</div><div class="sc-title-en">6. Advertising Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="highlight-box warning">
+        <div class="highlight-title">⚠️ আপনার নিয়ন্ত্রণে</div>
+        <div class="highlight-text">বিজ্ঞাপন কুকি বন্ধ করলে আপনি বিজ্ঞাপন দেখবেন না। তবে জলশা ব্যবহার করা যাবে।</div>
+      </div>
+      <table class="tos-table">
+        <thead><tr><th>কুকির নাম</th><th>উদ্দেশ্য</th><th>সময়কাল</th></tr></thead>
+        <tbody>
+          <tr><td><strong>j_ad_pref</strong></td><td>আগ্রহ ভিত্তিক বিজ্ঞাপন ট্র্যাকিং</td><td>৯০ দিন</td></tr>
+          <tr><td><strong>j_ad_freq</strong></td><td>একই বিজ্ঞাপন বারবার না দেখানো</td><td>৩০ দিন</td></tr>
+          <tr><td><strong>j_ad_hide</strong></td><td>লুকানো বিজ্ঞাপন টপিক</td><td>১ বছর</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Manage -->
+  <div class="section-card" id="manage">
+    <div class="sc-header">
+      <div class="sc-icon sci-4">🎛️</div>
+      <div><div class="sc-title">৭. কুকি কীভাবে নিয়ন্ত্রণ করবেন</div><div class="sc-title-en">7. How to Manage Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-list">
+        <div class="clause-item">
+          <div><span class="clause-num">7.1</span><span class="clause-title">জলশা সেটিংস</span></div>
+          <div class="clause-text">সেটিংস > গোপনীয়তা > কুকি পছন্দ থেকে আপনি পারফরম্যান্স, ফাংশনাল এবং বিজ্ঞাপন কুকি আলাদাভাবে বন্ধ/চালু করতে পারেন।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.2</span><span class="clause-title">ব্রাউজার সেটিংস</span></div>
+          <div class="clause-text">সব ব্রাউজারেই কুকি ব্লক বা ডিলিট করার অপশন আছে। তবে কুকি ব্লক করলে জলশার কিছু ফিচার কাজ করবে না।</div>
+        </div>
+        <div class="clause-item">
+          <div><span class="clause-num">7.3</span><span class="clause-title">ব্রাউজার-ভিত্তিক নিয়ন্ত্রণ</span></div>
+          <div class="clause-text">
+            • <strong>Chrome:</strong> Settings > Privacy > Cookies<br>
+            • <strong>Firefox:</strong> Settings > Privacy > Cookies<br>
+            • <strong>Safari:</strong> Preferences > Privacy > Cookies<br>
+            • <strong>Edge:</strong> Settings > Privacy > Cookies
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Third Party -->
+  <div class="section-card" id="thirdparty">
+    <div class="sc-header">
+      <div class="sc-icon sci-6">🔗</div>
+      <div><div class="sc-title">৮. তৃতীয় পক্ষের কুকি</div><div class="sc-title-en">8. Third-Party Cookies</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">জলশায় কিছু তৃতীয় পক্ষের সেবা ব্যবহার করা হয় যারা নিজেদের কুকি ব্যবহার করতে পারে:</div>
+      <table class="tos-table">
+        <thead><tr><th>সেবা</th><th>উদ্দেশ্য</th><th>প্রাইভেসি</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Supabase</strong></td><td>ডেটাবেস হোস্টিং</td><td>কোনো কুকি ব্যবহার করে না</td></tr>
+          <tr><td><strong>Vercel</strong></td><td>ফ্রন্টেন্ড হোস্টিং</td><td>শুধু CDN কুকি (অত্যাবশ্যক)</td></tr>
+          <tr><td><strong>Google Fonts</strong></td><td>ফন্ট লোডিং</td><td>সীমিত কুকি</td></tr>
+        </tbody>
+      </table>
+      <div class="highlight-box" style="margin-top:16px">
+        <div class="highlight-title">আমরা তৃতীয় পক্ষের বিজ্ঞাপন কুকি ব্যবহার করি না</div>
+        <div class="highlight-text">জলশায় বর্তমানে Google Analytics, Facebook Pixel বা অন্য কোনো ট্র্যাকিং কুকি ব্যবহার হয় না।</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Changes -->
+  <div class="section-card" id="changes">
+    <div class="sc-header">
+      <div class="sc-icon sci-9">🔄</div>
+      <div><div class="sc-title">৯. এই নীতিতে পরিবর্তন</div><div class="sc-title-en">9. Changes to This Policy</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="clause-text" style="padding-left:0">আমরা যেকোনো সময় এই কুকি নীতি আপডেট করতে পারি। গুরুত্বপূর্ণ পরিবর্তন হলে প্ল্যাটফর্মে নোটিশ দেওয়া হবে। পরিবর্তনের পরও জলশা ব্যবহার করলে নতুন নীতি মান্য হবে।</div>
+    </div>
+  </div>
+
+  <!-- Contact -->
+  <div class="section-card" id="contact">
+    <div class="sc-header">
+      <div class="sc-icon sci-10">📞</div>
+      <div><div class="sc-title">১০. যোগাযোগ</div><div class="sc-title-en">10. Contact Us</div></div>
+    </div>
+    <div class="sc-body">
+      <div class="sc-desc">কুকি নীতি সম্পর্কে কোনো প্রশ্ন থাকলে:</div>
+      <table class="tos-table">
+        <thead><tr><th>বিষয়</th><th>তথ্য</th></tr></thead>
+        <tbody>
+          <tr><td><strong>ইমেইল</strong></td><td>privacy@jolshaa.com</td></tr>
+          <tr><td><strong>সাপোর্ট</strong></td><td>support@jolshaa.com</td></tr>
+          <tr><td><strong>ঠিকানা</strong></td><td>ঢাকা, বাংলাদেশ</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  <div class="pf-links">
+    <a href="terms-of-service.html" class="pf-link">ব্যবহারের শর্তাবলী</a>
+    <a href="privacy-policy.html" class="pf-link">গোপনীয়তা নীতি</a>
+    <a href="privacy-center.html" class="pf-link">গোপনীয়তা কেন্দ্র</a>
+    <a href="community-guidelines.html" class="pf-link">কমিউনিটি নীতিমালা</a>
+    <a href="cookie-policy.html" class="pf-link" style="color:var(--teal);font-weight:600">কুকি নীতি</a>
+    <a href="help-support.html" class="pf-link">সাহায্য ও সাপোর্ট</a>
+  </div>
+  <div class="pf-copy">&copy; 2025 Jolshaa. All rights reserved. Bangladesh.</div>
+</div>
+
+</body>
+</html>

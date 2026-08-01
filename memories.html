@@ -398,6 +398,50 @@
       background:var(--teal-pale); color:var(--teal); border-color:var(--teal);
     }
 
+    /* ════════════════════ MEMORY LIGHTBOX ════════════════════ */
+    .mem-lb-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:700;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .mem-lb-overlay.open{display:flex}
+    .mem-lb-box{background:var(--card-bg);border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,0.4);width:100%;max-width:520px;animation:memLbIn 0.3s ease;overflow:hidden;max-height:90vh;overflow-y:auto}
+    @keyframes memLbIn{from{opacity:0;transform:scale(0.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+    .mem-lb-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);color:white;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;z-index:5}
+    .mem-lb-close:hover{background:rgba(0,0,0,0.7)}
+    .mem-lb-img{width:100%;height:280px;display:flex;align-items:center;justify-content:center;font-size:80px;position:relative}
+    .mem-lb-years{position:absolute;top:14px;left:14px;padding:5px 12px;border-radius:50px;background:rgba(0,0,0,0.5);backdrop-filter:blur(8px);color:white;font-family:var(--font-bn);font-size:12px;font-weight:600}
+    .mem-lb-body{padding:20px 24px}
+    .mem-lb-date{font-family:var(--font-bn);font-size:12px;color:var(--text-light);margin-bottom:6px}
+    .mem-lb-title{font-family:var(--font-bn);font-size:22px;font-weight:700;color:var(--text-dark);margin-bottom:8px}
+    .mem-lb-desc{font-family:var(--font-bn);font-size:14px;color:var(--text-mid);line-height:1.7;margin-bottom:16px}
+    .mem-lb-footer{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-top:1px solid var(--border-light)}
+    .mem-lb-reactions{display:flex;gap:8px}
+    .mem-lb-react-btn{padding:7px 14px;border-radius:50px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);cursor:pointer;display:flex;align-items:center;gap:5px;transition:all 0.2s}
+    .mem-lb-react-btn:hover{border-color:var(--coral);color:var(--coral);background:var(--coral-pale)}
+    .mem-lb-react-btn.active{border-color:var(--coral);color:var(--coral);background:var(--coral-pale)}
+    .mem-lb-share-btn{padding:7px 16px;border-radius:50px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s}
+    .mem-lb-share-btn:hover{background:var(--teal-hover);transform:translateY(-1px)}
+
+    /* ════════════════════ EXPORT MODAL ════════════════════ */
+    .exp-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+    .exp-overlay.open{display:flex}
+    .exp-modal{background:var(--card-bg);border-radius:var(--radius-lg);box-shadow:0 20px 60px rgba(0,0,0,0.25);width:100%;max-width:440px;animation:memLbIn 0.25s ease;overflow:hidden}
+    .exp-header{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border-light)}
+    .exp-title{font-family:var(--font-bn);font-size:17px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:8px}
+    .exp-close{width:32px;height:32px;border-radius:50%;border:none;background:var(--off-white);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-mid);transition:all 0.15s;font-size:16px}
+    .exp-close:hover{background:var(--border)}
+    .exp-body{padding:20px}
+    .exp-field{margin-bottom:14px}
+    .exp-field label{display:block;font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-mid);margin-bottom:5px}
+    .exp-field select,.exp-field input{width:100%;padding:10px 14px;border-radius:10px;border:1.5px solid var(--border);font-family:var(--font-bn);font-size:13px;color:var(--text-dark);outline:none;background:var(--off-white);transition:all 0.2s}
+    .exp-field select:focus,.exp-field input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.08)}
+    .exp-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+    .exp-range{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .exp-summary{padding:12px 14px;border-radius:10px;background:var(--teal-xpale);margin-bottom:14px}
+    .exp-summary-text{font-family:var(--font-bn);font-size:12px;color:var(--teal);font-weight:600}
+    .exp-footer{display:flex;justify-content:flex-end;gap:8px;padding:14px 20px;border-top:1px solid var(--border-light)}
+    .exp-btn-cancel{padding:9px 18px;border-radius:10px;border:1.5px solid var(--border);background:transparent;font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.18s}
+    .exp-btn-cancel:hover{background:var(--off-white)}
+    .exp-btn-submit{padding:9px 20px;border-radius:10px;background:var(--teal);border:none;color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 3px 12px rgba(27,107,90,0.26);transition:all 0.2s;display:flex;align-items:center;gap:6px}
+    .exp-btn-submit:hover{background:var(--teal-hover);transform:translateY(-1px)}
+
     /* Recent Friends Card */
     .friends-card {
       background:var(--card-bg); border-radius:var(--radius-md);
@@ -606,7 +650,7 @@
       <div class="memories-grid">
 
         <!-- Memory 1 -->
-        <div class="memory-card" onclick="showToast('ঈদের নামাজের স্মৃতি খোলা হচ্ছে...')">
+        <div class="memory-card" onclick="openMemoryLightbox(0)">
           <div class="memory-card-img" style="background:linear-gradient(135deg,#1B6B5A,#2a9678);">
             🕌
             <div class="memory-years-badge">২ বছর আগে</div>
@@ -623,7 +667,7 @@
         </div>
 
         <!-- Memory 2 -->
-        <div class="memory-card" onclick="showToast('পহেলা বৈশাখের স্মৃতি খোলা হচ্ছে...')">
+        <div class="memory-card" onclick="openMemoryLightbox(1)">
           <div class="memory-card-img" style="background:linear-gradient(135deg,#E85C4A,#D4A04A);">
             🎨
             <div class="memory-years-badge">১ বছর আগে</div>
@@ -640,7 +684,7 @@
         </div>
 
         <!-- Memory 3 -->
-        <div class="memory-card" onclick="showToast('চাঁদ রাতের স্মৃতি খোলা হচ্ছে...')">
+        <div class="memory-card" onclick="openMemoryLightbox(2)">
           <div class="memory-card-img" style="background:linear-gradient(135deg,#1a1a3e,#4a4a8a);">
             🌙
             <div class="memory-years-badge">১ বছর আগে</div>
@@ -657,7 +701,7 @@
         </div>
 
         <!-- Memory 4 -->
-        <div class="memory-card" onclick="showToast('ক্রিকেট ম্যাচের স্মৃতি খোলা হচ্ছে...')">
+        <div class="memory-card" onclick="openMemoryLightbox(3)">
           <div class="memory-card-img" style="background:linear-gradient(135deg,#22c55e,#16a34a);">
             🏏
             <div class="memory-years-badge">২ বছর আগে</div>
@@ -674,7 +718,7 @@
         </div>
 
         <!-- Memory 5 -->
-        <div class="memory-card" onclick="showToast('রমজানের স্মৃতি খোলা হচ্ছে...')">
+        <div class="memory-card" onclick="openMemoryLightbox(4)">
           <div class="memory-card-img" style="background:linear-gradient(135deg,#D4A04A,#D97706);">
             🌙
             <div class="memory-years-badge">১ বছর আগে</div>
@@ -691,7 +735,7 @@
         </div>
 
         <!-- Memory 6 -->
-        <div class="memory-card" onclick="showToast('আমন্ত্রণ পত্রের স্মৃতি খোলা হচ্ছে...')">
+        <div class="memory-card" onclick="openMemoryLightbox(5)">
           <div class="memory-card-img" style="background:linear-gradient(135deg,#E85C4A,#c94030);">
             💌
             <div class="memory-years-badge">৩ বছর আগে</div>
@@ -803,7 +847,7 @@
         <button class="hide-btn" onclick="showToast('তারিখ ও সময়কাল নির্বাচিত হয়েছে')">তারিখ ও সময়কাল</button>
       </div>
       <div class="settings-divider"></div>
-      <button class="export-btn" onclick="showToast('আর্কাইভ ডাউনলোড শুরু হচ্ছে...')">আর্কাইভ ডাউনলোড / Export Archive</button>
+      <button class="export-btn" onclick="openExportModal()">আর্কাইভ ডাউনলোড / Export Archive</button>
     </div>
 
     <!-- Recent Friends -->
@@ -870,10 +914,143 @@
   </aside>
 </div>
 
+<!-- ═══════ MEMORY DETAIL LIGHTBOX ═══════ -->
+<div class="mem-lb-overlay" id="memoryLightbox" onclick="if(event.target===this)closeMemLightbox()">
+  <div class="mem-lb-box">
+    <button class="mem-lb-close" onclick="closeMemLightbox()">&times;</button>
+    <div class="mem-lb-img" id="memLbImg">
+      <div class="mem-lb-years" id="memLbYears"></div>
+    </div>
+    <div class="mem-lb-body">
+      <div class="mem-lb-date" id="memLbDate"></div>
+      <div class="mem-lb-title" id="memLbTitle"></div>
+      <div class="mem-lb-desc" id="memLbDesc"></div>
+    </div>
+    <div class="mem-lb-footer">
+      <div class="mem-lb-reactions">
+        <button class="mem-lb-react-btn" onclick="memReact(this)">❤️ পছন্দ</button>
+        <button class="mem-lb-react-btn" onclick="memReact(this)">💬 মন্তব্য</button>
+      </div>
+      <button class="mem-lb-share-btn" onclick="shareMemory()">শেয়ার করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ EXPORT ARCHIVE MODAL ═══════ -->
+<div class="exp-overlay" id="exportModal" onclick="if(event.target===this)closeExportModal()">
+  <div class="exp-modal">
+    <div class="exp-header">
+      <span class="exp-title">📦 আর্কাইভ এক্সপোর্ট</span>
+      <button class="exp-close" onclick="closeExportModal()">&times;</button>
+    </div>
+    <div class="exp-body">
+      <div class="exp-field">
+        <label>ফরম্যাট</label>
+        <select id="expFormat">
+          <option value="zip">ZIP ফাইল (.zip)</option>
+          <option value="pdf">PDF ডকুমেন্ট (.pdf)</option>
+          <option value="json">JSON ডেটা (.json)</option>
+        </select>
+      </div>
+      <div class="exp-field">
+        <label>তারিখের পরিসীমা</label>
+        <div class="exp-range">
+          <input type="date" id="expFrom" value="2023-01-01" />
+          <input type="date" id="expTo" value="2025-12-31" />
+        </div>
+      </div>
+      <div class="exp-field">
+        <label>কনটেন্ট ধরন</label>
+        <select id="expContent">
+          <option value="all">সব কিছু</option>
+          <option value="photos">শুধু ছবি</option>
+          <option value="posts">শুধু পোস্ট</option>
+          <option value="memories">শুধু মেমোরি</option>
+        </select>
+      </div>
+      <div class="exp-summary">
+        <div class="exp-summary-text">📊 আনুমানিক ২৪টি মেমোরি, ১৫৬টি ছবি, ৪২টি পোস্ট পাওয়া যাবে</div>
+      </div>
+    </div>
+    <div class="exp-footer">
+      <button class="exp-btn-cancel" onclick="closeExportModal()">বাতিল</button>
+      <button class="exp-btn-submit" onclick="startExport()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        ডাউনলোড শুরু করুন
+      </button>
+    </div>
+  </div>
+</div>
+
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
+/* ─── Memory Lightbox ─── */
+const memories = [
+  { emoji:'🕌', bg:'linear-gradient(135deg,#1B6B5A,#2a9678)', years:'২ বছর আগে', date:'📅 ২১ এপ্রিল, ২০২৪', title:'ঈদের নামাজ', desc:'ঈদের দিনে পরিবারের সবাই মিলে নামাজ পড়ে আনন্দে কাটিয়েছি। ছেলেমেয়েরা নতুন জামা পরে বেড়াতে গিয়েছিল। দাওয়াতে খাবার ছিল অসাধারণ।' },
+  { emoji:'🎭', bg:'linear-gradient(135deg,#E85C4A,#D4A04A)', years:'১ বছর আগে', date:'📅 ১৪ এপ্রিল, ২০২৫', title:'পহেলা বৈশাখ', desc:'ঐতিহ্যবাহী পহেলা বৈশাখে রমনার মেলায় আমরা সবাই গিয়েছিলাম। বৈশাখী মেলায় হাতের খড়ি, বাউশের গান এবং নানা রকম খাবারের স্বাদ উপভোগ করেছি।' },
+  { emoji:'🌙', bg:'linear-gradient(135deg,#1a1a3e,#4a4a8a)', years:'১ বছর আগে', date:'📅 ১৫ আগস্ট, ২০২৫', title:'চাঁদ রাত', desc:'পূর্ণিমার রাতে ছাদে উঠে চাঁদ দেখেছি বন্ধুদের সাথে। চাঁদের আলোয় সবকিছু যেন জাদুময় হয়ে উঠেছিল।' },
+  { emoji:'🏏', bg:'linear-gradient(135deg,#22c55e,#16a34a)', years:'২ বছর আগে', date:'📅 ১০ মার্চ, ২০২৪', title:'ক্রিকেট ম্যাচ', desc:'মাঠে ক্রিকেট খেলেছি বন্ধুদের সাথে — অসাধারণ ছিল! আমি ৩২ রান করেছি এবং আমাদের দল জিতেছে।' },
+  { emoji:'🕌', bg:'linear-gradient(135deg,#D4A04A,#D97706)', years:'১ বছর আগে', date:'📅 ১০ মার্চ, ২০২৫', title:'রমজানের ইফতার', desc:'পরিবারের সবাই মিলে ইফতার করেছি — তারবীহ নামাজের পর। খেজুর, পিঠা এবং বিশেষ রান্নার স্বাদ ছিল অনন্য।' },
+  { emoji:'💌', bg:'linear-gradient(135deg,#E85C4A,#c94030)', years:'৩ বছর আগে', date:'📅 ২০ ডিসেম্বর, ২০২৩', title:'আমন্ত্রণ পত্র', desc:'বিয়ের আমন্ত্রণ পত্র তৈরি করেছি — সবাইকে পাঠিয়েছি। সবাই এসেছে এবং আনন্দে কাটিয়েছে সন্ধ্যা।' }
+];
+let currentMemIdx = 0;
+
+function openMemoryLightbox(idx) {
+  currentMemIdx = idx;
+  renderMemLightbox();
+  document.getElementById('memoryLightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeMemLightbox() {
+  document.getElementById('memoryLightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function renderMemLightbox() {
+  const m = memories[currentMemIdx];
+  const img = document.getElementById('memLbImg');
+  img.style.background = m.bg;
+  img.querySelector('.mem-lb-years').textContent = m.years;
+  // Set emoji as the main content
+  const existingEmoji = img.querySelector('.mem-lb-emoji');
+  if (existingEmoji) existingEmoji.remove();
+  const emojiEl = document.createElement('span');
+  emojiEl.className = 'mem-lb-emoji';
+  emojiEl.textContent = m.emoji;
+  emojiEl.style.fontSize = '80px';
+  img.insertBefore(emojiEl, img.firstChild);
+  document.getElementById('memLbDate').textContent = m.date;
+  document.getElementById('memLbTitle').textContent = m.title;
+  document.getElementById('memLbDesc').textContent = m.desc;
+}
+function memReact(btn) {
+  btn.classList.toggle('active');
+}
+function shareMemory() {
+  const m = memories[currentMemIdx];
+  closeMemLightbox();
+  showToast('📤 "' + m.title + '" শেয়ার লিংক কপি হয়েছে');
+}
+
+/* ─── Export Modal ─── */
+function openExportModal() {
+  document.getElementById('exportModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeExportModal() {
+  document.getElementById('exportModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function startExport() {
+  const format = document.getElementById('expFormat').value;
+  const content = document.getElementById('expContent').value;
+  closeExportModal();
+  const formatLabels = { zip:'ZIP', pdf:'PDF', json:'JSON' };
+  const contentLabels = { all:'সব কিছু', photos:'ছবি', posts:'পোস্ট', memories:'মেমোরি' };
+  showToast('📦 ' + formatLabels[format] + ' ফরম্যাটে ' + contentLabels[content] + ' ডাউনলোড শুরু হয়েছে');
+}
+
 function showToast(msg) {
   var t = document.getElementById('toast');
   t.textContent = msg;
