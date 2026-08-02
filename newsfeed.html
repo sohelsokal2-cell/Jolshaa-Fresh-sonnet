@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
@@ -8,9 +8,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="variables.css" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:       #1B6B5A;
+      --teal-hover: #165a4b;
+      --teal-light: #2a9678;
+      --teal-pale:  #E8F2EF;
+      --teal-xpale: #f2faf7;
+      --off-white:  #F5F0E8;
+      --warm-white: #FDFAF5;
+      --card-bg:    #FFFFFF;
+      --coral:      #E85C4A;
+      --coral-pale: #fef3f1;
+      --coral-dark: #c94030;
+      --gold:       #D4A04A;
+      --fact-green: #15803d;
+      --fact-green-bg: #f0fdf4;
+      --fact-red:   #dc2626;
+      --fact-red-bg: #fef2f2;
+      --fact-amber: #b45309;
+      --fact-amber-bg: #fffbeb;
+      --fact-grey:  #6b7280;
+      --text-dark:  #1a1a1a;
+      --text-mid:   #4a4a4a;
+      --text-light: #888;
+      --text-xlight:#aaa;
+      --border:     #E8E2DA;
+      --border-light: #F0EBE3;
+      --shadow-sm:  0 1px 6px rgba(0,0,0,0.07);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.09);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.12);
+      --radius-sm:  10px;
+      --radius-md:  14px;
+      --radius-lg:  18px;
+      --font-bn:    'Hind Siliguri', sans-serif;
+      --font-en:    'Inter', sans-serif;
+      --nav-h:      58px;
+      --sidebar-l:  275px;
+      --sidebar-r:  310px;
+    }
 
     html { scroll-behavior: smooth; }
     body {
@@ -141,138 +179,53 @@
     }
     .nav-avatar:hover { border-color: var(--teal); }
 
-    /* NOTIFICATION PANEL */
-    .nav-notif-wrap { position: relative; }
-    .notif-panel {
-      position: absolute; top: calc(100% + 8px); right: 0;
-      width: 380px; max-height: 520px;
-      background: var(--card-bg); border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-      z-index: 500; display: none; flex-direction: column; overflow: hidden;
-    }
-    .notif-panel.open { display: flex; }
-    .notif-panel-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 18px 12px; border-bottom: 1px solid var(--border-light);
-    }
-    .notif-panel-title {
-      font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark);
-    }
-    .notif-mark-read {
-      font-family: var(--font-bn); font-size: 12px; color: var(--teal);
-      background: none; border: none; cursor: pointer; font-weight: 600;
-    }
-    .notif-mark-read:hover { text-decoration: underline; }
-    .notif-list { flex: 1; overflow-y: auto; }
-    .notif-item {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 12px 18px; cursor: pointer; transition: background 0.15s;
-      position: relative;
-    }
-    .notif-item:hover { background: var(--off-white); }
-    .notif-item.unread { background: var(--teal-xpale); }
-    .notif-item.unread:hover { background: rgba(27,107,90,0.12); }
-    .notif-avatar {
-      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+    /* Profile dropdown wrap */
+    .nav-avatar-wrap { position: relative; cursor: pointer; }
+    .nav-avatar-badge {
+      position: absolute; top: -2px; right: -2px;
+      background: var(--coral); color: white;
+      font-family: var(--font-en); font-size: 9px; font-weight: 700;
+      width: 16px; height: 16px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white;
+      border: 2px solid white;
     }
-    .notif-content { flex: 1; min-width: 0; }
-    .notif-text {
-      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
-      line-height: 1.5;
+    .profile-dropdown {
+      display: none; position: absolute; top: calc(100% + 10px); right: 0;
+      width: 320px; background: var(--card-bg); border-radius: var(--radius-md);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-lg);
+      z-index: 300; overflow: hidden;
+      animation: ddSlide 0.2s ease;
     }
-    .notif-text b { font-weight: 700; }
-    .notif-time {
-      font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 3px;
-    }
-    .notif-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--teal);
-      flex-shrink: 0; margin-top: 6px;
-    }
-    .notif-panel-footer {
-      display: block; text-align: center; padding: 12px;
-      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
-      color: var(--teal); text-decoration: none;
-      border-top: 1px solid var(--border-light); background: var(--off-white);
-    }
-    .notif-panel-footer:hover { background: var(--teal-xpale); }
-
-    /* MESSENGER PANEL */
-    .nav-msg-wrap { position: relative; }
-    .msg-panel {
-      position: absolute; top: calc(100% + 8px); right: 0;
-      width: 360px; max-height: 520px;
-      background: var(--card-bg); border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light);
-      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-      z-index: 500; display: none; flex-direction: column; overflow: hidden;
-    }
-    .msg-panel.open { display: flex; }
-    .msg-panel-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 18px 12px; border-bottom: 1px solid var(--border-light);
-    }
-    .msg-panel-title {
-      font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark);
-    }
-    .msg-panel-actions { display: flex; gap: 6px; }
-    .msg-action-btn {
-      width: 32px; height: 32px; border-radius: 50%; border: none;
-      background: var(--off-white); color: var(--text-mid); cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all 0.15s;
-    }
-    .msg-action-btn:hover { background: var(--teal-xpale); color: var(--teal); }
-    .msg-search {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 18px; border-bottom: 1px solid var(--border-light);
-    }
-    .msg-search svg { color: var(--text-light); flex-shrink: 0; }
-    .msg-search input {
-      flex: 1; border: none; background: transparent; outline: none;
-      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
-    }
-    .msg-search input::placeholder { color: var(--text-light); }
-    .msg-list { flex: 1; overflow-y: auto; }
-    .msg-item {
+    .profile-dropdown.open { display: block; }
+    @keyframes ddSlide { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+    .pd-header {
       display: flex; align-items: center; gap: 12px;
-      padding: 12px 18px; cursor: pointer; transition: background 0.15s;
+      padding: 16px; cursor: pointer; transition: background 0.15s;
     }
-    .msg-item:hover { background: var(--off-white); }
-    .msg-item.unread { background: var(--teal-xpale); }
-    .msg-item.unread:hover { background: rgba(27,107,90,0.12); }
-    .msg-avatar {
-      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+    .pd-header:hover { background: var(--off-white); }
+    .pd-avatar {
+      width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white;
+      font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: white;
     }
-    .msg-info { flex: 1; min-width: 0; }
-    .msg-name {
-      font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark);
+    .pd-name { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .pd-link { font-family: var(--font-en); font-size: 12px; color: var(--teal); margin-top: 2px; }
+    .pd-divider { height: 1px; background: var(--border-light); margin: 0; }
+    .pd-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 16px; cursor: pointer; text-decoration: none;
+      transition: background 0.15s; color: var(--text-dark);
     }
-    .msg-item.unread .msg-name { font-weight: 700; }
-    .msg-preview {
-      font-family: var(--font-bn); font-size: 12px; color: var(--text-light);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+    .pd-item:hover { background: var(--off-white); }
+    .pd-icon {
+      width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+      background: var(--off-white); display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid);
     }
-    .msg-item.unread .msg-preview { color: var(--text-mid); font-weight: 500; }
-    .msg-meta { text-align: right; flex-shrink: 0; }
-    .msg-time {
-      font-family: var(--font-en); font-size: 11px; color: var(--text-light);
-    }
-    .msg-unread-dot {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--teal);
-      margin-left: auto; margin-top: 4px;
-    }
-    .msg-panel-footer {
-      display: block; text-align: center; padding: 12px;
-      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
-      color: var(--teal); text-decoration: none;
-      border-top: 1px solid var(--border-light); background: var(--off-white);
-    }
-    .msg-panel-footer:hover { background: var(--teal-xpale); }
+    .pd-item span { font-family: var(--font-bn); font-size: 14px; font-weight: 500; }
+    .pd-logout { color: var(--coral); }
+    .pd-logout .pd-icon { background: var(--coral-pale); color: var(--coral); }
 
     /* ===================== PAGE BODY ===================== */
     .page-body {
@@ -356,7 +309,7 @@
       border: 1.5px solid rgba(232,92,74,0.2);
       box-shadow: 0 3px 10px rgba(232,92,74,0.1);
       cursor: pointer; margin-bottom: 6px; transition: all 0.2s;
-      text-decoration: none; color: inherit;
+      text-decoration: none;
     }
     .sb-sahajjo-card:hover { transform: translateX(3px); box-shadow: 0 4px 14px rgba(232,92,74,0.18); }
     .sb-sahajjo-icon {
@@ -369,6 +322,29 @@
     }
     .sb-sahajjo-sub {
       font-family: var(--font-en); font-size: 10px; color: var(--coral); margin-top: 1px; font-weight: 500;
+    }
+
+    /* Emergency Coordination Center card */
+    .sb-emergency-card {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 14px; border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--teal-pale), #e6f3ef);
+      border: 1.5px solid rgba(27,107,90,0.2);
+      box-shadow: 0 3px 10px rgba(27,107,90,0.1);
+      cursor: pointer; margin-bottom: 6px; transition: all 0.2s;
+      text-decoration: none;
+    }
+    .sb-emergency-card:hover { transform: translateX(3px); box-shadow: 0 4px 14px rgba(27,107,90,0.18); }
+    .sb-emergency-icon {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      background: var(--teal); display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; box-shadow: 0 2px 8px rgba(27,107,90,0.3);
+    }
+    .sb-emergency-title {
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: var(--teal-hover);
+    }
+    .sb-emergency-sub {
+      font-family: var(--font-en); font-size: 10px; color: var(--teal); margin-top: 1px; font-weight: 500;
     }
 
     /* Sidebar secondary group */
@@ -470,159 +446,47 @@
     .story-grad-4 { background: linear-gradient(145deg, #10b981, #059669); }
     .story-grad-5 { background: linear-gradient(145deg, #f59e0b, #d97706); }
 
-    /* ---- CREATE POST BOX (Facebook Style) ---- */
+    /* ---- CREATE POST BOX ---- */
     .create-post {
       background: var(--card-bg); border-radius: var(--radius-lg);
-      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); padding: 16px;
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); padding: 14px 16px;
     }
-    .create-post-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .create-post-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .create-avatar {
-      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
       background: linear-gradient(135deg, #4ECDC4, var(--teal));
       display: flex; align-items: center; justify-content: center;
       font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white;
+      border: 2px solid var(--teal-pale);
     }
     .create-input {
-      flex: 1; padding: 10px 16px; border-radius: 50px;
-      background: var(--off-white); border: 1px solid var(--border-light);
-      font-family: var(--font-bn); font-size: 15px; color: var(--text-mid);
+      flex: 1; padding: 10px 18px; border-radius: 50px;
+      background: var(--off-white); border: 1.5px solid var(--border);
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-mid);
       cursor: pointer; text-align: left; outline: none;
       transition: all 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .create-input:hover { background: #eee; }
-    .create-divider { height: 1px; background: var(--border-light); margin: 0 0 10px; }
-    .create-actions { display: flex; align-items: center; gap: 6px; }
+    .create-input:hover { border-color: var(--teal); background: white; }
+    .create-divider { height: 1px; background: var(--border-light); margin: 0 -4px 12px; }
+    .create-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
     .create-action-btn {
-      flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 8px; border-radius: var(--radius-sm); border: none;
-      background: transparent; cursor: pointer;
-      font-family: var(--font-bn); font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 6px; padding: 8px 12px;
+      border-radius: 10px; border: none; background: transparent; cursor: pointer;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 500;
       color: var(--text-mid); transition: background 0.15s;
     }
     .create-action-btn:hover { background: var(--off-white); }
 
     /* Sahajjo Chai create button — DISTINCT */
     .create-sahajjo {
-      flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 10px 8px; border-radius: var(--radius-sm);
-      border: none; background: transparent; cursor: pointer;
-      font-family: var(--font-bn); font-size: 14px; font-weight: 600;
-      color: var(--coral); transition: background 0.15s;
+      display: flex; align-items: center; gap: 7px; padding: 8px 14px;
+      border-radius: 10px; border: 1.5px solid rgba(232,92,74,0.3);
+      background: var(--coral-pale); cursor: pointer;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 700;
+      color: var(--coral-dark); transition: all 0.2s; margin-left: auto;
     }
-    .create-sahajjo:hover { background: var(--coral-pale); }
-
-    /* ---- CREATE POST MODAL (Facebook Style) ---- */
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,0.7); z-index: 500;
-      display: none; align-items: center; justify-content: center;
-      backdrop-filter: blur(4px);
-    }
-    .modal-overlay.open { display: flex; }
-    .create-modal {
-      background: var(--card-bg); border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-lg); width: 100%; max-width: 520px;
-      animation: modalIn 0.25s ease;
-    }
-    @keyframes modalIn { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    .modal-top {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 16px 18px 12px; border-bottom: 1px solid var(--border-light);
-    }
-    .modal-title { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark); }
-    .modal-close {
-      width: 36px; height: 36px; border-radius: 50%; border: none;
-      background: var(--off-white); display: flex; align-items: center; justify-content: center;
-      cursor: pointer; color: var(--text-mid); font-size: 18px; transition: background 0.15s;
-    }
-    .modal-close:hover { background: var(--border); }
-    .modal-user-row {
-      display: flex; align-items: center; gap: 10px;
-      padding: 16px 18px 0;
-    }
-    .modal-avatar {
-      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
-      background: linear-gradient(135deg, #4ECDC4, var(--teal));
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white;
-    }
-    .modal-user-name { font-family: var(--font-bn); font-size: 15px; font-weight: 600; color: var(--text-dark); }
-    .modal-privacy {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 3px 8px; border-radius: 6px; background: var(--off-white);
-      font-family: var(--font-en); font-size: 11px; font-weight: 500;
-      color: var(--text-mid); margin-top: 3px; cursor: pointer; border: none;
-    }
-    .modal-privacy:hover { background: var(--border); }
-    .modal-textarea {
-      width: 100%; min-height: 140px; padding: 14px 18px; border: none; outline: none;
-      font-family: var(--font-bn); font-size: 18px; color: var(--text-dark);
-      resize: none; background: transparent; line-height: 1.6;
-    }
-    .modal-textarea::placeholder { color: var(--text-light); }
-
-    /* ─── New Message Modal ─── */
-    .msg-compose-modal { background: var(--card-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); width: 100%; max-width: 440px; animation: modalIn 0.25s ease; max-height: 80vh; display: flex; flex-direction: column; }
-    .msg-compose-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--border-light); }
-    .msg-compose-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
-    .msg-compose-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--off-white); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-mid); transition: background 0.15s; }
-    .msg-compose-close:hover { background: var(--border); }
-    .msg-compose-to { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--border-light); }
-    .msg-compose-to-label { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-mid); flex-shrink: 0; }
-    .msg-compose-search { flex: 1; }
-    .msg-compose-search input { width: 100%; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); outline: none; background: var(--off-white); transition: all 0.2s; }
-    .msg-compose-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
-    .msg-compose-search input::placeholder { color: var(--text-light); }
-    .msg-compose-contacts { flex: 1; overflow-y: auto; max-height: 220px; padding: 6px 0; }
-    .msg-compose-contact { display: flex; align-items: center; gap: 10px; padding: 8px 18px; cursor: pointer; transition: background 0.15s; }
-    .msg-compose-contact:hover { background: var(--off-white); }
-    .msg-compose-contact.selected { background: var(--teal-xpale); }
-    .msg-compose-contact-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white; flex-shrink: 0; }
-    .msg-compose-contact-info { flex: 1; min-width: 0; }
-    .msg-compose-contact-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
-    .msg-compose-contact-status { font-family: var(--font-bn); font-size: 11px; color: var(--text-mid); }
-    .msg-compose-contact-check { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
-    .msg-compose-contact.selected .msg-compose-contact-check { border-color: var(--teal); background: var(--teal); color: white; }
-    .msg-compose-textarea { width: 100%; min-height: 80px; padding: 12px 18px; border: none; outline: none; font-family: var(--font-bn); font-size: 14px; color: var(--text-dark); resize: none; background: transparent; border-top: 1px solid var(--border-light); }
-    .msg-compose-textarea::placeholder { color: var(--text-light); }
-    .msg-compose-footer { display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 10px 18px; border-top: 1px solid var(--border-light); }
-    .msg-compose-send { padding: 8px 18px; border-radius: var(--radius-sm); background: var(--teal); border: none; color: white; font-family: var(--font-bn); font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(27,107,90,0.25); transition: all 0.2s; }
-    .msg-compose-send:hover { background: var(--teal-hover); transform: translateY(-1px); }
-    .msg-compose-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-    .msg-compose-selected-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 8px; }
-    .msg-compose-tag { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 10px; border-radius: 50px; background: var(--teal-xpale); font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--teal); }
-    .msg-compose-tag-remove { width: 16px; height: 16px; border-radius: 50%; border: none; background: rgba(27,107,90,0.15); color: var(--teal); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 10px; transition: background 0.15s; }
-    .msg-compose-tag-remove:hover { background: rgba(27,107,90,0.3); }
-
-    /* Add to your post box */
-    .modal-add-box {
-      margin: 0 18px; padding: 10px 14px;
-      border: 1px solid var(--border-light); border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: space-between;
-    }
-    .modal-add-label { font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); white-space: nowrap; }
-    .modal-add-row { display: flex; align-items: center; gap: 2px; }
-    .modal-add-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: none;
-      background: transparent; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: background 0.15s;
-    }
-    .modal-add-btn:hover { background: var(--off-white); }
-
-    /* Post button */
-    .modal-bottom {
-      padding: 12px 18px 16px; display: flex; justify-content: flex-end;
-    }
-    .modal-post-btn {
-      padding: 8px 24px; border-radius: 8px; border: none;
-      background: var(--teal); color: white; font-family: var(--font-bn);
-      font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.15s;
-    }
-    .modal-post-btn:hover { background: var(--teal-hover); }
-    .modal-post-btn:disabled { background: var(--border); color: var(--text-light); cursor: default; }
-
-    /* Toast animation */
-    @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(20px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+    .create-sahajjo:hover { background: var(--coral); color: white; border-color: var(--coral); }
+    .create-sahajjo:hover svg { color: white; }
 
     /* ---- POST CARD ---- */
     .post-card {
@@ -690,6 +554,38 @@
       cursor: pointer; color: var(--text-light); transition: background 0.15s;
     }
     .post-more-btn:hover { background: var(--off-white); color: var(--text-mid); }
+
+    /* Post dropdown menu */
+    .post-menu {
+      display: none; position: absolute; top: calc(100% + 4px); right: 0;
+      width: 220px; background: var(--card-bg); border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-lg);
+      z-index: 250; overflow: hidden;
+      animation: ddSlide 0.15s ease;
+    }
+    .post-menu.open { display: block; }
+    .post-menu-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 14px; cursor: pointer; text-decoration: none;
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark);
+      transition: background 0.12s; border: none; background: none; width: 100%; text-align: left;
+    }
+    .post-menu-item:hover { background: var(--off-white); }
+
+    /* Event widget item */
+    .event-widget-item { display: flex; align-items: center; gap: 10px; }
+    .event-widget-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Suggested group item */
+    .suggested-group-item { display: flex; align-items: center; gap: 10px; }
+    .sg-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white;
+    }
 
     .post-text { padding: 0 16px 12px; font-family: var(--font-bn); font-size: 15px; line-height: 1.65; color: var(--text-dark); }
     .post-text.large { font-size: 22px; line-height: 1.45; font-weight: 500; }
@@ -877,8 +773,78 @@
     /* Animations */
     @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     .post-card { animation: fadeIn 0.4s ease both; }
-    .post-card:nth-child(2) { animation-delay: 0.1s; }
-    .post-card:nth-child(3) { animation-delay: 0.2s; }
+    .post-card:nth-of-type(2) { animation-delay: 0.1s; }
+    .post-card:nth-of-type(3) { animation-delay: 0.2s; }
+
+
+    /* Create Post Modal (Facebook-style) */
+    .create-post-modal {
+      display: none; position: fixed; inset: 0; z-index: 500;
+      align-items: center; justify-content: center;
+    }
+    .create-post-modal.open { display: flex; }
+    .cpm-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.55);
+      animation: fadeIn 0.2s ease;
+    }
+    .cpm-content {
+      position: relative; width: 100%; max-width: 520px;
+      background: var(--card-bg); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg); animation: ddSlide 0.25s ease;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .cpm-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px; border-bottom: 1px solid var(--border-light);
+    }
+    .cpm-title { font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark); }
+    .cpm-close {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: var(--off-white); cursor: pointer; display: flex; align-items: center; justify-content: center;
+      color: var(--text-mid); transition: background 0.15s;
+    }
+    .cpm-close:hover { background: var(--border); }
+    .cpm-user {
+      display: flex; align-items: center; gap: 10px; padding: 16px 20px 0;
+    }
+    .cpm-avatar {
+      width: 42px; height: 42px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white;
+    }
+    .cpm-name { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .cpm-privacy {
+      margin-top: 2px; padding: 3px 8px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--off-white);
+      font-family: var(--font-en); font-size: 11px; color: var(--text-mid); cursor: pointer;
+    }
+    .cpm-textarea {
+      width: 100%; padding: 12px 20px; border: none; outline: none; resize: none;
+      font-family: var(--font-bn); font-size: 17px; color: var(--text-dark);
+      background: transparent; line-height: 1.5; min-height: 120px;
+    }
+    .cpm-textarea::placeholder { color: var(--text-light); }
+    .cpm-addons {
+      margin: 0 20px; padding: 12px 14px; border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm); display: flex; align-items: center;
+      justify-content: space-between;
+    }
+    .cpm-addons-label { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .cpm-addon-btns { display: flex; gap: 4px; }
+    .cpm-addon {
+      width: 38px; height: 38px; border-radius: 50%; border: none;
+      background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+    }
+    .cpm-addon:hover { background: var(--off-white); }
+    .cpm-submit {
+      display: block; width: calc(100% - 40px); margin: 14px 20px 18px;
+      padding: 10px; border-radius: var(--radius-sm); border: none;
+      background: var(--teal); color: white; font-family: var(--font-bn);
+      font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.15s;
+    }
+    .cpm-submit:hover { background: var(--teal-hover); }
 
     /* Utility */
     .flex-center { display: flex; align-items: center; }
@@ -887,18 +853,22 @@
     /* ===================== RESPONSIVE AUTO-ADJUST ===================== */
     /* 1280px — shrink both sidebars slightly */
     @media (max-width: 1280px) {
-      }
+      :root { --sidebar-l: 240px; --sidebar-r: 270px; }
+    }
     /* 1100px — hide right sidebar, center gets full breathing room */
     @media (max-width: 1100px) {
+      :root { --sidebar-r: 0px; }
       .sidebar-right { display: none; }
       .feed-center { margin-right: 0; }
       .feed-inner { max-width: 680px; }
     }
     /* 960px — shrink left sidebar */
     @media (max-width: 960px) {
-      }
+      :root { --sidebar-l: 210px; }
+    }
     /* 860px — collapse left sidebar, full-width feed */
     @media (max-width: 860px) {
+      :root { --sidebar-l: 0px; }
       .sidebar-left { transform: translateX(-100%); transition: transform 0.3s ease; }
       .sidebar-left.open { transform: translateX(0); }
       .feed-center { margin-left: 0 !important; }
@@ -909,118 +879,6 @@
       .nav-wordmark { display: none; }
       .nav-search { max-width: 160px; }
       .feed-center { padding: 12px 8px 32px; }
-    }
-/* ─── Popup Overlay & Card ─── */
-    .popup-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:3000; display:flex; align-items:center; justify-content:center; padding:16px; animation:fadeIn 0.2s ease; }
-    .popup-card { background:var(--card-bg); border-radius:var(--radius-lg); box-shadow:0 8px 40px rgba(0,0,0,0.25); width:100%; max-width:400px; max-height:80vh; display:flex; flex-direction:column; animation:modalIn 0.25s ease; overflow:hidden; }
-    .popup-card-lg { max-width:480px; }
-    .popup-header { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid var(--border-light); flex-shrink:0; }
-    .popup-header h3 { font-family:var(--font-bn); font-size:18px; font-weight:700; color:var(--text-dark); margin:0; }
-    .popup-close-btn { width:32px; height:32px; border-radius:50%; border:none; background:var(--off-white); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text-mid); transition:all 0.15s; }
-    .popup-close-btn:hover { background:var(--border); color:var(--text-dark); }
-    .popup-search-wrap { display:flex; align-items:center; gap:8px; padding:12px 20px; border-bottom:1px solid var(--border-light); }
-    .popup-search { flex:1; border:none; background:var(--off-white); border-radius:24px; padding:10px 16px; font-size:14px; font-family:var(--font-bn); color:var(--text-dark); outline:none; }
-    .popup-search:focus { box-shadow:0 0 0 2px var(--teal); }
-    .popup-tabs { display:flex; border-bottom:1px solid var(--border-light); flex-shrink:0; }
-    .popup-tab { flex:1; padding:12px; border:none; background:transparent; font-family:var(--font-bn); font-size:14px; font-weight:600; color:var(--text-light); cursor:pointer; transition:all 0.15s; border-bottom:2px solid transparent; }
-    .popup-tab.active { color:var(--teal); border-bottom-color:var(--teal); }
-    .popup-tab:hover:not(.active) { background:var(--off-white); }
-    .popup-body { flex:1; overflow-y:auto; }
-    .popup-tab-content { display:none; padding:12px 20px; }
-    .popup-tab-content.active { display:block; }
-    .popup-list { flex:1; overflow-y:auto; max-height:300px; padding:8px 12px; }
-    .popup-list-item { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; border-radius:var(--radius-sm); cursor:pointer; transition:background 0.15s; }
-    .popup-list-item:hover { background:var(--off-white); }
-    .popup-list-left { display:flex; align-items:center; gap:12px; }
-    .popup-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--teal-light)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px; flex-shrink:0; position:relative; }
-    .popup-avatar-online::after { content:''; position:absolute; bottom:1px; right:1px; width:10px; height:10px; border-radius:50%; background:#22c55e; border:2px solid var(--card-bg); }
-    .popup-item-name { font-family:var(--font-bn); font-size:14px; font-weight:500; color:var(--text-dark); }
-    .popup-checkbox { width:20px; height:20px; accent-color:var(--teal); cursor:pointer; }
-    .popup-footer { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px; border-top:1px solid var(--border-light); flex-shrink:0; }
-    .popup-cancel-btn { padding:8px 16px; border:none; border-radius:var(--radius-sm); background:var(--off-white); font-family:var(--font-bn); font-size:13px; font-weight:600; color:var(--text-dark); cursor:pointer; transition:background 0.15s; }
-    .popup-cancel-btn:hover { background:var(--border); }
-    .popup-done-btn { padding:8px 20px; border:none; border-radius:var(--radius-sm); background:var(--teal); font-family:var(--font-bn); font-size:13px; font-weight:600; color:white; cursor:pointer; transition:all 0.15s; }
-    .popup-done-btn:hover { background:var(--teal-hover); }
-    .popup-done-btn:disabled { background:var(--border); color:var(--text-light); cursor:default; }
-    /* Tagged chips preview */
-    .tagged-preview { display:none; flex-wrap:wrap; gap:6px; padding:4px 20px 8px; }
-    .tagged-chip { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border-radius:20px; background:var(--off-white); border:1px solid var(--border-light); font-family:var(--font-bn); font-size:12px; font-weight:500; color:var(--text-dark); }
-    .tagged-chip-avatar { width:20px; height:20px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; }
-    .tagged-chip-remove { border:none; background:transparent; color:var(--text-light); cursor:pointer; font-size:16px; line-height:1; padding:0 2px; }
-    .tagged-chip-remove:hover { color:var(--coral); }
-    .feeling-chip { background:#fef3c7; border-color:#fbbf24; }
-    .activity-chip { background:#dbeafe; border-color:#3b82f6; }
-    .checkin-chip { background:#fee2e2; border-color:#ef4444; }
-    .gif-chip { background:#ede9fe; border-color:#8b5cf6; }
-    /* Feeling grid */
-    .feeling-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
-    .feeling-item { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 4px; border:none; background:var(--off-white); border-radius:var(--radius-sm); cursor:pointer; transition:all 0.15s; }
-    .feeling-item:hover { background:var(--border); transform:scale(1.05); }
-    .feeling-item.selected { background:var(--teal-pale); box-shadow:0 0 0 2px var(--teal); }
-    .feeling-emoji { font-size:28px; }
-    .feeling-label { font-family:var(--font-bn); font-size:11px; color:var(--text-mid); }
-    /* Activity list */
-    .activity-list { display:flex; flex-direction:column; gap:2px; }
-    .activity-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border:none; background:transparent; border-radius:var(--radius-sm); cursor:pointer; transition:background 0.15s; text-align:left; }
-    .activity-item:hover { background:var(--off-white); }
-    .activity-item.selected { background:var(--teal-pale); }
-    .activity-emoji { font-size:24px; }
-    .activity-label { font-family:var(--font-bn); font-size:14px; color:var(--text-dark); }
-    /* Check-in */
-    .checkin-map-preview { padding:12px 20px; border-bottom:1px solid var(--border-light); }
-    .checkin-map-placeholder { display:flex; align-items:center; justify-content:center; gap:8px; height:80px; background:var(--off-white); border-radius:var(--radius-sm); color:var(--text-light); font-family:var(--font-bn); font-size:13px; }
-    .checkin-place-item { display:flex; align-items:center; gap:12px; padding:10px 12px; border:none; background:transparent; border-radius:var(--radius-sm); cursor:pointer; transition:background 0.15s; width:100%; text-align:left; }
-    .checkin-place-item:hover { background:var(--off-white); }
-    .checkin-place-item.selected { background:var(--teal-pale); }
-    .checkin-place-icon { width:36px; height:36px; border-radius:50%; background:var(--off-white); display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
-    .checkin-place-info { flex:1; }
-    .checkin-place-name { font-family:var(--font-bn); font-size:14px; font-weight:500; color:var(--text-dark); }
-    .checkin-place-type { font-family:var(--font-bn); font-size:12px; color:var(--text-light); }
-    /* GIF grid */
-    .gif-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-    .gif-item { border:none; background:transparent; border-radius:var(--radius-sm); overflow:hidden; cursor:pointer; aspect-ratio:1; transition:transform 0.15s; }
-    .gif-item:hover { transform:scale(1.03); }
-    .gif-item.selected { box-shadow:0 0 0 3px var(--teal); }
-    .gif-item img { width:100%; height:100%; object-fit:cover; display:block; }
-    /* Sticker grid */
-    .sticker-grid { display:grid; grid-template-columns:repeat(8,1fr); gap:4px; }
-    .sticker-item { border:none; background:transparent; font-size:28px; padding:8px; border-radius:var(--radius-sm); cursor:pointer; transition:all 0.15s; }
-    .sticker-item:hover { background:var(--off-white); transform:scale(1.15); }
-    .sticker-item.selected { background:var(--teal-pale); box-shadow:0 0 0 2px var(--teal); }
-    /* Post metadata tags */
-    .post-feeling-tag, .post-checkin-tag, .post-tags-tag { padding:4px 16px 0; font-family:var(--font-bn); font-size:13px; color:var(--text-mid); }
-    .post-feeling-tag { color:#d97706; }
-    .post-checkin-tag { color:#ef4444; }
-    .post-tags-tag { color:var(--text-mid); }
-    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-    /* ─── Story Viewer (Facebook Style) ─── */
-    .story-viewer-overlay { display:none; position:fixed; inset:0; z-index:5000; background:rgba(0,0,0,0.92); align-items:center; justify-content:center; animation:fadeIn 0.2s ease; }
-    .story-viewer-overlay.open { display:flex; }
-    .story-viewer-container { position:relative; width:100%; max-width:420px; height:90vh; max-height:750px; border-radius:20px; overflow:hidden; background:#111; box-shadow:0 20px 60px rgba(0,0,0,0.5); }
-    .story-progress-bars { position:absolute; top:8px; left:10px; right:10px; display:flex; gap:4px; z-index:10; }
-    .story-progress-bar { flex:1; height:3px; border-radius:2px; background:rgba(255,255,255,0.35); overflow:hidden; }
-    .story-progress-bar-fill { height:100%; width:0; background:white; border-radius:2px; transition:width 0.1s linear; }
-    .story-user-info { position:absolute; top:20px; left:14px; right:14px; display:flex; align-items:center; gap:10px; z-index:10; }
-    .story-user-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--teal),var(--teal-light)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; border:2px solid white; flex-shrink:0; }
-    .story-user-name { font-family:var(--font-bn); font-size:14px; font-weight:600; color:white; text-shadow:0 1px 4px rgba(0,0,0,0.5); }
-    .story-user-time { font-family:var(--font-en); font-size:11px; color:rgba(255,255,255,0.7); }
-    .story-content { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
-    .story-content-inner { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:48px; color:white; text-align:center; padding:40px; }
-    .story-nav-btn { position:absolute; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; border:none; background:rgba(255,255,255,0.15); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; z-index:10; }
-    .story-nav-btn:hover { background:rgba(255,255,255,0.3); }
-    .story-nav-prev { left:8px; }
-    .story-nav-next { right:8px; }
-    .story-close-btn { position:absolute; top:12px; right:12px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(0,0,0,0.4); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; cursor:pointer; z-index:10; transition:all 0.2s; }
-    .story-close-btn:hover { background:rgba(0,0,0,0.7); }
-    .story-actions { position:absolute; bottom:0; left:0; right:0; display:flex; align-items:center; gap:8px; padding:14px; background:linear-gradient(transparent,rgba(0,0,0,0.6)); z-index:10; }
-    .story-reply-wrap { flex:1; }
-    .story-reply-input { width:100%; padding:10px 16px; border:1px solid rgba(255,255,255,0.3); border-radius:24px; background:rgba(255,255,255,0.1); backdrop-filter:blur(8px); color:white; font-family:var(--font-bn); font-size:13px; outline:none; }
-    .story-reply-input::placeholder { color:rgba(255,255,255,0.6); }
-    .story-reply-input:focus { border-color:rgba(255,255,255,0.6); background:rgba(255,255,255,0.15); }
-    .story-action-btn { width:40px; height:40px; border-radius:50%; border:none; background:transparent; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:transform 0.2s; flex-shrink:0; }
-    .story-action-btn:hover { transform:scale(1.15); }
-    @media (max-width:480px) {
-      .story-viewer-container { border-radius:0; max-width:100%; height:100vh; max-height:none; }
     }
   </style>
 </head>
@@ -1052,6 +910,14 @@
         <path d="M9 22V12h6v10"/>
       </svg>
     </button>
+    <!-- Watch -->
+    <button class="nav-icon-btn" title="ভিডিও / Watch" aria-label="Watch" onclick="window.location='watch.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
+    </button>
+    <!-- Marketplace -->
+    <button class="nav-icon-btn" title="মার্কেটপ্লেস / Marketplace" aria-label="Marketplace" onclick="window.location='marketplace.html'">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </button>
     <!-- Groups -->
     <button class="nav-icon-btn" title="গ্রুপ / Groups" aria-label="Groups" onclick="window.location='groups.html'">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -1061,175 +927,26 @@
         <path d="M19 21c0-2.5-1.5-4.5-4-5.5"/>
       </svg>
     </button>
-    <!-- Watch -->
-    <button class="nav-icon-btn" title="ভিডিও / Watch" aria-label="Watch" onclick="window.location='watch.html'">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
-    </button>
     <!-- Events -->
     <button class="nav-icon-btn" title="ইভেন্ট / Events" aria-label="Events" onclick="window.location='events.html'">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1.5" fill="currentColor"/><circle cx="12" cy="15" r="1.5" fill="currentColor"/><circle cx="16" cy="15" r="1.5" fill="currentColor"/></svg>
     </button>
     <!-- Messages -->
-    <div class="nav-msg-wrap" id="msgWrap">
-      <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="toggleMsgPanel(event)">
-        <div class="nav-badge">5</div>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-          <circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/>
-        </svg>
-      </button>
-      <!-- Messenger Dropdown Panel -->
-      <div class="msg-panel" id="msgPanel">
-        <div class="msg-panel-header">
-          <div class="msg-panel-title">বার্তা</div>
-          <div class="msg-panel-actions">
-            <button class="msg-action-btn" title="নতুন বার্তা" onclick="openNewMsgModal()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-          </div>
-        </div>
-        <div class="msg-search">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" placeholder="বার্তা খুঁজুন..." />
-        </div>
-        <div class="msg-list">
-          <div class="msg-item unread">
-            <div class="msg-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
-            <div class="msg-info">
-              <div class="msg-name">রহিম উদ্দিন</div>
-              <div class="msg-preview">তুমি কেমন আছো? 🎉</div>
-            </div>
-            <div class="msg-meta">
-              <div class="msg-time">৫ মিনিট</div>
-              <div class="msg-unread-dot"></div>
-            </div>
-          </div>
-          <div class="msg-item unread">
-            <div class="msg-avatar" style="background:linear-gradient(135deg,#f472b6,var(--coral))">স</div>
-            <div class="msg-info">
-              <div class="msg-name">সাবরিনা</div>
-              <div class="msg-preview">আগামীকাল কি আসতে পারবে?</div>
-            </div>
-            <div class="msg-meta">
-              <div class="msg-time">১৫ মিনিট</div>
-              <div class="msg-unread-dot"></div>
-            </div>
-          </div>
-          <div class="msg-item unread">
-            <div class="msg-avatar" style="background:linear-gradient(135deg,#a78bfa,var(--purple))">ক</div>
-            <div class="msg-info">
-              <div class="msg-name">করিম সাহেব</div>
-              <div class="msg-preview">ফাইলটা পাঠাইছি দেখো</div>
-            </div>
-            <div class="msg-meta">
-              <div class="msg-time">৩০ মিনিট</div>
-              <div class="msg-unread-dot"></div>
-            </div>
-          </div>
-          <div class="msg-item">
-            <div class="msg-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ন</div>
-            <div class="msg-info">
-              <div class="msg-name">নাদিম</div>
-              <div class="msg-preview">ওকে ঠিক আছে 👍</div>
-            </div>
-            <div class="msg-meta">
-              <div class="msg-time">১ ঘণ্টা</div>
-            </div>
-          </div>
-          <div class="msg-item">
-            <div class="msg-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ত</div>
-            <div class="msg-info">
-              <div class="msg-name">তানিয়া</div>
-              <div class="msg-preview">ফটোগুলো পাঠাইছি</div>
-            </div>
-            <div class="msg-meta">
-              <div class="msg-time">৩ ঘণ্টা</div>
-            </div>
-          </div>
-          <div class="msg-item">
-            <div class="msg-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">জ</div>
-            <div class="msg-info">
-              <div class="msg-name">জাহিদ</div>
-              <div class="msg-preview">মিটিং কবে?</div>
-            </div>
-            <div class="msg-meta">
-              <div class="msg-time">গতকাল</div>
-            </div>
-          </div>
-        </div>
-        <a href="messenger.html" class="msg-panel-footer">সব বার্তা দেখুন</a>
-      </div>
-    </div>
+    <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="window.location='messenger.html'">
+      <div class="nav-badge">5</div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+        <circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/>
+      </svg>
+    </button>
     <!-- Notifications -->
-    <div class="nav-notif-wrap" id="notifWrap">
-      <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" aria-label="Notifications" onclick="toggleNotifPanel(event)">
-        <div class="nav-badge">৭</div>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 01-3.46 0"/>
-        </svg>
-      </button>
-      <!-- Notification Dropdown Panel -->
-      <div class="notif-panel" id="notifPanel">
-        <div class="notif-panel-header">
-          <div class="notif-panel-title">বিজ্ঞপ্তি</div>
-          <button class="notif-mark-read" onclick="markAllRead()">সব পঠিত হয়েছে</button>
-        </div>
-        <div class="notif-list">
-          <div class="notif-item unread">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>রহিম উদ্দিন</b> তোমার পোস্টে কমেন্ট করেছেন</div>
-              <div class="notif-time">৫ মিনিট আগে</div>
-            </div>
-            <div class="notif-dot"></div>
-          </div>
-          <div class="notif-item unread">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,#f472b6,var(--coral))">স</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>সাবরিনা</b> তোমাকে একটি পোস্টে ট্যাগ করেছেন</div>
-              <div class="notif-time">১৫ মিনিট আগে</div>
-            </div>
-            <div class="notif-dot"></div>
-          </div>
-          <div class="notif-item unread">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,#a78bfa,var(--purple))">ক</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>করিম সাহেব</b> তোমাকে ফ্রেন্ড রিকোয়েস্ট পাঠিয়েছেন</div>
-              <div class="notif-time">৩০ মিনিট আগে</div>
-            </div>
-            <div class="notif-dot"></div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ই</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>ইভেন্ট</b> "লোকসংগীত উৎসব" আগামীকাল শুরু হচ্ছে</div>
-              <div class="notif-time">১ ঘণ্টা আগে</div>
-            </div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ব</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>বন্ধু অনুরোধ</b> তোমার ৩টি নতুন অনুরোধ আছে</div>
-              <div class="notif-time">২ ঘণ্টা আগে</div>
-            </div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,var(--coral-pale),#fca5a5)">জ</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>জলশা</b> নতুন ফিচার যোগ করেছে — এখন ভিডিও কল করো!</div>
-              <div class="notif-time">৫ ঘণ্টা আগে</div>
-            </div>
-          </div>
-          <div class="notif-item">
-            <div class="notif-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">ন</div>
-            <div class="notif-content">
-              <div class="notif-text"><b>নাদিম</b> তোমার ছবি পছন্দ করেছেন</div>
-              <div class="notif-time">গতকাল</div>
-            </div>
-          </div>
-        </div>
-        <a href="notifications.html" class="notif-panel-footer">সব বিজ্ঞপ্তি দেখুন</a>
-      </div>
-    </div>
+    <button class="nav-icon-btn" title="বিজ্ঞপ্তি / Notifications" aria-label="Notifications" onclick="window.location='notifications.html'">
+      <div class="nav-badge">৭</div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 01-3.46 0"/>
+      </svg>
+    </button>
   </div>
 
   <!-- Sahajjo Chai — DISTINCT urgent button -->
@@ -1242,11 +959,43 @@
     <span>সাহায্য চাই</span>
   </button>
 
-  <!-- Right: profile -->
+  <!-- Right: profile dropdown -->
   <div class="nav-right">
-    <div class="nav-avatar" title="আমার প্রোফাইল / My Profile" tabindex="0" role="button" aria-label="Profile menu" onclick="window.location='profile.html'" style="cursor:pointer">আ</div>
+    <div class="nav-avatar-wrap" onclick="toggleProfileDropdown(event)" tabindex="0" role="button" aria-label="Profile menu" aria-haspopup="true">
+      <div class="nav-avatar">আ</div>
+      <div class="nav-avatar-badge">3</div>
+      <!-- Profile Dropdown -->
+      <div class="profile-dropdown" id="profileDropdown">
+        <div class="pd-header">
+          <div class="pd-avatar">আ</div>
+          <div>
+            <div class="pd-name">আমিনুল হক</div>
+            <div class="pd-link">প্রোফাইল দেখুন · See your profile</div>
+          </div>
+        </div>
+        <div class="pd-divider"></div>
+        <a href="settings.html" class="pd-item">
+          <div class="pd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+          <span>সেটিংস · Settings</span>
+        </a>
+        <a href="saved.html" class="pd-item">
+          <div class="pd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg></div>
+          <span>সেভ করা · Saved</span>
+        </a>
+        <a href="help-support.html" class="pd-item">
+          <div class="pd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+          <span>সাহায্য ও সাপোর্ট · Help & Support</span>
+        </a>
+        <div class="pd-divider"></div>
+        <a href="login.html" class="pd-item pd-logout">
+          <div class="pd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+          <span>লগ আউট · Log Out</span>
+        </a>
+      </div>
+    </div>
   </div>
 </nav>
+
 
 <!-- ========================= PAGE BODY ========================= -->
 <div class="page-body">
@@ -1275,122 +1024,82 @@
           <div class="sb-nav-text-en">News Feed</div>
         </div>
       </a>
-      <a href="messenger.html" class="sb-nav-item">
-        <div class="sb-nav-icon blue-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">মেসেঞ্জার</div>
-          <div class="sb-nav-text-en">Messenger</div>
-        </div>
-      </a>
       <a href="friends.html" class="sb-nav-item">
-        <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        <div class="sb-nav-icon blue-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">বন্ধু</div>
+          <div class="sb-nav-text-bn">বন্ধুরা</div>
           <div class="sb-nav-text-en">Friends</div>
         </div>
       </a>
-      <a href="watch.html" class="sb-nav-item">
-        <div class="sb-nav-icon purple-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      <a href="groups.html" class="sb-nav-item">
+        <div class="sb-nav-icon teal-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">ওয়াচ</div>
-          <div class="sb-nav-text-en">Watch</div>
+          <div class="sb-nav-text-bn">গ্রুপসমূহ</div>
+          <div class="sb-nav-text-en">Groups</div>
+        </div>
+      </a>
+      <a href="pages.html" class="sb-nav-item">
+        <div class="sb-nav-icon blue-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h10l4 4v14H4z"/><path d="M14 4v4h4"/><path d="M8 11h6M8 15h4"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">পেইজ</div>
+          <div class="sb-nav-text-en">Pages</div>
+        </div>
+      </a>
+      <a href="reels.html" class="sb-nav-item">
+        <div class="sb-nav-icon purple-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">রিলস ও শর্টস</div>
+          <div class="sb-nav-text-en">Reels &amp; Shorts</div>
+        </div>
+      </a>
+      <a href="events.html" class="sb-nav-item">
+        <div class="sb-nav-icon blue-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div>
+          <div class="sb-nav-text-bn">ইভেন্টসমূহ</div>
+          <div class="sb-nav-text-en">Events</div>
         </div>
       </a>
       <a href="marketplace.html" class="sb-nav-item">
-        <div class="sb-nav-icon gold-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <div class="sb-nav-icon teal-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         </div>
         <div>
           <div class="sb-nav-text-bn">মার্কেটপ্লেস</div>
           <div class="sb-nav-text-en">Marketplace</div>
         </div>
       </a>
-      <a href="groups.html" class="sb-nav-item">
-        <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">গ্রুপ</div>
-          <div class="sb-nav-text-en">Groups</div>
-        </div>
-      </a>
-      <a href="pages.html" class="sb-nav-item">
+      <a href="watch.html" class="sb-nav-item">
         <div class="sb-nav-icon purple-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">পেজ</div>
-          <div class="sb-nav-text-en">Pages</div>
-        </div>
-      </a>
-      <a href="reels.html" class="sb-nav-item">
-        <div class="sb-nav-icon pink-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">রিলস</div>
-          <div class="sb-nav-text-en">Reels</div>
-        </div>
-      </a>
-      <a href="events.html" class="sb-nav-item">
-        <div class="sb-nav-icon blue-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">ইভেন্ট</div>
-          <div class="sb-nav-text-en">Events</div>
-        </div>
-      </a>
-      <a href="birthdays.html" class="sb-nav-item">
-        <div class="sb-nav-icon pink-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">জন্মদিন</div>
-          <div class="sb-nav-text-en">Birthdays</div>
-        </div>
-      </a>
-      <a href="saved.html" class="sb-nav-item">
-        <div class="sb-nav-icon gold-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">সেভ করা</div>
-          <div class="sb-nav-text-en">Saved</div>
+          <div class="sb-nav-text-bn">ভিডিও ওয়াচ</div>
+          <div class="sb-nav-text-en">Watch</div>
         </div>
       </a>
       <a href="factcheck.html" class="sb-nav-item">
-        <div class="sb-nav-icon" style="background:var(--green-pale)">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="M13 13l6 6"/></svg>
+        <div class="sb-nav-icon gold-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">ফ্যাক্ট-চেক</div>
-          <div class="sb-nav-text-en">Fact-Check Hub</div>
+          <div class="sb-nav-text-bn">সত্যি নাকি গুজব?</div>
+          <div class="sb-nav-text-en">Fact Check</div>
         </div>
       </a>
     </div>
 
     <!-- Sahajjo Chai — HIGHLIGHTED -->
-    <a href="sahajjo.html" class="sb-sahajjo-card" aria-label="সাহায্য চাই">
-      <div class="sb-sahajjo-icon">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
-          <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-        </svg>
-      </div>
-      <div>
-        <div class="sb-sahajjo-title">সাহায্য চাই</div>
-        <div class="sb-sahajjo-sub">Sahajjo Chai</div>
-      </div>
-    </a>
-
-    <!-- Emergency Coordination Center -->
-    <a href="emergency.html" class="sb-sahajjo-card" aria-label="জরুরি সমন্বয় কেন্দ্র" style="background:linear-gradient(135deg,var(--coral),var(--coral-rich));margin-top:8px;border-color:var(--coral-deep);box-shadow:0 3px 10px rgba(232,92,74,0.25)">
+    <a href="sahajjo.html" class="sb-sahajjo-card" role="button" tabindex="0" aria-label="সাহায্য চাই — Help requests near you">
       <div class="sb-sahajjo-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
           <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
@@ -1398,125 +1107,59 @@
         </svg>
       </div>
       <div>
-        <div class="sb-sahajjo-title">জরুরি সমন্বয় কেন্দ্র</div>
-        <div class="sb-sahajjo-sub">Emergency Coordination Center</div>
+        <div class="sb-sahajjo-title">সাহায্য চাই</div>
+        <div class="sb-sahajjo-sub">Help requests near you</div>
       </div>
     </a>
 
-    <!-- Shortcuts -->
-    <div class="sb-section-label">শর্টকাট · Shortcuts</div>
-    <div class="sb-nav-group">
-      <a href="settings.html" class="sb-nav-item">
-        <div class="sb-nav-icon blue-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+    <!-- Emergency Coordination Center — HIGHLIGHTED -->
+    <a href="emergency.html" class="sb-emergency-card" role="button" tabindex="0" aria-label="জরুরি সমন্বয় কেন্দ্র — Emergency Coordination Center">
+      <div class="sb-emergency-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <div>
+        <div class="sb-emergency-title">জরুরি সমন্বয় কেন্দ্র</div>
+        <div class="sb-emergency-sub">Emergency Coordination Center</div>
+      </div>
+    </a>
+
+    <!-- Secondary items -->
+    <div class="sb-section-label">আরও · More</div>
+    <div class="sb-secondary-group">
+      <a href="saved.html" class="sb-nav-item">
+        <div class="sb-nav-icon gold-bg">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">সেটিংস</div>
-          <div class="sb-nav-text-en">Settings</div>
+          <div class="sb-nav-text-bn">সেভ করা পোস্ট</div>
+          <div class="sb-nav-text-en">Saved Posts</div>
         </div>
       </a>
-      <a href="privacy-center.html" class="sb-nav-item">
+      <a href="memories.html" class="sb-nav-item">
         <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M2 20c0-4 4.5-7 10-7s10 3 10 7"/><path d="M8 8 Q12 5 16 8"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">গোপনীয়তা</div>
-          <div class="sb-nav-text-en">Privacy Center</div>
+          <div class="sb-nav-text-bn">স্মৃতি / এই দিনে</div>
+          <div class="sb-nav-text-en">Memories / On this day</div>
         </div>
       </a>
-      <a href="notifications.html" class="sb-nav-item">
-        <div class="sb-nav-icon blue-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">নোটিফিকেশন</div>
-          <div class="sb-nav-text-en">Notifications</div>
-        </div>
-      </a>
-      <a href="search.html" class="sb-nav-item">
-        <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">সার্চ</div>
-          <div class="sb-nav-text-en">Search</div>
-        </div>
-      </a>
-      <a href="admin.html" class="sb-nav-item">
-        <div class="sb-nav-icon purple-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">অ্যাডমিন</div>
-          <div class="sb-nav-text-en">Admin Panel</div>
-        </div>
-      </a>
-      <a href="content-hub.html" class="sb-nav-item">
-        <div class="sb-nav-icon pink-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">কনটেন্ট মডারেশন</div>
-          <div class="sb-nav-text-en">Content Hub</div>
-        </div>
-      </a>
-      <a href="report-center.html" class="sb-nav-item">
-        <div class="sb-nav-icon pink-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">রিপোর্ট সেন্টার</div>
-          <div class="sb-nav-text-en">Report Center</div>
-        </div>
-      </a>
-      <a href="ad-center.html" class="sb-nav-item">
+      <a href="creator.html" class="sb-nav-item">
         <div class="sb-nav-icon gold-bg">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
         </div>
         <div>
-          <div class="sb-nav-text-bn">অ্যাড সেন্টার</div>
-          <div class="sb-nav-text-en">Ad Center</div>
-        </div>
-      </a>
-      <a href="factcheck.html" class="sb-nav-item">
-        <div class="sb-nav-icon gold-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">ফ্যাক্টচেক</div>
-          <div class="sb-nav-text-en">Fact Check</div>
-        </div>
-      </a>
-      <a href="creator.html" class="sb-nav-item">
-        <div class="sb-nav-icon purple-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">ক্রিয়েটর</div>
-          <div class="sb-nav-text-en">Creator</div>
-        </div>
-      </a>
-      <a href="live-stream-dashboard.html" class="sb-nav-item">
-        <div class="sb-nav-icon pink-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16" fill="currentColor" opacity="0.7" stroke="none"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">লাইভ স্ট্রিম</div>
-          <div class="sb-nav-text-en">Live Stream</div>
-        </div>
-      </a>
-      <a href="audience-manager.html" class="sb-nav-item">
-        <div class="sb-nav-icon teal-bg">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        </div>
-        <div>
-          <div class="sb-nav-text-bn">অডিয়েন্স ম্যানেজার</div>
-          <div class="sb-nav-text-en">Audience Manager</div>
+          <div class="sb-nav-text-bn">ক্রিয়েটর হাব</div>
+          <div class="sb-nav-text-en">Creator Hub</div>
         </div>
       </a>
     </div>
 
   </aside>
+
 
   <!-- ========================= CENTER FEED ========================= -->
   <main class="feed-center" aria-label="News Feed">
@@ -1529,7 +1172,7 @@
             <span class="stories-bar-title-bn">স্টোরি</span>
             <span class="stories-bar-title-en">· Stories</span>
           </div>
-          <button class="stories-see-all" aria-label="See all stories" onclick="window.location.href='stories.html'">See all</button>
+          <button class="stories-see-all" aria-label="See all stories">See all</button>
         </div>
         <div class="stories-scroll" role="list">
 
@@ -1543,7 +1186,7 @@
           </div>
 
           <!-- Stories with freshness rings -->
-          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="রাহেলা বেগমের স্টোরি — ১ ঘণ্টা আগে" onclick="openStoryViewer(0)">
+          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="রাহেলা বেগমের স্টোরি — ১ ঘণ্টা আগে">
             <div class="story-bg story-grad-1" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1551,7 +1194,7 @@
             </div>
           </div>
 
-          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="করিম ভাইয়ের স্টোরি — ২ ঘণ্টা আগে" onclick="openStoryViewer(1)">
+          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="করিম ভাইয়ের স্টোরি — ২ ঘণ্টা আগে">
             <div class="story-bg story-grad-5" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1559,7 +1202,7 @@
             </div>
           </div>
 
-          <div class="story-card recent" role="listitem" tabindex="0" aria-label="নিলুফারের স্টোরি — ৪ ঘণ্টা আগে" onclick="openStoryViewer(2)">
+          <div class="story-card recent" role="listitem" tabindex="0" aria-label="নিলুফারের স্টোরি — ৪ ঘণ্টা আগে">
             <div class="story-bg story-grad-2" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1567,7 +1210,7 @@
             </div>
           </div>
 
-          <div class="story-card recent" role="listitem" tabindex="0" aria-label="তানভীর আহমেদের স্টোরি — ৫ ঘণ্টা আগে" onclick="openStoryViewer(3)">
+          <div class="story-card recent" role="listitem" tabindex="0" aria-label="তানভীর আহমেদের স্টোরি — ৫ ঘণ্টা আগে">
             <div class="story-bg story-grad-3" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1575,7 +1218,7 @@
             </div>
           </div>
 
-          <div class="story-card older" role="listitem" tabindex="0" aria-label="ফারহানের স্টোরি — ৮ ঘণ্টা আগে" onclick="openStoryViewer(4)">
+          <div class="story-card older" role="listitem" tabindex="0" aria-label="ফারহানের স্টোরি — ৮ ঘণ্টা আগে">
             <div class="story-bg story-grad-4" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1583,7 +1226,7 @@
             </div>
           </div>
 
-          <div class="story-card older" role="listitem" tabindex="0" aria-label="সুমাইয়ার স্টোরি — ১০ ঘণ্টা আগে" onclick="openStoryViewer(5)">
+          <div class="story-card older" role="listitem" tabindex="0" aria-label="সুমাইয়ার স্টোরি — ১০ ঘণ্টা আগে">
             <div class="story-bg" style="background:linear-gradient(145deg,#f472b6,#9333ea);height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1605,38 +1248,79 @@
         </div>
       </section>
 
-      <!-- ---- CREATE POST BOX (Facebook Style) ---- -->
+
+      <!-- ---- CREATE POST BOX (Facebook-style) ---- -->
       <section class="create-post" aria-label="Create a post — পোস্ট লিখুন">
         <div class="create-post-top">
-          <div class="create-avatar" aria-hidden="true">আ</div>
-          <button class="create-input" id="createPostInput" aria-label="What's on your mind? — কী মনে হচ্ছে?">
+          <a href="profile.html" class="create-avatar" aria-hidden="true" style="text-decoration:none;">আ</a>
+          <button class="create-input" id="createPostInput" onclick="openCreatePostModal()" aria-label="What's on your mind? — কী মনে হচ্ছে?">
             কী মনে হচ্ছে, আমিনুল? · What's on your mind?
           </button>
         </div>
         <div class="create-divider"></div>
         <div class="create-actions">
-          <button class="create-action-btn" aria-label="Live Video — লাইভ ভিডিও">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <!-- Live Video -->
+          <button class="create-action-btn" onclick="window.location='live-stream-dashboard.html'" aria-label="লাইভ ভিডিও — Live Video">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
             <span>লাইভ <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light);display:block;margin-top:1px;">Live</span></span>
           </button>
-          <button class="create-action-btn" aria-label="ছবি/ভিডিও — Photo/Video">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <!-- Photo/Video -->
+          <button class="create-action-btn" aria-label="ছবি বা ভিডিও যোগ করুন — Add Photo/Video">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             <span>ছবি/ভিডিও <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light);display:block;margin-top:1px;">Photo/Video</span></span>
           </button>
-          <button class="create-action-btn" aria-label="অনুভূতি — Feeling">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          <!-- Feeling -->
+          <button class="create-action-btn" aria-label="অনুভূতি বা কার্যকলাপ — Feeling/Activity">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
             <span>অনুভূতি <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light);display:block;margin-top:1px;">Feeling</span></span>
+          </button>
+          <!-- Sahajjo Chai -->
+          <button class="create-sahajjo" id="createSahajjoBtn" onclick="window.location='sahajjo.html'" aria-label="সাহায্য চাই — Request emergency help">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <span>সাহায্য চাই <span style="font-family:var(--font-en);font-size:9px;font-weight:400;display:block;margin-top:1px;">Request Help</span></span>
           </button>
         </div>
       </section>
 
+      <!-- Create Post Modal (Facebook-style popup) -->
+      <div class="create-post-modal" id="createPostModal">
+        <div class="cpm-overlay" onclick="closeCreatePostModal()"></div>
+        <div class="cpm-content">
+          <div class="cpm-header">
+            <div class="cpm-title">নতুন পোস্ট তৈরি করুন · Create Post</div>
+            <button class="cpm-close" onclick="closeCreatePostModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </div>
+          <div class="cpm-user">
+            <div class="cpm-avatar">আ</div>
+            <div>
+              <div class="cpm-name">আমিনুল হক</div>
+              <button class="cpm-privacy">🌐 Public ▾</button>
+            </div>
+          </div>
+          <textarea class="cpm-textarea" placeholder="আমিনুল, কী মনে হচ্ছে? · What's on your mind?" rows="4"></textarea>
+          <div class="cpm-addons">
+            <div class="cpm-addons-label">পোস্টে যোগ করুন · Add to your post</div>
+            <div class="cpm-addon-btns">
+              <button class="cpm-addon" title="ছবি/ভিডিও"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+              <button class="cpm-addon" title="ব্যক্তিগন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
+              <button class="cpm-addon" title="অনুভূতি"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
+              <button class="cpm-addon" title="লোকেশন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+              <button class="cpm-addon" title="লাইভ" onclick="window.location='live-stream-dashboard.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+            </div>
+          </div>
+          <button class="cpm-submit" onclick="submitPost()">পোস্ট করুন · Post</button>
+        </div>
+      </div>
       <!-- ====== POST 1: Normal post with community photo ====== -->
       <article class="post-card" aria-label="Post by রহিম আহমেদ">
         <div class="post-header">
           <div class="post-header-left">
-            <div class="post-avatar post-avatar-1" aria-hidden="true">র</div>
+            <a href="profile.html" class="post-avatar post-avatar-1" aria-hidden="true" style="text-decoration:none;">র</a>
             <div>
-              <div class="post-meta-name" tabindex="0">রহিম আহমেদ</div>
+              <a href="profile.html" class="post-meta-name" tabindex="0" style="text-decoration:none;">রহিম আহমেদ</a>
               <div class="post-meta-row">
                 <span class="post-meta-time">৩ ঘণ্টা আগে · 3h ago</span>
                 <span class="post-meta-sep">·</span>
@@ -1647,19 +1331,30 @@
               </div>
             </div>
           </div>
-          <button class="post-more-btn" aria-label="More options">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
+          <div style="position:relative;">
+            <button class="post-more-btn" aria-label="More options" onclick="togglePostMenu(this, event)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            </button>
+            <div class="post-menu">
+              <a href="saved.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>সেভ করুন · Save post</a>
+              <a href="report-center.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>রিপোর্ট করুন · Report</a>
+              <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);this.querySelector('svg').outerHTML='<span style=color:var(--green);font-weight:600;>✓ লিংক কপি হয়েছে</span>'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
+            </div>
+          </div>
         </div>
 
-        <p class="post-text">
-          আজকের ইফতার পার্টিতে পুরো মহল্লা একসাথে! 🍛❤️ এই মুহূর্তগুলোই জীবনকে সুন্দর করে।<br/>
-          <span style="font-family:var(--font-en);font-size:13px;color:var(--text-light);">The whole neighborhood came together for iftar today! These moments make life beautiful.</span>
-        </p>
+        <a href="post-detail.html" style="text-decoration:none;color:inherit;">
+          <p class="post-text">
+            আজকের ইফতার পার্টিতে পুরো মহল্লা একসাথে! 🍛❤️ এই মুহূর্তগুলোই জীবনকে সুন্দর করে।<br/>
+            <span style="font-family:var(--font-en);font-size:13px;color:var(--text-light);">The whole neighborhood came together for iftar today! These moments make life beautiful.</span>
+          </p>
+        </a>
 
-        <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering — সামাজিক অনুষ্ঠান"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div class="post-media post-media-placeholder img-placeholder-1" style="display:none">🍛</div>
+        <a href="post-detail.html" style="display:block;">
+          <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering — সামাজিক অনুষ্ঠান"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="post-media post-media-placeholder img-placeholder-1" style="display:none">🍛</div>
+        </a>
 
         <div class="post-react-summary">
           <div class="flex-center">
@@ -1725,13 +1420,14 @@
         </div>
       </article>
 
+
       <!-- ====== POST 2: FACT-CHECK "সত্যি নাকি গুজব?" — UNIQUE JOLSHAA FEATURE ====== -->
       <article class="post-card" aria-label="Post by প্রিয়া রানী — with fact-check badge">
         <div class="post-header">
           <div class="post-header-left">
-            <div class="post-avatar post-avatar-2" aria-hidden="true">প্র</div>
+            <a href="profile.html" class="post-avatar post-avatar-2" aria-hidden="true" style="text-decoration:none;">প্র</a>
             <div>
-              <div class="post-meta-name" tabindex="0">প্রিয়া রানী দাস</div>
+              <a href="profile.html" class="post-meta-name" tabindex="0" style="text-decoration:none;">প্রিয়া রানী দাস</a>
               <div class="post-meta-row">
                 <span class="post-meta-time">৫ ঘণ্টা আগে · 5h ago</span>
                 <span class="post-meta-sep">·</span>
@@ -1755,9 +1451,16 @@
                 <div class="fact-badge-label-en">Under Review</div>
               </div>
             </button>
-            <button class="post-more-btn" aria-label="More options">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-            </button>
+            <div style="position:relative;">
+              <button class="post-more-btn" aria-label="More options" onclick="togglePostMenu(this, event)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+              </button>
+              <div class="post-menu">
+                <a href="saved.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>সেভ করুন · Save post</a>
+                <a href="report-center.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>রিপোর্ট করুন · Report</a>
+                <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);this.querySelector('svg').outerHTML='<span style=color:var(--green);font-weight:600;>✓ লিংক কপি হয়েছে</span>'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1788,14 +1491,18 @@
           </div>
         </div>
 
-        <p class="post-text">
-          শুনলাম আমাদের মহল্লার পুরানো পুকুরটা নাকি ভরাট হয়ে যাচ্ছে? কেউ জানেন এটা সত্যি কিনা?<br/>
-          <span style="font-family:var(--font-en);font-size:13px;color:var(--text-light);">Heard the old pond in our neighbourhood is being filled in. Does anyone know if this is true?</span>
-        </p>
+        <a href="post-detail.html" style="text-decoration:none;color:inherit;">
+          <p class="post-text">
+            শুনলাম আমাদের মহল্লার পুরানো পুকুরটা নাকি ভরাট হয়ে যাচ্ছে? কেউ জানেন এটা সত্যি কিনা?<br/>
+            <span style="font-family:var(--font-en);font-size:13px;color:var(--text-light);">Heard the old pond in our neighbourhood is being filled in. Does anyone know if this is true?</span>
+          </p>
+        </a>
 
-        <img src="post_factcheck_1783606561350.png" class="post-media" alt="Neighbourhood street — মহল্লার রাস্তা"
-          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-        <div class="post-media post-media-placeholder img-placeholder-2" style="display:none">🏘️</div>
+        <a href="post-detail.html" style="display:block;">
+          <img src="post_factcheck_1783606561350.png" class="post-media" alt="Neighbourhood street — মহল্লার রাস্তা"
+            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+          <div class="post-media post-media-placeholder img-placeholder-2" style="display:none">🏘️</div>
+        </a>
 
         <div class="post-react-summary">
           <div class="flex-center">
@@ -1839,13 +1546,14 @@
         </div>
       </article>
 
+
       <!-- ====== POST 3: Text-only post ====== -->
       <article class="post-card" aria-label="Post by করিম উদ্দিন">
         <div class="post-header">
           <div class="post-header-left">
-            <div class="post-avatar post-avatar-3" aria-hidden="true">ক</div>
+            <a href="profile.html" class="post-avatar post-avatar-3" aria-hidden="true" style="text-decoration:none;">ক</a>
             <div>
-              <div class="post-meta-name" tabindex="0">করিম উদ্দিন</div>
+              <a href="profile.html" class="post-meta-name" tabindex="0" style="text-decoration:none;">করিম উদ্দিন</a>
               <div class="post-meta-row">
                 <span class="post-meta-time">৮ ঘণ্টা আগে · 8h ago</span>
                 <span class="post-meta-sep">·</span>
@@ -1856,15 +1564,24 @@
               </div>
             </div>
           </div>
-          <button class="post-more-btn" aria-label="More options">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
+          <div style="position:relative;">
+            <button class="post-more-btn" aria-label="More options" onclick="togglePostMenu(this, event)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            </button>
+            <div class="post-menu">
+              <a href="saved.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>সেভ করুন · Save post</a>
+              <a href="report-center.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>রিপোর্ট করুন · Report</a>
+              <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);this.querySelector('svg').outerHTML='<span style=color:var(--green);font-weight:600;>✓ লিংক কপি হয়েছে</span>'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
+            </div>
+          </div>
         </div>
 
-        <p class="post-text large" style="background:linear-gradient(135deg,var(--teal-xpale),var(--off-white));margin:0;padding:24px 20px 20px;font-size:20px;border-radius:0;">
-          "আপন মানুষের হাসি দেখার জন্য হাজার মাইল পার করা যায়।"<br/>
-          <span style="font-family:var(--font-en);font-size:14px;color:var(--text-light);font-weight:400;margin-top:8px;display:block;">"You can cross a thousand miles just to see the smile of someone you love."</span>
-        </p>
+        <a href="post-detail.html" style="text-decoration:none;color:inherit;">
+          <p class="post-text large" style="background:linear-gradient(135deg,var(--teal-xpale),var(--off-white));margin:0;padding:24px 20px 20px;font-size:20px;border-radius:0;">
+            "আপন মানুষের হাসি দেখার জন্য হাজার মাইল পার করা যায়।"<br/>
+            <span style="font-family:var(--font-en);font-size:14px;color:var(--text-light);font-weight:400;margin-top:8px;display:block;">"You can cross a thousand miles just to see the smile of someone you love."</span>
+          </p>
+        </a>
 
         <div class="post-react-summary">
           <div class="flex-center">
@@ -1909,6 +1626,7 @@
 
     </div><!-- /feed-inner -->
   </main>
+
 
   <!-- ========================= RIGHT SIDEBAR ========================= -->
   <aside class="sidebar-right" aria-label="Right sidebar widgets">
@@ -1961,6 +1679,74 @@
         <div>
           <div class="birthday-text-bn">তানভীর আহমেদের আজ জন্মদিন।</div>
           <div class="birthday-text-en">Send Tanvir Ahmed a birthday wish! · শুভেচ্ছা পাঠান</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upcoming Events -->
+    <div class="widget">
+      <div class="widget-header">
+        <div>
+          <div class="widget-title-bn">আসন্ন ইভেন্ট</div>
+          <div class="widget-title-en">Upcoming Events</div>
+        </div>
+        <a href="events.html" class="widget-action" aria-label="See all events">See all</a>
+      </div>
+      <div class="event-widget-item" onclick="window.location='events.html'" style="cursor:pointer;">
+        <div class="event-widget-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);">মহল্লার ইফতার পার্টি</div>
+          <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:2px;">Tomorrow · 6:00 PM · ২৩ জন আসছেন</div>
+        </div>
+      </div>
+      <div class="event-widget-item" onclick="window.location='events.html'" style="cursor:pointer;margin-top:10px;">
+        <div class="event-widget-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);">বই পড়ার ক্লাব</div>
+          <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:2px;">Sat · 4:00 PM · ৮ জন আসছেন</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Suggested Groups -->
+    <div class="widget">
+      <div class="widget-header">
+        <div>
+          <div class="widget-title-bn">প্রস্তাবিত গ্রুপ</div>
+          <div class="widget-title-en">Suggested Groups</div>
+        </div>
+        <a href="groups.html" class="widget-action" aria-label="See all groups">See all</a>
+      </div>
+      <div class="suggested-group-item" onclick="window.location='group-detail.html'" style="cursor:pointer;">
+        <div class="sg-icon" style="background:linear-gradient(135deg,#10b981,#059669);">খ</div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);">খাবার প্রেমীদের ক্লাব</div>
+          <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:2px;">১২.৪K members · ৩ mutual</div>
+        </div>
+        <button class="pymk-add-btn" onclick="event.stopPropagation();this.textContent='✓ জয়েন হয়েছে';this.style.background='var(--teal-pale)';this.style.color='var(--teal)';this.disabled=true;">+ জয়েন</button>
+      </div>
+      <div class="suggested-group-item" onclick="window.location='group-detail.html'" style="cursor:pointer;margin-top:10px;">
+        <div class="sg-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);">ফ</div>
+        <div style="flex:1;">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);">ফটোগ্রাফি বাংলাদেশ</div>
+          <div style="font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:2px;">৮.৭K members · ১ mutual</div>
+        </div>
+        <button class="pymk-add-btn" onclick="event.stopPropagation();this.textContent='✓ জয়েন হয়েছে';this.style.background='var(--teal-pale)';this.style.color='var(--teal)';this.disabled=true;">+ জয়েন</button>
+      </div>
+    </div>
+
+    <!-- Sponsored / Ad Placeholder -->
+    <div class="widget" style="padding:10px 14px;">
+      <div style="font-family:var(--font-en);font-size:10px;color:var(--text-xlight);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Sponsored · স্পনসর্ড</div>
+      <div onclick="window.location='ad-center.html'" style="cursor:pointer;border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border-light);">
+        <div style="width:100%;height:120px;background:linear-gradient(135deg,#fef3c7,#fde68a);display:flex;align-items:center;justify-content:center;font-size:32px;">🏪</div>
+        <div style="padding:10px;">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:600;color:var(--text-dark);">জলশা মার্কেটপ্লেসে বিক্রি করুন</div>
+          <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-top:3px;">Sell on Jolshaa Marketplace — free listing</div>
         </div>
       </div>
     </div>
@@ -2124,900 +1910,48 @@
 
 </div><!-- /page-body -->
 
-<!-- ====== CREATE POST MODAL (Facebook Style) ====== -->
-<div class="modal-overlay" id="createPostModal">
-  <div class="create-modal">
-    <div class="modal-top">
-      <span class="modal-title">পোস্ট তৈরি করুন</span>
-      <button class="modal-close" id="modalCloseBtn" aria-label="Close">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="modal-user-row">
-      <div class="modal-avatar">আ</div>
-      <div>
-        <div class="modal-user-name">আমিনুল হক</div>
-        <button class="modal-privacy">
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
-          সবাই দেখতে পারবে · Public ▾
-        </button>
-      </div>
-    </div>
-    <textarea class="modal-textarea" id="modalTextarea" placeholder="কী মনে হচ্ছে, আমিনুল? · What's on your mind?" autofocus></textarea>
-
-    <!-- Hidden file inputs -->
-    <input type="file" id="photoFileInput" accept="image/*" multiple style="display:none" />
-    <input type="file" id="videoFileInput" accept="video/*" style="display:none" />
-
-    <!-- Photo preview area (hidden by default) -->
-    <div id="photoPreviewArea" style="display:none;padding:0 18px 10px;">
-      <div id="photoPreviewGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;"></div>
-    </div>
-
-    <!-- Video preview area (hidden by default) -->
-    <div id="videoPreviewArea" style="display:none;padding:0 18px 10px;">
-      <div style="position:relative;border:1.5px solid var(--border-light);border-radius:var(--radius-sm);overflow:hidden;background:#000;">
-        <video id="videoPreviewEl" controls style="width:100%;max-height:220px;display:block;"></video>
-        <button id="removeVideoBtn" style="position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;border:none;background:rgba(0,0,0,0.6);color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;" aria-label="Remove video">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-        <div id="videoDurationBadge" style="position:absolute;bottom:8px;right:8px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,0.7);font-family:var(--font-en);font-size:11px;font-weight:700;color:white;"></div>
-      </div>
-    </div>
-
-    <!-- Add to your post box -->
-<div class="modal-add-box" id="modalAddBox">
-      <span class="modal-add-label">পোস্টে যোগ করুন · Add to your post</span>
-      <div class="modal-add-row">
-        <button class="modal-add-btn" id="modalPhotoBtn" title="ফটো/ভিডিও · Photo/Video">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        </button>
-        <button class="modal-add-btn" title="বন্ধুকে ট্যাগ করুন · Tag Friends">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-        </button>
-        <button class="modal-add-btn" title="অনুভূতি/কার্যকলাপ · Feeling/Activity">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
-        </button>
-        <button class="modal-add-btn" title="চেক ইন · Check In">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </button>
-        <button class="modal-add-btn" title="জিফ/স্টিকার · GIF/Sticker">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="3"/><path d="M8 12h8M12 8v8"/></svg>
-        </button>
-        <button class="modal-add-btn" title="সাহায্য চাই · Request Help" onclick="resetModal();window.location.href='sahajjo.html'">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="modal-bottom">
-      <button class="modal-post-btn" id="modalPostBtn" disabled>পোস্ট করুন</button>
-    </div>
-  </div>
-</div>
-
-<!-- Toast notification -->
-<div id="uploadToast" style="position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:12px;background:var(--teal);color:white;font-family:var(--font-bn);font-size:14px;font-weight:600;box-shadow:0 6px 24px rgba(27,107,90,0.4);z-index:999;display:none;animation:toastIn 0.3s ease;"></div>
 
 <script>
-  // Create Post Modal
-  const createInput = document.getElementById('createPostInput');
-  const modal = document.getElementById('createPostModal');
-  const modalClose = document.getElementById('modalCloseBtn');
-  const modalTextarea = document.getElementById('modalTextarea');
-  const modalPostBtn = document.getElementById('modalPostBtn');
-  const videoFileInput = document.getElementById('videoFileInput');
-  const videoPreviewArea = document.getElementById('videoPreviewArea');
-  const videoPreviewEl = document.getElementById('videoPreviewEl');
-  const videoDurationBadge = document.getElementById('videoDurationBadge');
-  const removeVideoBtn = document.getElementById('removeVideoBtn');
-  const modalPhotoBtn = document.getElementById('modalPhotoBtn');
-  const uploadToast = document.getElementById('uploadToast');
-
-  const photoFileInput = document.getElementById('photoFileInput');
-  const photoPreviewArea = document.getElementById('photoPreviewArea');
-  const photoPreviewGrid = document.getElementById('photoPreviewGrid');
-  let selectedVideoFile = null;
-  let selectedPhotos = [];
-
-  /* ─── Notification Panel ─── */
-  function toggleNotifPanel(e) {
-    e.stopPropagation();
-    const panel = document.getElementById('notifPanel');
-    panel.classList.toggle('open');
-    document.getElementById('msgPanel').classList.remove('open');
-  }
-
-  function markAllRead() {
-    document.querySelectorAll('.notif-item.unread').forEach(item => {
-      item.classList.remove('unread');
-      const dot = item.querySelector('.notif-dot');
-      if (dot) dot.remove();
-    });
-    const badge = document.querySelector('.nav-notif-wrap .nav-badge');
-    if (badge) badge.style.display = 'none';
-    showToast('সব বিজ্ঞপ্তি পঠিত হয়েছে');
-  }
-
-  /* ─── Messenger Panel ─── */
-  function toggleMsgPanel(e) {
-    e.stopPropagation();
-    const panel = document.getElementById('msgPanel');
-    panel.classList.toggle('open');
-    document.getElementById('notifPanel').classList.remove('open');
-  }
-
-  document.addEventListener('click', function(e) {
-    const notifPanel = document.getElementById('notifPanel');
-    const notifWrap = document.getElementById('notifWrap');
-    const msgPanel = document.getElementById('msgPanel');
-    const msgWrap = document.getElementById('msgWrap');
-    if (notifPanel && notifWrap && !notifWrap.contains(e.target)) {
-      notifPanel.classList.remove('open');
-    }
-    if (msgPanel && msgWrap && !msgWrap.contains(e.target)) {
-      msgPanel.classList.remove('open');
-    }
-  });
-
-  /* ─── New Message Modal ─── */
-  let selectedMsgContacts = [];
-  function openNewMsgModal() {
-    selectedMsgContacts = [];
-    document.querySelectorAll('.msg-compose-contact').forEach(c => c.classList.remove('selected'));
-    document.getElementById('msgSelectedTags').innerHTML = '';
-    document.getElementById('msgRecipientInput').value = '';
-    document.getElementById('msgComposeText').value = '';
-    document.getElementById('msgContactsList').style.display = '';
-    updateSendBtn();
-    document.getElementById('newMsgModal').classList.add('open');
+  // Create post modal
+  function openCreatePostModal() {
+    document.getElementById('createPostModal').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
-  function closeNewMsgModal() {
-    document.getElementById('newMsgModal').classList.remove('open');
+  function closeCreatePostModal() {
+    document.getElementById('createPostModal').classList.remove('open');
     document.body.style.overflow = '';
   }
-  document.getElementById('newMsgModal').addEventListener('click', function(e) {
-    if (e.target === this) closeNewMsgModal();
-  });
-  function toggleMsgContact(el, name, initial) {
-    const idx = selectedMsgContacts.findIndex(c => c.name === name);
-    if (idx >= 0) {
-      selectedMsgContacts.splice(idx, 1);
-      el.classList.remove('selected');
+  function submitPost() {
+    const textarea = document.querySelector('.cpm-textarea');
+    if (textarea && textarea.value.trim()) {
+      showToast('✓ পোস্ট পাঠানো হয়েছে · Post published!');
+      textarea.value = '';
+      closeCreatePostModal();
     } else {
-      selectedMsgContacts.push({ name, initial });
-      el.classList.add('selected');
-    }
-    renderMsgTags();
-    updateSendBtn();
-  }
-  function removeMsgContact(name) {
-    selectedMsgContacts = selectedMsgContacts.filter(c => c.name !== name);
-    document.querySelectorAll('.msg-compose-contact').forEach(c => {
-      if (c.dataset.name === name) c.classList.remove('selected');
-    });
-    renderMsgTags();
-    updateSendBtn();
-  }
-  function renderMsgTags() {
-    const container = document.getElementById('msgSelectedTags');
-    container.innerHTML = selectedMsgContacts.map(c =>
-      '<span class="msg-compose-tag">' + c.name + ' <button class="msg-compose-tag-remove" onclick="removeMsgContact(\'' + c.name + '\')">&times;</button></span>'
-    ).join('');
-  }
-  function filterMsgContacts(query) {
-    const q = query.toLowerCase();
-    document.querySelectorAll('.msg-compose-contact').forEach(c => {
-      const name = c.dataset.name.toLowerCase();
-      c.style.display = name.includes(q) ? '' : 'none';
-    });
-  }
-  function updateSendBtn() {
-    const btn = document.getElementById('msgSendBtn');
-    const text = document.getElementById('msgComposeText').value.trim();
-    btn.disabled = !(selectedMsgContacts.length > 0 && text);
-  }
-  function sendNewMessage() {
-    const text = document.getElementById('msgComposeText').value.trim();
-    if (!text || !selectedMsgContacts.length) return;
-    const names = selectedMsgContacts.map(c => c.name).join(', ');
-    closeNewMsgModal();
-    showToast('✅ ' + selectedMsgContacts.length + ' জনকে বার্তা পাঠানো হয়েছে');
-  }
-
-  function showToast(msg) {
-    uploadToast.textContent = msg;
-    uploadToast.style.display = 'block';
-    setTimeout(() => { uploadToast.style.display = 'none'; }, 3500);
-  }
-
-function formatDuration(s) {
-    const m = Math.floor(s / 60);
-    const sec = Math.floor(s % 60);
-    return m + ':' + (sec < 10 ? '0' : '') + sec;
-  }
-
-  // Feeling/Activity selector
-  const feelingOptions = [
-    { emoji: '😊', label: 'সুখী', labelEn: 'Happy' },
-    { emoji: '😢', label: 'দুঃখী', labelEn: 'Sad' },
-    { emoji: '🤔', label: 'চিন্তিত', labelEn: 'Thoughtful' },
-    { emoji: '❤️', label: 'ভালোবাসা', labelEn: 'Loved' },
-    { emoji: '😄', label: 'হাস্যকর', labelEn: 'Amused' },
-    { emoji: '😴', label: 'ক্লান্ত', labelEn: 'Tired' },
-    { emoji: '🎉', label: 'উত্সাহিত', labelEn: 'Excited' },
-    { emoji: '😇', label: 'কৃতজ্ঞ', labelEn: 'Grateful' },
-    { emoji: '🤔', label: 'বিচলিত', labelEn: 'Confused' },
-    { emoji: '😎', label: 'স্টাইলিশ', labelEn: 'Cool' }
-  ];
-  const activityOptions = [
-    { emoji: '🍽️', label: 'খাচ্ছে', labelEn: 'eating' },
-    { emoji: '☕', label: 'পান করছে', labelEn: 'drinking' },
-    { emoji: '🎬', label: 'দেখছে', labelEn: 'watching' },
-    { emoji: '🎮', label: 'খেলছে', labelEn: 'playing' },
-    { emoji: '🎵', label: 'শুনছে', labelEn: 'listening to' },
-    { emoji: '📖', label: 'পড়ছে', labelEn: 'reading' },
-    { emoji: '🏃', label: 'ব্যায়াম করছে', labelEn: 'working out' },
-    { emoji: '✈️', label: 'ভ্রমণ করছে', labelEn: 'traveling' },
-    { emoji: '🛒', label: 'কেনাকাটা করছে', labelEn: 'shopping' },
-    { emoji: '💻', label: 'কাজ করছে', labelEn: 'working' }
-  ];
-  let selectedFeeling = null;
-  let selectedActivity = null;
-  function openFeelingPicker() {
-    const wrap = document.createElement('div');
-    wrap.className = 'popup-overlay';
-    wrap.innerHTML = `
-      <div class="popup-card popup-card-lg">
-        <div class="popup-header">
-          <h3>অনুভূতি / কার্যকলাপ বাছাই করুন</h3>
-          <button class="popup-close-btn" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="popup-tabs">
-          <button class="popup-tab active" data-tab="feelings">অনুভূতি</button>
-          <button class="popup-tab" data-tab="activities">কার্যকলাপ</button>
-        </div>
-        <div class="popup-body">
-          <div class="popup-tab-content active" id="feelingsTab">
-            <div class="feeling-grid">
-              ${feelingOptions.map((f, i) => `
-                <button class="feeling-item" data-index="${i}">
-                  <span class="feeling-emoji">${f.emoji}</span>
-                  <span class="feeling-label">${f.label}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-          <div class="popup-tab-content" id="activitiesTab">
-            <div class="activity-list">
-              ${activityOptions.map((a, i) => `
-                <button class="activity-item" data-index="${i}">
-                  <span class="activity-emoji">${a.emoji}</span>
-                  <span class="activity-label">— ${a.labelEn}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-        <div class="popup-footer">
-          <button class="popup-cancel-btn" id="feelingCancel">বাতিল</button>
-          <button class="popup-done-btn" id="feelingDone" disabled>সম্পন্ন</button>
-        </div>
-      </div>
-    `;
-    wrap.querySelectorAll('.popup-tab').forEach(tab => {
-      tab.addEventListener('click', function() {
-        wrap.querySelectorAll('.popup-tab').forEach(t => t.classList.remove('active'));
-        wrap.querySelectorAll('.popup-tab-content').forEach(c => c.classList.remove('active'));
-        this.classList.add('active');
-        wrap.querySelector('#' + this.dataset.tab + 'Tab').classList.add('active');
-      });
-    });
-    wrap.querySelectorAll('.feeling-item').forEach(item => {
-      item.addEventListener('click', function() {
-        wrap.querySelectorAll('.feeling-item').forEach(i => i.classList.remove('selected'));
-        this.classList.add('selected');
-        selectedFeeling = feelingOptions[this.dataset.index];
-        selectedActivity = null;
-        wrap.querySelector('#feelingDone').disabled = false;
-      });
-    });
-    wrap.querySelectorAll('.activity-item').forEach(item => {
-      item.addEventListener('click', function() {
-        wrap.querySelectorAll('.activity-item').forEach(i => i.classList.remove('selected'));
-        this.classList.add('selected');
-        selectedActivity = activityOptions[this.dataset.index];
-        selectedFeeling = null;
-        wrap.querySelector('#feelingDone').disabled = false;
-      });
-    });
-    wrap.querySelector('#feelingCancel').addEventListener('click', () => document.body.removeChild(wrap));
-    wrap.querySelector('#feelingDone').addEventListener('click', () => {
-      updateFeelingPreview();
-      document.body.removeChild(wrap);
-    });
-    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
-    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
-    document.body.appendChild(wrap);
-  }
-  function updateFeelingPreview() {
-    let preview = document.getElementById('feelingPreview');
-    if (!preview) {
-      preview = document.createElement('div');
-      preview.id = 'feelingPreview';
-      preview.className = 'tagged-preview';
-      const textarea = document.getElementById('modalTextarea');
-      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
-    }
-    if (selectedFeeling) {
-      preview.style.display = 'flex';
-      preview.innerHTML = `<span class="tagged-chip feeling-chip"><span class="tagged-chip-avatar">${selectedFeeling.emoji}</span> ${selectedFeeling.label} / ${selectedFeeling.labelEn}<button class="tagged-chip-remove" id="removeFeeling">&times;</button></span>`;
-      preview.querySelector('#removeFeeling').addEventListener('click', () => { selectedFeeling = null; preview.style.display = 'none'; });
-    } else if (selectedActivity) {
-      preview.style.display = 'flex';
-      preview.innerHTML = `<span class="tagged-chip activity-chip"><span class="tagged-chip-avatar">${selectedActivity.emoji}</span> — ${selectedActivity.labelEn}<button class="tagged-chip-remove" id="removeActivity">&times;</button></span>`;
-      preview.querySelector('#removeActivity').addEventListener('click', () => { selectedActivity = null; preview.style.display = 'none'; });
-    } else {
-      preview.style.display = 'none';
+      showToast('পোস্ট লিখুন · Write something first');
     }
   }
 
-  // Tag Friends
-  let taggedFriends = [];
-  function openTagFriends() {
-    const friends = [
-      { name: 'রহিম আহমেদ', avatar: 'র', status: 'online' },
-      { name: 'ফাতেমা খানম', avatar: 'ফ', status: 'online' },
-      { name: 'করিম উদ্দিন', avatar: 'ক', status: 'offline' },
-      { name: 'সামিয়া আক্তার', avatar: 'স', status: 'online' },
-      { name: 'নাবিলা হোসেন', avatar: 'না', status: 'offline' },
-      { name: 'তানভীর রহমান', avatar: 'ত', status: 'online' },
-      { name: 'আইনুল ইসলাম', avatar: 'আ', status: 'offline' },
-      { name: 'মাহমুদা বেগম', avatar: 'ম', status: 'online' }
-    ];
-    const wrap = document.createElement('div');
-    wrap.className = 'popup-overlay';
-    wrap.innerHTML = `
-      <div class="popup-card popup-card-lg">
-        <div class="popup-header">
-          <h3>বন্ধুদের ট্যাগ করুন</h3>
-          <button class="popup-close-btn" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="popup-search-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" class="popup-search" id="tagFriendSearch" placeholder="বন্ধু খুঁজুন..." autofocus />
-        </div>
-        <div class="popup-list" id="tagFriendList"></div>
-        <div class="popup-footer">
-          <button class="popup-cancel-btn" id="tagFriendCancel">বাতিল</button>
-          <button class="popup-done-btn" id="tagFriendDone">সম্পন্ন</button>
-        </div>
-      </div>
-    `;
-    const listEl = wrap.querySelector('#tagFriendList');
-    function renderFriends(filter = '') {
-      listEl.innerHTML = '';
-      const filtered = friends.filter(f => f.name.toLowerCase().includes(filter.toLowerCase()));
-      filtered.forEach(f => {
-        const isTagged = taggedFriends.some(t => t.name === f.name);
-        const item = document.createElement('label');
-        item.className = 'popup-list-item';
-        item.innerHTML = `
-          <div class="popup-list-left">
-            <div class="popup-avatar ${f.status === 'online' ? 'popup-avatar-online' : ''}">${f.avatar}</div>
-            <span class="popup-item-name">${f.name}</span>
-          </div>
-          <input type="checkbox" class="popup-checkbox" ${isTagged ? 'checked' : ''} data-name="${f.name}" data-avatar="${f.avatar}" />
-        `;
-        item.querySelector('.popup-checkbox').addEventListener('change', function() {
-          if (this.checked) {
-            if (!taggedFriends.some(t => t.name === f.name)) taggedFriends.push(f);
-          } else {
-            taggedFriends = taggedFriends.filter(t => t.name !== f.name);
-          }
-          updateTagPreview();
-        });
-        listEl.appendChild(item);
-      });
-    }
-    renderFriends();
-    wrap.querySelector('#tagFriendSearch').addEventListener('input', function() {
-      renderFriends(this.value);
-    });
-    wrap.querySelector('#tagFriendCancel').addEventListener('click', () => document.body.removeChild(wrap));
-    wrap.querySelector('#tagFriendDone').addEventListener('click', () => {
-      updateTagPreview();
-      document.body.removeChild(wrap);
-    });
-    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
-    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
-    document.body.appendChild(wrap);
+  // Profile dropdown toggle
+  function toggleProfileDropdown(e) {
+    e.stopPropagation();
+    const dd = document.getElementById('profileDropdown');
+    dd.classList.toggle('open');
   }
-  function updateTagPreview() {
-    let preview = document.getElementById('taggedFriendsPreview');
-    if (!preview) {
-      preview = document.createElement('div');
-      preview.id = 'taggedFriendsPreview';
-      preview.className = 'tagged-preview';
-      const textarea = document.getElementById('modalTextarea');
-      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
-    }
-    if (taggedFriends.length === 0) {
-      preview.style.display = 'none';
-      preview.innerHTML = '';
-      return;
-    }
-    preview.style.display = 'flex';
-    preview.innerHTML = taggedFriends.map(f => `
-      <span class="tagged-chip">
-        <span class="tagged-chip-avatar">${f.avatar}</span>
-        ${f.name}
-        <button class="tagged-chip-remove" data-name="${f.name}">&times;</button>
-      </span>
-    `).join('');
-    preview.querySelectorAll('.tagged-chip-remove').forEach(btn => {
-      btn.addEventListener('click', function() {
-        taggedFriends = taggedFriends.filter(t => t.name !== this.dataset.name);
-        updateTagPreview();
-      });
-    });
-  }
-
-  // Check In
-  let selectedCheckIn = null;
-  function openCheckIn() {
-    const nearbyPlaces = [
-      { name: 'মোহাম্মদপুর ক্লাব', type: '🏢 ক্লাব', dist: '0.5 কিমি' },
-      { name: 'ধানমন্ডি 27 নং রোড', type: '📍 এলাকা', dist: '1.2 কিমি' },
-      { name: 'শাহবাগ স্কয়ার', type: '🏙️ ল্যান্ডমার্ক', dist: '2.1 কিমি' },
-      { name: 'উদয়ন সিনেমা', type: '🎬 সিনেমা হল', dist: '3.0 কিমি' },
-      { name: 'বনানী মার্কেট', type: '🛍️ মার্কেট', dist: '3.5 কিমি' },
-      { name: 'গুলশান ডায়াগনাল', type: '📍 এলাকা', dist: '4.2 কিমি' },
-      { name: 'সোনারগাঁও মসজিদ', type: '🕌 মসজিদ', dist: '5.0 কিমি' },
-      { name: 'কক্সবাজার সমুদ্র সৈকত', type: '🏖️ সৈকত', dist: '380 কিমি' }
-    ];
-    const wrap = document.createElement('div');
-    wrap.className = 'popup-overlay';
-    wrap.innerHTML = `
-      <div class="popup-card popup-card-lg">
-        <div class="popup-header">
-          <h3>চেক ইন করুন</h3>
-          <button class="popup-close-btn" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="popup-search-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" class="popup-search" id="checkInSearch" placeholder="এলাকা বা স্থান খুঁজুন..." autofocus />
-        </div>
-        <div class="checkin-map-preview">
-          <div class="checkin-map-placeholder">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span>মানচিত্র লোড হচ্ছে...</span>
-          </div>
-        </div>
-        <div class="popup-list" id="checkInList">
-          ${nearbyPlaces.map((p, i) => `
-            <button class="checkin-place-item" data-index="${i}">
-              <div class="checkin-place-icon">${p.type.split(' ')[0]}</div>
-              <div class="checkin-place-info">
-                <div class="checkin-place-name">${p.name}</div>
-                <div class="checkin-place-type">${p.type.split(' ').slice(1).join(' ')} · ${p.dist}</div>
-              </div>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          `).join('')}
-        </div>
-        <div class="popup-footer">
-          <button class="popup-cancel-btn" id="checkInCancel">বাতিল</button>
-          <button class="popup-done-btn" id="checkInDone" disabled>সম্পন্ন</button>
-        </div>
-      </div>
-    `;
-    wrap.querySelectorAll('.checkin-place-item').forEach(item => {
-      item.addEventListener('click', function() {
-        wrap.querySelectorAll('.checkin-place-item').forEach(i => i.classList.remove('selected'));
-        this.classList.add('selected');
-        selectedCheckIn = nearbyPlaces[this.dataset.index];
-        wrap.querySelector('#checkInDone').disabled = false;
-      });
-    });
-    wrap.querySelector('#checkInSearch').addEventListener('input', function() {
-      const q = this.value.toLowerCase();
-      wrap.querySelectorAll('.checkin-place-item').forEach(item => {
-        const name = item.querySelector('.checkin-place-name').textContent.toLowerCase();
-        item.style.display = name.includes(q) ? 'flex' : 'none';
-      });
-    });
-    wrap.querySelector('#checkInCancel').addEventListener('click', () => { selectedCheckIn = null; document.body.removeChild(wrap); });
-    wrap.querySelector('#checkInDone').addEventListener('click', () => {
-      updateCheckInPreview();
-      document.body.removeChild(wrap);
-    });
-    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
-    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
-    document.body.appendChild(wrap);
-  }
-  function updateCheckInPreview() {
-    let preview = document.getElementById('checkinPreview');
-    if (!preview) {
-      preview = document.createElement('div');
-      preview.id = 'checkinPreview';
-      preview.className = 'tagged-preview';
-      const textarea = document.getElementById('modalTextarea');
-      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
-    }
-    if (selectedCheckIn) {
-      preview.style.display = 'flex';
-      preview.innerHTML = `<span class="tagged-chip checkin-chip"><span class="tagged-chip-avatar">📍</span> ${selectedCheckIn.name}<button class="tagged-chip-remove" id="removeCheckin">&times;</button></span>`;
-      preview.querySelector('#removeCheckin').addEventListener('click', () => { selectedCheckIn = null; preview.style.display = 'none'; });
-    } else {
-      preview.style.display = 'none';
-    }
-  }
-
-// GIF/Sticker
-  let selectedGif = null;
-  const stickerEmojis = ['😀','😂','🥲','😍','🥳','😎','🤩','😴','🤔','😏','🙄','😤','😱','🥺','😭','🤣','😇','🤩','💀','👻','🤡','💩','🔥','💯','❤️','💔','👍','👎','👏','🙏','💪','🎉','🎊','🌈','☀️','🌙','⭐','🎵','🎶','🍳','🍕','🍔','☕','🍺','🎮','⚽','🏀','🏆','✈️','🚗','🏠','💻','📱','📚','✈️','🌍','🌺','🌸','🌺','💐','🦋','🐱','🐶','🦄'];
-  function openGifSticker() {
-    const gifData = [
-      { url: 'https://media.giphy.com/media/3o7abKhOpu0NwenHtO/giphy.gif', title: 'Happy Dance' },
-      { url: 'https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif', title: 'Thumbs Up' },
-      { url: 'https://media.giphy.com/media/26BRBKqUiq586bRVm/giphy.gif', title: 'LOL' },
-      { url: 'https://media.giphy.com/media/3oEjI6SIIHBdRxXI40/giphy.gif', title: 'Mind Blown' },
-      { url: 'https://media.giphy.com/media/xT9IgG50Fb7Mi0prBC/giphy.gif', title: 'Party' },
-      { url: 'https://media.giphy.com/media/26ufdipQqU2lhNA4g/giphy.gif', title: 'Applause' },
-      { url: 'https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif', title: 'Heart Eyes' },
-      { url: 'https://media.giphy.com/media/3o6Zt6ML6BklcajjsA/giphy.gif', title: 'Shrug' },
-      { url: 'https://media.giphy.com/media/26BoD8PfWTJPOaT20/giphy.gif', title: 'High Five' },
-      { url: 'https://media.giphy.com/media/l0HlvtIPzPdt2usKs/giphy.gif', title: 'Cool' },
-      { url: 'https://media.giphy.com/media/26BROrSHlmyzzHf3g/giphy.gif', title: 'Cheers' },
-      { url: 'https://media.giphy.com/media/xT9IgzoKnwFm4P8gFG/giphy.gif', title: 'Fire' }
-    ];
-    const wrap = document.createElement('div');
-    wrap.className = 'popup-overlay';
-    wrap.innerHTML = `
-      <div class="popup-card popup-card-lg">
-        <div class="popup-header">
-          <h3>GIF / স্টিকার বাছাই করুন</h3>
-          <button class="popup-close-btn" aria-label="Close">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
-        <div class="popup-tabs">
-          <button class="popup-tab active" data-tab="gifs">GIF</button>
-          <button class="popup-tab" data-tab="stickers">স্টিকার</button>
-        </div>
-        <div class="popup-search-wrap">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="text" class="popup-search" id="gifSearch" placeholder="GIF খুঁজুন..." />
-        </div>
-        <div class="popup-body">
-          <div class="popup-tab-content active" id="gifsTab">
-            <div class="gif-grid">
-              ${gifData.map((g, i) => `
-                <button class="gif-item" data-index="${i}">
-                  <img src="${g.url}" alt="${g.title}" loading="lazy" />
-                </button>
-              `).join('')}
-            </div>
-          </div>
-          <div class="popup-tab-content" id="stickersTab">
-            <div class="sticker-grid">
-              ${stickerEmojis.map((s, i) => `
-                <button class="sticker-item" data-emoji="${s}">${s}</button>
-              `).join('')}
-            </div>
-          </div>
-        </div>
-        <div class="popup-footer">
-          <button class="popup-cancel-btn" id="gifCancel">বাতিল</button>
-          <button class="popup-done-btn" id="gifDone" disabled>সম্পন্ন</button>
-        </div>
-      </div>
-    `;
-    wrap.querySelectorAll('.popup-tab').forEach(tab => {
-      tab.addEventListener('click', function() {
-        wrap.querySelectorAll('.popup-tab').forEach(t => t.classList.remove('active'));
-        wrap.querySelectorAll('.popup-tab-content').forEach(c => c.classList.remove('active'));
-        this.classList.add('active');
-        wrap.querySelector('#' + this.dataset.tab + 'Tab').classList.add('active');
-      });
-    });
-    wrap.querySelectorAll('.gif-item').forEach(item => {
-      item.addEventListener('click', function() {
-        wrap.querySelectorAll('.gif-item').forEach(i => i.classList.remove('selected'));
-        this.classList.add('selected');
-        selectedGif = gifData[this.dataset.index];
-        wrap.querySelector('#gifDone').disabled = false;
-      });
-    });
-    wrap.querySelectorAll('.sticker-item').forEach(item => {
-      item.addEventListener('click', function() {
-        wrap.querySelectorAll('.sticker-item').forEach(i => i.classList.remove('selected'));
-        this.classList.add('selected');
-        selectedGif = { type: 'sticker', emoji: this.dataset.emoji };
-        wrap.querySelector('#gifDone').disabled = false;
-      });
-    });
-    wrap.querySelector('#gifSearch').addEventListener('input', function() {
-      const q = this.value.toLowerCase();
-      wrap.querySelectorAll('.gif-item').forEach(item => {
-        const title = gifData[item.dataset.index].title.toLowerCase();
-        item.style.display = title.includes(q) ? '' : 'none';
-      });
-    });
-    wrap.querySelector('#gifCancel').addEventListener('click', () => { selectedGif = null; document.body.removeChild(wrap); });
-    wrap.querySelector('#gifDone').addEventListener('click', () => {
-      updateGifPreview();
-      document.body.removeChild(wrap);
-    });
-    wrap.querySelector('.popup-close-btn').addEventListener('click', () => document.body.removeChild(wrap));
-    wrap.addEventListener('click', (e) => { if (e.target === wrap) document.body.removeChild(wrap); });
-    document.body.appendChild(wrap);
-  }
-  function updateGifPreview() {
-    let preview = document.getElementById('gifPreview');
-    if (!preview) {
-      preview = document.createElement('div');
-      preview.id = 'gifPreview';
-      preview.className = 'tagged-preview';
-      const textarea = document.getElementById('modalTextarea');
-      textarea.parentNode.insertBefore(preview, textarea.nextSibling);
-    }
-    if (selectedGif) {
-      preview.style.display = 'flex';
-      if (selectedGif.type === 'sticker') {
-        preview.innerHTML = `<span class="tagged-chip gif-chip"><span class="tagged-chip-avatar" style="font-size:24px;">${selectedGif.emoji}</span> স্টিকার যোগ করা হয়েছে<button class="tagged-chip-remove" id="removeGif">&times;</button></span>`;
-      } else {
-        preview.innerHTML = `<span class="tagged-chip gif-chip"><span class="tagged-chip-avatar">🎬</span> GIF যোগ করা হয়েছে<button class="tagged-chip-remove" id="removeGif">&times;</button></span>`;
-      }
-      preview.querySelector('#removeGif').addEventListener('click', () => { selectedGif = null; preview.style.display = 'none'; });
-    } else {
-      preview.style.display = 'none';
-    }
-  }
-
-  // Modal add buttons handlers
-  document.querySelectorAll('#modalAddBox button').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const title = btn.getAttribute('title') || '';
-      if (title.includes('Tag Friends')) openTagFriends();
-      else if (title.includes('Check In')) openCheckIn();
-      else if (title.includes('GIF/Sticker')) openGifSticker();
-      else if (title.includes('Feeling/Activity')) openFeelingPicker();
-    });
+  document.addEventListener('click', (e) => {
+    const dd = document.getElementById('profileDropdown');
+    if (dd && !e.target.closest('.nav-avatar-wrap')) dd.classList.remove('open');
   });
 
-  // Request Help button in modal
-  document.querySelector('.modal-add-btn[title*="Request Help"]').addEventListener('click', (e) => {
-    e.preventDefault();
-    window.location.href = 'sahajjo.html';
-  });
-
-  function resetModal() {
-    modal.classList.remove('open');
-    modalTextarea.value = '';
-    modalPostBtn.disabled = true;
-    selectedVideoFile = null;
-    videoPreviewEl.src = '';
-    videoPreviewArea.style.display = 'none';
-    videoFileInput.value = '';
-    selectedPhotos = [];
-    photoPreviewGrid.innerHTML = '';
-    photoPreviewArea.style.display = 'none';
-    photoFileInput.value = '';
-    selectedFeeling = null;
-    selectedActivity = null;
-    selectedCheckIn = null;
-    selectedGif = null;
-    taggedFriends = [];
-    ['taggedFriendsPreview','feelingPreview','checkinPreview','gifPreview'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) { el.style.display = 'none'; el.innerHTML = ''; }
-    });
+  // Post menu toggle
+  function togglePostMenu(btn, e) {
+    e.stopPropagation();
+    // Close all other menus first
+    document.querySelectorAll('.post-menu.open').forEach(m => { if(m !== btn.nextElementSibling) m.classList.remove('open'); });
+    btn.nextElementSibling.classList.toggle('open');
   }
-
-  modalPhotoBtn.addEventListener('click', () => photoFileInput.click());
-
-  photoFileInput.addEventListener('change', function() {
-    const files = Array.from(this.files);
-    if (!files.length) return;
-    files.forEach(file => {
-      if (!file.type.startsWith('image/')) return;
-      if (selectedPhotos.length >= 8) { showToast('সর্বোচ্চ ৮টি ছবি যোগ করা যাবে'); return; }
-      selectedPhotos.push(file);
-      const url = URL.createObjectURL(file);
-      const wrap = document.createElement('div');
-      wrap.style.cssText = 'position:relative;border-radius:8px;overflow:hidden;aspect-ratio:1;';
-      wrap.innerHTML = `<img src="${url}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Preview"/><button style="position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(0,0,0,0.6);color:white;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;" aria-label="Remove photo">✕</button>`;
-      wrap.querySelector('button').addEventListener('click', () => {
-        selectedPhotos = selectedPhotos.filter(p => p !== file);
-        wrap.remove();
-        if (selectedPhotos.length === 0) photoPreviewArea.style.display = 'none';
-        modalPostBtn.disabled = modalTextarea.value.trim() === '' && selectedPhotos.length === 0 && !selectedVideoFile;
-      });
-      photoPreviewGrid.appendChild(wrap);
-    });
-    photoPreviewArea.style.display = 'block';
-    modalPostBtn.disabled = false;
-    photoFileInput.value = '';
-  });
-
-  videoFileInput.addEventListener('change', function() {
-    const file = this.files[0];
-    if (!file) return;
-    selectedVideoFile = file;
-    const url = URL.createObjectURL(file);
-    videoPreviewEl.src = url;
-    videoPreviewArea.style.display = 'block';
-    videoPreviewEl.onloadedmetadata = () => {
-      videoDurationBadge.textContent = formatDuration(videoPreviewEl.duration);
-    };
-  });
-
-  removeVideoBtn.addEventListener('click', () => {
-    selectedVideoFile = null;
-    videoPreviewEl.src = '';
-    videoPreviewArea.style.display = 'none';
-    videoFileInput.value = '';
-  });
-
-  document.querySelectorAll('.create-action-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      modal.classList.add('open');
-      setTimeout(() => modalTextarea.focus(), 100);
-    });
-  });
-
-  createInput.addEventListener('click', () => {
-    modal.classList.add('open');
-    setTimeout(() => modalTextarea.focus(), 100);
-  });
-
-  modalClose.addEventListener('click', resetModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) resetModal(); });
-
-  modalTextarea.addEventListener('input', () => {
-    modalPostBtn.disabled = modalTextarea.value.trim() === '' && selectedPhotos.length === 0 && !selectedVideoFile;
-  });
-
-  modalPostBtn.addEventListener('click', () => {
-    const text = modalTextarea.value.trim();
-    const postTime = new Date().toISOString();
-
-    if (selectedVideoFile) {
-      const dur = videoPreviewEl.duration;
-      const videoData = { name: selectedVideoFile.name, size: selectedVideoFile.size, duration: dur, caption: text, time: postTime, user: 'আমিনুল হক' };
-
-      if (dur <= 60) {
-        const reels = JSON.parse(localStorage.getItem('jolshaa_new_reels') || '[]');
-        reels.unshift(videoData);
-        localStorage.setItem('jolshaa_new_reels', JSON.stringify(reels));
-        showToast('✅ আপনার ভিডিও রিলসে যোগ হয়েছে! (≤ ১ মিনিট)');
-      } else {
-        const watch = JSON.parse(localStorage.getItem('jolshaa_new_watch') || '[]');
-        watch.unshift(videoData);
-        localStorage.setItem('jolshaa_new_watch', JSON.stringify(watch));
-        showToast('✅ আপনার ভিডিও Watch এ যোগ হয়েছে! (> ১ মিনিট)');
-      }
-      const allPosts = JSON.parse(localStorage.getItem('jolshaa_posts') || '[]');
-      allPosts.push(videoData);
-      localStorage.setItem('jolshaa_posts', JSON.stringify(allPosts));
-
-      selectedVideoFile = null;
-      videoPreviewEl.src = '';
-      videoPreviewArea.style.display = 'none';
-      videoFileInput.value = '';
-    }
-
-    if (selectedPhotos.length > 0) {
-      const photosData = { photos: selectedPhotos.map(p => p.name), text: text, time: postTime, user: 'আমিনুল হক', hasPhotos: true };
-      const allPosts = JSON.parse(localStorage.getItem('jolshaa_posts') || '[]');
-      allPosts.push(photosData);
-      localStorage.setItem('jolshaa_posts', JSON.stringify(allPosts));
-      showToast('✅ ছবি সহ পোস্ট তৈরি হয়েছে!');
-    }
-
-    if (text || selectedPhotos.length > 0) {
-      const feedInner = document.querySelector('.feed-inner');
-      const firstPost = feedInner.querySelector('.post-card');
-      const newPost = document.createElement('article');
-      newPost.className = 'post-card';
-      let mediaHTML = '';
-      if (selectedPhotos.length > 0) {
-        const gridCols = selectedPhotos.length === 1 ? '1fr' : selectedPhotos.length <= 4 ? 'repeat(2,1fr)' : 'repeat(3,1fr)';
-        mediaHTML = `<div style="display:grid;grid-template-columns:${gridCols};gap:3px;border-radius:var(--radius-sm);overflow:hidden;margin-top:10px;">${selectedPhotos.map(p => `<img src="${URL.createObjectURL(p)}" style="width:100%;aspect-ratio:1;object-fit:cover;" alt="Post photo"/>`).join('')}</div>`;
-      }
-      let gifHTML = '';
-      if (selectedGif) {
-        if (selectedGif.type === 'sticker') {
-          gifHTML = `<div style="text-align:center;padding:20px;font-size:64px;">${selectedGif.emoji}</div>`;
-        } else {
-          gifHTML = `<div style="border-radius:var(--radius-sm);overflow:hidden;margin-top:10px;"><img src="${selectedGif.url}" style="width:100%;display:block;" alt="GIF"/></div>`;
-        }
-      }
-      let feelingHTML = '';
-      if (selectedFeeling) {
-        feelingHTML = `<div class="post-feeling-tag">${selectedFeeling.emoji} feeling ${selectedFeeling.labelEn}</div>`;
-      } else if (selectedActivity) {
-        feelingHTML = `<div class="post-feeling-tag">${selectedActivity.emoji} is ${selectedActivity.labelEn}</div>`;
-      }
-      let checkinHTML = '';
-      if (selectedCheckIn) {
-        checkinHTML = `<div class="post-checkin-tag">📍 ${selectedCheckIn.name}</div>`;
-      }
-      let tagsHTML = '';
-      if (taggedFriends.length > 0) {
-        tagsHTML = `<div class="post-tags-tag">— with ${taggedFriends.map(f => f.name).join(', ')}</div>`;
-      }
-      newPost.innerHTML = `
-        <div class="post-header">
-          <div class="post-header-left">
-            <div class="post-avatar post-avatar-3" aria-hidden="true">আ</div>
-            <div>
-              <div class="post-meta-name">আমিনুল হক</div>
-              <div class="post-meta-row">
-                <span class="post-meta-time">এখন · Just now</span>
-                <span class="post-meta-sep">·</span>
-                <span class="post-meta-privacy">
-                  <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
-                  Public
-                </span>
-              </div>
-            </div>
-          </div>
-          <button class="post-more-btn" aria-label="More options">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
-          </button>
-        </div>
-        ${feelingHTML}${checkinHTML}${tagsHTML}
-        ${text ? `<p class="post-text">${text.replace(/\n/g, '<br/>')}</p>` : ''}
-        ${mediaHTML}${gifHTML}
-        <div class="post-react-summary">
-          <div class="flex-center">
-            <div class="post-react-emojis">
-              <div class="post-react-emoji-bubble">❤️</div>
-              <div class="post-react-emoji-bubble">😊</div>
-            </div>
-            <span class="post-react-count">০ জন · 0</span>
-          </div>
-          <span class="post-comment-count">০ মন্তব্য · 0 comments</span>
-        </div>
-        <div class="post-reaction-bar" role="group">
-          <button class="react-btn" onclick="toggleReact(this)" aria-label="React">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-            <div><div class="react-btn-label-bn">প্রতিক্রিয়া</div><div class="react-btn-label-en">React</div></div>
-          </button>
-          <button class="react-btn" aria-label="Comment">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-            <div><div class="react-btn-label-bn">মন্তব্য</div><div class="react-btn-label-en">Comment</div></div>
-          </button>
-          <button class="react-btn" aria-label="Share">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7" cy="12" r="3"/><path d="M10 12h11M18 9l3 3-3 3"/></svg>
-            <div><div class="react-btn-label-bn">শেয়ার</div><div class="react-btn-label-en">Share</div></div>
-          </button>
-          <button class="react-btn" aria-label="Save">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
-            <div><div class="react-btn-label-bn">সেভ</div><div class="react-btn-label-en">Save</div></div>
-          </button>
-        </div>`;
-      feedInner.insertBefore(newPost, firstPost);
-      if (!selectedVideoFile && selectedPhotos.length === 0) {
-        const allPosts = JSON.parse(localStorage.getItem('jolshaa_posts') || '[]');
-        allPosts.push({ text: text, time: postTime, user: 'আমিনুল হক', feeling: selectedFeeling, activity: selectedActivity, checkin: selectedCheckIn, gif: selectedGif, tags: taggedFriends });
-        localStorage.setItem('jolshaa_posts', JSON.stringify(allPosts));
-      }
-    }
-
-    resetModal();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.post-menu.open').forEach(m => m.classList.remove('open'));
   });
 
   // Toggle heart reaction
@@ -3060,6 +1994,20 @@ function formatDuration(s) {
     }
   });
 
+  // Escape key closes modals and menus
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      const modal = document.getElementById('createPostModal');
+      if (modal && modal.classList.contains('open')) {
+        closeCreatePostModal();
+        return;
+      }
+      const dd = document.getElementById('profileDropdown');
+      if (dd && dd.classList.contains('open')) dd.classList.remove('open');
+      document.querySelectorAll('.post-menu.open').forEach(m => m.classList.remove('open'));
+    }
+  });
+
   // Friend request accept/delete micro-interactions
   document.querySelectorAll('.fr-accept').forEach(btn => {
     btn.addEventListener('click', function() {
@@ -3088,209 +2036,7 @@ function formatDuration(s) {
       this.disabled = true;
     });
   });
-
-  // ─── Story Viewer (Facebook Style) ───
-  const stories = [
-    { name: 'রাহেলা বেগম', avatar: 'র', time: '১ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#0d9488,#06b6d4)', emoji: '🌅', caption: 'সুন্দর সকাল!' },
-    { name: 'করিম ভাই', avatar: 'ক', time: '২ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#7c3aed,#2563eb)', emoji: '☕', caption: 'চায়ের সাথে কথা' },
-    { name: 'নিলুফার', avatar: 'নি', time: '৪ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎵', caption: 'গান শুনছি' },
-    { name: 'তানভীর আহমেদ', avatar: 'ত', time: '৫ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#10b981,#3b82f6)', emoji: '🏃', caption: 'মর্নিং ওয়াক' },
-    { name: 'ফারহান', avatar: 'ফ', time: '৮ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '🎮', caption: 'গেমিং টাইম' },
-    { name: 'সুমাইয়া', avatar: 'সু', time: '১০ ঘণ্টা আগে', gradient: 'linear-gradient(135deg,#f472b6,#9333ea)', emoji: '🌸', caption: 'ফুলের বাগান' }
-  ];
-  let currentStory = 0;
-  let storyTimer = null;
-  let storyProgress = 0;
-
-  function openStoryViewer(idx) {
-    currentStory = idx;
-    const viewer = document.getElementById('storyViewer');
-    viewer.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    renderStory();
-    document.addEventListener('keydown', storyKeyHandler);
-  }
-
-  function renderStory() {
-    const story = stories[currentStory];
-    // Progress bars
-    const barsHTML = stories.map((_, i) => {
-      const fill = i < currentStory ? '100' : i === currentStory ? '0' : '0';
-      return `<div class="story-progress-bar"><div class="story-progress-bar-fill" id="pb${i}" style="width:${fill}%"></div></div>`;
-    }).join('');
-    document.getElementById('storyProgressBars').innerHTML = barsHTML;
-    // User info
-    document.getElementById('storyUserInfo').innerHTML = `
-      <div class="story-user-avatar">${story.avatar}</div>
-      <div>
-        <div class="story-user-name">${story.name}</div>
-        <div class="story-user-time">${story.time}</div>
-      </div>
-    `;
-    // Content
-    document.getElementById('storyContent').innerHTML = `
-      <div class="story-content-inner" style="background:${story.gradient}">
-        <div>
-          <div style="font-size:64px;margin-bottom:16px;">${story.emoji}</div>
-          <div style="font-family:var(--font-bn);font-size:20px;font-weight:600;text-shadow:0 2px 8px rgba(0,0,0,0.3);">${story.caption}</div>
-        </div>
-      </div>
-    `;
-    // Auto-advance
-    storyProgress = 0;
-    clearInterval(storyTimer);
-    storyTimer = setInterval(() => {
-      storyProgress += 2;
-      const pb = document.getElementById('pb' + currentStory);
-      if (pb) pb.style.width = storyProgress + '%';
-      if (storyProgress >= 100) {
-        clearInterval(storyTimer);
-        nextStory();
-      }
-    }, 100);
-  }
-
-  function nextStory() {
-    if (currentStory < stories.length - 1) {
-      currentStory++;
-      renderStory();
-    } else {
-      closeStoryViewer();
-    }
-  }
-
-  function prevStory() {
-    if (currentStory > 0) {
-      currentStory--;
-      renderStory();
-    }
-  }
-
-  function closeStoryViewer(e) {
-    if (e && e.target !== document.getElementById('storyViewer')) return;
-    clearInterval(storyTimer);
-    document.getElementById('storyViewer').classList.remove('open');
-    document.body.style.overflow = '';
-    document.removeEventListener('keydown', storyKeyHandler);
-  }
-
-  function storyKeyHandler(e) {
-    if (e.key === 'ArrowRight') nextStory();
-    else if (e.key === 'ArrowLeft') prevStory();
-    else if (e.key === 'Escape') closeStoryViewer();
-  }
 </script>
-
-<!-- ====== STORY VIEWER (Facebook Style) ====== -->
-<div id="storyViewer" class="story-viewer-overlay" onclick="closeStoryViewer(event)">
-  <div class="story-viewer-container" onclick="event.stopPropagation()">
-    <!-- Progress bars -->
-    <div id="storyProgressBars" class="story-progress-bars"></div>
-    <!-- User info -->
-    <div id="storyUserInfo" class="story-user-info"></div>
-    <!-- Story content -->
-    <div id="storyContent" class="story-content"></div>
-    <!-- Nav arrows -->
-    <button class="story-nav-btn story-nav-prev" onclick="prevStory()" aria-label="Previous story">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-    </button>
-    <button class="story-nav-btn story-nav-next" onclick="nextStory()" aria-label="Next story">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-    </button>
-    <!-- Close button -->
-    <button class="story-close-btn" onclick="closeStoryViewer(event)" aria-label="Close story">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <!-- Bottom actions -->
-    <div class="story-actions">
-      <div class="story-reply-wrap">
-        <input type="text" class="story-reply-input" placeholder="মেসেজ পাঠান..." onkeydown="if(event.key==='Enter'){showToast('মেসেজ পাঠানো হয়েছে!');this.value='';}" />
-      </div>
-      <button class="story-action-btn" onclick="showToast('হৃদয় পাঠানো হয়েছে!')" aria-label="Send heart">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-      </button>
-      <button class="story-action-btn" onclick="showToast('মন্তব্য বক্স খোলা হয়েছে!')" aria-label="Comment">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-      </button>
-      <button class="story-action-btn" onclick="showToast('শেয়ার অপশন খোলা হয়েছে!')" aria-label="Share">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- ═══════ NEW MESSAGE MODAL ═══════ -->
-<div class="modal-overlay" id="newMsgModal">
-  <div class="msg-compose-modal">
-    <div class="msg-compose-header">
-      <span class="msg-compose-title">নতুন বার্তা</span>
-      <button class="msg-compose-close" onclick="closeNewMsgModal()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-    <div class="msg-compose-to">
-      <span class="msg-compose-to-label">প্রাপক:</span>
-      <div class="msg-compose-search">
-        <input type="text" id="msgRecipientInput" placeholder="নাম লিখুন বা খুঁজুন..." oninput="filterMsgContacts(this.value)" />
-      </div>
-    </div>
-    <div class="msg-compose-selected-tags" id="msgSelectedTags"></div>
-    <div class="msg-compose-contacts" id="msgContactsList">
-      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'রহিম উদ্দিন','র')" data-name="রহিম উদ্দিন">
-        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#4ECDC4,var(--teal))">র</div>
-        <div class="msg-compose-contact-info">
-          <div class="msg-compose-contact-name">রহিম উদ্দিন</div>
-          <div class="msg-compose-contact-status">অনলাইনে</div>
-        </div>
-        <div class="msg-compose-contact-check">✓</div>
-      </div>
-      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'সাবরিনা','স')" data-name="সাবরিনা">
-        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#f472b6,var(--coral))">স</div>
-        <div class="msg-compose-contact-info">
-          <div class="msg-compose-contact-name">সাবরিনা</div>
-          <div class="msg-compose-contact-status">অনলাইনে</div>
-        </div>
-        <div class="msg-compose-contact-check">✓</div>
-      </div>
-      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'করিম সাহেব','ক')" data-name="করিম সাহেব">
-        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#a78bfa,var(--purple))">ক</div>
-        <div class="msg-compose-contact-info">
-          <div class="msg-compose-contact-name">করিম সাহেব</div>
-          <div class="msg-compose-contact-status">৩০ মিনিট আগে</div>
-        </div>
-        <div class="msg-compose-contact-check">✓</div>
-      </div>
-      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'নাদিম','ন')" data-name="নাদিম">
-        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#fbbf24,var(--amber))">ন</div>
-        <div class="msg-compose-contact-info">
-          <div class="msg-compose-contact-name">নাদিম</div>
-          <div class="msg-compose-contact-status">১ ঘণ্টা আগে</div>
-        </div>
-        <div class="msg-compose-contact-check">✓</div>
-      </div>
-      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'তানিয়া','ত')" data-name="তানিয়া">
-        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#34d399,#10b981)">ত</div>
-        <div class="msg-compose-contact-info">
-          <div class="msg-compose-contact-name">তানিয়া</div>
-          <div class="msg-compose-contact-status">৩ ঘণ্টা আগে</div>
-        </div>
-        <div class="msg-compose-contact-check">✓</div>
-      </div>
-      <div class="msg-compose-contact" onclick="toggleMsgContact(this,'জাহিদ','জ')" data-name="জাহিদ">
-        <div class="msg-compose-contact-avatar" style="background:linear-gradient(135deg,#93c5fd,#60a5fa)">জ</div>
-        <div class="msg-compose-contact-info">
-          <div class="msg-compose-contact-name">জাহিদ</div>
-          <div class="msg-compose-contact-status">গতকাল</div>
-        </div>
-        <div class="msg-compose-contact-check">✓</div>
-      </div>
-    </div>
-    <textarea class="msg-compose-textarea" id="msgComposeText" placeholder="বার্তা লিখুন..." oninput="updateSendBtn()"></textarea>
-    <div class="msg-compose-footer">
-      <button class="msg-compose-send" id="msgSendBtn" disabled onclick="sendNewMessage()">পাঠান</button>
-    </div>
-  </div>
-</div>
 
 </body>
 </html>
