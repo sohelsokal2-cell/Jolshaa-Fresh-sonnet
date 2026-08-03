@@ -76,3 +76,35 @@
   --info-w: 300px;
   --recv-bubble: #e4e6eb;
 }
+
+/* Dark mode overrides */
+[data-theme="dark"] {
+  --off-white: #1a1a2e;
+  --warm-white: #16213e;
+  --card-bg: #16213e;
+  --text-dark: #e0e0e0;
+  --text-mid: #b0b0b0;
+  --text-light: #888;
+  --text-xlight: #555;
+  --border: #2a2a4a;
+  --border-light: #222244;
+  --teal-pale: #1a3a32;
+  --teal-xpale: #122a24;
+  --coral-pale: #3a1a18;
+  --amber-pale: #3a2a10;
+  --green-pale: #1a3a20;
+  --purple-pale: #2a1a4a;
+  --blue-pale: #1a2a4a;
+  --red-pale: #3a1a1a;
+  --shadow-xs: 0 1px 4px rgba(0,0,0,0.2);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.3);
+  --shadow-md: 0 6px 26px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 32px rgba(0,0,0,0.5);
+  --shadow-card: 0 8px 28px rgba(0,0,0,0.5);
+  --shadow-teal: 0 6px 28px rgba(27,107,90,0.3);
+  --shadow-gold: 0 8px 32px rgba(212,160,23,0.3);
+}
+[data-theme="dark"] body { background: #0f0f23; color: #e0e0e0; }
+[data-theme="dark"] .navbar { background: #16213e; border-bottom-color: #2a2a4a; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+[data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: #1a2a3e; color: #e0e0e0; border-color: #2a2a4a; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #444; }

@@ -334,6 +334,52 @@
     .speakers-more { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px; border-radius: var(--radius-sm); border: 1.5px dashed var(--border); background: transparent; color: var(--text-light); font-family: var(--font-bn); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; margin-top: 4px; }
     .speakers-more:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
 
+    /* ── Photo Gallery ── */
+    .photo-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .photo-hdr-title { font-family: var(--font-bn); font-size: 13.5px; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 6px; }
+    .photo-hdr-title span { font-family: var(--font-en); font-size: 10px; color: var(--text-light); font-weight: 400; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+    .photo-item {
+      position: relative; aspect-ratio: 1; border-radius: var(--radius-sm); overflow: hidden; cursor: pointer;
+      background: var(--off-white); display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+    }
+    .photo-item:hover { transform: scale(1.02); box-shadow: var(--shadow-sm); }
+    .photo-item:first-child { grid-row: span 2; aspect-ratio: auto; }
+    .photo-item .photo-placeholder {
+      width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+      font-size: 28px; opacity: 0.6;
+    }
+    .photo-item .photo-overlay {
+      position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.2s; display: flex; align-items: flex-end; padding: 8px;
+    }
+    .photo-item:hover .photo-overlay { opacity: 1; }
+    .photo-overlay-text { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: white; }
+    .photo-upload {
+      aspect-ratio: 1; border-radius: var(--radius-sm); border: 2px dashed var(--border);
+      background: var(--off-white); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.18s; gap: 4px;
+    }
+    .photo-upload:hover { border-color: var(--teal); background: var(--teal-xpale); }
+    .photo-upload-icon { color: var(--text-light); }
+    .photo-upload:hover .photo-upload-icon { color: var(--teal); }
+    .photo-upload-text { font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--text-light); }
+    .photo-upload:hover .photo-upload-text { color: var(--teal); }
+    .photo-more { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px; border-radius: var(--radius-sm); border: 1.5px dashed var(--border); background: transparent; color: var(--text-light); font-family: var(--font-bn); font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s; margin-top: 4px; }
+    .photo-more:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-xpale); }
+    /* Photo lightbox */
+    .photo-lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 700;
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .photo-lightbox.open { display: flex; }
+    .plb-img { max-width: 90vw; max-height: 85vh; border-radius: var(--radius-md); background: var(--off-white); display: flex; align-items: center; justify-content: center; font-size: 80px; min-width: 300px; min-height: 300px; }
+    .plb-close { position: absolute; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: white; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .plb-close:hover { background: rgba(255,255,255,0.3); }
+    .plb-info { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); text-align: center; }
+    .plb-caption { font-family: var(--font-bn); font-size: 13px; color: rgba(255,255,255,0.85); }
+    .plb-counter { font-family: var(--font-en); font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
     /* Comment preview */
     .detail-comments-hdr { font-family: var(--font-bn); font-size: 13.5px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
     .comment-row { display: flex; gap: 9px; margin-bottom: 10px; align-items: flex-start; }
@@ -1747,6 +1793,40 @@
 
           <div class="det-divider"></div>
 
+          <!-- PHOTO GALLERY -->
+          <div class="photo-hdr">
+            <div class="photo-hdr-title">ছবি / Photos <span>— ১২টি</span></div>
+          </div>
+          <div class="photo-grid" id="photoGrid">
+            <div class="photo-item" onclick="openPhotoLightbox(0)">
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#1a0f2e,#3b1a5e);color:rgba(255,255,255,0.5)">🎸</div>
+              <div class="photo-overlay"><span class="photo-overlay-text">📷 শাহ রউফ পারফর্মে</span></div>
+            </div>
+            <div class="photo-item" onclick="openPhotoLightbox(1)">
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#052e16,#1e7c3c);color:rgba(255,255,255,0.5)">🎤</div>
+              <div class="photo-overlay"><span class="photo-overlay-text">🎤 ছাদনাতলা লাইভ</span></div>
+            </div>
+            <div class="photo-item" onclick="openPhotoLightbox(2)">
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);color:rgba(255,255,255,0.5)">👥</div>
+              <div class="photo-overlay"><span class="photo-overlay-text">👥 দর্শক গ্যালারি</span></div>
+            </div>
+            <div class="photo-item" onclick="openPhotoLightbox(3)">
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#d97706,#fbbf24);color:rgba(255,255,255,0.5)">🏟️</div>
+              <div class="photo-overlay"><span class="photo-overlay-text">🏟️ মঞ্চ সাজানো</span></div>
+            </div>
+            <div class="photo-item" onclick="openPhotoLightbox(4)">
+              <div class="photo-placeholder" style="background:linear-gradient(135deg,#ec4899,#f43f5e);color:rgba(255,255,255,0.5)">🎵</div>
+              <div class="photo-overlay"><span class="photo-overlay-text">🎵 রিহার্সাল</span></div>
+            </div>
+            <div class="photo-item photo-upload" onclick="showToast('ছবি আপলোড আসছে... / Photo upload coming soon')">
+              <svg class="photo-upload-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <div class="photo-upload-text">ছবি যোগ করো</div>
+            </div>
+          </div>
+          <button class="photo-more" onclick="showToast('সব ছবি দেখা হচ্ছে...')">সব ছবি দেখো (১২+) / View All Photos</button>
+
+          <div class="det-divider"></div>
+
           <!-- Guest tabs -->
           <div class="guest-tabs-wrap">
             <div class="guest-tabs-hdr">অংশগ্রহণকারীরা / Guests</div>
@@ -2005,12 +2085,38 @@
     overlay.classList.toggle('active');
   }
 
-  /* ─── Escape key closes modals + wizard ─── */
+  /* ─── Photo Lightbox ─── */
+  const photos = [
+    { emoji: '🎸', caption: 'শাহ রউফ পারফর্মে' },
+    { emoji: '🎤', caption: 'ছাদনাতলা ব্যান্ড লাইভ' },
+    { emoji: '👥', caption: 'দর্শক গ্যালারি' },
+    { emoji: '🏟️', caption: 'মঞ্চ সাজানো' },
+    { emoji: '🎵', caption: 'রিহার্সাল সেশন' }
+  ];
+  let currentPhotoIdx = 0;
+
+  function openPhotoLightbox(idx) {
+    currentPhotoIdx = idx;
+    updateLightbox();
+    document.getElementById('photoLightbox').classList.add('open');
+  }
+  function closePhotoLightbox() {
+    document.getElementById('photoLightbox').classList.remove('open');
+  }
+  function updateLightbox() {
+    const p = photos[currentPhotoIdx];
+    document.getElementById('plbImg').textContent = p.emoji;
+    document.getElementById('plbCaption').textContent = p.caption;
+    document.getElementById('plbCounter').textContent = (currentPhotoIdx + 1) + ' / ' + photos.length;
+  }
+
+  /* ─── Escape key closes modals + wizard + lightbox ─── */
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') {
       document.querySelectorAll('.modal-overlay.show').forEach(m => m.classList.remove('show'));
       const wiz = document.getElementById('createEventModal');
       if (wiz && wiz.classList.contains('show')) closeCreateEvent();
+      if (document.getElementById('photoLightbox').classList.contains('open')) closePhotoLightbox();
     }
   });
 
@@ -2103,6 +2209,16 @@
 
 
 </script>
+
+<!-- ═══════════════════ PHOTO LIGHTBOX ═══════════════════ -->
+<div class="photo-lightbox" id="photoLightbox" onclick="closePhotoLightbox()">
+  <button class="plb-close" onclick="closePhotoLightbox()">✕</button>
+  <div class="plb-img" id="plbImg">🎸</div>
+  <div class="plb-info">
+    <div class="plb-caption" id="plbCaption">শাহ রউফ পারফর্মে</div>
+    <div class="plb-counter" id="plbCounter">1 / 5</div>
+  </div>
+</div>
 
 <!-- ═══════════════════ MODALS ═══════════════════ -->
 

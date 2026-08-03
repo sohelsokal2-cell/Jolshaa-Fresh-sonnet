@@ -126,6 +126,30 @@
     .pt-date { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 2px; }
     .pt-amount { font-family: var(--font-en); font-size: 14px; font-weight: 800; flex-shrink: 0; }
 
+    .filter-chip { padding: 5px 14px; border-radius: 20px; font-family: var(--font-bn); font-size: 11.5px; font-weight: 600; border: 1.5px solid var(--border); background: white; color: var(--text-mid); cursor: pointer; transition: all 0.2s; }
+    .filter-chip.active, .filter-chip:hover { background: var(--teal); color: white; border-color: var(--teal); }
+
+    .popup-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+    .popup-overlay.open { display: flex; }
+    .popup-box { background: var(--card-bg); border-radius: var(--radius-lg); width: 92%; max-width: 520px; max-height: 80vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.25); animation: popupSlide 0.25s ease; }
+    @keyframes popupSlide { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .popup-header { padding: 16px 20px; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; }
+    .popup-title { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .popup-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: var(--off-white); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text-mid); transition: all 0.15s; }
+    .popup-close:hover { background: var(--coral-pale); color: var(--coral); }
+    .popup-body { padding: 18px 20px; }
+    .popup-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border-light); }
+    .popup-row:last-child { border-bottom: none; }
+    .popup-row-label { font-family: var(--font-bn); font-size: 12.5px; color: var(--text-mid); }
+    .popup-row-value { font-family: var(--font-en); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .popup-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; }
+    .popup-badge.green { background: var(--green-pale); color: var(--green); }
+    .popup-badge.amber { background: var(--amber-pale); color: var(--amber); }
+    .popup-badge.coral { background: var(--coral-pale); color: var(--coral); }
+    .popup-section-title { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); margin: 14px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border-light); }
+    .popup-progress-bar { width: 100%; height: 8px; border-radius: 4px; background: var(--border-light); overflow: hidden; margin-top: 6px; }
+    .popup-progress-fill { height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+
     @media (max-width: 1100px) { .stat-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 600px) { .stat-grid { grid-template-columns: 1fr; } .sidebar-left { display: none; } .main { margin-left: 0; } }
   </style>
@@ -209,6 +233,100 @@
       </div>
     </div>
 
+    <div class="card" style="margin-bottom:18px;">
+      <div class="card-hdr">
+        <div><div class="card-title">👁️ দর্শক পরিসংখ্যান</div><div class="card-sub">Views Analytics</div></div>
+        <div style="display:flex;gap:6px">
+          <span class="filter-chip active" onclick="setViewsRange(this)">৭ দিন</span>
+          <span class="filter-chip" onclick="setViewsRange(this)">৩০ দিন</span>
+          <span class="filter-chip" onclick="setViewsRange(this)">৯০ দিন</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;">
+          <div style="text-align:center;padding:14px 8px;background:var(--off-white);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-en);font-size:22px;font-weight:800;color:var(--teal);">২.৫M</div>
+            <div style="font-family:var(--font-bn);font-size:11px;color:var(--text-mid);margin-top:2px;">মোট দর্শন</div>
+            <div style="font-family:var(--font-en);font-size:10px;color:var(--green);font-weight:700;margin-top:2px;">↑ 12%</div>
+          </div>
+          <div style="text-align:center;padding:14px 8px;background:var(--off-white);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-en);font-size:22px;font-weight:800;color:var(--gold);">৮.৫%</div>
+            <div style="font-family:var(--font-bn);font-size:11px;color:var(--text-mid);margin-top:2px;">এনগেজমেন্ট</div>
+            <div style="font-family:var(--font-en);font-size:10px;color:var(--green);font-weight:700;margin-top:2px;">↑ 2.1%</div>
+          </div>
+          <div style="text-align:center;padding:14px 8px;background:var(--off-white);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-en);font-size:22px;font-weight:800;color:var(--coral);">৪৫K</div>
+            <div style="font-family:var(--font-bn);font-size:11px;color:var(--text-mid);margin-top:2px;">ওয়াচ টাইম (মিনিট)</div>
+            <div style="font-family:var(--font-en);font-size:10px;color:var(--green);font-weight:700;margin-top:2px;">↑ 18%</div>
+          </div>
+          <div style="text-align:center;padding:14px 8px;background:var(--off-white);border-radius:var(--radius-md);">
+            <div style="font-family:var(--font-en);font-size:22px;font-weight:800;color:var(--purple);">৩২K</div>
+            <div style="font-family:var(--font-bn);font-size:11px;color:var(--text-mid);margin-top:2px;">ইউনিক দর্শক</div>
+            <div style="font-family:var(--font-en);font-size:10px;color:var(--green);font-weight:700;margin-top:2px;">↑ 9%</div>
+          </div>
+        </div>
+        <div style="background:var(--off-white);border-radius:var(--radius-md);padding:14px;">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:10px;">সর্বোচ্চ পারফরম্যান্স কনটেন্ট</div>
+          <table style="width:100%;border-collapse:separate;border-spacing:0 4px;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:4px 10px;font-family:var(--font-bn);font-size:10px;color:var(--text-light);font-weight:600;">কনটেন্ট</th>
+                <th style="text-align:center;padding:4px 8px;font-family:var(--font-en);font-size:10px;color:var(--text-light);font-weight:600;">দর্শন</th>
+                <th style="text-align:center;padding:4px 8px;font-family:var(--font-en);font-size:10px;color:var(--text-light);font-weight:600;">আয়</th>
+                <th style="text-align:center;padding:4px 8px;font-family:var(--font-en);font-size:10px;color:var(--text-light);font-weight:600;">এনগেজমেন্ট</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:var(--card-bg);cursor:pointer;" onclick="openEarningsDetail('sunset')">
+                <td style="padding:8px 10px;border-radius:var(--radius-sm) 0 0 var(--radius-sm);">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--teal),var(--coral));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🌅</div>
+                    <div><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);">সূর্যাস্তের সময়</div><div style="font-family:var(--font-en);font-size:9px;color:var(--text-light);">Reel · 45s</div></div>
+                  </div>
+                </td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:600;">৮.৫L</td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--teal);">৳45,000</td>
+                <td style="text-align:center;padding:8px;"><span style="background:var(--green-pale);color:var(--green);padding:2px 8px;border-radius:10px;font-family:var(--font-en);font-size:10px;font-weight:700;">12.5%</span></td>
+              </tr>
+              <tr style="background:var(--card-bg);cursor:pointer;" onclick="openEarningsDetail('cooking')">
+                <td style="padding:8px 10px;border-radius:var(--radius-sm) 0 0 var(--radius-sm);">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--gold),var(--coral));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🍳</div>
+                    <div><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);">ঘরোয়া রান্না</div><div style="font-family:var(--font-en);font-size:9px;color:var(--text-light);">Video · 3:45</div></div>
+                  </div>
+                </td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:600;">৬.২L</td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--teal);">৳32,000</td>
+                <td style="text-align:center;padding:8px;"><span style="background:var(--gold-pale);color:var(--gold);padding:2px 8px;border-radius:10px;font-family:var(--font-en);font-size:10px;font-weight:700;">9.8%</span></td>
+              </tr>
+              <tr style="background:var(--card-bg);cursor:pointer;" onclick="openEarningsDetail('nature')">
+                <td style="padding:8px 10px;border-radius:var(--radius-sm) 0 0 var(--radius-sm);">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--teal-dark),var(--teal));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">🌿</div>
+                    <div><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);">প্রকৃতির সৌন্দর্য</div><div style="font-family:var(--font-en);font-size:9px;color:var(--text-light);">Post · Photo</div></div>
+                  </div>
+                </td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:600;">৪.১L</td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--teal);">৳21,000</td>
+                <td style="text-align:center;padding:8px;"><span style="background:var(--teal-pale);color:var(--teal);padding:2px 8px;border-radius:10px;font-family:var(--font-en);font-size:10px;font-weight:700;">7.2%</span></td>
+              </tr>
+              <tr style="background:var(--card-bg);cursor:pointer;" onclick="openEarningsDetail('travel')">
+                <td style="padding:8px 10px;border-radius:var(--radius-sm) 0 0 var(--radius-sm);">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--coral),var(--gold));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;">✈️</div>
+                    <div><div style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);">ভ্রমণের ডায়েরি</div><div style="font-family:var(--font-en);font-size:9px;color:var(--text-light);">Reel · 1:20</div></div>
+                  </div>
+                </td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:600;">৩.৮L</td>
+                <td style="text-align:center;padding:8px;font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--teal);">৳18,000</td>
+                <td style="text-align:center;padding:8px;"><span style="background:var(--coral-pale);color:var(--coral);padding:2px 8px;border-radius:10px;font-family:var(--font-en);font-size:10px;font-weight:700;">6.5%</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-hdr">
         <div><div class="card-title">📈 মাসিক আয়ের চার্ট</div><div class="card-sub">Monthly Earnings Chart</div></div>
@@ -235,10 +353,10 @@
       <div class="card">
         <div class="card-hdr"><div><div class="card-title">💵 আয়ের উৎস</div><div class="card-sub">Revenue Sources</div></div></div>
         <div class="card-body">
-          <div class="earnings-row"><div class="er-icon" style="background:var(--teal-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="er-info"><div class="er-label">ইন-স্ট্রিম বিজ্ঞাপন</div><div class="er-sub">In-Stream Ads</div></div><div class="er-amount er-plus">৳2,45,000</div></div>
-          <div class="earnings-row"><div class="er-icon" style="background:var(--gold-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="er-info"><div class="er-label">সাবস্ক্রিপশন</div><div class="er-sub">Subscriptions</div></div><div class="er-amount er-plus">৳1,28,000</div></div>
-          <div class="earnings-row"><div class="er-icon" style="background:var(--coral-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="er-info"><div class="er-label">স্টার্স</div><div class="er-sub">Stars</div></div><div class="er-amount er-plus">৳68,200</div></div>
-          <div class="earnings-row"><div class="er-icon" style="background:var(--purple-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="er-info"><div class="er-label">ব্র্যান্ডেড কনটেন্ট</div><div class="er-sub">Branded Content</div></div><div class="er-amount er-plus">৳44,000</div></div>
+          <div class="earnings-row" style="cursor:pointer;" onclick="openEarningsDetail('sunset')"><div class="er-icon" style="background:var(--teal-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div class="er-info"><div class="er-label">ইন-স্ট্রিম বিজ্ঞাপন</div><div class="er-sub">In-Stream Ads</div></div><div class="er-amount er-plus">৳2,45,000</div></div>
+          <div class="earnings-row" style="cursor:pointer;" onclick="openEarningsDetail('cooking')"><div class="er-icon" style="background:var(--gold-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="er-info"><div class="er-label">সাবস্ক্রিপশন</div><div class="er-sub">Subscriptions</div></div><div class="er-amount er-plus">৳1,28,000</div></div>
+          <div class="earnings-row" style="cursor:pointer;" onclick="openEarningsDetail('nature')"><div class="er-icon" style="background:var(--coral-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div><div class="er-info"><div class="er-label">স্টার্স</div><div class="er-sub">Stars</div></div><div class="er-amount er-plus">৳68,200</div></div>
+          <div class="earnings-row" style="cursor:pointer;" onclick="openEarningsDetail('travel')"><div class="er-icon" style="background:var(--purple-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="er-info"><div class="er-label">ব্র্যান্ডেড কনটেন্ট</div><div class="er-sub">Branded Content</div></div><div class="er-amount er-plus">৳44,000</div></div>
         </div>
       </div>
 
@@ -246,16 +364,145 @@
         <div class="card-hdr"><div><div class="card-title">🕐 সাম্প্রতিক পেআউট</div><div class="card-sub">Recent Payouts</div></div></div>
         <div class="card-body">
           <div class="payout-timeline">
-            <div class="pt-item"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--green)"></div><div class="pt-line"></div></div><div class="pt-info"><div class="pt-title">পেআউট সম্পন্ন</div><div class="pt-date">১৫ জুলাই ২০২৬ · bKash</div></div><div class="pt-amount" style="color:var(--green)">৳55,000</div></div>
-            <div class="pt-item"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--green)"></div><div class="pt-line"></div></div><div class="pt-info"><div class="pt-title">পেআউট সম্পন্ন</div><div class="pt-date">১৫ জুন ২০২৬ · bKash</div></div><div class="pt-amount" style="color:var(--green)">৳48,000</div></div>
-            <div class="pt-item"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--green)"></div><div class="pt-line"></div></div><div class="pt-info"><div class="pt-title">পেআউট সম্পন্ন</div><div class="pt-date">১৫ মে ২০২৬ · ব্যাংক ট্রান্সফার</div></div><div class="pt-amount" style="color:var(--green)">৳52,000</div></div>
-            <div class="pt-item"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--amber)"></div></div><div class="pt-info"><div class="pt-title">পেন্ডিং</div><div class="pt-date">১৫ আগস্ট ২০২৬ · প্রক্রিয়াধীন</div></div><div class="pt-amount" style="color:var(--amber)">৳68,400</div></div>
+            <div class="pt-item" style="cursor:pointer;" onclick="openPayoutDetail(0)"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--green)"></div><div class="pt-line"></div></div><div class="pt-info"><div class="pt-title">পেআউট সম্পন্ন</div><div class="pt-date">১৫ জুলাই ২০২৬ · bKash</div></div><div class="pt-amount" style="color:var(--green)">৳55,000</div></div>
+            <div class="pt-item" style="cursor:pointer;" onclick="openPayoutDetail(1)"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--green)"></div><div class="pt-line"></div></div><div class="pt-info"><div class="pt-title">পেআউট সম্পন্ন</div><div class="pt-date">১৫ জুন ২০২৬ · bKash</div></div><div class="pt-amount" style="color:var(--green)">৳48,000</div></div>
+            <div class="pt-item" style="cursor:pointer;" onclick="openPayoutDetail(2)"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--green)"></div><div class="pt-line"></div></div><div class="pt-info"><div class="pt-title">পেআউট সম্পন্ন</div><div class="pt-date">১৫ মে ২০২৬ · ব্যাংক ট্রান্সফার</div></div><div class="pt-amount" style="color:var(--green)">৳52,000</div></div>
+            <div class="pt-item" style="cursor:pointer;" onclick="openPayoutDetail(3)"><div class="pt-dot-col"><div class="pt-dot" style="background:var(--amber)"></div></div><div class="pt-info"><div class="pt-title">পেন্ডিং</div><div class="pt-date">১৫ আগস্ট ২০২৬ · প্রক্রিয়াধীন</div></div><div class="pt-amount" style="color:var(--amber)">৳68,400</div></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Earnings Detail Popup -->
+<div class="popup-overlay" id="earningsPopup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <div class="popup-title" id="earningsPopupTitle">আয়ের বিস্তারিত</div>
+      <button class="popup-close" onclick="closePopup('earningsPopup')">&times;</button>
+    </div>
+    <div class="popup-body">
+      <div class="popup-section-title">কনটেন্ট তথ্য</div>
+      <div class="popup-row"><span class="popup-row-label">কনটেন্ট</span><span class="popup-row-value" id="epContent">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">ধরন</span><span class="popup-row-value" id="epType">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">প্রকাশের তারিখ</span><span class="popup-row-value" id="epDate">—</span></div>
+
+      <div class="popup-section-title">পারফরম্যান্স</div>
+      <div class="popup-row"><span class="popup-row-label">মোট দর্শন</span><span class="popup-row-value" id="epViews">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">ইউনিক দর্শক</span><span class="popup-row-value" id="epUnique">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">ওয়াচ টাইম</span><span class="popup-row-value" id="epWatch">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">এনগেজমেন্ট রেট</span><span class="popup-row-value" id="epEngagement">—</span></div>
+
+      <div class="popup-section-title">আয়ের বিস্তারিত</div>
+      <div class="popup-row"><span class="popup-row-label">বিজ্ঞাপন আয়</span><span class="popup-row-value" id="epAdRevenue">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">স্টার্স আয়</span><span class="popup-row-value" id="epStars">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">মোট আয়</span><span class="popup-row-value" style="color:var(--teal);font-size:16px;" id="epTotal">—</span></div>
+
+      <div class="popup-section-title">আয় লক্ষ্যমাত্রা</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <span class="popup-row-label">মাসিক লক্ষ্য</span>
+        <span class="popup-row-value" id="epGoal">৳1,00,000</span>
+      </div>
+      <div class="popup-progress-bar"><div class="popup-progress-fill" id="epGoalBar" style="width:68%;background:var(--teal);"></div></div>
+      <div style="text-align:right;font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:4px;" id="epGoalPct">68% সম্পন্ন</div>
+    </div>
+  </div>
+</div>
+
+<!-- Payout Detail Popup -->
+<div class="popup-overlay" id="payoutPopup">
+  <div class="popup-box">
+    <div class="popup-header">
+      <div class="popup-title">পেআউট বিস্তারিত</div>
+      <button class="popup-close" onclick="closePopup('payoutPopup')">&times;</button>
+    </div>
+    <div class="popup-body">
+      <div class="popup-section-title">পেআউট তথ্য</div>
+      <div class="popup-row"><span class="popup-row-label">পেআউট আইডি</span><span class="popup-row-value" id="ppId">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">পরিমাণ</span><span class="popup-row-value" id="ppAmount" style="color:var(--teal);font-size:18px;">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">স্ট্যাটাস</span><span class="popup-row-value" id="ppStatus">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">তারিখ</span><span class="popup-row-value" id="ppDate">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">পেমেন্ট পদ্ধতি</span><span class="popup-row-value" id="ppMethod">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">প্রক্রিয়াকরণ সময়</span><span class="popup-row-value" id="ppProcessing">—</span></div>
+
+      <div class="popup-section-title">অর্থায়নের উৎস</div>
+      <div class="popup-row"><span class="popup-row-label">বিজ্ঞাপন থেকে</span><span class="popup-row-value" id="ppFromAds">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">সাবস্ক্রিপশন থেকে</span><span class="popup-row-value" id="ppFromSubs">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">স্টার্স থেকে</span><span class="popup-row-value" id="ppFromStars">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">ব্র্যান্ডেড কনটেন্ট</span><span class="popup-row-value" id="ppFromBrand">—</span></div>
+
+      <div class="popup-section-title">কর ও ছাড়</div>
+      <div class="popup-row"><span class="popup-row-label">সুবিধা ফি (২%)</span><span class="popup-row-value" id="ppFee" style="color:var(--coral);">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">ট্যাক্স (৫%)</span><span class="popup-row-value" id="ppTax" style="color:var(--coral);">—</span></div>
+      <div class="popup-row"><span class="popup-row-label">নেট পেমেন্ট</span><span class="popup-row-value" id="ppNet" style="color:var(--teal);font-size:16px;">—</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function closePopup(id) { document.getElementById(id).classList.remove('open'); }
+function openPopup(id) { document.getElementById(id).classList.add('open'); }
+
+document.querySelectorAll('.popup-overlay').forEach(function(o) {
+  o.addEventListener('click', function(e) { if (e.target === o) o.classList.remove('open'); });
+});
+
+function setViewsRange(el) {
+  el.parentElement.querySelectorAll('.filter-chip').forEach(function(c) { c.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+var earningsData = {
+  sunset: { title:'সূর্যাস্তের সময়', type:'Reel · 45s', date:'১ জুলাই ২০২৬', views:'৮,৫০,০০০', unique:'৫,২০,০০০', watch:'১,২৫,০০০ মিনিট', engagement:'12.5%', ad:'৳32,000', stars:'৳13,000', total:'৳45,000', goalPct:68 },
+  cooking: { title:'ঘরোয়া রান্না', type:'Video · 3:45', date:'১৫ জুন ২০২৬', views:'৬,২০,০০০', unique:'৩,৮০,০০০', watch:'৮৫,০০০ মিনিট', engagement:'9.8%', ad:'৳22,000', stars:'৳10,000', total:'৳32,000', goalPct:55 },
+  nature: { title:'প্রকৃতির সৌন্দর্য', type:'Post · Photo', date:'২০ মে ২০২৬', views:'৪,১০,০০০', unique:'২,৫০,০০০', watch:'৪৫,০০০ মিনিট', engagement:'7.2%', ad:'৳14,000', stars:'৳7,000', total:'৳21,000', goalPct:42 },
+  travel: { title:'ভ্রমণের ডায়েরি', type:'Reel · 1:20', date:'১০ এপ্রিল ২০২৬', views:'৩,৮০,০০০', unique:'২,১০,০০০', watch:'৩২,০০০ মিনিট', engagement:'6.5%', ad:'৳12,000', stars:'৳6,000', total:'৳18,000', goalPct:36 }
+};
+
+function openEarningsDetail(key) {
+  var d = earningsData[key]; if (!d) return;
+  document.getElementById('earningsPopupTitle').textContent = 'আয়ের বিস্তারিত — ' + d.title;
+  document.getElementById('epContent').textContent = d.title;
+  document.getElementById('epType').textContent = d.type;
+  document.getElementById('epDate').textContent = d.date;
+  document.getElementById('epViews').textContent = d.views;
+  document.getElementById('epUnique').textContent = d.unique;
+  document.getElementById('epWatch').textContent = d.watch;
+  document.getElementById('epEngagement').textContent = d.engagement;
+  document.getElementById('epAdRevenue').textContent = d.ad;
+  document.getElementById('epStars').textContent = d.stars;
+  document.getElementById('epTotal').textContent = d.total;
+  document.getElementById('epGoalBar').style.width = d.goalPct + '%';
+  document.getElementById('epGoalPct').textContent = d.goalPct + '% সম্পন্ন';
+  openPopup('earningsPopup');
+}
+
+var payoutData = [
+  { id:'PAY-2026-0715', amount:'৳55,000', status:'সম্পন্ন', date:'১৫ জুলাই ২০২৬', method:'bKash (01712****45)', processing:'৩ কার্যদিবস', ads:'৳35,000', subs:'৳12,000', stars:'৳5,000', brand:'৳3,000', fee:'৳1,100', tax:'৳2,750', net:'৳51,150' },
+  { id:'PAY-2026-0615', amount:'৳48,000', status:'সম্পন্ন', date:'১৫ জুন ২০২৬', method:'bKash (01712****45)', processing:'৩ কার্যদিবস', ads:'৳30,000', subs:'৳10,000', stars:'৳5,000', brand:'৳3,000', fee:'৳960', tax:'৳2,400', net:'৳44,640' },
+  { id:'PAY-2026-0515', amount:'৳52,000', status:'সম্পন্ন', date:'১৫ মে ২০২৬', method:'ব্যাংক ট্রান্সফার', processing:'৫ কার্যদিবস', ads:'৳33,000', subs:'৳11,000', stars:'৳4,000', brand:'৳4,000', fee:'৳1,040', tax:'৳2,600', net:'৳48,360' },
+  { id:'PAY-2026-0815', amount:'৳68,400', status:'প্রক্রিয়াধীন', date:'১৫ আগস্ট ২০২৬', method:'bKash (01712****45)', processing:'২-৩ কার্যদিবস', ads:'৳42,000', subs:'৳15,000', stars:'৳7,400', brand:'৳4,000', fee:'৳1,368', tax:'৳3,420', net:'৳63,612' }
+];
+
+function openPayoutDetail(idx) {
+  var d = payoutData[idx]; if (!d) return;
+  document.getElementById('ppId').textContent = d.id;
+  document.getElementById('ppAmount').textContent = d.amount;
+  document.getElementById('ppStatus').innerHTML = d.status === 'সম্পন্ন' ? '<span class="popup-badge green">সম্পন্ন</span>' : '<span class="popup-badge amber">প্রক্রিয়াধীন</span>';
+  document.getElementById('ppDate').textContent = d.date;
+  document.getElementById('ppMethod').textContent = d.method;
+  document.getElementById('ppProcessing').textContent = d.processing;
+  document.getElementById('ppFromAds').textContent = d.ads;
+  document.getElementById('ppFromSubs').textContent = d.subs;
+  document.getElementById('ppFromStars').textContent = d.stars;
+  document.getElementById('ppFromBrand').textContent = d.brand;
+  document.getElementById('ppFee').textContent = d.fee;
+  document.getElementById('ppTax').textContent = d.tax;
+  document.getElementById('ppNet').textContent = d.net;
+  openPopup('payoutPopup');
+}
+</script>
 
 </body>
 </html>

@@ -575,6 +575,13 @@
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .group-cover { height: 180px; }
     }
+    /* Image Lightbox */
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; display: none; align-items: center; justify-content: center; cursor: pointer; }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); cursor: default; }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: white; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-caption { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-family: var(--font-bn); font-size: 14px; text-align: center; max-width: 600px; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -679,7 +686,7 @@
 
         <!-- GROUP HERO -->
         <div class="group-hero">
-          <img class="group-cover" src="card_meal_1783598025690.png" alt="Group cover" />
+          <img class="group-cover" src="images/card_meal_1783598025690.png" alt="Group cover" />
           <div class="group-hero-overlay"></div>
           <div class="group-hero-content">
             <div class="group-hero-left">
@@ -773,7 +780,7 @@
           </div>
           <div class="group-post-body">
             <div class="group-post-text">আজকে রান্না করেছি ঘরের তৈরি বিরিয়ানি! 🍛 মশলা সব নিজেই তৈরি করেছি। রেসিপি শেয়ার করছি — সবাই ট্রাই করুন!</div>
-            <img class="group-post-img" src="card_meal_1783598025690.png" alt="Biryani" />
+            <img class="group-post-img" src="images/card_meal_1783598025690.png" alt="Biryani" />
           </div>
           <div class="group-post-reactions">
             <div class="group-post-reaction-summary">
@@ -1050,6 +1057,13 @@
   <!-- TOAST -->
   <div class="toast" id="toast">কাজ সফল হয়েছে!</div>
 
+  <!-- Image Lightbox -->
+  <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()"/>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
   <script>
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -1088,6 +1102,31 @@
     }
 
     /* ═══════════════ MEDIA FILTER ═══════════════ */
+    function openLightbox(src, alt) {
+      var lb = document.getElementById('imageLightbox');
+      var img = document.getElementById('lightboxImg');
+      var cap = document.getElementById('lightboxCaption');
+      img.src = src; img.alt = alt || ''; cap.textContent = alt || '';
+      lb.classList.add('show'); document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(e) {
+      if (e.target === document.getElementById('imageLightbox') || e.target.classList.contains('lightbox-close')) {
+        document.getElementById('imageLightbox').classList.remove('show');
+        document.body.style.overflow = '';
+      }
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { document.getElementById('imageLightbox').classList.remove('show'); document.body.style.overflow = ''; }
+    });
+    document.addEventListener('DOMContentLoaded', function() {
+      document.querySelectorAll('img[src*="images/"]').forEach(function(img) {
+        if (!img.closest('.lightbox-overlay')) {
+          img.style.cursor = 'pointer';
+          img.addEventListener('click', function() { openLightbox(this.src, this.alt); });
+        }
+      });
+    });
+
     function filterMedia(btn, type) {
       document.querySelectorAll('.media-filter-btn').forEach(function(b){b.classList.remove('active')});
       btn.classList.add('active');

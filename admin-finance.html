@@ -276,6 +276,37 @@
     .tp-page { width: 28px; height: 28px; border-radius: 7px; border: 1.5px solid var(--border); background: transparent; font-family: var(--font-en); font-size: 11.5px; font-weight: 600; color: var(--text-mid); cursor: pointer; transition: all 0.16s; display: flex; align-items: center; justify-content: center; }
     .tp-page:hover, .tp-page.active { background: var(--teal); border-color: var(--teal); color: white; }
 
+    /* Modal Detail Rows */
+    .modal-detail-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .modal-detail-row:last-child { border-bottom: none; }
+    .modal-detail-label { font-family: var(--font-en); font-size: 11px; color: var(--text-light); }
+    .modal-detail-val { font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--text-dark); }
+    .modal-detail-val.green { color: var(--green); }
+    .modal-detail-val.red { color: var(--red); }
+    .modal-detail-val.teal { color: var(--teal); }
+
+    /* Modal Action Buttons */
+    .modal-actions { display: flex; gap: 8px; padding: 14px 22px 18px; border-top: 1px solid var(--border); }
+    .modal-action-btn { flex: 1; padding: 9px 14px; border-radius: 8px; border: none; font-family: var(--font-en); font-size: 11.5px; font-weight: 600; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; justify-content: center; gap: 5px; }
+    .modal-action-btn.approve { background: var(--green); color: white; box-shadow: 0 2px 8px rgba(22,163,74,0.24); }
+    .modal-action-btn.approve:hover { background: #15803d; }
+    .modal-action-btn.reject { background: var(--red); color: white; box-shadow: 0 2px 8px rgba(220,38,38,0.24); }
+    .modal-action-btn.reject:hover { background: #b91c1c; }
+    .modal-action-btn.refund { background: var(--coral); color: white; box-shadow: 0 2px 8px rgba(232,92,74,0.24); }
+    .modal-action-btn.refund:hover { background: var(--coral-dark); }
+    .modal-action-btn.export { background: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .modal-action-btn.export:hover { background: var(--teal-hover); }
+
+    /* Date Filter Bar */
+    .date-filter-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .date-filter-bar label { font-family: var(--font-en); font-size: 11px; font-weight: 600; color: var(--text-mid); }
+    .date-filter-bar input[type="date"] { padding: 6px 10px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--bg); font-family: var(--font-en); font-size: 11.5px; color: var(--text-dark); outline: none; }
+    .date-filter-bar input[type="date"]:focus { border-color: var(--teal); }
+    .date-filter-bar .df-sep { font-family: var(--font-en); font-size: 11px; color: var(--text-xlight); }
+
+    /* Clickable row cursor */
+    .data-table.clickable tbody tr { cursor: pointer; }
+
     @media (max-width: 1100px) { .right-col { display: none; } }
     @media (max-width: 780px) { .main-area { margin-left: 0; } .sidebar { transform: translateX(-100%); } }
 
@@ -320,10 +351,10 @@
         <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
         <div><div class="si-label">Overview</div><div class="si-bn">ওভারভিউ</div></div>
       </a>
-      <button class="sb-item" onclick="setNav(this)">
+      <a href="admin.html" class="sb-item">
         <div class="si-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
         <div><div class="si-label">User Management</div><div class="si-bn">ইউজার ব্যবস্থাপনা</div></div>
-      </button>
+      </a>
     </div>
 
     <!-- MODERATION -->
@@ -758,7 +789,7 @@
                 Export
               </button>
             </div>
-            <table class="data-table">
+            <table class="data-table clickable">
               <thead>
                 <tr>
                   <th>Payout ID</th>
@@ -770,7 +801,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-014','Jul 2026','৳42,500','bKash','Processing','Aug 21, 2026','01712-345678','৳4,250','৳38,250','In-Stream Ads: ৳18,500 | Reels Bonus: ৳12,000 | Stars: ৳6,500 | Subs: ৳5,500','Awaiting bank processing')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-014</td>
                   <td>Jul 2026</td>
                   <td style="font-weight:700">৳42,500</td>
@@ -778,7 +809,7 @@
                   <td><span class="status-badge sb-processing"><span class="sb-dot"></span> Processing</span></td>
                   <td style="color:var(--text-light)">Aug 21, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-013','Jun 2026','৳38,200','bKash','Completed','Jul 21, 2026','01712-345678','৳3,820','৳34,380','In-Stream Ads: ৳16,200 | Reels Bonus: ৳10,500 | Stars: ৳5,800 | Subs: ৳5,700','Successfully transferred')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-013</td>
                   <td>Jun 2026</td>
                   <td style="font-weight:700">৳38,200</td>
@@ -786,7 +817,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Jul 21, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-012','May 2026','৳35,800','bKash','Completed','Jun 21, 2026','01712-345678','৳3,580','৳32,220','In-Stream Ads: ৳14,800 | Reels Bonus: ৳9,200 | Stars: ৳6,100 | Subs: ৳5,700','Successfully transferred')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-012</td>
                   <td>May 2026</td>
                   <td style="font-weight:700">৳35,800</td>
@@ -794,7 +825,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Jun 21, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-011','Apr 2026','৳31,500','Nagad','Completed','May 21, 2026','01912-345678','৳3,150','৳28,350','In-Stream Ads: ৳13,200 | Reels Bonus: ৳8,800 | Stars: ৳5,200 | Subs: ৳4,300','Successfully transferred')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-011</td>
                   <td>Apr 2026</td>
                   <td style="font-weight:700">৳31,500</td>
@@ -802,7 +833,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">May 21, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-010','Mar 2026','৳28,900','bKash','Completed','Apr 21, 2026','01712-345678','৳2,890','৳26,010','In-Stream Ads: ৳12,100 | Reels Bonus: ৳7,800 | Stars: ৳4,800 | Subs: ৳4,200','Successfully transferred')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-010</td>
                   <td>Mar 2026</td>
                   <td style="font-weight:700">৳28,900</td>
@@ -810,7 +841,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Apr 21, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-009','Feb 2026','৳25,600','Bank','Completed','Mar 21, 2026','DBBL ****4521','৳2,560','৳23,040','In-Stream Ads: ৳10,800 | Reels Bonus: ৳6,500 | Stars: ৳4,300 | Subs: ৳4,000','Successfully transferred')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-009</td>
                   <td>Feb 2026</td>
                   <td style="font-weight:700">৳25,600</td>
@@ -818,7 +849,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Mar 21, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openPayoutDetail('PAY-2026-008','Jan 2026','৳22,100','bKash','Completed','Feb 21, 2026','01712-345678','৳2,210','৳19,890','In-Stream Ads: ৳9,500 | Reels Bonus: ৳5,800 | Stars: ৳3,800 | Subs: ৳3,000','Successfully transferred')">
                   <td style="font-weight:600;color:var(--teal)">#PAY-2026-008</td>
                   <td>Jan 2026</td>
                   <td style="font-weight:700">৳22,100</td>
@@ -840,6 +871,19 @@
 
         <!-- ═══ TAB: TRANSACTIONS ═══ -->
         <div class="tab-panel" id="tab-transactions">
+          <div class="date-filter-bar">
+            <label>তারিখ পরিসীমা:</label>
+            <input type="date" id="txnFromDate" value="2026-08-01"/>
+            <span class="df-sep">—</span>
+            <input type="date" id="txnToDate" value="2026-08-28"/>
+            <button class="btn-export" style="font-size:10.5px;padding:5px 10px" onclick="filterTransactions()">🔍 Filter</button>
+            <button class="btn-export" style="font-size:10.5px;padding:5px 10px" onclick="resetTxnFilter()">↺ Reset</button>
+            <div style="flex:1"></div>
+            <button class="btn-export" onclick="openExportModal()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Export CSV
+            </button>
+          </div>
           <div class="data-table-card">
             <div class="dtc-header">
               <div>
@@ -861,7 +905,7 @@
                 <input type="text" placeholder="Search transactions..."/>
               </div>
             </div>
-            <table class="data-table">
+            <table class="data-table clickable">
               <thead>
                 <tr>
                   <th>TXN ID</th>
@@ -873,7 +917,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88421','Ad Revenue','In-stream ads — \"বাংলা সিনেমার ইতিহাস\" video','+৳2,450','Completed','Aug 28, 2026','Rafiq Hasan','৳367','55%')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88421</td>
                   <td><span class="rs-tag rs-ads">Ad Revenue</span></td>
                   <td>In-stream ads — "বাংলা সিনেমার ইতিহাস" video</td>
@@ -881,7 +925,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Aug 28, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88420','Stars','Stars from user রাকিব হাসান — Live stream','+৳850','Completed','Aug 28, 2026','রাকিব হাসান','৳127','55%')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88420</td>
                   <td><span class="rs-tag rs-stars">Stars</span></td>
                   <td>Stars from user রাকিব হাসান — Live stream</td>
@@ -889,7 +933,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Aug 28, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88419','Reels Bonus','Reels performance bonus — 50K views milestone','+৳5,200','Completed','Aug 27, 2026','Platform Bonus','৳780','55%')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88419</td>
                   <td><span class="rs-tag rs-reels">Reels Bonus</span></td>
                   <td>Reels performance bonus — 50K views milestone</td>
@@ -897,7 +941,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Aug 27, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88418','Subscription','Monthly subscription — 23 new subscribers','+৳11,500','Completed','Aug 27, 2026','23 Subscribers','৳1,725','55%')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88418</td>
                   <td><span class="rs-tag rs-subs">Subscription</span></td>
                   <td>Monthly subscription — 23 new subscribers</td>
@@ -905,7 +949,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Aug 27, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88417','Ad Revenue','In-stream ads — \"ঢাকা ফুড ট্যুর\" video','+৳1,890','Completed','Aug 26, 2026','Public','৳283','55%')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88417</td>
                   <td><span class="rs-tag rs-ads">Ad Revenue</span></td>
                   <td>In-stream ads — "ঢাকা ফুড ট্যুর" video</td>
@@ -913,7 +957,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Aug 26, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88416','Refund','Ad spend refund — Campaign #AD-4421 cancelled','-৳3,200','Completed','Aug 26, 2026','Campaign #AD-4421','৳0','N/A')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88416</td>
                   <td><span class="rs-tag" style="background:var(--red-pale);color:var(--red)">Refund</span></td>
                   <td>Ad spend refund — Campaign #AD-4421 cancelled</td>
@@ -921,7 +965,7 @@
                   <td><span class="status-badge sb-completed"><span class="sb-dot"></span> Completed</span></td>
                   <td style="color:var(--text-light)">Aug 26, 2026</td>
                 </tr>
-                <tr>
+                <tr onclick="openTxnDetail('TXN-88415','Branded Content','Sponsored post — Pran snacks partnership','+৳15,000','Pending','Aug 25, 2026','Pran Foods','৳2,250','55%')">
                   <td style="font-weight:600;color:var(--teal)">#TXN-88415</td>
                   <td><span class="rs-tag rs-branded">Branded Content</span></td>
                   <td>Sponsored post — Pran snacks partnership</td>
@@ -962,7 +1006,7 @@
               <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Jan 15, 2026</div>
               <div class="pm-card-actions">
                 <button class="pm-card-btn" onclick="openEditMethodModal('bKash','01712-345678','Jolshaa Ltd.')">Edit</button>
-                <button class="pm-card-btn danger" onclick="showToast('Remove bKash?')">Remove</button>
+                <button class="pm-card-btn danger" onclick="openRemoveMethodModal('bKash','01712-345678')">Remove</button>
               </div>
             </div>
             <div class="pm-card">
@@ -971,9 +1015,9 @@
               <div class="pm-card-detail">01912-345678</div>
               <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Mar 22, 2026</div>
               <div class="pm-card-actions">
-                <button class="pm-card-btn" onclick="showToast('Set as default...')">Set Default</button>
+                <button class="pm-card-btn" onclick="openSetDefaultModal('Nagad')">Set Default</button>
                 <button class="pm-card-btn" onclick="openEditMethodModal('Nagad','01912-345678','Jolshaa Ltd.')">Edit</button>
-                <button class="pm-card-btn danger" onclick="showToast('Remove Nagad?')">Remove</button>
+                <button class="pm-card-btn danger" onclick="openRemoveMethodModal('Nagad','01912-345678')">Remove</button>
               </div>
             </div>
             <div class="pm-card">
@@ -982,9 +1026,9 @@
               <div class="pm-card-detail">DBBL — ****4521</div>
               <div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: May 10, 2026</div>
               <div class="pm-card-actions">
-                <button class="pm-card-btn" onclick="showToast('Set as default...')">Set Default</button>
+                <button class="pm-card-btn" onclick="openSetDefaultModal('Bank Transfer')">Set Default</button>
                 <button class="pm-card-btn" onclick="openEditMethodModal('Bank Transfer','DBBL — ****4521','Jolshaa Ltd.')">Edit</button>
-                <button class="pm-card-btn danger" onclick="showToast('Remove bank?')">Remove</button>
+                <button class="pm-card-btn danger" onclick="openRemoveMethodModal('Bank Transfer','DBBL ****4521')">Remove</button>
               </div>
             </div>
           </div>
@@ -1315,6 +1359,234 @@
     </div>
   </div>
 
+  <!-- ═══ TRANSACTION DETAIL MODAL ═══ -->
+  <div class="modal-overlay" id="txnDetailModal">
+    <div class="modal-box" style="width:480px">
+      <div class="modal-hdr">
+        <div>
+          <h3 id="txnDetailTitle">Transaction Detail</h3>
+          <div class="modal-hdr-bn">লেনদেনের বিস্তারিত</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('txnDetailModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-detail-row"><span class="modal-detail-label">Transaction ID</span><span class="modal-detail-val teal" id="txnId">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Type / ধরন</span><span class="modal-detail-val" id="txnType">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Description</span><span class="modal-detail-val" id="txnDesc">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Amount / পরিমাণ</span><span class="modal-detail-val green" id="txnAmount">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Status / স্ট্যাটাস</span><span id="txnStatus">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Date / তারিখ</span><span class="modal-detail-val" id="txnDate">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Source / উৎস</span><span class="modal-detail-val" id="txnSource">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Platform Fee / প্ল্যাটফর্ম ফি</span><span class="modal-detail-val red" id="txnFee">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Platform Fee Rate</span><span class="modal-detail-val" id="txnFeeRate">—</span></div>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-action-btn refund" onclick="closeModal('txnDetailModal');openRefundModal()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          Issue Refund
+        </button>
+        <button class="modal-action-btn export" onclick="closeModal('txnDetailModal');showToast('Receipt downloaded!')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Receipt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ PAYOUT DETAIL MODAL ═══ -->
+  <div class="modal-overlay" id="payoutDetailModal">
+    <div class="modal-box" style="width:500px">
+      <div class="modal-hdr">
+        <div>
+          <h3 id="payoutDetailTitle">Payout Detail</h3>
+          <div class="modal-hdr-bn">পরিশোধের বিস্তারিত</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('payoutDetailModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-detail-row"><span class="modal-detail-label">Payout ID</span><span class="modal-detail-val teal" id="payoutId">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Period / পিরিয়ড</span><span class="modal-detail-val" id="payoutPeriod">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Gross Amount</span><span class="modal-detail-val" id="payoutGross">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Method / পদ্ধতি</span><span id="payoutMethod">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Account</span><span class="modal-detail-val" id="payoutAccount">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Status / স্ট্যাটাস</span><span id="payoutStatus">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Date / তারিখ</span><span class="modal-detail-val" id="payoutDate">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Platform Fee (10%)</span><span class="modal-detail-val red" id="payoutFee">—</span></div>
+        <div class="modal-detail-row"><span class="modal-detail-label">Net Payout</span><span class="modal-detail-val green" id="payoutNet" style="font-size:14px">—</span></div>
+        <div style="margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--border)">
+          <div style="font-family:var(--font-en);font-size:11px;font-weight:600;color:var(--text-dark);margin-bottom:6px">Revenue Breakdown:</div>
+          <div style="font-family:var(--font-en);font-size:11px;color:var(--text-mid);line-height:1.6" id="payoutBreakdown">—</div>
+        </div>
+        <div class="modal-detail-row" style="margin-top:8px"><span class="modal-detail-label">Notes</span><span class="modal-detail-val" id="payoutNotes" style="font-size:11px">—</span></div>
+      </div>
+      <div class="modal-actions" id="payoutActions" style="display:none">
+        <button class="modal-action-btn approve" onclick="approvePayout()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Approve Payout
+        </button>
+        <button class="modal-action-btn reject" onclick="rejectPayout()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Reject
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REFUND MODAL ═══ -->
+  <div class="modal-overlay" id="refundModal">
+    <div class="modal-box" style="width:440px">
+      <div class="modal-hdr">
+        <div>
+          <h3>Issue Refund</h3>
+          <div class="modal-hdr-bn">রিফান্ড প্রদান করুন</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('refundModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Transaction ID <span class="label-bn">লেনদেন আইডি</span></label>
+          <input type="text" id="refundTxnId" readonly style="background:var(--bg-dark);color:var(--text-light)">
+        </div>
+        <div class="form-group">
+          <label>Refund Amount (৳) <span class="label-bn">রিফান্ড পরিমাণ</span></label>
+          <input type="number" id="refundAmount" placeholder="0.00" min="0">
+        </div>
+        <div class="form-group">
+          <label>Reason / কারণ</label>
+          <select id="refundReason">
+            <option value="">Select reason...</option>
+            <option>Duplicate charge</option>
+            <option>Content removed by user</option>
+            <option>Policy violation</option>
+            <option>Customer request</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Notes / নোট</label>
+          <input type="text" id="refundNotes" placeholder="Additional notes (optional)">
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal('refundModal')">Cancel</button>
+        <button class="btn-submit" style="background:var(--coral)" onclick="submitRefund()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/></svg>
+          Process Refund
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ REMOVE PAYMENT METHOD MODAL ═══ -->
+  <div class="modal-overlay" id="removeMethodModal">
+    <div class="modal-box" style="width:400px">
+      <div class="modal-hdr">
+        <div>
+          <h3>Remove Payment Method</h3>
+          <div class="modal-hdr-bn">পেমেন্ট পদ্ধতি মুছুন</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('removeMethodModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:24px 22px">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--red-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+        </div>
+        <div style="font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px" id="removeMethodTitle">Remove this payment method?</div>
+        <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.5">আপনি কি নিশ্চিত এই পেমেন্ট পদ্ধতিটি মুছে ফেলতে চান? এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।</div>
+      </div>
+      <div class="modal-footer" style="justify-content:center">
+        <button class="btn-cancel" onclick="closeModal('removeMethodModal')">Cancel</button>
+        <button class="btn-submit" style="background:var(--red)" onclick="confirmRemoveMethod()">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SET DEFAULT METHOD MODAL ═══ -->
+  <div class="modal-overlay" id="setDefaultModal">
+    <div class="modal-box" style="width:400px">
+      <div class="modal-hdr">
+        <div>
+          <h3>Set as Default</h3>
+          <div class="modal-hdr-bn">ডিফল্ট হিসাবে সেট করুন</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('setDefaultModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:24px 22px">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 14px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div style="font-family:var(--font-en);font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px" id="setDefaultTitle">Set as default?</div>
+        <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-light);line-height:1.5">এই পেমেন্ট পদ্ধতিটি ডিফল্ট হিসাবে সেট করা হবে। পরবর্তী সব পরিশোধ এই পদ্ধতিতে পাঠানো হবে।</div>
+      </div>
+      <div class="modal-footer" style="justify-content:center">
+        <button class="btn-cancel" onclick="closeModal('setDefaultModal')">Cancel</button>
+        <button class="btn-submit" onclick="confirmSetDefault()">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ EXPORT MODAL ═══ -->
+  <div class="modal-overlay" id="exportModal">
+    <div class="modal-box" style="width:440px">
+      <div class="modal-hdr">
+        <div>
+          <h3>Export Transactions</h3>
+          <div class="modal-hdr-bn">লেনদেন এক্সপোর্ট করুন</div>
+        </div>
+        <button class="modal-close" onclick="closeModal('exportModal')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>From Date <span class="label-bn">শুরুর তারিখ</span></label>
+          <input type="date" id="exportFrom" value="2026-01-01">
+        </div>
+        <div class="form-group">
+          <label>To Date <span class="label-bn">শেষ তারিখ</span></label>
+          <input type="date" id="exportTo" value="2026-08-28">
+        </div>
+        <div class="form-group">
+          <label>Format / ফরম্যাট</label>
+          <select id="exportFormat">
+            <option value="csv">CSV (.csv)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="pdf">PDF (.pdf)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Filter by Type</label>
+          <select id="exportType">
+            <option value="all">All Types</option>
+            <option value="ads">Ad Revenue</option>
+            <option value="stars">Stars</option>
+            <option value="reels">Reels Bonus</option>
+            <option value="subs">Subscriptions</option>
+            <option value="branded">Branded Content</option>
+            <option value="refund">Refunds</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-cancel" onclick="closeModal('exportModal')">Cancel</button>
+        <button class="btn-submit" onclick="doExport()">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round" style="margin-right:4px;vertical-align:-1px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" style="position:fixed;bottom:24px;right:24px;background:var(--sidebar-bg);color:white;padding:10px 18px;border-radius:10px;font-family:var(--font-en);font-size:12px;font-weight:600;box-shadow:var(--shadow-md);z-index:9999;display:none;animation:slideUp .3s"></div>
 
@@ -1339,13 +1611,154 @@
       setTimeout(function() { t.style.display = 'none'; }, 2500);
     }
 
+    // ═══ MODAL HELPERS ═══
+    function openModal(id) { document.getElementById(id).classList.add('show'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    // Close modals on overlay click
+    document.querySelectorAll('.modal-overlay').forEach(function(overlay) {
+      overlay.addEventListener('click', function(e) {
+        if (e.target === this) this.classList.remove('show');
+      });
+    });
+
+    // ═══ TRANSACTION DETAIL ═══
+    function openTxnDetail(id, type, desc, amount, status, date, source, fee, feeRate) {
+      document.getElementById('txnDetailTitle').textContent = '#' + id + ' — Detail';
+      document.getElementById('txnId').textContent = '#' + id;
+      document.getElementById('txnType').textContent = type;
+      document.getElementById('txnDesc').textContent = desc;
+      var amountEl = document.getElementById('txnAmount');
+      amountEl.textContent = amount;
+      amountEl.className = 'modal-detail-val ' + (amount.indexOf('-') === 0 ? 'red' : 'green');
+      var statusClass = status === 'Completed' ? 'sb-completed' : status === 'Pending' ? 'sb-pending' : 'sb-processing';
+      document.getElementById('txnStatus').innerHTML = '<span class="status-badge ' + statusClass + '"><span class="sb-dot"></span> ' + status + '</span>';
+      document.getElementById('txnDate').textContent = date;
+      document.getElementById('txnSource').textContent = source;
+      document.getElementById('txnFee').textContent = fee;
+      document.getElementById('txnFeeRate').textContent = feeRate;
+      openModal('txnDetailModal');
+    }
+
+    // ═══ PAYOUT DETAIL ═══
+    var currentPayoutId = null;
+    function openPayoutDetail(id, period, amount, method, status, date, account, fee, net, breakdown, notes) {
+      currentPayoutId = id;
+      document.getElementById('payoutDetailTitle').textContent = '#' + id + ' — Payout Detail';
+      document.getElementById('payoutId').textContent = '#' + id;
+      document.getElementById('payoutPeriod').textContent = period;
+      document.getElementById('payoutGross').textContent = amount;
+      var methodClass = method === 'bKash' ? 'pm-bkash' : method === 'Nagad' ? 'pm-nagad' : 'pm-bank';
+      document.getElementById('payoutMethod').innerHTML = '<span class="pm-tag ' + methodClass + '">' + method + '</span>';
+      document.getElementById('payoutAccount').textContent = account;
+      var statusClass = status === 'Completed' ? 'sb-completed' : status === 'Processing' ? 'sb-processing' : status === 'Pending' ? 'sb-pending' : 'sb-failed';
+      document.getElementById('payoutStatus').innerHTML = '<span class="status-badge ' + statusClass + '"><span class="sb-dot"></span> ' + status + '</span>';
+      document.getElementById('payoutDate').textContent = date;
+      document.getElementById('payoutFee').textContent = fee;
+      document.getElementById('payoutNet').textContent = net;
+      document.getElementById('payoutBreakdown').textContent = breakdown;
+      document.getElementById('payoutNotes').textContent = notes;
+      var actionsEl = document.getElementById('payoutActions');
+      actionsEl.style.display = status === 'Processing' ? 'flex' : 'none';
+      openModal('payoutDetailModal');
+    }
+
+    function approvePayout() {
+      closeModal('payoutDetailModal');
+      showToast('Payout ' + currentPayoutId + ' approved! Processing...');
+      currentPayoutId = null;
+    }
+
+    function rejectPayout() {
+      closeModal('payoutDetailModal');
+      showToast('Payout ' + currentPayoutId + ' rejected.');
+      currentPayoutId = null;
+    }
+
+    // ═══ REFUND ═══
+    function openRefundModal() {
+      document.getElementById('refundTxnId').value = '';
+      document.getElementById('refundAmount').value = '';
+      document.getElementById('refundReason').value = '';
+      document.getElementById('refundNotes').value = '';
+      openModal('refundModal');
+    }
+
+    function submitRefund() {
+      var amount = document.getElementById('refundAmount').value.trim();
+      var reason = document.getElementById('refundReason').value;
+      if (!amount || parseFloat(amount) <= 0) { showToast('Please enter a valid refund amount'); return; }
+      if (!reason) { showToast('Please select a reason'); return; }
+      closeModal('refundModal');
+      showToast('Refund of ৳' + amount + ' processed successfully!');
+    }
+
+    // ═══ REMOVE PAYMENT METHOD ═══
+    var pendingRemoveMethod = null;
+    function openRemoveMethodModal(type, account) {
+      pendingRemoveMethod = { type: type, account: account };
+      document.getElementById('removeMethodTitle').textContent = 'Remove ' + type + '?';
+      openModal('removeMethodModal');
+    }
+
+    function confirmRemoveMethod() {
+      closeModal('removeMethodModal');
+      if (pendingRemoveMethod) {
+        showToast(pendingRemoveMethod.type + ' removed successfully!');
+        pendingRemoveMethod = null;
+      }
+    }
+
+    // ═══ SET DEFAULT METHOD ═══
+    var pendingDefaultMethod = null;
+    function openSetDefaultModal(type) {
+      pendingDefaultMethod = type;
+      document.getElementById('setDefaultTitle').textContent = 'Set ' + type + ' as default?';
+      openModal('setDefaultModal');
+    }
+
+    function confirmSetDefault() {
+      closeModal('setDefaultModal');
+      if (pendingDefaultMethod) {
+        showToast(pendingDefaultMethod + ' set as default payment method!');
+        pendingDefaultMethod = null;
+      }
+    }
+
+    // ═══ EXPORT ═══
+    function openExportModal() {
+      openModal('exportModal');
+    }
+
+    function doExport() {
+      var from = document.getElementById('exportFrom').value;
+      var to = document.getElementById('exportTo').value;
+      var format = document.getElementById('exportFormat').value;
+      var type = document.getElementById('exportType').value;
+      closeModal('exportModal');
+      showToast('Exporting ' + (type === 'all' ? 'all' : type) + ' transactions (' + format.toUpperCase() + ') from ' + from + ' to ' + to + '...');
+    }
+
+    // ═══ DATE FILTER ═══
+    function filterTransactions() {
+      var from = document.getElementById('txnFromDate').value;
+      var to = document.getElementById('txnToDate').value;
+      showToast('Filtering transactions from ' + from + ' to ' + to);
+    }
+
+    function resetTxnFilter() {
+      document.getElementById('txnFromDate').value = '2026-08-01';
+      document.getElementById('txnToDate').value = '2026-08-28';
+      showToast('Filter reset — showing all transactions');
+    }
+
     // ═══ ADD PAYMENT METHOD MODAL ═══
     function openAddMethodModal() {
-      document.getElementById('addMethodModal').classList.add('show');
+      openModal('addMethodModal');
     }
 
     function closeAddMethodModal() {
-      document.getElementById('addMethodModal').classList.remove('show');
+      closeModal('addMethodModal');
       document.getElementById('methodType').value = 'bKash';
       document.getElementById('methodAccount').value = '';
       document.getElementById('methodHolder').value = '';
@@ -1371,9 +1784,9 @@
         '<div class="pm-card-detail">' + formattedAccount + '</div>' +
         '<div class="pm-card-detail" style="color:var(--text-xlight);font-size:10px">Added: Just now</div>' +
         '<div class="pm-card-actions">' +
-        '<button class="pm-card-btn" onclick="showToast(\'Set as default...\')">Set Default</button>' +
+        '<button class="pm-card-btn" onclick="openSetDefaultModal(\'' + type + '\')">Set Default</button>' +
         '<button class="pm-card-btn" onclick="openEditMethodModal(\'' + type + '\',\'' + formattedAccount + '\',\'' + holder + '\')">Edit</button>' +
-        '<button class="pm-card-btn danger" onclick="showToast(\'Remove ' + type + '?\')">Remove</button>' +
+        '<button class="pm-card-btn danger" onclick="openRemoveMethodModal(\'' + type + '\',\'' + formattedAccount + '\')">Remove</button>' +
         '</div>';
 
       pmGrid.appendChild(newCard);
@@ -1389,11 +1802,11 @@
       document.getElementById('editMethodType').value = type;
       document.getElementById('editMethodAccount').value = account;
       document.getElementById('editMethodHolder').value = holder;
-      document.getElementById('editMethodModal').classList.add('show');
+      openModal('editMethodModal');
     }
 
     function closeEditMethodModal() {
-      document.getElementById('editMethodModal').classList.remove('show');
+      closeModal('editMethodModal');
       currentEditMethod = null;
     }
 
@@ -1408,14 +1821,6 @@
       closeEditMethodModal();
       showToast('পেমেন্ট পদ্ধতি আপডেট হয়েছে: ' + methodType);
     }
-
-    // Close modals on overlay click
-    document.getElementById('addMethodModal').addEventListener('click', function(e) {
-      if (e.target === this) closeAddMethodModal();
-    });
-    document.getElementById('editMethodModal').addEventListener('click', function(e) {
-      if (e.target === this) closeEditMethodModal();
-    });
   </script>
 </body>
 </html>

@@ -641,6 +641,227 @@
       .nav-search { max-width: 140px; }
       .chat-input-bar { padding: 8px 10px; }
     }
+
+    /* ===================== SHOW TOAST ===================== */
+    .toast-msg {
+      position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%);
+      background: var(--teal); color: white; padding: 10px 22px; border-radius: 10px;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 600;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.22); z-index: 9999;
+      animation: toastIn 0.25s ease;
+    }
+    @keyframes toastIn { from { opacity: 0; transform: translateX(-50%) translateY(12px); } to { opacity: 1; transform: translateX(-50%) translateY(0); } }
+
+    /* ===================== GROUP CHAT CREATION MODAL ===================== */
+    .group-create-modal {
+      display: none; position: fixed; inset: 0; z-index: 600;
+      align-items: center; justify-content: center;
+    }
+    .group-create-modal.open { display: flex; }
+    .gcm-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+    .gcm-content {
+      position: relative; width: 100%; max-width: 480px; max-height: 85vh;
+      background: var(--card-bg); border-radius: var(--radius-md);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.2); overflow-y: auto; z-index: 1;
+    }
+    .gcm-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 20px; border-bottom: 1px solid var(--border-light);
+      position: sticky; top: 0; background: var(--card-bg); z-index: 2;
+    }
+    .gcm-title { font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: var(--text-dark); }
+    .gcm-close {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: var(--off-white); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; color: var(--text-mid);
+    }
+    .gcm-close:hover { background: var(--border); }
+    .gcm-body { padding: 18px 20px; }
+    .gcm-field { margin-bottom: 14px; }
+    .gcm-label { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; display: block; }
+    .gcm-input {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: var(--font-bn); font-size: 14px;
+      color: var(--text-dark); background: var(--off-white); outline: none;
+    }
+    .gcm-input:focus { border-color: var(--teal); background: white; }
+    .gcm-member-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .gcm-member {
+      display: flex; align-items: center; gap: 6px; padding: 5px 10px;
+      background: var(--teal-pale); border-radius: 20px; font-family: var(--font-bn);
+      font-size: 12px; color: var(--teal); font-weight: 600;
+    }
+    .gcm-member-remove { cursor: pointer; opacity: 0.6; }
+    .gcm-member-remove:hover { opacity: 1; }
+    .gcm-contacts { max-height: 200px; overflow-y: auto; border: 1px solid var(--border-light); border-radius: 10px; }
+    .gcm-contact {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+      cursor: pointer; transition: background 0.12s;
+    }
+    .gcm-contact:hover { background: var(--off-white); }
+    .gcm-contact-av {
+      width: 32px; height: 32px; border-radius: 50%; display: flex;
+      align-items: center; justify-content: center; font-family: var(--font-bn);
+      font-size: 13px; font-weight: 700; color: white; flex-shrink: 0;
+    }
+    .gcm-contact-name { font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); flex: 1; }
+    .gcm-contact-check { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .gcm-contact.selected .gcm-contact-check { background: var(--teal); border-color: var(--teal); color: white; font-size: 10px; }
+    .gcm-footer {
+      padding: 14px 20px; border-top: 1px solid var(--border-light);
+      display: flex; justify-content: flex-end; position: sticky; bottom: 0; background: var(--card-bg);
+    }
+    .gcm-create {
+      padding: 10px 22px; border-radius: 10px; border: none;
+      background: var(--teal); color: white; font-family: var(--font-bn);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .gcm-create:hover { background: var(--teal-hover); }
+
+    /* ===================== CHAT THEMES ===================== */
+    .chat-theme-panel {
+      display: none; position: absolute; bottom: 70px; left: 50%; transform: translateX(-50%);
+      background: var(--card-bg); border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15); padding: 14px; z-index: 100; width: 280px;
+    }
+    .chat-theme-panel.open { display: block; }
+    .ctp-title { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .ctp-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .ctp-swatch {
+      width: 36px; height: 36px; border-radius: 50%; cursor: pointer;
+      border: 2.5px solid transparent; transition: all 0.15s;
+    }
+    .ctp-swatch:hover { transform: scale(1.12); }
+    .ctp-swatch.active { border-color: var(--text-dark); box-shadow: 0 0 0 2px var(--card-bg); }
+    .ctp-bg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .ctp-bg {
+      width: 100%; aspect-ratio: 1.5; border-radius: 8px; cursor: pointer;
+      border: 2px solid transparent; transition: all 0.15s;
+    }
+    .ctp-bg:hover { transform: scale(1.05); }
+    .ctp-bg.active { border-color: var(--teal); box-shadow: 0 0 0 2px var(--card-bg); }
+
+    /* ===================== MESSAGE REACTIONS ===================== */
+    .reaction-picker {
+      display: none; position: absolute; bottom: calc(100% + 6px);
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: 24px; padding: 6px 10px; box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+      z-index: 50; flex-direction: row; gap: 2px;
+    }
+    .reaction-picker.open { display: flex; }
+    .reaction-picker.received { left: 0; }
+    .reaction-picker.sent { right: 0; }
+    .rx-pick-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none;
+      background: transparent; font-size: 20px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s;
+    }
+    .rx-pick-btn:hover { transform: scale(1.3) translateY(-3px); background: var(--off-white); border-radius: 50%; }
+
+    /* ===================== VOICE RECORDING ===================== */
+    .voice-recording-bar {
+      display: none; align-items: center; gap: 10px; padding: 10px 16px;
+      background: rgba(232,92,74,0.08); border-radius: 12px; margin: 0 8px;
+    }
+    .voice-recording-bar.active { display: flex; }
+    .vr-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--coral); animation: vrPulse 1s ease infinite; }
+    @keyframes vrPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+    .vr-timer { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--coral); min-width: 40px; }
+    .vr-waveform { flex: 1; display: flex; align-items: center; gap: 2px; height: 28px; }
+    .vr-wave-bar { width: 3px; border-radius: 2px; background: var(--coral); animation: vrWave 0.6s ease infinite alternate; }
+    @keyframes vrWave { from { height: 4px; } to { height: 24px; } }
+    .vr-cancel { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); background: none; border: none; cursor: pointer; }
+    .vr-send { width: 36px; height: 36px; border-radius: 50%; border: none; background: var(--coral); color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+
+    /* ===================== GIF / STICKER PICKER ===================== */
+    .gif-sticker-picker {
+      display: none; position: absolute; bottom: 70px; left: 8px;
+      width: 320px; height: 360px; background: var(--card-bg);
+      border: 1px solid var(--border-light); border-radius: var(--radius-md);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15); z-index: 100;
+      flex-direction: column; overflow: hidden;
+    }
+    .gif-sticker-picker.open { display: flex; }
+    .gsp-tabs {
+      display: flex; border-bottom: 1px solid var(--border-light); padding: 0 4px;
+    }
+    .gsp-tab {
+      flex: 1; padding: 10px 8px; border: none; background: transparent;
+      font-family: var(--font-bn); font-size: 13px; font-weight: 600;
+      color: var(--text-light); cursor: pointer; text-align: center;
+      border-bottom: 2px solid transparent; transition: all 0.15s;
+    }
+    .gsp-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+    .gsp-search {
+      padding: 8px 10px; border-bottom: 1px solid var(--border-light);
+    }
+    .gsp-search input {
+      width: 100%; padding: 8px 12px; border: 1px solid var(--border);
+      border-radius: 20px; font-size: 12px; font-family: var(--font-bn);
+      outline: none; background: var(--off-white);
+    }
+    .gsp-search input:focus { border-color: var(--teal); background: white; }
+    .gsp-grid {
+      flex: 1; overflow-y: auto; padding: 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    }
+    .gsp-item {
+      aspect-ratio: 1; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; transition: transform 0.15s; border: 1px solid var(--border-light);
+    }
+    .gsp-item:hover { transform: scale(1.08); box-shadow: var(--shadow-sm); }
+    .gsp-item-sticker { font-size: 42px; border: none; background: transparent; }
+
+    /* ===================== DISAPPEARING MODE ===================== */
+    .vanish-toggle {
+      display: flex; align-items: center; gap: 8px; padding: 8px 14px;
+      background: var(--off-white); border-radius: 10px; cursor: pointer;
+      border: 1px solid var(--border-light); transition: all 0.15s;
+    }
+    .vanish-toggle:hover { border-color: var(--teal); }
+    .vanish-toggle.active { background: var(--teal-pale); border-color: var(--teal); }
+    .vanish-toggle-label { font-family: var(--font-bn); font-size: 12px; color: var(--text-dark); flex: 1; }
+    .vanish-toggle-sub { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .vanish-switch {
+      width: 36px; height: 20px; border-radius: 10px; background: var(--border);
+      position: relative; transition: background 0.2s; flex-shrink: 0;
+    }
+    .vanish-switch::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 16px; height: 16px; border-radius: 50%; background: white;
+      box-shadow: var(--shadow-xs); transition: transform 0.2s;
+    }
+    .vanish-toggle.active .vanish-switch { background: var(--teal); }
+    .vanish-toggle.active .vanish-switch::after { transform: translateX(16px); }
+    .vanish-badge {
+      display: none; align-items: center; gap: 4px; padding: 4px 10px;
+      background: rgba(232,92,74,0.1); border-radius: 20px; margin: 0 12px 6px;
+      font-family: var(--font-bn); font-size: 11px; color: var(--coral); font-weight: 600;
+    }
+    .vanish-badge.show { display: flex; }
+
+    /* ── Dark Mode ── */
+    [data-theme="dark"] {
+      --off-white:  #1a1a1a;
+      --warm-white: #222;
+      --card-bg:    #2a2a2a;
+      --text-dark:  #e8e8e8;
+      --text-mid:   #b0b0b0;
+      --text-light: #777;
+      --text-xlight:#555;
+      --border:     #444;
+      --border-light:#3a3a3a;
+      --shadow-xs:  0 1px 3px rgba(0,0,0,0.3);
+      --shadow-sm:  0 1px 6px rgba(0,0,0,0.4);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+    }
+    [data-theme="dark"] body { background: var(--off-white); }
+    [data-theme="dark"] .navbar { background: var(--card-bg); border-color: var(--border); }
+    [data-theme="dark"] input, [data-theme="dark"] textarea { background: var(--off-white); color: var(--text-dark); border-color: var(--border); }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #555; }
   </style>
 </head>
 <body>
@@ -702,7 +923,7 @@
         <span class="conv-title-bn">মেসেজ</span>
         <span class="conv-title-en">Messages</span>
       </div>
-      <button class="new-msg-btn" aria-label="নতুন বার্তা / New Message">
+      <button class="new-msg-btn" onclick="openGroupCreateModal()" aria-label="নতুন বার্তা / New Message">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
       </button>
     </div>
@@ -981,6 +1202,12 @@
       </div>
     </div>
 
+    <!-- Vanish Mode Badge -->
+    <div class="vanish-badge" id="vanishBadge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+      মুছে যাওয়া মোড চালু · Vanish mode on
+    </div>
+
     <!-- Pinned message bar -->
     <div class="pinned-bar" role="note" aria-label="Pinned message">
       <span class="pinned-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
@@ -1174,10 +1401,26 @@
       </div>
 
       <div class="input-row">
-        <!-- Emoji -->
-        <button class="input-side-btn" aria-label="ইমোজি / Emoji">
+        <!-- Emoji / GIF / Sticker -->
+        <button class="input-side-btn" onclick="toggleGifStickerPicker()" aria-label="ইমোজি / Emoji">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
         </button>
+
+        <!-- Chat Theme -->
+        <button class="input-side-btn" onclick="toggleChatThemePanel()" aria-label="থিম / Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 011.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+        </button>
+
+        <!-- Voice Recording Bar -->
+        <div class="voice-recording-bar" id="voiceRecBar">
+          <div class="vr-dot"></div>
+          <span class="vr-timer" id="vrTimer">0:00</span>
+          <div class="vr-waveform" id="vrWaveform"></div>
+          <button class="vr-cancel" onclick="cancelVoiceRec()">বাতিল</button>
+          <button class="vr-send" onclick="sendVoiceMsg()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
 
         <!-- Attach -->
         <button class="input-side-btn" id="attachBtn" onclick="toggleAttach()" aria-label="সংযুক্তি / Attachment">
@@ -1284,6 +1527,20 @@
         </div>
       </div>
       <button class="toggle-switch" id="muteToggle" onclick="this.classList.toggle('on')" aria-label="Mute toggle"></button>
+    </div>
+
+    <!-- Vanish Mode Toggle -->
+    <div class="vanish-toggle" id="vanishToggle" onclick="toggleVanishMode()">
+      <div class="info-action-left">
+        <div class="info-action-icon" style="background:rgba(232,92,74,0.1);color:var(--coral);">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.85 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </div>
+        <div>
+          <div class="vanish-toggle-label">মুছে যাওয়া মোড · Disappearing</div>
+          <div class="vanish-toggle-sub">Messages vanish after seen</div>
+        </div>
+      </div>
+      <div class="vanish-switch"></div>
     </div>
 
     <div class="info-action" role="button" tabindex="0" aria-label="প্রোফাইল দেখুন — View Profile">
@@ -1406,6 +1663,109 @@
       </button>
       <span class="call-btn-label">গ্রহণ করুন · Accept</span>
     </div>
+  </div>
+</div>
+
+<!-- ========================= GROUP CHAT CREATION MODAL ========================= -->
+<div class="group-create-modal" id="groupCreateModal" role="dialog" aria-modal="true" aria-label="Create group chat">
+  <div class="gcm-overlay" onclick="closeGroupCreateModal()"></div>
+  <div class="gcm-content">
+    <div class="gcm-header">
+      <div class="gcm-title">নতুন গ্রুপ তৈরি · Create Group</div>
+      <button class="gcm-close" onclick="closeGroupCreateModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="gcm-body">
+      <div class="gcm-field">
+        <label class="gcm-label">গ্রুপের নাম · Group Name</label>
+        <input type="text" class="gcm-input" id="groupNameInput" placeholder="যেমন: পরিবার গ্রুপ, বন্ধুদল..." />
+      </div>
+      <div class="gcm-field">
+        <label class="gcm-label">সদস্য যোগ করুন · Add Members</label>
+        <input type="text" class="gcm-input" id="gcmSearchInput" placeholder="খুঁজুন... / Search contacts" oninput="filterGcmContacts(this)" />
+        <div class="gcm-member-list" id="gcmMemberList"></div>
+      </div>
+      <div class="gcm-contacts" id="gcmContacts">
+        <div class="gcm-contact" onclick="toggleGcmContact(this)" data-name="রাহেলা বেগম" data-initial="র">
+          <div class="gcm-contact-av" style="background:linear-gradient(135deg,#f97316,#dc2626);">র</div>
+          <div class="gcm-contact-name">রাহেলা বেগম</div>
+          <div class="gcm-contact-check"></div>
+        </div>
+        <div class="gcm-contact" onclick="toggleGcmContact(this)" data-name="করিম উদ্দিন" data-initial="ক">
+          <div class="gcm-contact-av" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">ক</div>
+          <div class="gcm-contact-name">করিম উদ্দিন</div>
+          <div class="gcm-contact-check"></div>
+        </div>
+        <div class="gcm-contact" onclick="toggleGcmContact(this)" data-name="তানভীর রহমান" data-initial="ত">
+          <div class="gcm-contact-av" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">ত</div>
+          <div class="gcm-contact-name">তানভীর রহমান</div>
+          <div class="gcm-contact-check"></div>
+        </div>
+        <div class="gcm-contact" onclick="toggleGcmContact(this)" data-name="সামিয়া আক্তার" data-initial="স">
+          <div class="gcm-contact-av" style="background:linear-gradient(135deg,#ec4899,#db2777);">স</div>
+          <div class="gcm-contact-name">সামিয়া আক্তার</div>
+          <div class="gcm-contact-check"></div>
+        </div>
+        <div class="gcm-contact" onclick="toggleGcmContact(this)" data-name="নাবিলা হোসেন" data-initial="না">
+          <div class="gcm-contact-av" style="background:linear-gradient(135deg,#f59e0b,#d97706);">না</div>
+          <div class="gcm-contact-name">নাবিলা হোসেন</div>
+          <div class="gcm-contact-check"></div>
+        </div>
+        <div class="gcm-contact" onclick="toggleGcmContact(this)" data-name="ফারহান হাসান" data-initial="ফ">
+          <div class="gcm-contact-av" style="background:linear-gradient(135deg,#10b981,#059669);">ফ</div>
+          <div class="gcm-contact-name">ফারহান হাসান</div>
+          <div class="gcm-contact-check"></div>
+        </div>
+      </div>
+    </div>
+    <div class="gcm-footer">
+      <button class="gcm-create" onclick="createGroupChat()">তৈরি করুন · Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========================= GIF / STICKER PICKER ========================= -->
+<div class="gif-sticker-picker" id="gifStickerPicker">
+  <div class="gsp-tabs">
+    <button class="gsp-tab active" onclick="switchGspTab('gif', this)">GIF</button>
+    <button class="gsp-tab" onclick="switchGspTab('sticker', this)">স্টিকার</button>
+    <button class="gsp-tab" onclick="switchGspTab('emoji', this)">ইমোজি</button>
+  </div>
+  <div class="gsp-search">
+    <input type="text" placeholder="খুঁজুন... / Search" />
+  </div>
+  <div class="gsp-grid" id="gspGrid">
+    <div class="gsp-item" onclick="sendGif('😂', 'Haha')">😂</div>
+    <div class="gsp-item" onclick="sendGif('❤️', 'Love')">❤️</div>
+    <div class="gsp-item" onclick="sendGif('🔥', 'Fire')">🔥</div>
+    <div class="gsp-item" onclick="sendGif('👍', 'Thumbs up')">👍</div>
+    <div class="gsp-item" onclick="sendGif('🎉', 'Party')">🎉</div>
+    <div class="gsp-item" onclick="sendGif('😱', 'Shocked')">😱</div>
+    <div class="gsp-item" onclick="sendGif('😢', 'Sad')">😢</div>
+    <div class="gsp-item" onclick="sendGif('🙏', 'Pray')">🙏</div>
+    <div class="gsp-item" onclick="sendGif('💪', 'Strong')">💪</div>
+    <div class="gsp-item" onclick="sendGif('🌟', 'Star')">🌟</div>
+    <div class="gsp-item" onclick="sendGif('🎵', 'Music')">🎵</div>
+    <div class="gsp-item" onclick="sendGif('🌊', 'Wave')">🌊</div>
+  </div>
+</div>
+
+<!-- ========================= CHAT THEME PANEL ========================= -->
+<div class="chat-theme-panel" id="chatThemePanel">
+  <div class="ctp-title">চ্যাট থিম · Chat Theme</div>
+  <div class="ctp-grid">
+    <div class="ctp-swatch active" style="background:linear-gradient(145deg,#1d7a66,#1B6B5A);" onclick="setChatTheme(this, '#1B6B5A', '#1d7a66')"></div>
+    <div class="ctp-swatch" style="background:linear-gradient(145deg,#e85c4a,#ff7e5f);" onclick="setChatTheme(this, '#E85C4A', '#e85c4a')"></div>
+    <div class="ctp-swatch" style="background:linear-gradient(145deg,#8b5cf6,#a78bfa);" onclick="setChatTheme(this, '#8b5cf6', '#8b5cf6')"></div>
+    <div class="ctp-swatch" style="background:linear-gradient(145deg,#2563eb,#60a5fa);" onclick="setChatTheme(this, '#2563eb', '#2563eb')"></div>
+    <div class="ctp-swatch" style="background:linear-gradient(145deg,#ec4899,#f472b6);" onclick="setChatTheme(this, '#ec4899', '#ec4899')"></div>
+    <div class="ctp-swatch" style="background:linear-gradient(145deg,#f59e0b,#fbbf24);" onclick="setChatTheme(this, '#f59e0b', '#f59e0b')"></div>
+  </div>
+  <div class="ctp-title" style="margin-top:10px;">ব্যাকগ্রাউন্ড · Background</div>
+  <div class="ctp-bg-grid">
+    <div class="ctp-bg active" style="background:var(--off-white);" onclick="setChatBg(this, '#F7F3EC')"></div>
+    <div class="ctp-bg" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd);" onclick="setChatBg(this, '#e0f2fe')"></div>
+    <div class="ctp-bg" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8);" onclick="setChatBg(this, '#fce7f3')"></div>
+    <div class="ctp-bg" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0);" onclick="setChatBg(this, '#d1fae5')"></div>
   </div>
 </div>
 
@@ -1541,7 +1901,280 @@
       this.classList.add('active');
     });
   });
+
+  // ---- Toast ----
+  function showToast(msg) {
+    const existing = document.querySelector('.toast-msg');
+    if (existing) existing.remove();
+    const t = document.createElement('div');
+    t.className = 'toast-msg';
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, 2500);
+  }
+
+  // ---- Group Chat Creation ----
+  let gcmSelectedMembers = [];
+  function openGroupCreateModal() {
+    const m = document.getElementById('groupCreateModal');
+    if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    gcmSelectedMembers = [];
+    updateGcmMemberList();
+    document.querySelectorAll('.gcm-contact').forEach(c => c.classList.remove('selected'));
+    const nameInput = document.getElementById('groupNameInput');
+    if (nameInput) nameInput.value = '';
+  }
+  function closeGroupCreateModal() {
+    const m = document.getElementById('groupCreateModal');
+    if (m) m.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function toggleGcmContact(el) {
+    const name = el.dataset.name;
+    const initial = el.dataset.initial;
+    const idx = gcmSelectedMembers.findIndex(m => m.name === name);
+    if (idx >= 0) {
+      gcmSelectedMembers.splice(idx, 1);
+      el.classList.remove('selected');
+      el.querySelector('.gcm-contact-check').textContent = '';
+    } else {
+      gcmSelectedMembers.push({ name, initial });
+      el.classList.add('selected');
+      el.querySelector('.gcm-contact-check').textContent = '✓';
+    }
+    updateGcmMemberList();
+  }
+  function updateGcmMemberList() {
+    const list = document.getElementById('gcmMemberList');
+    if (!list) return;
+    list.innerHTML = gcmSelectedMembers.map(m =>
+      `<div class="gcm-member">${m.initial} ${m.name} <span class="gcm-member-remove" onclick="removeGcmMember('${m.name}')">✕</span></div>`
+    ).join('');
+  }
+  function removeGcmMember(name) {
+    gcmSelectedMembers = gcmSelectedMembers.filter(m => m.name !== name);
+    document.querySelectorAll('.gcm-contact').forEach(c => {
+      if (c.dataset.name === name) { c.classList.remove('selected'); c.querySelector('.gcm-contact-check').textContent = ''; }
+    });
+    updateGcmMemberList();
+  }
+  function filterGcmContacts(input) {
+    const term = input.value.toLowerCase().trim();
+    document.querySelectorAll('.gcm-contact').forEach(c => {
+      c.style.display = c.dataset.name.toLowerCase().includes(term) ? 'flex' : 'none';
+    });
+  }
+  function createGroupChat() {
+    const name = document.getElementById('groupNameInput') ? document.getElementById('groupNameInput').value.trim() : '';
+    if (!name) { showToast('গ্রুপের নাম দিন!'); return; }
+    if (gcmSelectedMembers.length < 2) { showToast('কমপক্ষে ২ জন সদস্য যোগ করুন!'); return; }
+    const convItems = document.querySelector('.conv-items');
+    if (convItems) {
+      const initials = gcmSelectedMembers.slice(0, 3).map(m => m.initial).join('');
+      const item = document.createElement('div');
+      item.className = 'conv-item';
+      item.innerHTML = `<div class="conv-av-wrap"><div class="conv-av" style="background:linear-gradient(135deg,var(--teal-light),var(--teal));font-size:11px;">${initials}</div><span class="group-badge"><svg width="8" height="8" viewBox="0 0 24 24" fill="white"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span></div><div class="conv-info"><div class="conv-name-row"><span class="conv-name">${name}</span><span class="conv-time">এইমাত্র</span></div><div class="conv-preview-row"><span class="conv-preview">গ্রুপ তৈরি হয়েছে</span></div></div>`;
+      convItems.insertBefore(item, convItems.firstChild);
+    }
+    closeGroupCreateModal();
+    showToast('✓ গ্রুপ তৈরি হয়েছে: ' + name);
+  }
+
+  // ---- Chat Themes ----
+  function toggleChatThemePanel() {
+    const p = document.getElementById('chatThemePanel');
+    if (p) p.classList.toggle('open');
+  }
+  function setChatTheme(el, color1, color2) {
+    document.querySelectorAll('.ctp-swatch').forEach(s => s.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.bubble.sent .bubble-inner').forEach(b => {
+      b.style.background = `linear-gradient(145deg, ${color2}, ${color1})`;
+    });
+    showToast('থিম পরিবর্তন হয়েছে');
+  }
+  function setChatBg(el, color) {
+    document.querySelectorAll('.ctp-bg').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    const thread = document.getElementById('chatThread');
+    if (thread) thread.style.background = color;
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#chatThemePanel') && !e.target.closest('[aria-label="থিম / Theme"]')) {
+      const p = document.getElementById('chatThemePanel');
+      if (p) p.classList.remove('open');
+    }
+  });
+
+  // ---- Message Reactions ----
+  const reactionEmojis = ['👍','❤️','😂','😮','😢','🙏'];
+  function addReactionPickers() {
+    document.querySelectorAll('.bubble').forEach(bubble => {
+      if (bubble.querySelector('.reaction-picker')) return;
+      const picker = document.createElement('div');
+      picker.className = 'reaction-picker';
+      const isSent = bubble.closest('.sent') || bubble.classList.contains('sent');
+      picker.classList.add(isSent ? 'sent' : 'received');
+      picker.innerHTML = reactionEmojis.map(e => `<button class="rx-pick-btn" onclick="reactToMsg(this, '${e}')">${e}</button>`).join('');
+      bubble.style.position = 'relative';
+      bubble.appendChild(picker);
+      bubble.addEventListener('dblclick', function(e) {
+        e.preventDefault();
+        const p = this.querySelector('.reaction-picker');
+        document.querySelectorAll('.reaction-picker.open').forEach(r => { if (r !== p) r.classList.remove('open'); });
+        if (p) p.classList.toggle('open');
+      });
+    });
+  }
+  function reactToMsg(btn, emoji) {
+    const bubble = btn.closest('.bubble');
+    const picker = btn.closest('.reaction-picker');
+    if (picker) picker.classList.remove('open');
+    let existing = bubble.querySelector('.bubble-reaction');
+    if (existing && existing.textContent.trim().startsWith(emoji)) {
+      existing.remove();
+      return;
+    }
+    if (existing) existing.remove();
+    const reaction = document.createElement('div');
+    reaction.className = 'bubble-reaction';
+    reaction.textContent = emoji + ' 1';
+    bubble.appendChild(reaction);
+    reaction.addEventListener('click', function() { this.remove(); });
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.reaction-picker') && !e.target.closest('.bubble')) {
+      document.querySelectorAll('.reaction-picker.open').forEach(r => r.classList.remove('open'));
+    }
+  });
+  setTimeout(addReactionPickers, 100);
+
+  // ---- Voice Recording ----
+  let vrRecording = false;
+  let vrInterval = null;
+  let vrSeconds = 0;
+  function startVoiceRec() {
+    vrRecording = true; vrSeconds = 0;
+    const bar = document.getElementById('voiceRecBar');
+    if (bar) bar.classList.add('active');
+    const waveform = document.getElementById('vrWaveform');
+    if (waveform) {
+      waveform.innerHTML = '';
+      for (let i = 0; i < 30; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'vr-wave-bar';
+        bar.style.animationDelay = (Math.random() * 0.6) + 's';
+        bar.style.height = (4 + Math.random() * 20) + 'px';
+        waveform.appendChild(bar);
+      }
+    }
+    vrInterval = setInterval(() => {
+      vrSeconds++;
+      const m = Math.floor(vrSeconds / 60);
+      const s = vrSeconds % 60;
+      const timer = document.getElementById('vrTimer');
+      if (timer) timer.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+      document.querySelectorAll('.vr-wave-bar').forEach(b => {
+        b.style.height = (4 + Math.random() * 20) + 'px';
+      });
+    }, 1000);
+  }
+  function cancelVoiceRec() {
+    vrRecording = false; clearInterval(vrInterval);
+    const bar = document.getElementById('voiceRecBar');
+    if (bar) bar.classList.remove('active');
+  }
+  function sendVoiceMsg() {
+    const duration = document.getElementById('vrTimer') ? document.getElementById('vrTimer').textContent : '0:00';
+    cancelVoiceRec();
+    const thread = document.getElementById('chatThread');
+    const typingRow = document.getElementById('typingRow');
+    const row = document.createElement('div');
+    row.className = 'msg-row sent';
+    row.style.marginTop = '4px';
+    const bars = Array.from({length: 20}, (_, i) => {
+      const h = 4 + Math.random() * 16;
+      const played = i < 6 ? ' played' : '';
+      return `<div class="wave-bar${played}" style="height:${h}px"></div>`;
+    }).join('');
+    row.innerHTML = `<div class="bubble sent"><div class="bubble-inner"><div class="voice-note"><button class="voice-play-btn" onclick="this.innerHTML=this.querySelector('svg').innerHTML.includes('polygon')?'<svg width=\\'14\\' height=\\'14\\' viewBox=\\'0 0 24 24\\' fill=\\'white\\'><rect x=\\'6\\' y=\\'4\\' width=\\'4\\' height=\\'16\\'/><rect x=\\'14\\' y=\\'4\\' width=\\'4\\' height=\\'16\\'/></svg>':'<svg width=\\'14\\' height=\\'14\\' viewBox=\\'0 0 24 24\\' fill=\\'white\\'><polygon points=\\'5 3 19 12 5 21\\'/></svg>'"><svg width="14" height="14" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21"/></svg></button><div class="waveform">${bars}</div><span class="voice-duration">${duration}</span></div><div class="bubble-time-row"><span class="bubble-time">এইমাত্র</span><span class="msg-status"><span class="status-dot" style="background:rgba(255,255,255,0.45)"></span></span></div></div></div>`;
+    thread.insertBefore(row, typingRow);
+    thread.scrollTop = thread.scrollHeight;
+    showToast('🎤 ভয়েস মেসেজ পাঠানো হয়েছে');
+  }
+
+  // Wire mic button to voice recording
+  document.getElementById('sendBtn').addEventListener('click', function() {
+    if (this.classList.contains('mic-mode')) {
+      if (!vrRecording) startVoiceRec(); else { cancelVoiceRec(); }
+      return;
+    }
+  }, true);
+
+  // ---- GIF / Sticker Picker ----
+  function toggleGifStickerPicker() {
+    const p = document.getElementById('gifStickerPicker');
+    if (p) p.classList.toggle('open');
+  }
+  function switchGspTab(tab, btn) {
+    document.querySelectorAll('.gsp-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('gspGrid');
+    if (!grid) return;
+    if (tab === 'gif') {
+      grid.innerHTML = ['😂','❤️','🔥','👍','🎉','😱','😢','🙏','💪','🌟','🎵','🌊'].map(e =>
+        `<div class="gsp-item" onclick="sendGif('${e}','')">${e}</div>`
+      ).join('');
+    } else if (tab === 'sticker') {
+      grid.innerHTML = ['🐱','🐶','🦊','🐸','🐵','🐼','🐰','🐻','🐨','🐯','🦁','🐮'].map(e =>
+        `<div class="gsp-item gsp-item-sticker" onclick="sendGif('${e}','')">${e}</div>`
+      ).join('');
+    } else {
+      grid.innerHTML = ['😀','😎','🤩','🥳','😈','💀','👻','🤖','👽','🎃','💀','🤡','😇','🤓','🧐','😏','🙄','😴','🤗','🤭','🤫','🤥','😶','😐','😑','😬','🤥','😌','😔','😪','🤤','😴','😷','🤒','🤕','🤢','🤮','🥵','🥶','🥴','😵','🤯','🤠','🥳','🥸','😎','🤓','🧐','😕','😟','🙁','😮','😯','😲','😳','🥺','😦','😧','😨','😰','😥','😢','😭','😱','😖','😣','😞','😓','😩','😫','🥱','😤','😡','😠','🤬','😈','👿','💀','☠️','💩','🤡','👹','👺','👻','👽','👾','🤖'].map(e =>
+        `<div class="gsp-item" onclick="sendGif('${e}','')">${e}</div>`
+      ).join('');
+    }
+  }
+  function sendGif(emoji, label) {
+    const thread = document.getElementById('chatThread');
+    const typingRow = document.getElementById('typingRow');
+    const row = document.createElement('div');
+    row.className = 'msg-row sent';
+    row.style.marginTop = '4px';
+    row.innerHTML = `<div class="bubble sent"><div class="bubble-inner"><p class="bubble-text" style="font-size:32px;text-align:center;">${emoji}</p><div class="bubble-time-row"><span class="bubble-time">এইমাত্র</span><span class="msg-status"><span class="status-dot" style="background:rgba(255,255,255,0.45)"></span></span></div></div></div>`;
+    thread.insertBefore(row, typingRow);
+    thread.scrollTop = thread.scrollHeight;
+    document.getElementById('gifStickerPicker').classList.remove('open');
+    addReactionPickers();
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#gifStickerPicker') && !e.target.closest('[aria-label="ইমোজি / Emoji"]')) {
+      const p = document.getElementById('gifStickerPicker');
+      if (p) p.classList.remove('open');
+    }
+  });
+
+  // ---- Disappearing Mode ----
+  let vanishMode = false;
+  function toggleVanishMode() {
+    vanishMode = !vanishMode;
+    const toggle = document.getElementById('vanishToggle');
+    const badge = document.getElementById('vanishBadge');
+    if (toggle) toggle.classList.toggle('active', vanishMode);
+    if (badge) badge.classList.toggle('show', vanishMode);
+    if (vanishMode) {
+      showToast('মুছে যাওয়া মোড চালু — দেখার পর মেসেজ মুছে যাবে');
+    } else {
+      showToast('মুছে যাওয়া মোড বন্ধ');
+    }
+  }
 </script>
 
+<script>
+(function(){
+  var t = localStorage.getItem('jolshaa-theme');
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
 </body>
 </html>

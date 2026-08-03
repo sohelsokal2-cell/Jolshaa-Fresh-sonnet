@@ -43,6 +43,36 @@
       --nav-h:        58px;
       --sb-w:         252px;
     }
+    /* Dark mode overrides */
+    [data-theme="dark"] {
+      --off-white:    #1a1a2e;
+      --card-bg:      #16213e;
+      --text-dark:    #e0e0e0;
+      --text-mid:     #b0b0b0;
+      --text-light:   #888;
+      --text-xlight:  #555;
+      --border:       #2a2a4a;
+      --border-light: #222244;
+      --teal-pale:    #1a3a32;
+      --teal-xpale:   #122a24;
+      --coral-pale:   #3a1a18;
+      --amber-pale:   #3a2a10;
+      --green-pale:   #1a3a20;
+      --purple-pale:  #2a1a4a;
+      --blue-pale:    #1a2a4a;
+      --red-pale:     #3a1a1a;
+      --shadow-xs:    0 1px 4px rgba(0,0,0,0.2);
+      --shadow-sm:    0 2px 12px rgba(0,0,0,0.3);
+      --shadow-md:    0 6px 26px rgba(0,0,0,0.4);
+    }
+    [data-theme="dark"] body { background: #0f0f23; }
+    [data-theme="dark"] .navbar { background: #16213e; border-bottom-color: #2a2a4a; }
+    [data-theme="dark"] .sidebar-left { background: #16213e; border-right-color: #2a2a4a; }
+    [data-theme="dark"] .field-row:hover { background: #1a2a3e; }
+    [data-theme="dark"] .sb-user-card { background: linear-gradient(135deg,#1a2a3e,#1a3a32); border-color: #2a4a42; }
+    [data-theme="dark"] input, [data-theme="dark"] select, [data-theme="dark"] textarea { background: #1a2a3e; color: #e0e0e0; border-color: #2a2a4a; }
+    [data-theme="dark"] .nav-search input { background: #1a2a3e; border-color: #2a2a4a; color: #e0e0e0; }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #444; }
     html { scroll-behavior: smooth; }
     body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
     ::-webkit-scrollbar { width: 5px; }
@@ -184,6 +214,14 @@
     .fr-input:focus { box-shadow: 0 0 0 3px rgba(27,107,90,0.10); }
     .field-row.editing .fr-input { display: block; }
     .field-row.editing .fr-value, .field-row.editing .fr-value-bn { display: none; }
+
+    /* Dark mode toggle button */
+    .toggle-btn { position: relative; width: 48px; height: 26px; border-radius: 13px; border: none; cursor: pointer; padding: 0; flex-shrink: 0; background: transparent; }
+    .toggle-btn .toggle-track { position: absolute; inset: 0; background: #ccc; border-radius: 13px; transition: background 0.3s; }
+    .toggle-btn .toggle-thumb { position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); transition: transform 0.3s; }
+    .toggle-btn.active .toggle-track { background: var(--teal); }
+    .toggle-btn.active .toggle-thumb { transform: translateX(22px); }
+    .fr-select { padding: 7px 12px; border-radius: 8px; border: 1.5px solid var(--border); background: var(--off-white); font-family: var(--font-en); font-size: 12px; color: var(--text-dark); outline: none; cursor: pointer; flex-shrink: 0; }
     /* Edit actions */
     .fr-edit-wrap { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .btn-edit { font-family: var(--font-en); font-size: 11.5px; font-weight: 700; color: var(--teal); background: var(--teal-xpale); border: 1.5px solid rgba(27,107,90,0.15); padding: 5px 11px; border-radius: 8px; cursor: pointer; transition: all 0.18s; white-space: nowrap; }
@@ -345,6 +383,92 @@
     .av-label { font-family: var(--font-en); font-size: 10px; font-weight: 600; color: var(--text-light); }
     .av-value { font-family: var(--font-en); font-size: 11.5px; color: var(--teal); font-weight: 700; margin-top: 2px; }
     .av-note  { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 3px; }
+
+    /* ════ CONTENT SECTIONS (tab-switchable) ════ */
+    .settings-section { display: none; }
+    .settings-section.active { display: block; }
+
+    /* ════ 2FA SETUP ════ */
+    .twofa-status { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--radius-md); margin-bottom: 14px; }
+    .twofa-on { background: linear-gradient(135deg,#f0fdf4,#dcfce7); border: 1.5px solid #bbf7d0; }
+    .twofa-off { background: linear-gradient(135deg,var(--coral-pale),#fff2f0); border: 1.5px solid #fecdd3; }
+    .twofa-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .twofa-on .twofa-icon { background: #dcfce7; }
+    .twofa-off .twofa-icon { background: #fecdd3; }
+    .twofa-info { flex: 1; }
+    .twofa-label { font-family: var(--font-bn); font-size: 14px; font-weight: 700; }
+    .twofa-on .twofa-label { color: var(--green); }
+    .twofa-off .twofa-label { color: var(--coral); }
+    .twofa-sub { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .twofa-methods { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .twofa-method { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-light); background: var(--card-bg); cursor: pointer; transition: all 0.18s; }
+    .twofa-method:hover { border-color: var(--teal); background: var(--teal-xpale); }
+    .twofa-method.selected { border-color: var(--teal); background: var(--teal-xpale); box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .twofa-method-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .twofa-method-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .twofa-method-desc { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 1px; }
+    .twofa-check { margin-left: auto; opacity: 0; transition: opacity 0.2s; }
+    .twofa-method.selected .twofa-check { opacity: 1; }
+    .twofa-qr-box { display: flex; flex-direction: column; align-items: center; padding: 20px; background: var(--off-white); border-radius: var(--radius-md); border: 1.5px dashed var(--border); margin-bottom: 14px; }
+    .twofa-qr-placeholder { width: 160px; height: 160px; background: white; border-radius: 12px; border: 1px solid var(--border-light); display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+    .twofa-qr-label { font-family: var(--font-bn); font-size: 12px; color: var(--text-light); text-align: center; }
+    .twofa-codes { background: var(--off-white); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; }
+    .twofa-codes-title { font-family: var(--font-bn); font-size: 12px; font-weight: 700; color: var(--text-dark); margin-bottom: 8px; }
+    .twofa-codes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .twofa-code { font-family: var(--font-en); font-size: 12px; font-weight: 600; color: var(--teal); background: var(--card-bg); padding: 6px 8px; border-radius: 6px; text-align: center; border: 1px solid var(--border-light); }
+    .twofa-code-note { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 8px; }
+
+    /* ════ LOGIN ALERTS ════ */
+    .alert-channels { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .alert-channel { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-light); background: var(--card-bg); }
+    .alert-ch-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .alert-ch-info { flex: 1; }
+    .alert-ch-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .alert-ch-desc { font-family: var(--font-bn); font-size: 11px; color: var(--text-light); margin-top: 1px; }
+
+    /* ════ TRUSTED DEVICES ════ */
+    .device-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+    .device-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-light); background: var(--card-bg); transition: all 0.18s; }
+    .device-card:hover { border-color: var(--teal-pale); box-shadow: var(--shadow-xs); }
+    .device-card.current { border-color: var(--teal); background: var(--teal-xpale); }
+    .device-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+    .device-info { flex: 1; min-width: 0; }
+    .device-name { font-family: var(--font-en); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .device-meta { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 2px; }
+    .device-current-badge { font-family: var(--font-en); font-size: 10px; font-weight: 700; color: var(--green); background: #dcfce7; padding: 3px 8px; border-radius: 6px; flex-shrink: 0; }
+    .device-remove { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: transparent; font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--text-light); cursor: pointer; transition: all 0.18s; flex-shrink: 0; }
+    .device-remove:hover { border-color: var(--coral); color: var(--coral); background: var(--coral-pale); }
+
+    /* ════ ACTIVITY LOG ════ */
+    .activity-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .activity-filter { padding: 6px 14px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--card-bg); font-family: var(--font-bn); font-size: 12px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all 0.18s; white-space: nowrap; }
+    .activity-filter:hover { border-color: var(--teal); color: var(--teal); }
+    .activity-filter.active { background: var(--teal); border-color: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.24); }
+    .activity-list { display: flex; flex-direction: column; gap: 0; }
+    .activity-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+    .activity-item:last-child { border-bottom: none; }
+    .activity-icon { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; }
+    .activity-content { flex: 1; min-width: 0; }
+    .activity-text { font-family: var(--font-bn); font-size: 12.5px; color: var(--text-dark); line-height: 1.5; }
+    .activity-text strong { font-weight: 700; color: var(--teal); }
+    .activity-time { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 2px; }
+
+    /* ════ AD PREFERENCES ════ */
+    .ad-preview { background: var(--off-white); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; border: 1px solid var(--border-light); }
+    .ad-preview-label { font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--text-light); margin-bottom: 8px; }
+    .ad-preview-card { display: flex; gap: 10px; padding: 10px; background: var(--card-bg); border-radius: var(--radius-sm); border: 1px solid var(--border-light); }
+    .ad-preview-thumb { width: 60px; height: 60px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+    .ad-preview-info { flex: 1; }
+    .ad-preview-title { font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--text-dark); }
+    .ad-preview-sponsor { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 2px; }
+    .ad-topics { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .ad-topic { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 20px; border: 1.5px solid var(--border); background: var(--card-bg); font-family: var(--font-bn); font-size: 12px; font-weight: 500; color: var(--text-mid); cursor: pointer; transition: all 0.18s; }
+    .ad-topic:hover { border-color: var(--teal); color: var(--teal); }
+    .ad-topic.active { background: var(--teal); border-color: var(--teal); color: white; }
+    .ad-topic-x { width: 16px; height: 16px; border-radius: 50%; background: rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; font-size: 10px; cursor: pointer; }
+
+    /* ════ TIMELINE & TAGGING ════ */
+    .timeline-settings .toggle-row { padding: 13px 0; }
 
     /* ════════════════════ CHANGE PASSWORD MODAL ════════════════════ */
     .pw-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:600;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
@@ -540,6 +664,50 @@
         </div>
         <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
       </button>
+
+      <button class="sb-cat-item" onclick="setCategory(this,'appearance')" id="cat-appearance">
+        <div class="sci-icon" style="background:linear-gradient(135deg,#1e293b,#334155)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </div>
+        <div class="sci-text">
+          <div class="sci-bn">থিম ও উপস্থিতি</div>
+          <div class="sci-en">Appearance</div>
+        </div>
+        <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <button class="sb-cat-item" onclick="setCategory(this,'activity')" id="cat-activity">
+        <div class="sci-icon" style="background:linear-gradient(135deg,#f0f9ff,#bae6fd)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="sci-text">
+          <div class="sci-bn">কার্যকলাপ লগ</div>
+          <div class="sci-en">Activity Log</div>
+        </div>
+        <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <button class="sb-cat-item" onclick="setCategory(this,'ads')" id="cat-ads">
+        <div class="sci-icon" style="background:linear-gradient(135deg,#fdf5f4,#fca5a5)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+        </div>
+        <div class="sci-text">
+          <div class="sci-bn">বিজ্ঞাপন পছন্দ</div>
+          <div class="sci-en">Ad Preferences</div>
+        </div>
+        <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+
+      <button class="sb-cat-item" onclick="setCategory(this,'timeline')" id="cat-timeline">
+        <div class="sci-icon" style="background:linear-gradient(135deg,#f5f3ff,#ddd6fe)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="sci-text">
+          <div class="sci-bn">টাইমলাইন ও ট্যাগিং</div>
+          <div class="sci-en">Timeline & Tagging</div>
+        </div>
+        <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
     </div>
 
     <div class="sb-divider"></div>
@@ -599,10 +767,13 @@
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
         <div>
-          <div class="pt-title-bn">অ্যাকাউন্ট সেটিংস</div>
-          <div class="pt-title-en">Account Settings · Manage your Jolshaa account</div>
+          <div class="pt-title-bn" id="sectionTitle">অ্যাকাউন্ট সেটিংস</div>
+          <div class="pt-title-en" id="sectionSubtitle">Account Settings · Manage your Jolshaa account</div>
         </div>
       </div>
+
+      <!-- ═══ ACCOUNT SECTION ═══ -->
+      <div class="settings-section active" id="sec-account">
 
       <!-- ── Section 1: Account Information ── -->
       <div class="settings-card">
@@ -840,6 +1011,481 @@
         </div>
       </div>
 
+      </div><!-- /sec-account -->
+
+      <!-- ═══ APPEARANCE SECTION ═══ -->
+      <div class="settings-section" id="sec-appearance">
+        <div class="settings-card">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:linear-gradient(135deg,#1e293b,#334155)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.3" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">থিম ও উপস্থিতি</div>
+              <div class="sc-title-en">Appearance Settings</div>
+            </div>
+          </div>
+
+          <!-- Dark Mode Toggle -->
+          <div class="field-row">
+            <div class="fr-icon" style="background:#1e293b">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            </div>
+            <div class="fr-content">
+              <div class="fr-label-bn">ডার্ক মোড</div>
+              <div class="fr-label-en">Dark Mode — চোখের চাপ কমায়</div>
+            </div>
+            <button class="toggle-btn" id="darkModeToggle" onclick="toggleDarkMode()">
+              <span class="toggle-track"></span>
+              <span class="toggle-thumb"></span>
+            </button>
+          </div>
+
+          <!-- Font Size -->
+          <div class="field-row">
+            <div class="fr-icon" style="background:var(--teal-pale)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+            </div>
+            <div class="fr-content">
+              <div class="fr-label-bn">ফন্ট সাইজ</div>
+              <div class="fr-label-en">Font Size</div>
+            </div>
+            <select class="fr-select" id="fontSizeSelect" onchange="changeFontSize(this.value)">
+              <option value="small">ছোট / Small</option>
+              <option value="medium" selected>মাঝারি / Medium</option>
+              <option value="large">বড় / Large</option>
+            </select>
+          </div>
+        </div>
+      </div><!-- /sec-appearance -->
+
+      <!-- ═══ SECURITY SECTION ═══ -->
+      <div class="settings-section" id="sec-security">
+
+        <!-- Two-Factor Authentication -->
+        <div class="settings-card">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:var(--amber-pale)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.3" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">দ্বি-ফ্যাক্টর প্রমাণীকরণ</div>
+              <div class="sc-title-en">Two-Factor Authentication (2FA)</div>
+            </div>
+          </div>
+
+          <div class="twofa-status twofa-off" id="twofaStatus">
+            <div class="twofa-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <div class="twofa-info">
+              <div class="twofa-label">2FA বন্ধ আছে</div>
+              <div class="twofa-sub">Two-factor authentication is off</div>
+            </div>
+          </div>
+
+          <div class="twofa-methods">
+            <div class="twofa-method selected" onclick="select2faMethod(this)">
+              <div class="twofa-method-icon" style="background:var(--teal-xpale)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div>
+                <div class="twofa-method-name">অ্যাপ থেকে কোড / App Code</div>
+                <div class="twofa-method-desc">Google Authenticator বা Authy ব্যবহার করুন</div>
+              </div>
+              <div class="twofa-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </div>
+            <div class="twofa-method" onclick="select2faMethod(this)">
+              <div class="twofa-method-icon" style="background:#ede9fe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.1 2.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.89a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="twofa-method-name">এসএমএস কোড / SMS Code</div>
+                <div class="twofa-method-desc">ফোন নম্বরে কোড পাঠানো হবে</div>
+              </div>
+              <div class="twofa-check">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <button class="org-btn org-btn-primary" onclick="showToast('2FA সেটআপ শুরু হচ্ছে...')" style="margin-bottom:14px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            2FA চালু করো / Enable 2FA
+          </button>
+
+          <div class="twofa-qr-box">
+            <div class="twofa-qr-placeholder">
+              <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="var(--text-xlight)" stroke-width="1.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/></svg>
+            </div>
+            <div class="twofa-qr-label">QR কোড স্ক্যান করুন / Scan this QR code with your authenticator app</div>
+          </div>
+
+          <div class="twofa-codes">
+            <div class="twofa-codes-title">🔑 ব্যাকআপ কোড / Backup Codes</div>
+            <div class="twofa-codes-grid">
+              <div class="twofa-code">A7K2-M9</div>
+              <div class="twofa-code">B3L8-N4</div>
+              <div class="twofa-code">C5P1-Q6</div>
+              <div class="twofa-code">D2R7-S8</div>
+              <div class="twofa-code">E9T4-U1</div>
+              <div class="twofa-code">F6V2-W3</div>
+            </div>
+            <div class="twofa-code-note">এগুলো একবার ব্যবহার করা যাবে — নিরাপদ জায়গায় সংরক্ষণ করুন। / Use each code once — store them securely.</div>
+          </div>
+        </div>
+
+        <!-- Login Alerts -->
+        <div class="settings-card">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:var(--coral-pale)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.3" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">লগইন সতর্কতা</div>
+              <div class="sc-title-en">Login Alerts</div>
+            </div>
+          </div>
+
+          <div class="alert-channels">
+            <div class="alert-channel">
+              <div class="alert-ch-icon" style="background:var(--teal-xpale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div class="alert-ch-info">
+                <div class="alert-ch-name">ইমেইল সতর্কতা / Email Alerts</div>
+                <div class="alert-ch-desc">নতুন ডিভাইস থেকে লগইন হলে ইমেইলে জানানো হবে</div>
+              </div>
+              <div class="toggle-switch" onclick="flipToggle(this)">
+                <div class="toggle-track on"></div>
+                <span class="toggle-state-lbl">চালু</span>
+              </div>
+            </div>
+            <div class="alert-channel">
+              <div class="alert-ch-icon" style="background:#ede9fe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </div>
+              <div class="alert-ch-info">
+                <div class="alert-ch-name">পুশ সতর্কতা / Push Notifications</div>
+                <div class="alert-ch-desc">ফোনে পুশ নোটিফিকেশন পাবেন</div>
+              </div>
+              <div class="toggle-switch" onclick="flipToggle(this)">
+                <div class="toggle-track on"></div>
+                <span class="toggle-state-lbl">চালু</span>
+              </div>
+            </div>
+            <div class="alert-channel">
+              <div class="alert-ch-icon" style="background:#f0fdf4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.1 2.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.18 6.18l1.27-.89a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div class="alert-ch-info">
+                <div class="alert-ch-name">এসএমএস সতর্কতা / SMS Alerts</div>
+                <div class="alert-ch-desc">এসএমএসে লগইন সতর্কতা পাবেন</div>
+              </div>
+              <div class="toggle-switch" onclick="flipToggle(this)">
+                <div class="toggle-track"></div>
+                <span class="toggle-state-lbl">বন্ধ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trusted Devices -->
+        <div class="settings-card">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:#f0fdf4">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.3" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">বিশ্বস্ত ডিভাইস</div>
+              <div class="sc-title-en">Trusted Devices</div>
+            </div>
+          </div>
+
+          <div class="device-list">
+            <div class="device-card current">
+              <div class="device-icon" style="background:var(--teal-xpale)">💻</div>
+              <div class="device-info">
+                <div class="device-name">Chrome on Windows 11</div>
+                <div class="device-meta">Dhaka, Bangladesh · Last active: now</div>
+              </div>
+              <div class="device-current-badge">বর্তমান / Current</div>
+            </div>
+            <div class="device-card">
+              <div class="device-icon" style="background:#ede9fe">📱</div>
+              <div class="device-info">
+                <div class="device-name">Jolshaa App on iPhone 15</div>
+                <div class="device-meta">Dhaka, Bangladesh · Last active: 2 hours ago</div>
+              </div>
+              <button class="device-remove" onclick="showToast('ডিভাইস সরানো হয়েছে')">সরাও / Remove</button>
+            </div>
+            <div class="device-card">
+              <div class="device-icon" style="background:#fffbeb">🖥️</div>
+              <div class="device-info">
+                <div class="device-name">Firefox on MacBook Pro</div>
+                <div class="device-meta">Chittagong, Bangladesh · Last active: 3 days ago</div>
+              </div>
+              <button class="device-remove" onclick="showToast('ডিভাইস সরানো হয়েছে')">সরাও / Remove</button>
+            </div>
+          </div>
+
+          <button class="org-btn org-btn-outline" onclick="showToast('সব বিশ্বস্ত ডিভাইস মুছে ফেলা হয়েছে')">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+            সব ডিভাইস মুছে ফেলো / Log Out All Devices
+          </button>
+        </div>
+
+      </div><!-- /sec-security -->
+
+      <!-- ═══ ACTIVITY LOG SECTION ═══ -->
+      <div class="settings-section" id="sec-activity">
+        <div class="settings-card">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:#f0f9ff">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.3" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">কার্যকলাপ লগ</div>
+              <div class="sc-title-en">Activity Log · Your recent actions</div>
+            </div>
+          </div>
+
+          <div class="activity-filters">
+            <button class="activity-filter active" onclick="setActivityFilter(this)">সব / All</button>
+            <button class="activity-filter" onclick="setActivityFilter(this)">পোস্ট / Posts</button>
+            <button class="activity-filter" onclick="setActivityFilter(this)">লগইন / Login</button>
+            <button class="activity-filter" onclick="setActivityFilter(this)">সেটিংস / Settings</button>
+            <button class="activity-filter" onclick="setActivityFilter(this)">বন্ধুত্ব / Friends</button>
+          </div>
+
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#dcfce7">✓</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>লগইন</strong> — Chrome on Windows 11 থেকে সফলভাবে লগইন হয়েছে</div>
+                <div class="activity-time">2 minutes ago · Dhaka, Bangladesh</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#ede9fe">📝</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>পোস্ট</strong> — একটি নতুন পোস্ট প্রকাশ করেছেন: "আজকের সন্ধ্যার আয়োজন..."</div>
+                <div class="activity-time">1 hour ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#fffbeb">⚙️</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>সেটিংস</strong> — পাসওয়ার্ড পরিবর্তন করেছেন</div>
+                <div class="activity-time">3 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#f0fdf4">👥</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>বন্ধুত্ব</strong> — <strong>নাহিদ হাসান</strong>-কে বন্ধু হিসেবে যোগ করেছেন</div>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#dcfce7">✓</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>লগইন</strong> — Jolshaa App on iPhone 15 থেকে লগইন</div>
+                <div class="activity-time">Yesterday · 8:30 PM</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#ede9fe">📝</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>পোস্ট</strong> — ছবি আপলোড করেছেন (3টি ছবি)</div>
+                <div class="activity-time">Yesterday · 6:15 PM</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon" style="background:#fffbeb">⚙️</div>
+              <div class="activity-content">
+                <div class="activity-text"><strong>সেটিংস</strong> — নোটিফিকেশন সেটিংস পরিবর্তন করেছেন</div>
+                <div class="activity-time">2 days ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /sec-activity -->
+
+      <!-- ═══ AD PREFERENCES SECTION ═══ -->
+      <div class="settings-section" id="sec-ads">
+        <div class="settings-card">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:var(--coral-pale)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.3" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">বিজ্ঞাপন পছন্দ</div>
+              <div class="sc-title-en">Ad Preferences</div>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:var(--teal-xpale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">ব্যক্তিগতকৃত বিজ্ঞাপন</div>
+                <div class="tr-en">Personalized Ads</div>
+                <div class="tr-desc">তোমার আগ্রহ অনুযায়ী বিজ্ঞাপন দেখানো হবে</div>
+              </div>
+            </div>
+            <div class="toggle-switch" onclick="flipToggle(this)">
+              <div class="toggle-track on"></div>
+              <span class="toggle-state-lbl">চালু</span>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:#ede9fe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">বিজ্ঞাপনদাতার ডেটা ব্যবহার</div>
+                <div class="tr-en">Ad Partners Data Usage</div>
+                <div class="tr-desc">বিজ্ঞাপনদাতারা তোমার তথ্য ব্যবহার করতে পারবে</div>
+              </div>
+            </div>
+            <div class="toggle-switch" onclick="flipToggle(this)">
+              <div class="toggle-track"></div>
+              <span class="toggle-state-lbl">বন্ধ</span>
+            </div>
+          </div>
+
+          <div class="ad-preview">
+            <div class="ad-preview-label">উদাহরণ বিজ্ঞাপন / Sample Ad</div>
+            <div class="ad-preview-card">
+              <div class="ad-preview-thumb" style="background:linear-gradient(135deg,var(--teal-xpale),var(--teal-pale))">📱</div>
+              <div class="ad-preview-info">
+                <div class="ad-preview-title">স্মার্টফোন কিনুন ৩০% ছাড়ে</div>
+                <div class="ad-preview-sponsor">Sponsored · TechStore Bangladesh</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px">
+            <div style="font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:8px">তোমার আগ্রহ / Your Interests</div>
+            <div class="ad-topics">
+              <div class="ad-topic active">🎵 সংগীত <span class="ad-topic-x" onclick="event.stopPropagation();this.parentElement.remove()">✕</span></div>
+              <div class="ad-topic active">💻 টেক <span class="ad-topic-x" onclick="event.stopPropagation();this.parentElement.remove()">✕</span></div>
+              <div class="ad-topic active">⚽ খেলাধুলা <span class="ad-topic-x" onclick="event.stopPropagation();this.parentElement.remove()">✕</span></div>
+              <div class="ad-topic">📚 বই</div>
+              <div class="ad-topic">🍳 খাবার</div>
+              <div class="ad-topic">✈️ ভ্রমণ</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /sec-ads -->
+
+      <!-- ═══ TIMELINE & TAGGING SECTION ═══ -->
+      <div class="settings-section" id="sec-timeline">
+        <div class="settings-card timeline-settings">
+          <div class="sc-header">
+            <div class="sc-header-icon" style="background:#f5f3ff">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2.3" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            </div>
+            <div>
+              <div class="sc-title-bn">টাইমলাইন ও ট্যাগিং</div>
+              <div class="sc-title-en">Timeline & Tagging Settings</div>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:var(--teal-xpale)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">পোস্ট রিভিউ / Timeline Review</div>
+                <div class="tr-en">Review posts before they appear on your timeline</div>
+                <div class="tr-desc">তোমাকে ট্যাগ করে পোস্ট করলে আগে রিভিউ করতে হবে</div>
+              </div>
+            </div>
+            <div class="toggle-switch" onclick="flipToggle(this)">
+              <div class="toggle-track on"></div>
+              <span class="toggle-state-lbl">চালু</span>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:#ede9fe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">কে তোমার টাইমলাইনে পোস্ট করতে পারবে</div>
+                <div class="tr-en">Who can post on your timeline</div>
+              </div>
+            </div>
+            <select class="styled-select" onchange="markChanged()">
+              <option value="friends" selected>বন্ধুরা / Friends</option>
+              <option value="only_me">শুধু আমি / Only Me</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:#f0fdf4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">কে তোমার পোস্ট দেখতে পারবে</div>
+                <div class="tr-en">Who can see your posts on timeline</div>
+              </div>
+            </div>
+            <select class="styled-select" onchange="markChanged()">
+              <option value="public">সবাই / Everyone</option>
+              <option value="friends" selected>বন্ধুরা / Friends</option>
+              <option value="only_me">শুধু আমি / Only Me</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:#fffbeb">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">ট্যাগ রিভিউ / Tag Review</div>
+                <div class="tr-en">Review tags before they appear</div>
+                <div class="tr-desc">তোমাকে ট্যাগ করলে আগে অনুমোদন দিতে হবে</div>
+              </div>
+            </div>
+            <div class="toggle-switch" onclick="flipToggle(this)">
+              <div class="toggle-track on"></div>
+              <span class="toggle-state-lbl">চালু</span>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div class="tr-left">
+              <div class="tr-icon" style="background:#fdf5f4">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+              </div>
+              <div class="tr-content">
+                <div class="tr-bn">অন্যরা তোমাকে ট্যাগ করতে পারবে</div>
+                <div class="tr-en">Allow others to tag you</div>
+                <div class="tr-desc">বন্ধুরা ছবি ও পোস্টে তোমাকে ট্যাগ করতে পারবে</div>
+              </div>
+            </div>
+            <select class="styled-select" onchange="markChanged()">
+              <option value="friends" selected>বন্ধুরা / Friends</option>
+              <option value="all">সবাই / Everyone</option>
+              <option value="none">কেউ না / No One</option>
+            </select>
+          </div>
+        </div>
+      </div><!-- /sec-timeline -->
+
       <!-- Save bar (shows when changes are pending) -->
       <div class="save-bar" id="saveBar" style="display:none">
         <div class="save-bar-msg">তোমার পরিবর্তনগুলো <span>সংরক্ষিত হয়নি</span> — এখনই সংরক্ষণ করো</div>
@@ -998,9 +1644,39 @@
 
 <script>
   /* ─── Category navigation ─── */
+  const sectionTitles = {
+    account: { bn: 'অ্যাকাউন্ট সেটিংস', en: 'Account Settings · Manage your Jolshaa account' },
+    privacy: { bn: 'গোপনীয়তা', en: 'Privacy Settings' },
+    security: { bn: 'নিরাপত্তা', en: 'Security Settings · 2FA, Login Alerts, Devices' },
+    notif: { bn: 'নোটিফিকেশন', en: 'Notification Settings' },
+    lang: { bn: 'ভাষা', en: 'Language Settings' },
+    block: { bn: 'ব্লক তালিকা', en: 'Blocked List' },
+    activity: { bn: 'কার্যকলাপ লগ', en: 'Activity Log · Your recent actions' },
+    ads: { bn: 'বিজ্ঞাপন পছন্দ', en: 'Ad Preferences · Personalization' },
+    timeline: { bn: 'টাইমলাইন ও ট্যাগিং', en: 'Timeline & Tagging Settings' },
+    appearance: { bn: 'থিম ও উপস্থিতি', en: 'Appearance · Dark Mode, Font Size' },
+    money: { bn: 'মনিটাইজেশন', en: 'Monetization' },
+    help: { bn: 'সাহায্য কেন্দ্র', en: 'Help Center' }
+  };
+
   function setCategory(el, id) {
     document.querySelectorAll('.sb-cat-item').forEach(c => c.classList.remove('active'));
     el.classList.add('active');
+    // Switch content sections
+    document.querySelectorAll('.settings-section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById('sec-' + id);
+    if (target) {
+      target.classList.add('active');
+    } else {
+      // For sections without dedicated content, show account as fallback
+      document.getElementById('sec-account').classList.add('active');
+    }
+    // Update page title
+    const t = sectionTitles[id];
+    if (t) {
+      document.getElementById('sectionTitle').textContent = t.bn;
+      document.getElementById('sectionSubtitle').textContent = t.en;
+    }
   }
 
   /* ─── Field edit ─── */
@@ -1135,6 +1811,19 @@
     showToast('🔒 পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে');
   }
 
+  /* ─── 2FA method selection ─── */
+  function select2faMethod(el) {
+    document.querySelectorAll('.twofa-method').forEach(m => m.classList.remove('selected'));
+    el.classList.add('selected');
+    markChanged();
+  }
+
+  /* ─── Activity log filter ─── */
+  function setActivityFilter(el) {
+    document.querySelectorAll('.activity-filter').forEach(f => f.classList.remove('active'));
+    el.classList.add('active');
+  }
+
   /* ─── Toast ─── */
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -1147,6 +1836,46 @@
       t.style.transform = 'translateX(-50%) translateY(20px)';
     }, 2600);
   }
+
+  /* ─── Dark Mode ─── */
+  function toggleDarkMode() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const newTheme = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', newTheme);
+    localStorage.setItem('jolshaa-theme', newTheme);
+    const toggle = document.getElementById('darkModeToggle');
+    toggle.classList.toggle('active', newTheme === 'dark');
+    showToast(newTheme === 'dark' ? '🌙 ডার্ক মোড চালু হয়েছে' : '☀️ লাইট মোড চালু হয়েছে');
+  }
+
+  function applyTheme() {
+    const saved = localStorage.getItem('jolshaa-theme') || 'light';
+    document.documentElement.setAttribute('data-theme', saved);
+    const toggle = document.getElementById('darkModeToggle');
+    if (toggle) toggle.classList.toggle('active', saved === 'dark');
+  }
+
+  /* ─── Font Size ─── */
+  function changeFontSize(size) {
+    const sizes = { small: '13px', medium: '15px', large: '17px' };
+    document.documentElement.style.fontSize = sizes[size] || '15px';
+    localStorage.setItem('jolshaa-fontsize', size);
+    showToast('ফন্ট সাইজ পরিবর্তন হয়েছে');
+  }
+
+  function applyFontSize() {
+    const saved = localStorage.getItem('jolshaa-fontsize') || 'medium';
+    const sizes = { small: '13px', medium: '15px', large: '17px' };
+    document.documentElement.style.fontSize = sizes[saved] || '15px';
+    const sel = document.getElementById('fontSizeSelect');
+    if (sel) sel.value = saved;
+  }
+
+  /* ─── Init ─── */
+  document.addEventListener('DOMContentLoaded', () => {
+    applyTheme();
+    applyFontSize();
+  });
 </script>
 </body>
 </html>

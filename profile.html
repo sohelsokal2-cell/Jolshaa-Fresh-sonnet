@@ -690,6 +690,30 @@
     }
     .create-action-btn:hover { background: var(--off-white); color: var(--teal); }
 
+    /* ---- Create Post Box (Facebook Style) ---- */
+    .create-post {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); padding: 14px 16px;
+    }
+    .create-post-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .create-avatar {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: linear-gradient(135deg, #4ECDC4, var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 17px; font-weight: 700; color: white;
+      border: 2px solid var(--teal-pale);
+    }
+    .create-input {
+      flex: 1; padding: 10px 18px; border-radius: 50px;
+      background: var(--off-white); border: 1.5px solid var(--border);
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-mid);
+      cursor: pointer; text-align: left; outline: none;
+      transition: all 0.2s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .create-input:hover { border-color: var(--teal); background: white; }
+    .create-divider { height: 1px; background: var(--border-light); margin: 0 -4px 12px; }
+    .create-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
     /* ---- Support Panels ---- */
     .support-panel {
       background: var(--card-bg); border-radius: var(--radius-lg);
@@ -1253,6 +1277,317 @@
       font-weight: 700; cursor: pointer; transition: all 0.15s;
     }
     .bg-chip.selected, .bg-chip:hover { background: var(--coral); color: white; }
+
+    /* ===================== COVER PHOTO LIGHTBOX ===================== */
+    .cover-lightbox {
+      display: none; position: fixed; inset: 0; z-index: 600;
+      background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+      animation: fadeIn 0.25s ease;
+    }
+    .cover-lightbox.open { display: flex; }
+    .cover-lightbox-img {
+      max-width: 92vw; max-height: 88vh; object-fit: contain; border-radius: 8px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.5); cursor: zoom-out;
+    }
+    .cover-lightbox-close {
+      position: absolute; top: 16px; right: 16px; width: 42px; height: 42px;
+      border-radius: 50%; border: none; background: rgba(255,255,255,0.12);
+      color: white; font-size: 22px; cursor: pointer; display: flex;
+      align-items: center; justify-content: center; transition: background 0.2s;
+      backdrop-filter: blur(6px);
+    }
+    .cover-lightbox-close:hover { background: rgba(255,255,255,0.25); }
+    .cover-lightbox-info {
+      position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); padding: 10px 20px;
+      border-radius: 12px; color: white; font-family: var(--font-bn); font-size: 13px;
+      text-align: center;
+    }
+
+    /* ===================== EDIT PROFILE MODAL ===================== */
+    .edit-profile-modal {
+      display: none; position: fixed; inset: 0; z-index: 550;
+      align-items: center; justify-content: center;
+    }
+    .edit-profile-modal.open { display: flex; }
+    .epm-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.5);
+      animation: fadeIn 0.2s ease;
+    }
+    .epm-content {
+      position: relative; width: 100%; max-width: 560px;
+      background: var(--card-bg); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+    }
+    .epm-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid var(--border-light);
+      position: sticky; top: 0; background: var(--card-bg); z-index: 10;
+    }
+    .epm-title { font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark); }
+    .epm-close {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: var(--off-white); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; color: var(--text-mid);
+      transition: background 0.15s;
+    }
+    .epm-close:hover { background: var(--border); }
+    .epm-body { padding: 20px 22px; }
+    .epm-section { margin-bottom: 22px; }
+    .epm-section-title {
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 10px; display: flex;
+      align-items: center; justify-content: space-between;
+    }
+    .epm-section-title button {
+      font-family: var(--font-bn); font-size: 12px; color: var(--teal);
+      background: none; border: none; cursor: pointer; font-weight: 600;
+    }
+    .epm-section-title button:hover { text-decoration: underline; }
+    .epm-field { margin-bottom: 14px; }
+    .epm-label {
+      font-family: var(--font-bn); font-size: 12px; font-weight: 600;
+      color: var(--text-mid); margin-bottom: 5px; display: block;
+    }
+    .epm-input, .epm-textarea {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: var(--font-bn); font-size: 14px;
+      color: var(--text-dark); background: var(--off-white); outline: none;
+      transition: border-color 0.15s;
+    }
+    .epm-input:focus, .epm-textarea:focus { border-color: var(--teal); background: white; }
+    .epm-textarea { resize: vertical; min-height: 70px; line-height: 1.5; }
+    .epm-row { display: flex; gap: 12px; }
+    .epm-row .epm-field { flex: 1; }
+    .epm-avatar-edit {
+      display: flex; align-items: center; gap: 14px; padding: 14px;
+      background: var(--off-white); border-radius: var(--radius-md);
+      border: 1px solid var(--border-light); margin-bottom: 18px;
+    }
+    .epm-avatar-preview {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 28px; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+    .epm-avatar-actions { display: flex; flex-direction: column; gap: 6px; }
+    .epm-avatar-actions button {
+      padding: 7px 14px; border-radius: 8px; border: 1.5px solid var(--teal);
+      background: var(--card-bg); color: var(--teal); font-family: var(--font-bn);
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s;
+    }
+    .epm-avatar-actions button:hover { background: var(--teal-pale); }
+    .epm-footer {
+      padding: 14px 22px; border-top: 1px solid var(--border-light);
+      display: flex; justify-content: flex-end; gap: 10px;
+      position: sticky; bottom: 0; background: var(--card-bg);
+    }
+    .epm-save {
+      padding: 10px 24px; border-radius: 10px; border: none;
+      background: var(--teal); color: white; font-family: var(--font-bn);
+      font-size: 14px; font-weight: 700; cursor: pointer; transition: background 0.15s;
+    }
+    .epm-save:hover { background: var(--teal-hover); }
+
+    /* ===================== PROFILE VISITORS ===================== */
+    .visitors-panel {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .visitors-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px 8px;
+    }
+    .visitors-title { display: flex; flex-direction: column; }
+    .visitors-title-bn { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .visitors-title-en { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); }
+    .visitors-count {
+      font-family: var(--font-en); font-size: 11px; color: var(--text-light);
+      padding: 3px 8px; background: var(--off-white); border-radius: 20px;
+    }
+    .visitor-list { padding: 4px 12px 12px; }
+    .visitor-item {
+      display: flex; align-items: center; gap: 10px; padding: 8px 6px;
+      border-radius: 10px; transition: background 0.12s; cursor: pointer;
+    }
+    .visitor-item:hover { background: var(--off-white); }
+    .visitor-av {
+      width: 38px; height: 38px; border-radius: 50%; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700; color: white;
+    }
+    .visitor-info { flex: 1; min-width: 0; }
+    .visitor-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .visitor-time { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .visitor-see-all {
+      display: block; text-align: center; padding: 10px; font-family: var(--font-bn);
+      font-size: 13px; color: var(--teal); border-top: 1px solid var(--border-light);
+      cursor: pointer; transition: background 0.12s;
+    }
+    .visitor-see-all:hover { background: var(--teal-xpale); }
+
+    /* ===================== FEATURED PHOTOS ===================== */
+    .featured-photos-panel {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .featured-photos-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px 8px;
+    }
+    .fp-title { display: flex; flex-direction: column; }
+    .fp-title-bn { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .fp-title-en { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); }
+    .fp-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+      padding: 0 12px 12px;
+    }
+    .fp-item {
+      aspect-ratio: 1; border-radius: 8px; overflow: hidden; cursor: pointer;
+      position: relative; transition: transform 0.2s;
+    }
+    .fp-item:hover { transform: scale(1.04); }
+    .fp-item-bg {
+      width: 100%; height: 100%; display: flex; align-items: center;
+      justify-content: center; font-size: 28px;
+    }
+    .fp-item-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.35);
+      opacity: 0; transition: opacity 0.2s; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .fp-item:hover .fp-item-overlay { opacity: 1; }
+    .fp-item-overlay span { color: white; font-size: 12px; font-family: var(--font-en); font-weight: 600; }
+
+    /* ===================== PROFILE SONG / MUSIC ===================== */
+    .profile-song-panel {
+      background: var(--card-bg); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .ps-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px 8px;
+    }
+    .ps-title { display: flex; flex-direction: column; }
+    .ps-title-bn { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .ps-title-en { font-family: var(--font-en); font-size: 10px; color: var(--text-xlight); }
+    .ps-body { padding: 4px 14px 14px; }
+    .ps-now-playing {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      background: linear-gradient(135deg, var(--teal-xpale), rgba(27,107,90,0.06));
+      border-radius: var(--radius-sm); border: 1px solid rgba(27,107,90,0.12);
+    }
+    .ps-album-art {
+      width: 44px; height: 44px; border-radius: 8px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
+    }
+    .ps-track-info { flex: 1; min-width: 0; }
+    .ps-track-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ps-track-artist { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .ps-controls { display: flex; align-items: center; gap: 6px; }
+    .ps-btn {
+      width: 32px; height: 32px; border-radius: 50%; border: none;
+      background: var(--teal); color: white; display: flex;
+      align-items: center; justify-content: center; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .ps-btn:hover { background: var(--teal-hover); transform: scale(1.08); }
+    .ps-btn-ghost {
+      width: 28px; height: 28px; border-radius: 50%; border: none;
+      background: transparent; color: var(--text-light); display: flex;
+      align-items: center; justify-content: center; cursor: pointer;
+      transition: color 0.15s;
+    }
+    .ps-btn-ghost:hover { color: var(--teal); }
+    .ps-progress {
+      margin-top: 8px; display: flex; align-items: center; gap: 8px;
+    }
+    .ps-progress-bar {
+      flex: 1; height: 4px; background: var(--border-light); border-radius: 2px;
+      overflow: hidden; cursor: pointer;
+    }
+    .ps-progress-fill {
+      height: 100%; width: 35%; background: var(--teal); border-radius: 2px;
+      transition: width 0.3s;
+    }
+    .ps-time { font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+
+    /* ===================== POST MENU PIN/UNPIN ===================== */
+    .post-menu-item.pin-item { color: var(--teal); }
+    .post-menu-item.pin-item:hover { background: var(--teal-xpale); color: var(--teal); }
+
+    /* ===================== LIFE EVENT MODAL ===================== */
+    .life-event-modal {
+      display: none; position: fixed; inset: 0; z-index: 550;
+      align-items: center; justify-content: center;
+    }
+    .life-event-modal.open { display: flex; }
+    .lem-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.5);
+      animation: fadeIn 0.2s ease;
+    }
+    .lem-content {
+      position: relative; width: 100%; max-width: 480px;
+      background: var(--card-bg); border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg); max-height: 90vh; overflow-y: auto;
+    }
+    .lem-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 22px; border-bottom: 1px solid var(--border-light);
+    }
+    .lem-title { font-family: var(--font-bn); font-size: 18px; font-weight: 700; color: var(--text-dark); }
+    .lem-close {
+      width: 36px; height: 36px; border-radius: 50%; border: none;
+      background: var(--off-white); cursor: pointer; display: flex;
+      align-items: center; justify-content: center; color: var(--text-mid);
+    }
+    .lem-close:hover { background: var(--border); }
+    .lem-body { padding: 20px 22px; }
+    .lem-icon-picker {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px;
+    }
+    .lem-icon-opt {
+      width: 40px; height: 40px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--off-white); display: flex; align-items: center;
+      justify-content: center; font-size: 18px; cursor: pointer; transition: all 0.15s;
+    }
+    .lem-icon-opt:hover, .lem-icon-opt.selected { border-color: var(--teal); background: var(--teal-xpale); }
+    .lem-footer {
+      padding: 14px 22px; border-top: 1px solid var(--border-light);
+      display: flex; justify-content: flex-end; gap: 10px;
+    }
+    .lem-save {
+      padding: 10px 24px; border-radius: 10px; border: none;
+      background: var(--teal); color: white; font-family: var(--font-bn);
+      font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+    .lem-save:hover { background: var(--teal-hover); }
+
+    /* ── Dark Mode ── */
+    [data-theme="dark"] {
+      --off-white:  #1a1a1a;
+      --warm-white: #222;
+      --card-bg:    #2a2a2a;
+      --text-dark:  #e8e8e8;
+      --text-mid:   #b0b0b0;
+      --text-light: #777;
+      --text-xlight:#555;
+      --border:     #444;
+      --border-light:#3a3a3a;
+      --shadow-xs:  0 1px 3px rgba(0,0,0,0.3);
+      --shadow-sm:  0 1px 6px rgba(0,0,0,0.4);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+    }
+    [data-theme="dark"] body { background: var(--off-white); }
+    [data-theme="dark"] .navbar { background: var(--card-bg); border-color: var(--border); }
+    [data-theme="dark"] input, [data-theme="dark"] textarea { background: var(--off-white); color: var(--text-dark); border-color: var(--border); }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #555; }
   </style>
 </head>
 <body>
@@ -1309,9 +1644,9 @@
   <div class="profile-header-wrap">
 
     <!-- Cover Photo -->
-    <div class="cover-photo-wrap" role="img" aria-label="প্রোফাইল কভার ফটো — নদীর দৃশ্য">
+    <div class="cover-photo-wrap" role="img" aria-label="প্রোফাইল কভার ফটো — নদীর দৃশ্য" onclick="openCoverLightbox()" style="cursor:zoom-in;">
       <img
-        src="profile_cover_photo_1783610015722.png"
+        src="images/profile_cover_photo_1783610015722.png"
         class="cover-photo-img"
         alt="Cover photo — Bangladesh river at golden hour"
         onerror="this.style.display='none'"
@@ -1319,13 +1654,20 @@
       <div class="cover-bottom-fade"></div>
 
       <!-- Edit cover button — frosted glass pill -->
-      <button class="edit-cover-btn" aria-label="কভার ছবি পরিবর্তন করুন / Edit cover photo">
+      <button class="edit-cover-btn" onclick="event.stopPropagation(); showToast('&#128247; Cover photo updated!');" aria-label="কভার ছবি পরিবর্তন করুন / Edit cover photo">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <div>
           <div>কভার পরিবর্তন</div>
           <span class="edit-cover-btn-en">Edit cover photo</span>
         </div>
       </button>
+    </div>
+
+    <!-- COVER PHOTO LIGHTBOX -->
+    <div class="cover-lightbox" id="coverLightbox" onclick="closeCoverLightbox()">
+      <button class="cover-lightbox-close" onclick="closeCoverLightbox()" aria-label="Close">&times;</button>
+      <img class="cover-lightbox-img" id="coverLightboxImg" src="images/profile_cover_photo_1783610015722.png" alt="Cover photo full view" onclick="event.stopPropagation()"/>
+      <div class="cover-lightbox-info">Md Sohel — কভার ফটো · Cover Photo</div>
     </div>
 
     <!-- Profile Info Bar -->
@@ -1994,11 +2336,12 @@
           <div class="about-card">
             <div class="about-card-header">
               <h2 class="about-card-title">জীবনের ঘটনাবলী · Life Events</h2>
-              <button class="about-card-edit">
+              <button class="about-card-edit" onclick="openLifeEventModal()">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
                 যোগ করুন · Add
               </button>
             </div>
+            <div class="life-events-list">
             <div class="life-event-item">
               <div class="life-event-icon ai-teal">🎉</div>
               <div class="life-event-content">
@@ -2023,9 +2366,8 @@
                 <div class="life-event-desc">Khulna University থেকে BSc Computer Science সম্পন্ন।</div>
               </div>
             </div>
+            </div><!-- /life-events-list -->
           </div>
-
-          <!-- Photos -->
           <div class="about-card">
             <div class="about-card-header">
               <h2 class="about-card-title">ছবি · Photos</h2>
@@ -2119,7 +2461,11 @@
                 </div>
               </div>
             </div>
-            <button class="post-options-btn" aria-label="পোস্ট বিকল্প / Post options"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <button class="post-options-btn" onclick="togglePostMenu(this,event)" aria-label="পোস্ট বিকল্প / Post options"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <div class="post-menu" style="display:none;">
+              <button class="post-menu-item pin-item" onclick="togglePinPost(this,event)">&#128204; পিন করুন · Pin</button>
+              <button class="post-menu-item" onclick="this.closest('article').remove();showToast('মুছে ফেলা হয়েছে');">&#128465;&#65039; মুছুন</button>
+            </div>
           </div>
           <div class="post-body">
             <p class="post-text-bn">আমার জলশা যাত্রা শুরু হলো! 🎉 এই প্ল্যাটফর্মে সবাইকে স্বাগতম। বাংলাদেশের মানুষদের জন্য, বাংলাদেশের মানুষদের হাতে তৈরি।</p>
@@ -2170,13 +2516,17 @@
                 </div>
               </div>
             </div>
-            <button class="post-options-btn" aria-label="পোস্ট বিকল্প"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <button class="post-options-btn" onclick="togglePostMenu(this,event)" aria-label="পোস্ট বিকল্প"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <div class="post-menu" style="display:none;">
+              <button class="post-menu-item pin-item" onclick="togglePinPost(this,event)">&#128204; পিন করুন · Pin</button>
+              <button class="post-menu-item" onclick="this.closest('article').remove();showToast('মুছে ফেলা হয়েছে');">&#128465;&#65039; মুছুন</button>
+            </div>
           </div>
           <div class="post-body">
             <p class="post-text-bn">আজ মাগুরার নদীর ধারে সন্ধ্যাকাল কাটালাম। 🌅 এই সৌন্দর্য ভাষায় প্রকাশ করা কঠিন। আমার শহর, আমার গর্ব।</p>
           </div>
           <div class="post-image-block">
-            <img src="profile_cover_photo_1783610015722.png" class="post-img" alt="নদীর সন্ধ্যাকাল — Riverbank at dusk" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <img src="images/profile_cover_photo_1783610015722.png" class="post-img" alt="নদীর সন্ধ্যাকাল — Riverbank at dusk" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
             <div class="post-img-fallback pi-2" style="display:none;">🌅</div>
           </div>
           <div class="post-stats-row">
@@ -2219,7 +2569,11 @@
                 </div>
               </div>
             </div>
-            <button class="post-options-btn" aria-label="পোস্ট বিকল্প"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <button class="post-options-btn" onclick="togglePostMenu(this,event)" aria-label="পোস্ট বিকল্প"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button>
+            <div class="post-menu" style="display:none;">
+              <button class="post-menu-item pin-item" onclick="togglePinPost(this,event)">&#128204; পিন করুন · Pin</button>
+              <button class="post-menu-item" onclick="this.closest('article').remove();showToast('মুছে ফেলা হয়েছে');">&#128465;&#65039; মুছুন</button>
+            </div>
           </div>
           <div class="post-body">
             <p class="post-text-bn">মাগুরা বাজারে গেলাম আজ। ভিডিওতে দেখুন কত রকম শাকসবজি! 🥬🥕 আমাদের কৃষকদের পরিশ্রম সত্যিই অসাধারণ।</p>
@@ -2349,6 +2703,130 @@
             <div class="fmg-card"><div class="fmg-photo"><div class="fmg-ph-inner fa-4">স</div></div><div class="fmg-name">সামিয়া আক্তার</div><div class="fmg-mutual">১৫ mutual</div></div>
             <div class="fmg-card"><div class="fmg-photo"><div class="fmg-ph-inner fa-5">না</div></div><div class="fmg-name">নাবিলা</div><div class="fmg-mutual">৩ mutual</div></div>
             <div class="fmg-card"><div class="fmg-photo"><div class="fmg-ph-inner fa-6">ফ</div></div><div class="fmg-name">ফারহান</div><div class="fmg-mutual">৭ mutual</div></div>
+          </div>
+        </div>
+
+        <!-- PROFILE VISITORS -->
+        <div class="visitors-panel">
+          <div class="visitors-header">
+            <div class="visitors-title">
+              <span class="visitors-title-bn">কে দেখেছেন আপনাকে</span>
+              <span class="visitors-title-en">Who viewed your profile</span>
+            </div>
+            <span class="visitors-count">২৪</span>
+          </div>
+          <div class="visitor-list">
+            <div class="visitor-item">
+              <div class="visitor-av" style="background:linear-gradient(135deg,#f97316,#dc2626);">ন</div>
+              <div class="visitor-info">
+                <div class="visitor-name">নাসরিন আক্তার</div>
+                <div class="visitor-time">2 hours ago</div>
+              </div>
+            </div>
+            <div class="visitor-item">
+              <div class="visitor-av" style="background:linear-gradient(135deg,#06b6d4,#0891b2);">ক</div>
+              <div class="visitor-info">
+                <div class="visitor-name">করিম উদ্দিন</div>
+                <div class="visitor-time">5 hours ago</div>
+              </div>
+            </div>
+            <div class="visitor-item">
+              <div class="visitor-av" style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);">র</div>
+              <div class="visitor-info">
+                <div class="visitor-name">রাহেলা বেগম</div>
+                <div class="visitor-time">Yesterday</div>
+              </div>
+            </div>
+            <div class="visitor-item">
+              <div class="visitor-av" style="background:linear-gradient(135deg,#ec4899,#db2777);">ফ</div>
+              <div class="visitor-info">
+                <div class="visitor-name">ফারহান হাসান</div>
+                <div class="visitor-time">2 days ago</div>
+              </div>
+            </div>
+            <div class="visitor-item">
+              <div class="visitor-av" style="background:linear-gradient(135deg,#f59e0b,#d97706);">ত</div>
+              <div class="visitor-info">
+                <div class="visitor-name">তানভীর রহমান</div>
+                <div class="visitor-time">3 days ago</div>
+              </div>
+            </div>
+          </div>
+          <div class="visitor-see-all" onclick="showToast('সব দর্শক দেখুন')">সব দর্শক দেখুন · See all</div>
+        </div>
+
+        <!-- FEATURED PHOTOS -->
+        <div class="featured-photos-panel">
+          <div class="featured-photos-header">
+            <div class="fp-title">
+              <span class="fp-title-bn">বৈশিষ্ট্যযুক্ত ছবি</span>
+              <span class="fp-title-en">Featured Photos</span>
+            </div>
+            <button class="sp-see-all" onclick="showToast('সব ছবি দেখুন')">সব দেখুন</button>
+          </div>
+          <div class="fp-grid">
+            <div class="fp-item" onclick="showToast('🌅 সমুদ্র সৈকত')">
+              <div class="fp-item-bg" style="background:linear-gradient(135deg,#fde68a,#f97316);">🌅</div>
+              <div class="fp-item-overlay"><span>12 likes</span></div>
+            </div>
+            <div class="fp-item" onclick="showToast('🍛 খাবার')">
+              <div class="fp-item-bg" style="background:linear-gradient(135deg,#fca5a5,#dc2626);">🍛</div>
+              <div class="fp-item-overlay"><span>8 likes</span></div>
+            </div>
+            <div class="fp-item" onclick="showToast('🌿 প্রকৃতি')">
+              <div class="fp-item-bg" style="background:linear-gradient(135deg,#bbf7d0,#059669);">🌿</div>
+              <div class="fp-item-overlay"><span>24 likes</span></div>
+            </div>
+            <div class="fp-item" onclick="showToast('🎵 সঙ্গীত')">
+              <div class="fp-item-bg" style="background:linear-gradient(135deg,#c4b5fd,#7c3aed);">🎵</div>
+              <div class="fp-item-overlay"><span>15 likes</span></div>
+            </div>
+            <div class="fp-item" onclick="showToast('📚 বই')">
+              <div class="fp-item-bg" style="background:linear-gradient(135deg,#bfdbfe,#2563eb);">📚</div>
+              <div class="fp-item-overlay"><span>6 likes</span></div>
+            </div>
+            <div class="fp-item" onclick="showToast('🎉 উৎসব')">
+              <div class="fp-item-bg" style="background:linear-gradient(135deg,#fcd34d,#d97706);">🎉</div>
+              <div class="fp-item-overlay"><span>31 likes</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE SONG / MUSIC -->
+        <div class="profile-song-panel">
+          <div class="ps-header">
+            <div class="ps-title">
+              <span class="ps-title-bn">সঙ্গীত</span>
+              <span class="ps-title-en">Music · Profile Song</span>
+            </div>
+            <button class="sp-see-all" onclick="showToast('🎵 সঙ্গীত পরিবর্তন')">পরিবর্তন</button>
+          </div>
+          <div class="ps-body">
+            <div class="ps-now-playing">
+              <div class="ps-album-art">🎵</div>
+              <div class="ps-track-info">
+                <div class="ps-track-name">আমার সোনার বাংলা</div>
+                <div class="ps-track-artist">Rabindranath Tagore</div>
+              </div>
+              <div class="ps-controls">
+                <button class="ps-btn-ghost" onclick="showToast('⏮ আগের গান')" aria-label="Previous">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+                <button class="ps-btn" id="psPlayBtn" onclick="toggleProfileSong()" aria-label="Play/Pause">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white" id="psPlayIcon"><polygon points="5 3 19 12 5 21"/></svg>
+                </button>
+                <button class="ps-btn-ghost" onclick="showToast('⏭ পরের গান')" aria-label="Next">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="ps-progress">
+              <span class="ps-time">1:24</span>
+              <div class="ps-progress-bar" onclick="seekProfileSong(event)">
+                <div class="ps-progress-fill" id="psProgressFill"></div>
+              </div>
+              <span class="ps-time">3:45</span>
+            </div>
           </div>
         </div>
 
@@ -2532,16 +3010,151 @@
           <input type="text" class="popover-search-input" placeholder="🔍 GIF খুঁজুন / Search GIF..." />
         </div>
         <div class="gif-grid">
-          <div class="gif-card" onclick="selectComposerGif('card_video_call_1783598116850.png', '🎉 Congrats!')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">🎉 Congrats</div></div>
-          <div class="gif-card" onclick="selectComposerGif('card_video_call_1783598116850.png', '❤️ Love You')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">❤️ Love You</div></div>
-          <div class="gif-card" onclick="selectComposerGif('card_video_call_1783598116850.png', '😂 Hahaha')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">😂 Hahaha</div></div>
-          <div class="gif-card" onclick="selectComposerGif('card_video_call_1783598116850.png', '☕ Coffee Time')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">☕ Coffee Time</div></div>
+          <div class="gif-card" onclick="selectComposerGif('images/card_video_call_1783598116850.png', '🎉 Congrats!')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">🎉 Congrats</div></div>
+          <div class="gif-card" onclick="selectComposerGif('images/card_video_call_1783598116850.png', '❤️ Love You')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">❤️ Love You</div></div>
+          <div class="gif-card" onclick="selectComposerGif('images/card_video_call_1783598116850.png', '😂 Hahaha')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">😂 Hahaha</div></div>
+          <div class="gif-card" onclick="selectComposerGif('images/card_video_call_1783598116850.png', '☕ Coffee Time')"><div style="color:white;font-size:11px;padding:4px;font-weight:700;">☕ Coffee Time</div></div>
         </div>
       </div>
 
     </div>
     <input type="file" id="composerMediaInput" accept="image/*,video/*" hidden onchange="onMediaPicked(event)">
     <button class="cpm-submit" id="modalPostBtn" onclick="submitPost()">পোস্ট করুন · Post</button>
+  </div>
+</div>
+
+<!-- ========== EDIT PROFILE MODAL ========== -->
+<div class="edit-profile-modal" id="editProfileModal" role="dialog" aria-modal="true" aria-label="Edit Profile">
+  <div class="epm-overlay" onclick="closeEditProfileModal()"></div>
+  <div class="epm-content">
+    <div class="epm-header">
+      <div class="epm-title">প্রোফাইল সম্পাদনা · Edit Profile</div>
+      <button class="epm-close" onclick="closeEditProfileModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="epm-body">
+      <!-- Avatar Edit -->
+      <div class="epm-avatar-edit">
+        <div class="epm-avatar-preview">স</div>
+        <div class="epm-avatar-actions">
+          <button onclick="showToast('📷 প্রোফাইল ছবি পরিবর্তন')">প্রোফাইল ছবি পরিবর্তন</button>
+          <button onclick="showToast('📷 কভার ফটো পরিবর্তন')">কভার ফটো পরিবর্তন</button>
+        </div>
+      </div>
+
+      <!-- Intro Section -->
+      <div class="epm-section">
+        <div class="epm-section-title">
+          <span>পরিচিতি · Intro</span>
+          <button onclick="showToast('Add custom intro')">+ কাস্টম</button>
+        </div>
+        <div class="epm-field">
+          <label class="epm-label">বায়ো · Bio</label>
+          <textarea class="epm-textarea" placeholder="আপনাসম্পর্কে কিছু লিখুন...">Digital Creator | বাংলাদেশ</textarea>
+        </div>
+        <div class="epm-row">
+          <div class="epm-field">
+            <label class="epm-label">পেশা · Work</label>
+            <input type="text" class="epm-input" value="Content Creator" />
+          </div>
+          <div class="epm-field">
+            <label class="epm-label">শিক্ষা · Education</label>
+            <input type="text" class="epm-input" value="BSc Computer Science" />
+          </div>
+        </div>
+        <div class="epm-row">
+          <div class="epm-field">
+            <label class="epm-label">বসবাস · Lives in</label>
+            <input type="text" class="epm-input" value="মাগুরা, বাংলাদেশ" />
+          </div>
+          <div class="epm-field">
+            <label class="epm-label">মূল ঠিকানা · From</label>
+            <input type="text" class="epm-input" value="খুলনা, বাংলাদেশ" />
+          </div>
+        </div>
+        <div class="epm-field">
+          <label class="epm-label">সম্পর্ক · Relationship</label>
+          <input type="text" class="epm-input" value="Single" />
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <div class="epm-section">
+        <div class="epm-section-title"><span>যোগাযোগ · Contact</span></div>
+        <div class="epm-row">
+          <div class="epm-field">
+            <label class="epm-label">ওয়েবসাইট</label>
+            <input type="text" class="epm-input" value="sohel.dev.bd" />
+          </div>
+          <div class="epm-field">
+            <label class="epm-label">ইমেইল</label>
+            <input type="text" class="epm-input" value="sohel@jolshaa.com" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Details Section -->
+      <div class="epm-section">
+        <div class="epm-section-title"><span>বিস্তারিত · Details</span></div>
+        <div class="epm-field">
+          <label class="epm-label">জন্মদিন · Birthday</label>
+          <input type="text" class="epm-input" value="July 14" />
+        </div>
+        <div class="epm-field">
+          <label class="epm-label">লিঙ্গ · Gender</label>
+          <input type="text" class="epm-input" value="পুরুষ · Male" />
+        </div>
+      </div>
+    </div>
+    <div class="epm-footer">
+      <button class="epm-save" onclick="closeEditProfileModal(); showToast('&#10003; প্রোফাইল সংরক্ষিত হয়েছে!')">সংরক্ষণ করুন · Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== LIFE EVENT MODAL ========== -->
+<div class="life-event-modal" id="lifeEventModal" role="dialog" aria-modal="true" aria-label="Add Life Event">
+  <div class="lem-overlay" onclick="closeLifeEventModal()"></div>
+  <div class="lem-content">
+    <div class="lem-header">
+      <div class="lem-title">জীবনের ঘটনা যোগ করুন · Add Life Event</div>
+      <button class="lem-close" onclick="closeLifeEventModal()" aria-label="Close">&times;</button>
+    </div>
+    <div class="lem-body">
+      <div class="epm-field">
+        <label class="epm-label">ইভেন্ট আইকন</label>
+        <div class="lem-icon-picker">
+          <div class="lem-icon-opt selected" onclick="selectLifeEventIcon(this)">🎉</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">💼</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">🎓</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">💍</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">🏠</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">🌍</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">👶</div>
+          <div class="lem-icon-opt" onclick="selectLifeEventIcon(this)">🏆</div>
+        </div>
+      </div>
+      <div class="epm-field">
+        <label class="epm-label">ইভেন্ট টাইটেল</label>
+        <input type="text" class="epm-input" id="lemTitle" placeholder="যেমন: নতুন চাকরি শুরু..." />
+      </div>
+      <div class="epm-row">
+        <div class="epm-field">
+          <label class="epm-label">তারিখ</label>
+          <input type="text" class="epm-input" id="lemDate" placeholder="যেমন: January 2025" />
+        </div>
+        <div class="epm-field">
+          <label class="epm-label">স্থান (ঐচ্ছিক)</label>
+          <input type="text" class="epm-input" id="lemPlace" placeholder="যেমন: ঢাকা" />
+        </div>
+      </div>
+      <div class="epm-field">
+        <label class="epm-label">বিবরণ</label>
+        <textarea class="epm-textarea" id="lemDesc" placeholder="বিস্তারিত লিখুন..."></textarea>
+      </div>
+    </div>
+    <div class="lem-footer">
+      <button class="lem-save" onclick="submitLifeEvent()">যোগ করুন · Add Event</button>
+    </div>
   </div>
 </div>
 
@@ -2784,7 +3397,7 @@ function onMediaPicked(e) {
   const box = document.getElementById('composerPreviewBox');
   const thumb = document.getElementById('composerPreviewThumb');
   const info = document.getElementById('composerPreviewInfo');
-  if (thumb) thumb.src = isVid ? 'card_video_call_1783598116850.png' : url;
+  if (thumb) thumb.src = isVid ? 'images/card_video_call_1783598116850.png' : url;
   if (info) info.textContent = file.name + ' (' + (file.size/1048576).toFixed(1) + ' MB)';
   if (box) box.classList.add('show');
   showToast('মিডিয়া যোগ করা হয়েছে');
@@ -2847,7 +3460,7 @@ function submitPost() {
   const pi = document.getElementById('pollOpt1'); if (pi) pi.value = '';
   const pi2 = document.getElementById('pollOpt2'); if (pi2) pi2.value = '';
   const pi3 = document.getElementById('pollOpt3'); if (pi3) pi3.value = '';
-  const phone = document.getElementById('emergencyPhoneInput'); if (phone) phone.value = '';
+  const phoneInp = document.getElementById('emergencyPhoneInput'); if (phoneInp) phoneInp.value = '';
   document.querySelectorAll('.bg-chip').forEach(c => c.classList.remove('selected'));
   renderComposerChips(); removeComposerMedia(); updateComposerStatusLine();
   closeCreatePostModal();
@@ -2883,6 +3496,7 @@ function prependPostCard(post) {
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
       </button>
       <div class="post-menu" style="display:none;">
+        <button class="post-menu-item pin-item" onclick="togglePinPost(this,event)">&#128204; পিন করুন · Pin</button>
         <button class="post-menu-item" onclick="this.closest('article').remove();showToast('মুছে ফেলা হয়েছে');">&#128465;&#65039; মুছুন</button>
       </div>
     </div>
@@ -2998,7 +3612,7 @@ function togglePostMenu(btn, e) {
       document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected','false'); });
       this.classList.add('active'); this.setAttribute('aria-selected','true');
       const tabText = (this.querySelector('.tab-bn') || {}).textContent || '';
-      const isAbout = tabText === '&#2488;&#2478;&#2509;&#2474;&#2480;&#2509;&#2453;&#2503;';
+      const isAbout = tabText.includes('সম্পর্কে') || tabText.includes('পরিচিতি');
       if (aboutSection) aboutSection.classList.toggle('active', isAbout);
       postCards.forEach(c => c.style.display = isAbout ? 'none' : '');
       if (postsContainer) postsContainer.style.display = isAbout ? 'none' : '';
@@ -3075,7 +3689,142 @@ function toggleLikeP1(btn) {
   if (btn.classList.contains('liked')) { svg.setAttribute('fill','#E85C4A'); svg.setAttribute('stroke','#E85C4A'); }
   else { svg.setAttribute('fill','none'); svg.setAttribute('stroke','#E85C4A'); }
 }
+
+// ---- Cover Photo Lightbox ----
+function openCoverLightbox() {
+  const lb = document.getElementById('coverLightbox');
+  if (lb) { lb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function closeCoverLightbox() {
+  const lb = document.getElementById('coverLightbox');
+  if (lb) lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ---- Edit Profile Modal ----
+function openEditProfileModal() {
+  const m = document.getElementById('editProfileModal');
+  if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function closeEditProfileModal() {
+  const m = document.getElementById('editProfileModal');
+  if (m) m.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ---- Life Event Modal ----
+function openLifeEventModal() {
+  const m = document.getElementById('lifeEventModal');
+  if (m) { m.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+function closeLifeEventModal() {
+  const m = document.getElementById('lifeEventModal');
+  if (m) m.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function selectLifeEventIcon(el) {
+  document.querySelectorAll('.lem-icon-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+function submitLifeEvent() {
+  const title = document.getElementById('lemTitle') ? document.getElementById('lemTitle').value.trim() : '';
+  const date = document.getElementById('lemDate') ? document.getElementById('lemDate').value.trim() : '';
+  const desc = document.getElementById('lemDesc') ? document.getElementById('lemDesc').value.trim() : '';
+  if (!title) { showToast('ইভেন্ট টাইটেল দিন!'); return; }
+  const icon = document.querySelector('.lem-icon-opt.selected');
+  const iconText = icon ? icon.textContent.trim() : '🎉';
+  const aboutSection = document.getElementById('aboutSection');
+  if (aboutSection) {
+    const lifeEventsList = aboutSection.querySelector('.life-events-list') || aboutSection.querySelector('[class*="life-event"]');
+    const container = lifeEventsList ? lifeEventsList.parentElement : null;
+    if (container) {
+      const item = document.createElement('div');
+      item.className = 'life-event-item';
+      item.innerHTML = `<div class="life-event-icon ai-teal">${iconText}</div><div class="life-event-content"><div class="life-event-title">${title}</div><div class="life-event-date">${date || 'এইমাত্র'}</div><div class="life-event-desc">${desc}</div></div>`;
+      const firstEvent = container.querySelector('.life-event-item');
+      if (firstEvent) container.insertBefore(item, firstEvent);
+      else container.appendChild(item);
+    }
+  }
+  closeLifeEventModal();
+  document.getElementById('lemTitle').value = '';
+  document.getElementById('lemDate').value = '';
+  document.getElementById('lemDesc').value = '';
+  showToast('&#10003; জীবনের ঘটনা যোগ হয়েছে!');
+}
+
+// ---- Pin / Unpin Post ----
+function togglePinPost(btn, e) {
+  if (e) e.stopPropagation();
+  const card = btn.closest('.article') || btn.closest('article');
+  if (!card) return;
+  const isPinned = card.classList.contains('pinned');
+  if (isPinned) {
+    card.classList.remove('pinned');
+    const badge = card.querySelector('.pinned-badge');
+    if (badge) badge.remove();
+    showToast('পোস্ট আনপিন হয়েছে');
+  } else {
+    document.querySelectorAll('article.post-card.pinned').forEach(p => {
+      p.classList.remove('pinned');
+      const b = p.querySelector('.pinned-badge');
+      if (b) b.remove();
+    });
+    card.classList.add('pinned');
+    const header = card.querySelector('.post-header');
+    if (header) {
+      const badge = document.createElement('div');
+      badge.className = 'pinned-badge';
+      badge.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="pinned-badge-text-bn">📌 পিন করা পোস্ট</span><span class="pinned-badge-text-en">· Pinned Post</span>';
+      card.insertBefore(badge, header);
+    }
+    showToast('&#10003; পোস্ট পিন হয়েছে!');
+  }
+  const menu = btn.closest('.post-menu');
+  if (menu) menu.style.display = 'none';
+}
+
+// ---- Profile Song Player ----
+let psPlaying = false;
+let psInterval = null;
+function toggleProfileSong() {
+  psPlaying = !psPlaying;
+  const icon = document.getElementById('psPlayIcon');
+  const fill = document.getElementById('psProgressFill');
+  if (psPlaying) {
+    if (icon) icon.innerHTML = '<rect x="6" y="4" width="4" height="16" fill="white"/><rect x="14" y="4" width="4" height="16" fill="white"/>';
+    psInterval = setInterval(() => {
+      if (!fill) return;
+      let w = parseFloat(fill.style.width) || 35;
+      w += 0.5;
+      if (w >= 100) { w = 0; psPlaying = false; clearInterval(psInterval); if (icon) icon.innerHTML = '<polygon points="5 3 19 12 5 21" fill="white"/>'; }
+      fill.style.width = w + '%';
+    }, 200);
+  } else {
+    if (icon) icon.innerHTML = '<polygon points="5 3 19 12 5 21" fill="white"/>';
+    clearInterval(psInterval);
+  }
+}
+function seekProfileSong(e) {
+  const bar = e.currentTarget;
+  const rect = bar.getBoundingClientRect();
+  const pct = ((e.clientX - rect.left) / rect.width) * 100;
+  const fill = document.getElementById('psProgressFill');
+  if (fill) fill.style.width = Math.max(0, Math.min(100, pct)) + '%';
+}
+
+// ---- Wire up Edit Profile button ----
+(function(){
+  const editBtn = document.querySelector('.btn-primary');
+  if (editBtn) editBtn.addEventListener('click', openEditProfileModal);
+})();
 </script>
 
+<script>
+(function(){
+  var t = localStorage.getItem('jolshaa-theme');
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
 </body>
 </html>

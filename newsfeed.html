@@ -51,6 +51,27 @@
       --sidebar-r:  310px;
     }
 
+    /* ── Dark Mode ── */
+    [data-theme="dark"] {
+      --off-white:  #1a1a1a;
+      --warm-white: #222;
+      --card-bg:    #2a2a2a;
+      --text-dark:  #e8e8e8;
+      --text-mid:   #b0b0b0;
+      --text-light: #777;
+      --text-xlight:#555;
+      --border:     #444;
+      --border-light:#3a3a3a;
+      --shadow-xs:  0 1px 3px rgba(0,0,0,0.3);
+      --shadow-sm:  0 1px 6px rgba(0,0,0,0.4);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+    }
+    [data-theme="dark"] body { background: var(--off-white); }
+    [data-theme="dark"] .navbar { background: var(--card-bg); border-color: var(--border); }
+    [data-theme="dark"] input, [data-theme="dark"] textarea { background: var(--off-white); color: var(--text-dark); border-color: var(--border); }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #555; }
+
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--font-bn);
@@ -601,11 +622,20 @@
     .post-text { padding: 0 16px 12px; font-family: var(--font-bn); font-size: 15px; line-height: 1.65; color: var(--text-dark); }
     .post-text.large { font-size: 22px; line-height: 1.45; font-weight: 500; }
 
-    .post-media { width: 100%; max-height: 420px; object-fit: cover; display: block; }
+    .post-media { width: 100%; max-height: 420px; object-fit: cover; display: block; cursor: pointer; transition: opacity 0.2s; }
+    .post-media:hover { opacity: 0.92; }
     .post-media-placeholder {
       width: 100%; height: 280px; display: flex; align-items: center; justify-content: center;
       font-size: 40px;
     }
+
+    /* Image Lightbox */
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; display: none; align-items: center; justify-content: center; cursor: pointer; }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); cursor: default; }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: white; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-caption { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-family: var(--font-bn); font-size: 14px; text-align: center; max-width: 600px; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
 
     /* Reaction summary row */
     .post-react-summary {
@@ -1113,6 +1143,24 @@
       font-weight: 700; cursor: pointer; transition: all 0.15s;
     }
     .bg-chip.selected, .bg-chip:hover { background: var(--coral); color: white; }
+/* Video Player Modal */
+.video-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+.video-modal-overlay.show { display:flex; }
+.video-modal { position:relative; background:var(--card-bg); border-radius:16px; max-width:720px; width:92%; max-height:90vh; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+.vm-close { position:absolute; top:12px; right:14px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(0,0,0,0.5); color:white; font-size:20px; cursor:pointer; z-index:10; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+.vm-close:hover { background:rgba(0,0,0,0.7); }
+.vm-player { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+.vm-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(135deg,#1a1a2e,#16213e); }
+.vm-play-icon { width:80px; height:80px; border-radius:50%; background:rgba(27,107,90,0.8); display:flex; align-items:center; justify-content:center; animation:pulse 2s ease-in-out infinite; cursor:pointer; }
+@keyframes pulse { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(27,107,90,0.4)} 50%{transform:scale(1.05);box-shadow:0 0 0 20px rgba(27,107,90,0)} }
+.vm-label { font-family:var(--font-bn); font-size:14px; color:rgba(255,255,255,0.8); margin-top:16px; }
+.vm-info { padding:16px 20px; }
+.vm-title { font-family:var(--font-bn); font-size:16px; font-weight:700; color:var(--text-dark); line-height:1.4; }
+.vm-creator { font-family:var(--font-bn); font-size:13px; color:var(--text-light); margin-top:6px; }
+.vm-actions { display:flex; gap:8px; margin-top:14px; }
+.vm-action-btn { display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:20px; border:1.5px solid var(--border); background:var(--off-white); font-family:var(--font-bn); font-size:12px; color:var(--text-mid); cursor:pointer; transition:all 0.2s; }
+.vm-action-btn:hover { background:var(--teal-xpale); border-color:var(--teal-pale); color:var(--teal); }
+.vm-action-btn.reacted { background:var(--coral-pale); border-color:var(--coral); color:var(--coral); }
   </style>
 </head>
 <body>
@@ -1691,10 +1739,10 @@
                 <input type="text" class="popover-search-input" placeholder="🔍 GIF খুঁজুন / Search GIF..." />
               </div>
               <div class="gif-grid">
-                <div class="gif-card" style="background:linear-gradient(135deg,#f59e0b,#dc2626);" onclick="selectComposerGif('card_meal_1783598025690.png', '🍛 খাবার খাচ্ছি · Eating')"><img src="card_meal_1783598025690.png" alt="Eating GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">🍛 Eating</div></div>
-                <div class="gif-card" style="background:linear-gradient(135deg,#06b6d4,#0891b2);" onclick="selectComposerGif('card_rickshaw_1783598075647.png', '🛺 রিকশা ভ্রমণ · Rickshaw')"><img src="card_rickshaw_1783598075647.png" alt="Rickshaw GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">🛺 Rickshaw</div></div>
-                <div class="gif-card" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="selectComposerGif('card_tea_shop_1783598165220.png', '☕ চা খাচ্ছি · Tea Time')"><img src="card_tea_shop_1783598165220.png" alt="Tea GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">☕ Tea Time</div></div>
-                <div class="gif-card" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" onclick="selectComposerGif('card_video_call_1783598116850.png', '📹 ভিডিও কল · Video Call')"><img src="card_video_call_1783598116850.png" alt="Video Call GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">📹 Video Call</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#f59e0b,#dc2626);" onclick="selectComposerGif('images/card_meal_1783598025690.png', '🍛 খাবার খাচ্ছি · Eating')"><img src="images/card_meal_1783598025690.png" alt="Eating GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">🍛 Eating</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#06b6d4,#0891b2);" onclick="selectComposerGif('images/card_rickshaw_1783598075647.png', '🛺 রিকশা ভ্রমণ · Rickshaw')"><img src="images/card_rickshaw_1783598075647.png" alt="Rickshaw GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">🛺 Rickshaw</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="selectComposerGif('images/card_tea_shop_1783598165220.png', '☕ চা খাচ্ছি · Tea Time')"><img src="images/card_tea_shop_1783598165220.png" alt="Tea GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">☕ Tea Time</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" onclick="selectComposerGif('images/card_video_call_1783598116850.png', '📹 ভিডিও কল · Video Call')"><img src="images/card_video_call_1783598116850.png" alt="Video Call GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">📹 Video Call</div></div>
               </div>
               </div>
 
@@ -1740,7 +1788,7 @@
         </a>
 
         <a href="post-detail.html" style="display:block;">
-          <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering — সামাজিক অনুষ্ঠান" loading="lazy"
+          <img src="images/post_community_1783606546707.png" class="post-media" alt="Community gathering — সামাজিক অনুষ্ঠান" loading="lazy" onclick="openVideoPlayer('ইফতার পার্টি — মহল্লার আয়োজন', 'রহিম আহমেদ')"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
           <div class="post-media post-media-placeholder img-placeholder-1" style="display:none">🍛</div>
         </a>
@@ -1932,7 +1980,7 @@
         </a>
 
         <a href="post-detail.html" style="display:block;">
-          <img src="post_factcheck_1783606561350.png" class="post-media" alt="Neighbourhood street — মহল্লার রাস্তা" loading="lazy"
+          <img src="images/post_factcheck_1783606561350.png" class="post-media" alt="Neighbourhood street — মহল্লার রাস্তা" loading="lazy" onclick="openVideoPlayer('মহল্লার পুরানো পুকুর — সত্যি নাকি গুজব?', 'প্রিয়া রানী দাস')"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
           <div class="post-media post-media-placeholder img-placeholder-2" style="display:none">🏘️</div>
         </a>
@@ -2584,7 +2632,7 @@
       const info = document.getElementById('composerPreviewInfo');
 
       if (isVid) {
-        if (thumb) thumb.src = 'card_video_call_1783598116850.png'; // video icon placeholder
+        if (thumb) thumb.src = 'images/card_video_call_1783598116850.png'; // video icon placeholder
       } else {
         if (thumb) thumb.src = url;
       }
@@ -3331,6 +3379,151 @@
 
   <!-- Toast container -->
   <div id="toastContainer"></div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()"/>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+<script>
+/* Image Lightbox */
+function openLightbox(src, alt) {
+  const lb = document.getElementById('imageLightbox');
+  const img = document.getElementById('lightboxImg');
+  const cap = document.getElementById('lightboxCaption');
+  img.src = src;
+  img.alt = alt || '';
+  cap.textContent = alt || '';
+  lb.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e.target === document.getElementById('imageLightbox') || e.target.classList.contains('lightbox-close')) {
+    document.getElementById('imageLightbox').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.getElementById('imageLightbox').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+});
+/* Attach click handlers to post images */
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('.post-media').forEach(function(img) {
+    if (img.tagName === 'IMG') {
+      img.addEventListener('click', function() { openLightbox(this.src, this.alt); });
+    }
+  });
+});
+</script>
+
+<script>
+(function(){
+  var t = localStorage.getItem('jolshaa-theme');
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
+<!-- Video Player Modal -->
+<div class="video-modal-overlay" id="videoPlayerModal" onclick="if(event.target===this)closeVideoModal()">
+  <div class="video-modal">
+    <button class="vm-close" onclick="closeVideoModal()">&times;</button>
+    <div class="vm-player">
+      <div class="vm-placeholder">
+        <div class="vm-play-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="white"><polygon points="6 4 20 12 6 20"/></svg>
+        </div>
+        <div class="vm-label">ভিডিও প্লে হচ্ছে...</div>
+      </div>
+    </div>
+    <div class="vm-info">
+      <div class="vm-title" id="vpTitle">ভিডিও শিরোনাম</div>
+      <div class="vm-creator" id="vpCreator">স্রষ্টার নাম</div>
+      <div class="vm-actions">
+        <button class="vm-action-btn" onclick="this.classList.toggle('reacted')">পছন্দ</button>
+        <button class="vm-action-btn">মন্তব্য</button>
+        <button class="vm-action-btn">শেয়ার</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function openVideoPlayer(title, creator) {
+  var modal = document.getElementById('videoPlayerModal');
+  if (modal) {
+    document.getElementById('vpTitle').textContent = title || 'ভিডিও';
+    document.getElementById('vpCreator').textContent = creator || '';
+    modal.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+}
+function closeVideoModal() {
+  var modal = document.getElementById('videoPlayerModal');
+  if (modal) { modal.classList.remove('show'); document.body.style.overflow = ''; }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeVideoModal();
+});
+</script>
+
+<!-- Infinite Scroll -->
+<script>
+(function() {
+  var postTemplates = [
+    '<div class="post-card"><div class="post-header"><div class="post-author"><div class="post-av" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">আ</div><div><div class="post-name">আব্দুল করিম</div><div class="post-meta-row"><div class="post-time-chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ৫ ঘন্টা আগে</div></div></div></div><button class="post-options-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="post-text">আজকে চট্টগ্রামের বিচারে গেলাম। সত্যি বলতে গেলে অসাধারণ একটা অভিজ্ঞতা ছিল। সবাইকে যেতেই হবে। 🌊</div><div class="post-reaction-bar"><div class="prb-left"><div class="prb-emoji-stack"><div class="prb-emoji">❤️</div><div class="prb-emoji">😮</div></div><span class="prb-react-count">৮৭</span></div><div class="prb-right"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="prb-comments">১৫টি মন্তব্য</span></div></div><div class="post-actions"><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>পছন্দ · Like</span></button><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>মন্তব্য · Comment</span></button><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>শেয়ার · Share</span></button></div></div>',
+    '<div class="post-card"><div class="post-header"><div class="post-author"><div class="post-av" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">স</div><div><div class="post-name">সাবরিনা আক্তার</div><div class="post-meta-row"><div class="post-time-chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ৭ ঘন্টা আগে</div></div></div></div><button class="post-options-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="post-text">আমার নতুন রেসিপি — তেলেভাজা পিঠা! সত্যি বলতে গেলে খুব সহজ এবং স্বাদও অসাধারণ। সবাই বানিয়ে দেখো। 🍪</div><div class="post-reaction-bar"><div class="prb-left"><div class="prb-emoji-stack"><div class="prb-emoji">❤️</div><div class="prb-emoji">😋</div></div><span class="prb-react-count">২৩৪</span></div><div class="prb-right"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="prb-comments">৪৮টি মন্তব্য</span></div></div><div class="post-actions"><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>পছন্দ · Like</span></button><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>মন্তব্য · Comment</span></button><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>শেয়ার · Share</span></button></div></div>',
+    '<div class="post-card"><div class="post-header"><div class="post-author"><div class="post-av" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">র</div><div><div class="post-name">রাকিব হাসান</div><div class="post-meta-row"><div class="post-time-chip"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> ১০ ঘন্টা আগে</div></div></div></div><button class="post-options-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button></div><div class="post-text">আজকে ঢাকা বিশ্ববিদ্যালয়ে একটা সেমিনারে যোগ দিলাম। অনেক কিছু শিখলাম। তরুণদের মধ্যে এত উদ্যমী দেখে খুশি হলাম। 💡</div><div class="post-reaction-bar"><div class="prb-left"><div class="prb-emoji-stack"><div class="prb-emoji">👍</div></div><span class="prb-react-count">৫৬</span></div><div class="prb-right"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--text-light)" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="prb-comments">৮টি মন্তব্য</span></div></div><div class="post-actions"><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg><span>পছন্দ · Like</span></button><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span>মন্তব্য · Comment</span></button><button class="post-action-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>শেয়ার · Share</span></button></div></div>'
+  ];
+  var postCount = 0;
+  var maxPosts = 9;
+  var loading = false;
+  var feed = document.querySelector('.feed-stack');
+  if (!feed) return;
+
+  function createPostCard(html) {
+    var div = document.createElement('div');
+    div.innerHTML = html.trim();
+    return div.firstChild;
+  }
+
+  function addPosts() {
+    if (loading || postCount >= maxPosts) return;
+    loading = true;
+    var spinner = document.createElement('div');
+    spinner.className = 'infinite-spinner';
+    spinner.innerHTML = '<div class="spinner-dot"></div><div class="spinner-dot"></div><div class="spinner-dot"></div>';
+    spinner.style.cssText = 'display:flex;justify-content:center;gap:8px;padding:24px;';
+    feed.appendChild(spinner);
+
+    setTimeout(function() {
+      spinner.remove();
+      for (var i = 0; i < 2 && postCount < maxPosts; i++) {
+        var card = createPostCard(postTemplates[postCount % postTemplates.length]);
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        feed.appendChild(card);
+        setTimeout(function(c) {
+          c.style.transition = 'opacity 0.4s, transform 0.4s';
+          c.style.opacity = '1';
+          c.style.transform = 'translateY(0)';
+        }, 50, card);
+        postCount++;
+      }
+      loading = false;
+    }, 800);
+  }
+
+  window.addEventListener('scroll', function() {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400) {
+      addPosts();
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

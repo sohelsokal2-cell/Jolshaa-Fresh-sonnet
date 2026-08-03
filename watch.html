@@ -859,10 +859,25 @@
     el.classList.add('active');
   }
 
-  /* ─── Play handler ─── */
-  function handlePlay(id) {
-    const fc = document.getElementById('featuredCard');
-    if (fc) { fc.style.boxShadow = '0 6px 28px rgba(27,107,90,0.28), 0 0 0 3px rgba(27,107,90,0.18)'; }
+  /* ─── Video Player Modal ─── */
+  function handlePlay(cardId) {
+    const card = document.querySelector('.video-card');
+    const title = card ? card.querySelector('.vc-title').textContent : 'ভিডিও';
+    const creator = card ? card.querySelector('.vc-creator-name').textContent : '';
+    const videoModal = document.getElementById('videoPlayerModal');
+    if (videoModal) {
+      document.getElementById('vpTitle').textContent = title;
+      document.getElementById('vpCreator').textContent = creator;
+      videoModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+  function closeVideoModal() {
+    const modal = document.getElementById('videoPlayerModal');
+    if (modal) {
+      modal.classList.remove('show');
+      document.body.style.overflow = '';
+    }
   }
 
   /* ─── Save toggle ─── */
@@ -881,6 +896,77 @@
     if (!subbed) { btn.innerHTML='✓ সাবস্ক্রাইব করা হয়েছে'; btn.style.background='var(--teal-hover)'; btn.dataset.subbed='1'; }
     else { btn.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> সাবস্ক্রাইব করো'; btn.style.background=''; btn.dataset.subbed='0'; }
   }
+</script>
+
+<!-- Video Player Modal -->
+<div class="video-modal-overlay" id="videoPlayerModal" onclick="if(event.target===this)closeVideoModal()">
+  <div class="video-modal">
+    <button class="vm-close" onclick="closeVideoModal()">&times;</button>
+    <div class="vm-player">
+      <div class="vm-placeholder">
+        <div class="vm-play-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="white"><polygon points="6 4 20 12 6 20"/></svg>
+        </div>
+        <div class="vm-label">ভিডিও প্লে হচ্ছে...</div>
+        <div class="vm-label-en">Video playing...</div>
+      </div>
+    </div>
+    <div class="vm-info">
+      <div class="vm-title" id="vpTitle">ভিডিও শিরোনাম</div>
+      <div class="vm-creator" id="vpCreator">স্রষ্টার নাম</div>
+      <div class="vm-actions">
+        <button class="vm-action-btn" onclick="this.classList.toggle('reacted')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 9V5a3 3 0 00-6 0v4"/><path d="M18.8 22H5.2c-.66 0-1.2-.54-1.2-1.2V9.6c0-.66.54-1.2 1.2-1.2h13.6c.66 0 1.2.54 1.2 1.2V20.8c0 .66-.54 1.2-1.2 1.2z"/></svg>
+          পছন্দ
+        </button>
+        <button class="vm-action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          মন্তব্য
+        </button>
+        <button class="vm-action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          শেয়ার
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .video-modal-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; display:none; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+  .video-modal-overlay.show { display:flex; }
+  .video-modal { position:relative; background:var(--card-bg); border-radius:16px; max-width:720px; width:92%; max-height:90vh; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+  .vm-close { position:absolute; top:12px; right:14px; width:36px; height:36px; border-radius:50%; border:none; background:rgba(0,0,0,0.5); color:white; font-size:20px; cursor:pointer; z-index:10; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+  .vm-close:hover { background:rgba(0,0,0,0.7); }
+  .vm-player { position:relative; width:100%; aspect-ratio:16/9; background:#000; }
+  .vm-placeholder { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; background:linear-gradient(135deg,#1a1a2e,#16213e); }
+  .vm-play-icon { width:80px; height:80px; border-radius:50%; background:rgba(27,107,90,0.8); display:flex; align-items:center; justify-content:center; animation:pulse 2s ease-in-out infinite; cursor:pointer; }
+  @keyframes pulse { 0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(27,107,90,0.4)} 50%{transform:scale(1.05);box-shadow:0 0 0 20px rgba(27,107,90,0)} }
+  .vm-label { font-family:var(--font-bn); font-size:14px; color:rgba(255,255,255,0.8); margin-top:16px; }
+  .vm-label-en { font-family:var(--font-en); font-size:11px; color:rgba(255,255,255,0.5); margin-top:4px; }
+  .vm-info { padding:16px 20px; }
+  .vm-title { font-family:var(--font-bn); font-size:16px; font-weight:700; color:var(--text-dark); line-height:1.4; }
+  .vm-creator { font-family:var(--font-bn); font-size:13px; color:var(--text-light); margin-top:6px; }
+  .vm-actions { display:flex; gap:8px; margin-top:14px; }
+  .vm-action-btn { display:flex; align-items:center; gap:6px; padding:8px 14px; border-radius:20px; border:1.5px solid var(--border); background:var(--off-white); font-family:var(--font-bn); font-size:12px; color:var(--text-mid); cursor:pointer; transition:all 0.2s; }
+  .vm-action-btn:hover { background:var(--teal-xpale); border-color:var(--teal-pale); color:var(--teal); }
+  .vm-action-btn.reacted { background:var(--coral-pale); border-color:var(--coral); color:var(--coral); }
+</style>
+
+<script>
+document.querySelectorAll('.vc-play-overlay').forEach(function(overlay) {
+  overlay.addEventListener('click', function(e) {
+    e.stopPropagation();
+    handlePlay();
+  });
+});
+document.querySelectorAll('.video-card').forEach(function(card) {
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function(e) {
+    if (e.target.closest('.vc-play-overlay') || e.target.closest('button')) return;
+    handlePlay();
+  });
+});
 </script>
 </body>
 </html>

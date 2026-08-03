@@ -442,6 +442,174 @@
 
     /* Responsive modal */
     @media(max-width:700px){.listing-modal-card{max-height:96vh}.lm-body{padding:16px 16px 8px}.lm-header,.lm-footer{padding-left:16px;padding-right:16px}.lm-row{flex-direction:column;gap:0}.lm-cond-options,.lm-contact-options{flex-direction:column}.lm-photo-grid{gap:6px}.lm-photo-item{width:60px;height:60px}}
+
+    /* ═══════════════════ SELLER REVIEWS SECTION ═══════════════════ */
+    .reviews-section{margin-top:14px;padding-top:14px;border-top:1px solid var(--border-light)}
+    .reviews-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .reviews-title{font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:6px}
+    .reviews-count{font-family:var(--font-en);font-size:11px;color:var(--text-light);background:var(--off-white);padding:2px 8px;border-radius:8px}
+    .reviews-avg{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--off-white);border-radius:var(--radius-sm);margin-bottom:12px}
+    .reviews-avg-num{font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--teal);line-height:1}
+    .reviews-avg-stars{font-family:var(--font-en);font-size:14px;color:#f59e0b;letter-spacing:1px}
+    .reviews-avg-text{font-family:var(--font-bn);font-size:11px;color:var(--text-light)}
+    .review-item{padding:10px 0;border-bottom:1px solid var(--border-light)}
+    .review-item:last-child{border-bottom:none}
+    .review-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+    .review-avatar{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:10px;font-weight:700;color:white;flex-shrink:0}
+    .review-name{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)}
+    .review-date{font-family:var(--font-en);font-size:10px;color:var(--text-xlight);margin-left:auto}
+    .review-stars{font-family:var(--font-en);font-size:11px;color:#f59e0b;margin-bottom:3px}
+    .review-text{font-family:var(--font-bn);font-size:12px;color:var(--text-mid);line-height:1.5}
+    .review-write{width:100%;padding:8px 12px;border:1.5px dashed var(--border);border-radius:var(--radius-sm);background:transparent;font-family:var(--font-bn);font-size:12px;color:var(--text-light);cursor:pointer;text-align:left;transition:all 0.18s;margin-top:8px}
+    .review-write:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-xpale)}
+
+    /* ═══════════════════ NEGOTIATION MODAL ═══════════════════ */
+    .negotiation-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s ease}
+    .negotiation-overlay.open{opacity:1;pointer-events:auto}
+    .negotiation-card{background:var(--card-bg);border-radius:var(--radius-xl);box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:420px;max-height:80vh;overflow:hidden;position:relative;transform:translateY(20px) scale(0.97);transition:transform 0.25s ease;display:flex;flex-direction:column}
+    .negotiation-overlay.open .negotiation-card{transform:translateY(0) scale(1)}
+    .neg-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border-light);background:linear-gradient(135deg,var(--teal-xpale),#eef6f3)}
+    .neg-header-title{font-family:var(--font-bn);font-size:16px;font-weight:700;color:var(--text-dark)}
+    .neg-close{width:30px;height:30px;border-radius:8px;border:none;background:rgba(255,255,255,0.7);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-mid);transition:all 0.15s}
+    .neg-close:hover{background:white;color:var(--coral)}
+    .neg-body{flex:1;overflow-y:auto;padding:16px 20px}
+    .neg-product{display:flex;gap:10px;padding:10px 12px;background:var(--off-white);border-radius:var(--radius-sm);margin-bottom:14px}
+    .neg-product-img{width:56px;height:56px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .neg-product-info{flex:1;min-width:0}
+    .neg-product-title{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .neg-product-price{font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--teal);margin-top:2px}
+    .neg-offer-row{margin-bottom:14px}
+    .neg-offer-label{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);margin-bottom:6px}
+    .neg-offer-input{width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:14px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .neg-offer-input:focus{border-color:var(--teal);background:white;box-shadow:0 0 0 3px rgba(27,107,90,0.1)}
+    .neg-suggest{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+    .neg-suggest-btn{padding:5px 10px;border-radius:20px;border:1.5px solid var(--border);background:white;font-family:var(--font-en);font-size:11px;font-weight:600;color:var(--text-mid);cursor:pointer;transition:all 0.15s}
+    .neg-suggest-btn:hover{border-color:var(--teal);color:var(--teal);background:var(--teal-xpale)}
+    .neg-chat-area{margin-top:14px;border-top:1px solid var(--border-light);padding-top:14px}
+    .neg-chat-title{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);margin-bottom:10px}
+    .neg-messages{max-height:180px;overflow-y:auto;margin-bottom:10px}
+    .neg-msg{display:flex;gap:8px;margin-bottom:8px}
+    .neg-msg.sent{flex-direction:row-reverse}
+    .neg-msg-bubble{max-width:75%;padding:8px 12px;border-radius:12px;font-family:var(--font-bn);font-size:12px;line-height:1.5}
+    .neg-msg.received .neg-msg-bubble{background:var(--off-white);color:var(--text-dark);border-bottom-left-radius:4px}
+    .neg-msg.sent .neg-msg-bubble{background:var(--teal);color:white;border-bottom-right-radius:4px}
+    .neg-msg-time{font-family:var(--font-en);font-size:9px;color:var(--text-xlight);margin-top:2px}
+    .neg-msg.sent .neg-msg-time{text-align:right}
+    .neg-msg-input-row{display:flex;gap:6px}
+    .neg-msg-input{flex:1;padding:8px 12px;border-radius:20px;border:1.5px solid var(--border);background:var(--off-white);font-family:var(--font-bn);font-size:12px;color:var(--text-dark);outline:none;transition:all 0.2s}
+    .neg-msg-input:focus{border-color:var(--teal);background:white}
+    .neg-send-btn{width:34px;height:34px;border-radius:50%;border:none;background:var(--teal);color:white;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background 0.15s}
+    .neg-send-btn:hover{background:var(--teal-hover)}
+    .neg-footer{padding:12px 20px;border-top:1px solid var(--border-light);display:flex;gap:8px}
+    .neg-btn{flex:1;padding:10px;border-radius:var(--radius-sm);border:none;cursor:pointer;font-family:var(--font-bn);font-size:13px;font-weight:600;transition:all 0.18s}
+    .neg-btn-offer{background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white;box-shadow:0 3px 10px rgba(27,107,90,0.25)}
+    .neg-btn-offer:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(27,107,90,0.35)}
+    .neg-btn-cancel{background:var(--off-white);color:var(--text-mid);border:1.5px solid var(--border)}
+    .neg-btn-cancel:hover{border-color:var(--text-light);color:var(--text-dark)}
+
+    /* ═══════════════════ SAVED LISTINGS VIEW ═══════════════════ */
+    .saved-view{display:none}
+    .saved-view.active{display:block;padding:0}
+    .saved-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .saved-title{font-family:var(--font-bn);font-size:1.4rem;font-weight:700;color:#000}
+    .saved-subtitle{font-family:var(--font-en);font-size:0.78rem;color:#6b7280;margin-top:2px}
+    .saved-back-btn{display:flex;align-items:center;gap:4px;padding:6px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--teal);background:none;color:var(--teal);font-family:var(--font-bn);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s}
+    .saved-back-btn:hover{background:var(--teal);color:#fff}
+    .saved-empty{text-align:center;padding:40px 20px;color:var(--text-light)}
+    .saved-empty-icon{font-size:48px;margin-bottom:12px;opacity:0.4}
+    .saved-empty-text{font-family:var(--font-bn);font-size:14px;color:var(--text-light)}
+
+    /* ═══════════════════ SELLER PROFILE MODAL ═══════════════════ */
+    .seller-profile-overlay{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity 0.25s ease}
+    .seller-profile-overlay.open{opacity:1;pointer-events:auto}
+    .seller-profile-card{background:var(--card-bg);border-radius:var(--radius-xl);box-shadow:0 24px 80px rgba(0,0,0,0.25);width:100%;max-width:480px;max-height:85vh;overflow:hidden;position:relative;transform:translateY(20px) scale(0.97);transition:transform 0.25s ease;display:flex;flex-direction:column}
+    .seller-profile-overlay.open .seller-profile-card{transform:translateY(0) scale(1)}
+    .sp-header{position:relative;padding:20px 20px 14px;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:white}
+    .sp-close{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:8px;border:none;background:rgba(255,255,255,0.2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:white;transition:all 0.15s}
+    .sp-close:hover{background:rgba(255,255,255,0.35)}
+    .sp-avatar-row{display:flex;align-items:center;gap:14px}
+    .sp-avatar{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-bn);font-size:24px;font-weight:700;color:white;border:3px solid rgba(255,255,255,0.4);flex-shrink:0}
+    .sp-name{font-family:var(--font-bn);font-size:18px;font-weight:700}
+    .sp-meta{font-family:var(--font-en);font-size:11px;opacity:0.85;margin-top:2px}
+    .sp-stats-row{display:flex;gap:16px;margin-top:14px}
+    .sp-stat{text-align:center}
+    .sp-stat-num{font-family:var(--font-en);font-size:20px;font-weight:800;line-height:1}
+    .sp-stat-label{font-family:var(--font-bn);font-size:10px;opacity:0.8;margin-top:2px}
+    .sp-body{flex:1;overflow-y:auto;padding:16px 20px}
+    .sp-section-title{font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--text-dark);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+    .sp-review-item{padding:8px 0;border-bottom:1px solid var(--border-light)}
+    .sp-review-item:last-child{border-bottom:none}
+    .sp-review-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+    .sp-review-name{font-family:var(--font-bn);font-size:11px;font-weight:600;color:var(--text-dark)}
+    .sp-review-date{font-family:var(--font-en);font-size:10px;color:var(--text-xlight);margin-left:auto}
+    .sp-review-stars{font-family:var(--font-en);font-size:11px;color:#f59e0b}
+    .sp-review-text{font-family:var(--font-bn);font-size:11.5px;color:var(--text-mid);line-height:1.5}
+    .sp-listing-mini{display:flex;gap:8px;padding:8px;border-radius:var(--radius-sm);cursor:pointer;transition:background 0.15s}
+    .sp-listing-mini:hover{background:var(--off-white)}
+    .sp-listing-thumb{width:48px;height:48px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .sp-listing-info{flex:1;min-width:0}
+    .sp-listing-title{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sp-listing-price{font-family:var(--font-bn);font-size:12px;font-weight:700;color:var(--teal)}
+
+    /* ═══════════════════ SHIPPING OPTIONS ═══════════════════ */
+    .shipping-section{margin-top:14px;padding:12px;background:var(--off-white);border-radius:var(--radius-sm);border:1px solid var(--border-light)}
+    .shipping-title{font-family:var(--font-bn);font-size:12px;font-weight:700;color:var(--text-dark);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+    .shipping-title svg{color:var(--teal)}
+    .shipping-options{display:flex;flex-direction:column;gap:6px}
+    .shipping-opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:var(--radius-xs);border:1.5px solid var(--border);background:white;cursor:pointer;transition:all 0.15s}
+    .shipping-opt:hover{border-color:var(--teal);background:var(--teal-xpale)}
+    .shipping-opt.selected{border-color:var(--teal);background:var(--teal-xpale)}
+    .shipping-radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+    .shipping-opt.selected .shipping-radio{border-color:var(--teal)}
+    .shipping-opt.selected .shipping-radio::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--teal)}
+    .shipping-info{flex:1}
+    .shipping-name{font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-dark)}
+    .shipping-desc{font-family:var(--font-en);font-size:10px;color:var(--text-light);margin-top:1px}
+    .shipping-price{font-family:var(--font-en);font-size:12px;font-weight:700;color:var(--teal);flex-shrink:0}
+    .shipping-free{color:var(--fact-green)}
+
+    /* ═══════════════════ RECENTLY VIEWED ═══════════════════ */
+    .recently-viewed-section{background:var(--card-bg);border:1px solid var(--border-light);border-radius:var(--radius-md);overflow:hidden;margin-bottom:10px}
+    .rv-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px}
+    .rv-title{font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--text-dark);display:flex;align-items:center;gap:6px}
+    .rv-count{font-family:var(--font-en);font-size:10px;color:var(--text-light);background:var(--off-white);padding:2px 6px;border-radius:6px}
+    .rv-clear{font-family:var(--font-en);font-size:10px;color:var(--text-light);background:none;border:none;cursor:pointer;transition:color 0.15s}
+    .rv-clear:hover{color:var(--coral)}
+    .rv-list{max-height:240px;overflow-y:auto}
+    .rv-item{display:flex;gap:8px;padding:8px 14px;cursor:pointer;transition:background 0.15s;border-bottom:1px solid var(--border-light)}
+    .rv-item:last-child{border-bottom:none}
+    .rv-item:hover{background:var(--teal-xpale)}
+    .rv-thumb{width:40px;height:40px;border-radius:var(--radius-xs);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .rv-info{flex:1;min-width:0}
+    .rv-name{font-family:var(--font-bn);font-size:11.5px;font-weight:600;color:var(--text-dark);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .rv-price{font-family:var(--font-bn);font-size:11px;font-weight:700;color:var(--teal);margin-top:1px}
+    .rv-time{font-family:var(--font-en);font-size:9px;color:var(--text-xlight);margin-top:2px}
+
+    /* ═══════════════════ TOAST ═══════════════════ */
+    .mp-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:0.82rem;font-weight:600;color:white;z-index:9999;opacity:0;pointer-events:none;transition:opacity 0.3s}
+    .mp-toast.show{opacity:1}
+
+    /* ── Dark Mode ── */
+    [data-theme="dark"] {
+      --off-white:  #1a1a1a;
+      --warm-white: #222;
+      --card-bg:    #2a2a2a;
+      --text-dark:  #e8e8e8;
+      --text-mid:   #b0b0b0;
+      --text-light: #777;
+      --text-xlight:#555;
+      --border:     #444;
+      --border-light:#3a3a3a;
+      --shadow-xs:  0 1px 3px rgba(0,0,0,0.3);
+      --shadow-sm:  0 1px 6px rgba(0,0,0,0.4);
+      --shadow-md:  0 4px 16px rgba(0,0,0,0.5);
+      --shadow-lg:  0 8px 32px rgba(0,0,0,0.6);
+    }
+    [data-theme="dark"] body { background: var(--off-white); }
+    [data-theme="dark"] .navbar { background: var(--card-bg); border-color: var(--border); }
+    [data-theme="dark"] input, [data-theme="dark"] textarea { background: var(--off-white); color: var(--text-dark); border-color: var(--border); }
+    [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #555; }
+    @keyframes bounce { from{transform:translateY(0)}to{transform:translateY(-8px)} }
   </style>
 </head>
 <body>
@@ -500,6 +668,17 @@
       <div style="text-align:center">
         <div class="btn-sell-bn">কিছু বিক্রি করো</div>
         <div class="btn-sell-en">Sell Something</div>
+      </div>
+    </button>
+
+    <!-- Saved Listings -->
+    <button class="btn-sell" style="background:linear-gradient(135deg,#7c3aed,#a78bfa);margin-bottom:10px;" onclick="showSavedView()" aria-label="সেভ করা লিস্টিং">
+      <div class="btn-sell-plus">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5l7-5 7 5z"/></svg>
+      </div>
+      <div style="text-align:center">
+        <div class="btn-sell-bn">সেভ করা</div>
+        <div class="btn-sell-en">Saved</div>
       </div>
     </button>
 
@@ -620,6 +799,20 @@
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
           ময়মনসিংহ / Mymensingh
         </div>
+      </div>
+    </div>
+    <!-- Recently Viewed -->
+    <div class="recently-viewed-section" id="recentlyViewedSection" style="margin-top:12px;">
+      <div class="rv-header">
+        <div class="rv-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          সাম্প্রতিক দেখা
+          <span class="rv-count" id="rvCount">০</span>
+        </div>
+        <button class="rv-clear" onclick="clearRecentlyViewed()">মুছুন</button>
+      </div>
+      <div class="rv-list" id="rvList">
+        <div style="padding:12px 14px;text-align:center;font-family:var(--font-bn);font-size:12px;color:var(--text-xlight);">এখনো কোনো আইটেম দেখেনি</div>
       </div>
     </div>
   </aside>
@@ -887,11 +1080,88 @@
             <span class="dir-bn">৩ দিন আগে পোস্ট করা হয়েছে</span>
           </div>
 
+          <!-- Shipping Options -->
+          <div class="shipping-section" id="shippingSection">
+            <div class="shipping-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+              ডেলিভারি অপশন · Shipping
+            </div>
+            <div class="shipping-options">
+              <div class="shipping-opt selected" onclick="selectShipping(this)">
+                <div class="shipping-radio"></div>
+                <div class="shipping-info">
+                  <div class="shipping-name">হাতে হাতে নেওয়া</div>
+                  <div class="shipping-desc">Pickup — নিজে এসে নিবেন</div>
+                </div>
+                <div class="shipping-price shipping-free">ফ্রি</div>
+              </div>
+              <div class="shipping-opt" onclick="selectShipping(this)">
+                <div class="shipping-radio"></div>
+                <div class="shipping-info">
+                  <div class="shipping-name">কুরিয়ার সার্ভিস</div>
+                  <div class="shipping-desc">Pathao/SA Paribahan — ২-৩ দিন</div>
+                </div>
+                <div class="shipping-price">৳ ১৫০</div>
+              </div>
+              <div class="shipping-opt" onclick="selectShipping(this)">
+                <div class="shipping-radio"></div>
+                <div class="shipping-info">
+                  <div class="shipping-name">হোম ডেলিভারি</div>
+                  <div class="shipping-desc">ঢাকার ভিতরে — ২৪ ঘণ্টা</div>
+                </div>
+                <div class="shipping-price">৳ ৩০০</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seller Reviews -->
+          <div class="reviews-section">
+            <div class="reviews-header">
+              <div class="reviews-title">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+                রিভিউ · Reviews
+              </div>
+              <span class="reviews-count">৩ টি</span>
+            </div>
+            <div class="reviews-avg">
+              <div class="reviews-avg-num">৪.৮</div>
+              <div>
+                <div class="reviews-avg-stars">★★★★★</div>
+                <div class="reviews-avg-text">৩২ জন রিভিউ দিয়েছে</div>
+              </div>
+            </div>
+            <div id="reviewsList">
+              <div class="review-item">
+                <div class="review-top">
+                  <div class="review-avatar" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">ত</div>
+                  <span class="review-name">তানভীর আহমেদ</span>
+                  <span class="review-date">৩ দিন আগে</span>
+                </div>
+                <div class="review-stars">★★★★★</div>
+                <div class="review-text">খুব ভালো প্রোডাক্ট। সময়মতো ডেলিভারি পেয়েছি।</div>
+              </div>
+              <div class="review-item">
+                <div class="review-top">
+                  <div class="review-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">ন</div>
+                  <span class="review-name">নুসরাত জাহান</span>
+                  <span class="review-date">১ সপ্তাহ আগে</span>
+                </div>
+                <div class="review-stars">★★★★☆</div>
+                <div class="review-text">প্রোডাক্ট ভালো। দাম একটু বেশি।</div>
+              </div>
+            </div>
+            <button class="review-write" onclick="openSellerProfile()">সব রিভিউ দেখো · View All Reviews</button>
+          </div>
+
           <!-- Actions -->
           <div class="detail-actions">
             <button class="btn-chat" onclick="window.location='messenger.html'">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
               বিক্রেতার সাথে চ্যাট করো
+            </button>
+            <button class="btn-chat" style="background:linear-gradient(135deg,#D4A04A,#f59e0b);box-shadow:0 4px 14px rgba(212,160,74,0.30)" onclick="openNegotiation()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+              দাম কমাও · Make Offer
             </button>
             <button class="btn-save" id="btnSave" onclick="toggleSave()">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 21l-7-5-7 5V5l7-5 7 5z"/></svg>
@@ -903,6 +1173,10 @@
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
                   শেয়ার করো / Share
                 </div>
+                <div class="more-item" onclick="event.stopPropagation();openSellerProfile()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  সেলার প্রোফাইল · Seller Profile
+                </div>
                 <div class="more-item" onclick="event.stopPropagation()">
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                   রিপোর্ট করো / Report
@@ -910,6 +1184,27 @@
               </div>
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════ SAVED LISTINGS VIEW ═══════════════════ -->
+    <div class="saved-view" id="savedView">
+      <div class="feed-col">
+        <div class="saved-header">
+          <div>
+            <div class="saved-title">সেভ করা লিস্টিং</div>
+            <div class="saved-subtitle">Saved Listings</div>
+          </div>
+          <button class="saved-back-btn" onclick="showListingsView()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            বাজারে ফিরুন
+          </button>
+        </div>
+        <div class="listings-grid" id="savedGrid"></div>
+        <div class="saved-empty" id="savedEmpty">
+          <div class="saved-empty-icon">💾</div>
+          <div class="saved-empty-text">কোনো লিস্টিং সেভ করা হয়নি</div>
         </div>
       </div>
     </div>
@@ -1362,6 +1657,133 @@
 <!-- Seller Dashboard Toast -->
 <div class="sd-toast" id="sdToast"></div>
 
+<!-- ═══════════════════ NEGOTIATION MODAL ═══════════════════ -->
+<div class="negotiation-overlay" id="negotiationModal" onclick="if(event.target===this)closeNegotiation()">
+  <div class="negotiation-card">
+    <div class="neg-header">
+      <div class="neg-header-title">দাম নেগোশিয়েট করো · Make an Offer</div>
+      <button class="neg-close" onclick="closeNegotiation()" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="neg-body">
+      <div class="neg-product">
+        <div class="neg-product-img" id="negProductImg" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="1.5" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        </div>
+        <div class="neg-product-info">
+          <div class="neg-product-title" id="negProductTitle">iPhone 14 Pro Max</div>
+          <div class="neg-product-price" id="negProductPrice">২৪,৫০০ টাকা</div>
+        </div>
+      </div>
+      <div class="neg-offer-row">
+        <div class="neg-offer-label">তোমার অফার / Your Offer (৳)</div>
+        <input type="number" class="neg-offer-input" id="negOfferInput" placeholder="অফার দাম লেখো..." min="0" />
+        <div class="neg-suggest">
+          <button class="neg-suggest-btn" onclick="setNegOffer(22000)">২২,০০০</button>
+          <button class="neg-suggest-btn" onclick="setNegOffer(20000)">২০,০০০</button>
+          <button class="neg-suggest-btn" onclick="setNegOffer(18000)">১৮,০০০</button>
+          <button class="neg-suggest-btn" onclick="setNegOffer(15000)">১৫,০০০</button>
+        </div>
+      </div>
+      <div class="neg-chat-area">
+        <div class="neg-chat-title">বার্তা · Messages</div>
+        <div class="neg-messages" id="negMessages">
+          <div class="neg-msg received">
+            <div class="neg-msg-bubble">হাই! ফোনটা এখনো আছে? দাম কমাবেন?</div>
+            <div class="neg-msg-time">২ ঘণ্টা আগে</div>
+          </div>
+        </div>
+        <div class="neg-msg-input-row">
+          <input type="text" class="neg-msg-input" id="negMsgInput" placeholder="বার্তা লেখো..." onkeydown="if(event.key==='Enter')sendNegMsg()" />
+          <button class="neg-send-btn" onclick="sendNegMsg()" aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="neg-footer">
+      <button class="neg-btn neg-btn-cancel" onclick="closeNegotiation()">বাতিল</button>
+      <button class="neg-btn neg-btn-offer" onclick="submitNegOffer()">অফার পাঠাও · Send Offer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ SELLER PROFILE MODAL ═══════════════════ -->
+<div class="seller-profile-overlay" id="sellerProfileModal" onclick="if(event.target===this)closeSellerProfile()">
+  <div class="seller-profile-card">
+    <div class="sp-header">
+      <button class="sp-close" onclick="closeSellerProfile()" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="sp-avatar-row">
+        <div class="sp-avatar" id="spAvatar" style="background:linear-gradient(135deg,var(--teal),var(--teal-light))">র</div>
+        <div>
+          <div class="sp-name" id="spName">রাহেলা বেগম</div>
+          <div class="sp-meta" id="spMeta">সদস্য যত দিন · জানুয়ারি ২০২৪ থেকে</div>
+        </div>
+      </div>
+      <div class="sp-stats-row">
+        <div class="sp-stat">
+          <div class="sp-stat-num" id="spListings">১২</div>
+          <div class="sp-stat-label">লিস্টিং</div>
+        </div>
+        <div class="sp-stat">
+          <div class="sp-stat-num" id="spReviews">৩২</div>
+          <div class="sp-stat-label">রিভিউ</div>
+        </div>
+        <div class="sp-stat">
+          <div class="sp-stat-num" id="spRating">৪.৮</div>
+          <div class="sp-stat-label">রেটিং</div>
+        </div>
+      </div>
+    </div>
+    <div class="sp-body">
+      <div class="sp-section-title">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        সাম্প্রতিক রিভিউ
+      </div>
+      <div id="spReviewsList">
+        <div class="sp-review-item">
+          <div class="sp-review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#3b82f6,#60a5fa)">ত</div>
+            <span class="sp-review-name">তানভীর আহমেদ</span>
+            <span class="sp-review-date">৩ দিন আগে</span>
+          </div>
+          <div class="sp-review-stars">★★★★★</div>
+          <div class="sp-review-text">খুব ভালো প্রোডাক্ট। সময়মতো ডেলিভারি পেয়েছি। সেলার অনেক সহযোগী।</div>
+        </div>
+        <div class="sp-review-item">
+          <div class="sp-review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">ন</div>
+            <span class="sp-review-name">নুসরাত জাহান</span>
+            <span class="sp-review-date">১ সপ্তাহ আগে</span>
+          </div>
+          <div class="sp-review-stars">★★★★☆</div>
+          <div class="sp-review-text">প্রোডাক্ট ভালো। দাম একটু বেশি ছিল কিন্তু মান ঠিক আছে।</div>
+        </div>
+        <div class="sp-review-item">
+          <div class="sp-review-top">
+            <div class="review-avatar" style="background:linear-gradient(135deg,#10b981,#34d399)">আ</div>
+            <span class="sp-review-name">আমিনুল হক</span>
+            <span class="sp-review-date">২ সপ্তাহ আগে</span>
+          </div>
+          <div class="sp-review-stars">★★★★★</div>
+          <div class="sp-review-text">দারুণ অভিজ্ঞতা! আবারও কিনব। সবাইকে সুপারিশ করি।</div>
+        </div>
+      </div>
+      <div class="sp-section-title" style="margin-top:16px">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round"><path d="M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        সক্রিয় লিস্টিং
+      </div>
+      <div id="spListingsList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════ MP TOAST ═══════════════════ -->
+<div class="mp-toast" id="mpToast"></div>
+
 <script>
 // Product data for detail panel
 var products = [
@@ -1425,10 +1847,6 @@ function openDetail(idx){
   document.querySelectorAll('.listing-card')[idx].classList.add('selected');
 }
 
-function toggleSave(){
-  var btn = document.getElementById('btnSave');
-  btn.classList.toggle('saved');
-}
 function toggleMore(){
   document.getElementById('moreDropdown').classList.toggle('open');
 }
@@ -1490,6 +1908,7 @@ function showSellerDashboard(){
   document.querySelector('.sidebar-left').style.display = 'none';
   document.querySelector('.feed-col').style.display = 'none';
   document.querySelector('.detail-col').style.display = 'none';
+  document.getElementById('savedView').classList.remove('active');
   var sd = document.getElementById('sellerDashboard');
   sd.classList.add('active');
 }
@@ -1499,6 +1918,7 @@ function showListingsView(){
   document.querySelector('.detail-col').style.display = '';
   if(window.innerWidth <= 960) document.querySelector('.detail-col').style.display = 'none';
   document.getElementById('sellerDashboard').classList.remove('active');
+  document.getElementById('savedView').classList.remove('active');
 }
 function showToast(msg){
   var t = document.getElementById('sdToast');
@@ -1807,7 +2227,289 @@ function lmShowToast(msg, type) {
   t.className = 'lm-toast ' + type + ' show';
   setTimeout(function() { t.classList.remove('show'); }, 2500);
 }
+
+/* ═══════════════════ RECENTLY VIEWED ═══════════════════ */
+var recentlyViewed = [];
+
+function trackRecentlyViewed(idx) {
+  var p = products[idx];
+  if (!p) return;
+  recentlyViewed = recentlyViewed.filter(function(item) { return item.idx !== idx; });
+  recentlyViewed.unshift({ idx: idx, time: Date.now() });
+  if (recentlyViewed.length > 6) recentlyViewed = recentlyViewed.slice(0, 6);
+  renderRecentlyViewed();
+}
+
+function renderRecentlyViewed() {
+  var list = document.getElementById('rvList');
+  var count = document.getElementById('rvCount');
+  var bnNums = ['০','১','২','৩','৪','৫','৬','৭','৮','৯','১০'];
+  if (recentlyViewed.length === 0) {
+    list.innerHTML = '<div style="padding:12px 14px;text-align:center;font-family:var(--font-bn);font-size:12px;color:var(--text-xlight);">এখনো কোনো আইটেম দেখেনি</div>';
+    count.textContent = '০';
+    return;
+  }
+  count.textContent = recentlyViewed.length <= 10 ? bnNums[recentlyViewed.length] : String(recentlyViewed.length);
+  list.innerHTML = '';
+  recentlyViewed.forEach(function(item) {
+    var p = products[item.idx];
+    if (!p) return;
+    var elapsed = Date.now() - item.time;
+    var timeStr = elapsed < 60000 ? 'এইমাত্র' : elapsed < 3600000 ? Math.floor(elapsed/60000) + ' মিনিট' : elapsed < 86400000 ? Math.floor(elapsed/3600000) + ' ঘণ্টা' : Math.floor(elapsed/86400000) + ' দিন';
+    var div = document.createElement('div');
+    div.className = 'rv-item';
+    div.onclick = function() { openDetail(item.idx); };
+    div.innerHTML = '<div class="rv-thumb" style="background:' + p.grad + '">' + (iconSVGs[p.icon] ? iconSVGs[p.icon].replace(/width="48" height="48"/g, 'width="20" height="20"') : '') + '</div>' +
+      '<div class="rv-info"><div class="rv-name">' + p.title + '</div><div class="rv-price">' + p.price + '</div><div class="rv-time">' + timeStr + ' আগে</div></div>';
+    list.appendChild(div);
+  });
+}
+
+function clearRecentlyViewed() {
+  recentlyViewed = [];
+  renderRecentlyViewed();
+}
+
+/* ═══════════════════ SAVED LISTINGS ═══════════════════ */
+var savedListings = new Set();
+
+function toggleSave() {
+  var btn = document.getElementById('btnSave');
+  var isSaved = btn.classList.toggle('saved');
+  var currentIdx = getCurrentProductIdx();
+  if (isSaved) {
+    savedListings.add(currentIdx);
+    showToast2('লিস্টিং সেভ হয়েছে · Saved');
+  } else {
+    savedListings.delete(currentIdx);
+    showToast2('সেভ বাতিল হয়েছে · Unsaved');
+  }
+}
+
+function getCurrentProductIdx() {
+  var cards = document.querySelectorAll('.listing-card');
+  for (var i = 0; i < cards.length; i++) {
+    if (cards[i].classList.contains('selected')) return i;
+  }
+  return 0;
+}
+
+function showSavedView() {
+  document.querySelector('.sidebar-left').style.display = 'none';
+  document.querySelector('.feed-col').style.display = 'none';
+  document.querySelector('.detail-col').style.display = 'none';
+  var sv = document.getElementById('savedView');
+  sv.classList.add('active');
+  renderSavedGrid();
+}
+
+function renderSavedGrid() {
+  var grid = document.getElementById('savedGrid');
+  var empty = document.getElementById('savedEmpty');
+  grid.innerHTML = '';
+  if (savedListings.size === 0) {
+    empty.style.display = '';
+    return;
+  }
+  empty.style.display = 'none';
+  savedListings.forEach(function(idx) {
+    var p = products[idx];
+    if (!p) return;
+    var card = document.createElement('a');
+    card.href = '#';
+    card.className = 'listing-card';
+    card.onclick = function(e) { e.preventDefault(); showListingsView(); setTimeout(function(){ openDetail(idx); }, 100); };
+    card.innerHTML = '<div class="lc-img-wrap"><div class="lc-img-placeholder" style="background:' + p.grad + '">' + (iconSVGs[p.icon] || '') + '</div></div>' +
+      '<div class="lc-body"><div class="lc-price">' + p.price + '</div><div class="lc-title">' + p.title + '</div><div class="lc-meta"><span class="lc-location"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg> ' + p.loc + '</span></div></div>';
+    grid.appendChild(card);
+  });
+}
+
+/* ═══════════════════ NEGOTIATION ═══════════════════ */
+function openNegotiation() {
+  var idx = getCurrentProductIdx();
+  var p = products[idx];
+  if (!p) return;
+  document.getElementById('negProductTitle').textContent = p.title;
+  document.getElementById('negProductPrice').textContent = p.price;
+  var imgEl = document.getElementById('negProductImg');
+  imgEl.style.background = p.grad;
+  imgEl.innerHTML = iconSVGs[p.icon] ? iconSVGs[p.icon].replace(/width="48" height="48"/g, 'width="24" height="24"') : '';
+  document.getElementById('negOfferInput').value = '';
+  document.getElementById('negMessages').innerHTML = '<div class="neg-msg received"><div class="neg-msg-bubble">হাই! ফোনটা এখনো আছে? দাম কমাবেন?</div><div class="neg-msg-time">২ ঘণ্টা আগে</div></div>';
+  document.getElementById('negotiationModal').classList.add('open');
+}
+
+function closeNegotiation() {
+  document.getElementById('negotiationModal').classList.remove('open');
+}
+
+function setNegOffer(amount) {
+  document.getElementById('negOfferInput').value = amount;
+}
+
+function sendNegMsg() {
+  var input = document.getElementById('negMsgInput');
+  var msg = input.value.trim();
+  if (!msg) return;
+  var container = document.getElementById('negMessages');
+  var div = document.createElement('div');
+  div.className = 'neg-msg sent';
+  div.innerHTML = '<div class="neg-msg-bubble">' + msg + '</div><div class="neg-msg-time">এইমাত্র</div>';
+  container.appendChild(div);
+  input.value = '';
+  container.scrollTop = container.scrollHeight;
+  // Auto reply
+  setTimeout(function() {
+    var replies = ['ধন্যবাদ! আমি বিবেচনা করছি।', 'দাম নিয়ে কথা বলি।', 'আচ্ছা, একটু অপেক্ষা করুন।', 'ঠিক আছে, আমাকে জানাবেন।'];
+    var reply = replies[Math.floor(Math.random() * replies.length)];
+    var rDiv = document.createElement('div');
+    rDiv.className = 'neg-msg received';
+    rDiv.innerHTML = '<div class="neg-msg-bubble">' + reply + '</div><div class="neg-msg-time">এইমাত্র</div>';
+    container.appendChild(rDiv);
+    container.scrollTop = container.scrollHeight;
+  }, 1500);
+}
+
+function submitNegOffer() {
+  var amount = document.getElementById('negOfferInput').value;
+  if (!amount) { showToast2('অফার দাম লেখো · Enter offer amount', 'error'); return; }
+  var container = document.getElementById('negMessages');
+  var div = document.createElement('div');
+  div.className = 'neg-msg sent';
+  div.innerHTML = '<div class="neg-msg-bubble">আমার অফার: ৳ ' + Number(amount).toLocaleString('bn-BD') + '</div><div class="neg-msg-time">এইমাত্র</div>';
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  document.getElementById('negOfferInput').value = '';
+  showToast2('অফার পাঠানো হয়েছে · Offer sent');
+}
+
+/* ═══════════════════ SELLER PROFILE ═══════════════════ */
+function openSellerProfile() {
+  var idx = getCurrentProductIdx();
+  var p = products[idx];
+  if (!p) return;
+  document.getElementById('spAvatar').textContent = p.sellerAv;
+  document.getElementById('spName').textContent = p.seller;
+  document.getElementById('spMeta').textContent = 'সদস্য যত দিন · জানুয়ারি ২০২৪ থেকে';
+  // Set avatar gradient
+  var avatars = document.querySelectorAll('.seller-av');
+  var avatarBg = avatars[0] ? avatars[0].style.background : 'linear-gradient(135deg,var(--teal),var(--teal-light))';
+  document.getElementById('spAvatar').style.background = avatarBg;
+  // Show seller's other listings
+  var listingsContainer = document.getElementById('spListingsList');
+  listingsContainer.innerHTML = '';
+  products.forEach(function(prod, i) {
+    if (prod.seller === p.seller) {
+      var div = document.createElement('div');
+      div.className = 'sp-listing-mini';
+      div.onclick = function() { closeSellerProfile(); showListingsView(); setTimeout(function(){ openDetail(i); }, 100); };
+      div.innerHTML = '<div class="sp-listing-thumb" style="background:' + prod.grad + '">' + (iconSVGs[prod.icon] ? iconSVGs[prod.icon].replace(/width="48" height="48"/g, 'width="20" height="20"') : '') + '</div>' +
+        '<div class="sp-listing-info"><div class="sp-listing-title">' + prod.title + '</div><div class="sp-listing-price">' + prod.price + '</div></div>';
+      listingsContainer.appendChild(div);
+    }
+  });
+  document.getElementById('sellerProfileModal').classList.add('open');
+}
+
+function closeSellerProfile() {
+  document.getElementById('sellerProfileModal').classList.remove('open');
+}
+
+/* ═══════════════════ SHIPPING ═══════════════════ */
+function selectShipping(el) {
+  document.querySelectorAll('.shipping-opt').forEach(function(o) { o.classList.remove('selected'); });
+  el.classList.add('selected');
+}
+
+/* ═══════════════════ MP TOAST ═══════════════════ */
+function showToast2(msg, type) {
+  var t = document.getElementById('mpToast');
+  t.textContent = msg;
+  t.className = 'mp-toast show';
+  if (type === 'error') t.style.background = 'var(--coral)';
+  else t.style.background = 'var(--teal)';
+  setTimeout(function() { t.className = 'mp-toast'; }, 2500);
+}
+
+/* ─── Override openDetail to track recently viewed ─── */
+var originalOpenDetail = openDetail;
+openDetail = function(idx) {
+  originalOpenDetail(idx);
+  trackRecentlyViewed(idx);
+  // Reset save button state
+  var btn = document.getElementById('btnSave');
+  if (savedListings.has(idx)) {
+    btn.classList.add('saved');
+  } else {
+    btn.classList.remove('saved');
+  }
+};
+
+/* ─── Keyboard close for modals ─── */
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    if (document.getElementById('negotiationModal').classList.contains('open')) closeNegotiation();
+    if (document.getElementById('sellerProfileModal').classList.contains('open')) closeSellerProfile();
+  }
+});
+
+/* ─── Show recently viewed on load ─── */
+renderRecentlyViewed();
 </script>
 
+<script>
+(function(){
+  var t = localStorage.getItem('jolshaa-theme');
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
+
+<!-- Infinite Scroll -->
+<script>
+(function() {
+  var loadCount = 0;
+  var maxLoads = 5;
+  var loading = false;
+  var target = document.querySelector('.results-stack') || document.querySelector('.groups-grid') || document.querySelector('.market-grid');
+  if (!target) return;
+
+  function getTemplate() {
+    if (target.classList.contains('results-stack')) {
+      return '<div class="result-card" style="opacity:0;transform:translateY(20px);transition:opacity 0.4s,transform 0.4s"><div class="rc-header"><div class="rc-title-wrap"><div class="rc-icon rci-people"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></div><div><div class="rc-title-bn">মানুষ</div><div class="rc-title-en">People</div></div></div><span class="rc-count-badge">৩ জন</span></div><div class="people-list"><div class="person-row"><div class="pr-avatar" style="background:linear-gradient(135deg,#0ea5e9,#38bdf8)">ন</div><div class="pr-info"><div class="pr-name">নতুন ব্যবহারকারী</div><div class="pr-meta"><span>ঢাকা, বাংলাদেশ</span></div></div><button class="btn-add-friend"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><div><div class="btn-af-bn">বন্ধু যোগ করো</div></div></button></div></div></div>';
+    } else if (target.classList.contains('groups-grid')) {
+      return '<div class="group-card" style="opacity:0;transform:translateY(20px);transition:opacity 0.4s,transform 0.4s"><div class="gc-cover" style="background:linear-gradient(135deg,var(--teal),var(--teal-light))"><div class="gc-cover-emoji">👥</div></div><div class="gc-body"><div class="gc-name">নতুন গ্রুপ</div><div class="gc-meta">১,২০০ সদস্য · পাবলিক</div><button class="btn-join">যোগ দাও</button></div></div>';
+    } else {
+      return '<div class="market-card" style="opacity:0;transform:translateY(20px);transition:opacity 0.4s,transform 0.4s"><div class="mk-img" style="background:var(--off-white)"><div class="mk-emoji">📦</div></div><div class="mk-info"><div class="mk-title">নতুন পণ্য</div><div class="mk-price">৳৫০০</div><div class="mk-seller">ঢাকা</div></div></div>';
+    }
+  }
+
+  function loadMore() {
+    if (loading || loadCount >= maxLoads) return;
+    loading = true;
+    var spinner = document.createElement('div');
+    spinner.style.cssText = 'display:flex;justify-content:center;gap:8px;padding:24px;';
+    spinner.innerHTML = '<div style="width:8px;height:8px;border-radius:50%;background:var(--teal);animation:bounce 0.6s alternate infinite"></div><div style="width:8px;height:8px;border-radius:50%;background:var(--teal);animation:bounce 0.6s alternate 0.2s infinite"></div><div style="width:8px;height:8px;border-radius:50%;background:var(--teal);animation:bounce 0.6s alternate 0.4s infinite"></div>';
+    target.appendChild(spinner);
+
+    setTimeout(function() {
+      spinner.remove();
+      for (var i = 0; i < 3 && loadCount < maxLoads; i++) {
+        var item = document.createElement('div');
+        item.innerHTML = getTemplate();
+        var card = item.firstChild;
+        target.appendChild(card);
+        setTimeout(function(c) { c.style.opacity = '1'; c.style.transform = 'translateY(0)'; }, 50, card);
+        loadCount++;
+      }
+      loading = false;
+    }, 600);
+  }
+
+  window.addEventListener('scroll', function() {
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 400) loadMore();
+  });
+})();
+</script>
 </body>
 </html>

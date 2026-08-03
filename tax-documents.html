@@ -75,6 +75,8 @@
     .status-pending { background: var(--amber-pale); color: var(--amber); }
     .status-required { background: var(--red-pale); color: var(--red); }
     .doc-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .doc-del { background: none; border: none; color: var(--red); font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 6px; border-radius: 4px; font-family: var(--font-bn); }
+    .doc-del:hover { background: var(--red-pale); }
 
     .info-box { padding: 14px 16px; border-radius: var(--radius-sm); background: var(--amber-pale); border: 1px solid rgba(217,119,6,0.15); margin-bottom: 16px; }
     .info-box-title { font-family: var(--font-bn); font-size: 12.5px; font-weight: 700; color: var(--amber); margin-bottom: 4px; }
@@ -96,6 +98,64 @@
     .form-input { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-family: var(--font-en); font-size: 13px; color: var(--text-dark); background: white; }
     .form-input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .quarterly-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .q-card { padding: 18px; border-radius: var(--radius-lg); border: 1.5px solid var(--border-light); background: var(--card-bg); transition: all 0.2s; cursor: pointer; }
+    .q-card:hover { border-color: var(--teal); box-shadow: var(--shadow-sm); }
+    .q-card.completed { border-color: var(--green); background: var(--green-pale); }
+    .q-card.current { border-color: var(--amber); background: var(--amber-pale); }
+    .q-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-family: var(--font-en); font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; margin-bottom: 8px; }
+    .q-badge.done { background: var(--green); color: white; }
+    .q-badge.active { background: var(--amber); color: white; }
+    .q-badge.upcoming { background: #e5e7eb; color: #6b7280; }
+    .q-title { font-family: var(--font-en); font-size: 15px; font-weight: 800; color: var(--text-dark); margin-bottom: 4px; }
+    .q-period { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-bottom: 8px; }
+    .q-amount { font-family: var(--font-en); font-size: 18px; font-weight: 800; color: var(--teal); }
+    .q-sub { font-family: var(--font-bn); font-size: 10px; color: var(--text-light); margin-top: 2px; }
+    @media (max-width: 900px) { .quarterly-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 500px) { .quarterly-grid { grid-template-columns: 1fr; } }
+
+    .tin-card { display: flex; align-items: center; gap: 18px; padding: 20px; border: 1.5px solid var(--teal); border-radius: var(--radius-lg); background: var(--teal-xpale); margin-bottom: 18px; }
+    .tin-icon { width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; box-shadow: 0 4px 16px rgba(27,107,90,0.25); }
+    .tin-info { flex: 1; }
+    .tin-label { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--teal); margin-bottom: 4px; }
+    .tin-number { font-family: var(--font-en); font-size: 20px; font-weight: 800; color: var(--text-dark); letter-spacing: 1px; }
+    .tin-meta { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 4px; }
+    .tin-badge { padding: 4px 10px; border-radius: 6px; font-family: var(--font-en); font-size: 10px; font-weight: 700; background: var(--green); color: white; flex-shrink: 0; }
+    .tin-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+    .modal-bg { display: none; position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); align-items: center; justify-content: center; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--card-bg); border-radius: var(--radius-lg); width: 92%; max-width: 500px; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); animation: modalIn 0.22s ease; }
+    @keyframes modalIn { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal::-webkit-scrollbar { width: 5px; }
+    .modal::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    .modal-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid var(--border-light); }
+    .modal-title { font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: var(--text-dark); }
+    .modal-x { width: 30px; height: 30px; border-radius: 50%; border: none; background: var(--off-white); cursor: pointer; font-size: 16px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+    .modal-x:hover { background: var(--coral-pale); color: var(--coral); }
+    .modal-body { padding: 18px 20px; }
+    .modal-foot { padding: 14px 20px; border-top: 1px solid var(--border-light); display: flex; gap: 8px; justify-content: flex-end; }
+    .modal-info { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); line-height: 1.6; margin-bottom: 14px; }
+    .modal-field { margin-bottom: 14px; }
+    .modal-field label { display: block; font-family: var(--font-bn); font-size: 12px; font-weight: 600; color: var(--text-mid); margin-bottom: 5px; }
+    .modal-field input, .modal-field select { width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1.5px solid var(--border); font-family: var(--font-bn); font-size: 13px; background: var(--off-white); transition: border 0.15s; }
+    .modal-field input:focus, .modal-field select:focus { outline: none; border-color: var(--teal); }
+    .modal-btn { padding: 10px 18px; border-radius: var(--radius-sm); border: none; font-family: var(--font-bn); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .modal-btn-teal { background: var(--teal); color: white; box-shadow: 0 2px 8px rgba(27,107,90,0.25); }
+    .modal-btn-teal:hover { opacity: 0.9; }
+    .modal-btn-red { background: var(--coral); color: white; }
+    .modal-btn-red:hover { opacity: 0.9; }
+    .modal-btn-outline { background: var(--off-white); color: var(--text-mid); border: 1.5px solid var(--border); }
+    .modal-btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .modal-btn-gold { background: linear-gradient(135deg,var(--gold),var(--gold-light)); color: #1a1200; }
+    .modal-btn-gold:hover { opacity: 0.9; }
+    .modal-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border-light); }
+    .modal-row:last-child { border-bottom: none; }
+    .modal-row-label { font-family: var(--font-bn); font-size: 12px; color: var(--text-mid); }
+    .modal-row-val { font-family: var(--font-en); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+
+    #toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(20px); background: #1a1a1a; color: white; padding: 10px 20px; border-radius: 12px; font-family: 'Hind Siliguri', sans-serif; font-size: 13px; z-index: 9999; opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; }
 
     @media (max-width: 1100px) { .stat-grid { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .sidebar-left { display: none; } .main { margin-left: 0; } .form-row { grid-template-columns: 1fr; } }
@@ -154,6 +214,20 @@
       <div class="info-box-text">২০২৫-২৬ অর্থবছরের ট্যাক্স রিটার্ন জমা দেওয়ার শেষ তারিখ ৩০ নভেম্বর ২০২৬। আপনার সকল ডকুমেন্ট আপডেট রাখুন।</div>
     </div>
 
+    <div class="tin-card">
+      <div class="tin-icon">🏛️</div>
+      <div class="tin-info">
+        <div class="tin-label">TIN Certificate (ট্যাক্স আইডেন্টিফিকেশন নম্বর)</div>
+        <div class="tin-number" id="tinNumber">123456789012</div>
+        <div class="tin-meta">Valid until: Dec 31, 2027 · NBR Bangladesh</div>
+      </div>
+      <span class="tin-badge">Verified</span>
+      <div class="tin-actions">
+        <button class="btn btn-outline btn-sm" onclick="openModal('tinViewModal')">👁️ View</button>
+        <button class="btn btn-teal btn-sm" onclick="openModal('tinUpdateModal')">✏️ Update</button>
+      </div>
+    </div>
+
     <div class="stat-grid">
       <div class="stat-card teal"><div class="stat-icon" style="background:var(--teal-xpale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="stat-label">মোট ডকুমেন্ট</div><div class="stat-bn">Total Documents</div><div class="stat-value">12</div></div>
       <div class="stat-card gold"><div class="stat-icon" style="background:var(--gold-pale)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div class="stat-label">মোট আয় (FY)</div><div class="stat-bn">Total Income (FY)</div><div class="stat-value">৳5.8M</div></div>
@@ -161,37 +235,73 @@
     </div>
 
     <div class="card">
-      <div class="card-hdr"><div><div class="card-title">📄 ট্যাক্স ডকুমেন্ট তালিকা</div><div class="card-sub">Tax Document List</div></div></div>
+      <div class="card-hdr"><div><div class="card-title">📊 ত্রৈমাসিক স্টেটমেন্ট</div><div class="card-sub">Quarterly Statements</div></div><button class="btn btn-outline btn-sm" onclick="openModal('taxSummaryModal')">📊 Tax Summary</button></div>
       <div class="card-body">
-        <div class="doc-row">
+        <div class="quarterly-grid">
+          <div class="q-card completed" onclick="openQuarterlyDetail('Q1')">
+            <div class="q-badge done">Completed</div>
+            <div class="q-title">Q1</div>
+            <div class="q-period">Jan - Mar 2026</div>
+            <div class="q-amount">৳1,45,000</div>
+            <div class="q-sub">Tax Deducted: ৳14,500</div>
+          </div>
+          <div class="q-card completed" onclick="openQuarterlyDetail('Q2')">
+            <div class="q-badge done">Completed</div>
+            <div class="q-title">Q2</div>
+            <div class="q-period">Apr - Jun 2026</div>
+            <div class="q-amount">৳1,68,000</div>
+            <div class="q-sub">Tax Deducted: ৳16,800</div>
+          </div>
+          <div class="q-card current" onclick="openQuarterlyDetail('Q3')">
+            <div class="q-badge active">In Progress</div>
+            <div class="q-title">Q3</div>
+            <div class="q-period">Jul - Sep 2026</div>
+            <div class="q-amount">৳1,32,000</div>
+            <div class="q-sub">Tax Deducted: ৳13,200</div>
+          </div>
+          <div class="q-card" onclick="openQuarterlyDetail('Q4')">
+            <div class="q-badge upcoming">Upcoming</div>
+            <div class="q-title">Q4</div>
+            <div class="q-period">Oct - Dec 2026</div>
+            <div class="q-amount" style="color:var(--text-light)">—</div>
+            <div class="q-sub">Not started yet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr"><div><div class="card-title">📄 ট্যাক্স ডকুমেন্ট তালিকা</div><div class="card-sub">Tax Document List</div></div><button class="btn btn-outline btn-sm" onclick="downloadAll()">📥 Download All</button></div>
+      <div class="card-body">
+        <div class="doc-row" onclick="openDocDetail('TIN Certificate','TAX-2026-001','Verified','Jan 15, 2026','Dec 31, 2027','NBR Bangladesh','123456789012')">
           <div class="doc-icon" style="background:var(--green-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
           <div class="doc-info"><div class="doc-name">TIN Certificate (ট্যাক্স আইডেন্টিফিকেশন নম্বর)</div><div class="doc-meta">Uploaded: Jan 15, 2026 · Valid until: Dec 31, 2027</div></div>
           <span class="doc-status status-ready">Verified</span>
-          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button></div>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button><button class="doc-del" onclick="event.stopPropagation();openDeleteDocModal('TIN Certificate')">✕</button></div>
         </div>
-        <div class="doc-row">
+        <div class="doc-row" onclick="openDocDetail('National ID','DOC-2026-002','Verified','Jan 15, 2026','N/A','NBR Bangladesh','N/A')">
           <div class="doc-icon" style="background:var(--green-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
           <div class="doc-info"><div class="doc-name">National ID Card (জাতীয় পরিচয়পত্র)</div><div class="doc-meta">Uploaded: Jan 15, 2026</div></div>
           <span class="doc-status status-ready">Verified</span>
-          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button></div>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button><button class="doc-del" onclick="event.stopPropagation();openDeleteDocModal('National ID')">✕</button></div>
         </div>
-        <div class="doc-row">
+        <div class="doc-row" onclick="openDocDetail('FY 2024-25 Tax Return','TR-2025-BD-4521','Filed','Oct 28, 2025','N/A','NBR Bangladesh','TR-2025-BD-4521')">
           <div class="doc-icon" style="background:var(--green-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
           <div class="doc-info"><div class="doc-name">FY 2024-25 Tax Return (আয়কর রিটার্ন)</div><div class="doc-meta">Submitted: Oct 28, 2025 · Acknowledgment: TR-2025-BD-4521</div></div>
           <span class="doc-status status-ready">Filed</span>
-          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button></div>
+          <div class="doc-actions"><button class="btn btn-outline btn-sm">📥 Download</button><button class="doc-del" onclick="event.stopPropagation();openDeleteDocModal('FY 2024-25 Tax Return')">✕</button></div>
         </div>
-        <div class="doc-row">
+        <div class="doc-row" onclick="openDocDetail('FY 2025-26 Q3 Statement','Q3-2026-003','Pending','Aug 15, 2026','N/A','Auto-generated','N/A')">
           <div class="doc-icon" style="background:var(--amber-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
           <div class="doc-info"><div class="doc-name">FY 2025-26 Quarterly Statement (Q3)</div><div class="doc-meta">Due: Aug 15, 2026 · Auto-generated from earnings</div></div>
           <span class="doc-status status-pending">Pending</span>
           <div class="doc-actions"><button class="btn btn-outline btn-sm">View</button></div>
         </div>
-        <div class="doc-row">
+        <div class="doc-row" onclick="openDocDetail('Bank Statement','BANK-2026-004','Required','N/A','N/A','Your Bank','N/A')">
           <div class="doc-icon" style="background:var(--red-pale)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
           <div class="doc-info"><div class="doc-name">Bank Statement (ব্যাংক স্টেটমেন্ট)</div><div class="doc-meta">Required for tax filing · Upload your bank statement</div></div>
           <span class="doc-status status-required">Required</span>
-          <div class="doc-actions"><button class="btn btn-teal btn-sm">📤 Upload</button></div>
+          <div class="doc-actions"><button class="btn btn-teal btn-sm" onclick="event.stopPropagation();openModal('uploadModal')">📤 Upload</button></div>
         </div>
       </div>
     </div>
@@ -200,15 +310,219 @@
       <div class="card-hdr"><div><div class="card-title">📤 ডকুমেন্ট আপলোড</div><div class="card-sub">Upload Document</div></div></div>
       <div class="card-body">
         <div class="form-row">
-          <div class="form-group"><label class="form-label">ডকুমেন্টের ধরন</label><select class="form-input"><option>TIN Certificate</option><option>National ID</option><option>Bank Statement</option><option>Tax Return</option><option>Other</option></select></div>
-          <div class="form-group"><label class="form-label">অর্থবছর</label><select class="form-input"><option>FY 2025-26</option><option>FY 2024-25</option><option>FY 2023-24</option></select></div>
+          <div class="form-group"><label class="form-label">ডকুমেন্টের ধরন</label><select class="form-input" id="uploadType"><option>TIN Certificate</option><option>National ID</option><option>Bank Statement</option><option>Tax Return</option><option>Other</option></select></div>
+          <div class="form-group"><label class="form-label">অর্থবছর</label><select class="form-input" id="uploadFY"><option>FY 2025-26</option><option>FY 2024-25</option><option>FY 2023-24</option></select></div>
         </div>
-        <div class="form-group"><label class="form-label">ফাইল নির্বাচন করুন</label><input class="form-input" type="file" accept=".pdf,.jpg,.jpeg,.png"/></div>
-        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-teal">📤 আপলোড করুন</button><button class="btn btn-outline">বাতিল</button></div>
+        <div class="form-group"><label class="form-label">ফাইল নির্বাচন করুন</label><input class="form-input" type="file" id="uploadFile" accept=".pdf,.jpg,.jpeg,.png"/></div>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="btn btn-teal" onclick="confirmUpload()">📤 আপলোড করুন</button><button class="btn btn-outline">বাতিল</button></div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- MODAL: Document Detail -->
+<div class="modal-bg" id="docDetailModal">
+  <div class="modal">
+    <div class="modal-head"><div class="modal-title" id="docDetailTitle">ডকুমেন্ট বিস্তারিত</div><button class="modal-x" onclick="closeModal('docDetailModal')">&times;</button></div>
+    <div class="modal-body">
+      <div class="modal-row"><span class="modal-row-label">ডকুমেন্ট</span><span class="modal-row-val" id="ddName">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">আইডি / রেফারেন্স</span><span class="modal-row-val" id="ddId">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">স্ট্যাটাস</span><span class="modal-row-val" id="ddStatus">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">আপলোডের তারিখ</span><span class="modal-row-val" id="ddDate">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">মেয়াদ শেষ</span><span class="modal-row-val" id="ddExpiry">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">প্রকাশক</span><span class="modal-row-val" id="ddIssuer">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">ফাইল আইডি</span><span class="modal-row-val" id="ddFileId">—</span></div>
+    </div>
+    <div class="modal-foot"><button class="modal-btn modal-btn-outline" onclick="closeModal('docDetailModal')">বন্ধ করুন</button><button class="modal-btn modal-btn-teal" onclick="showToast('ডকুমেন্ট ডাউনলোড হচ্ছে...')">📥 Download</button></div>
+  </div>
+</div>
+
+<!-- MODAL: TIN View -->
+<div class="modal-bg" id="tinViewModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-head"><div class="modal-title">🏛️ TIN Certificate</div><button class="modal-x" onclick="closeModal('tinViewModal')">&times;</button></div>
+    <div class="modal-body" style="text-align:center">
+      <div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-light));display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:36px;box-shadow:0 6px 20px rgba(27,107,90,0.25)">🏛️</div>
+      <div style="font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:4px">TIN Certificate</div>
+      <div style="font-family:var(--font-en);font-size:22px;font-weight:800;color:var(--teal);letter-spacing:2px;margin-bottom:8px">123456789012</div>
+      <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);margin-bottom:14px">Valid: Jan 15, 2026 — Dec 31, 2027</div>
+      <div style="display:inline-block;padding:4px 12px;border-radius:6px;background:var(--green);color:white;font-family:var(--font-en);font-size:10px;font-weight:700">✓ VERIFIED BY NBR</div>
+    </div>
+    <div class="modal-foot" style="justify-content:center"><button class="modal-btn modal-btn-outline" onclick="closeModal('tinViewModal')">বন্ধ করুন</button></div>
+  </div>
+</div>
+
+<!-- MODAL: TIN Update -->
+<div class="modal-bg" id="tinUpdateModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><div class="modal-title">✏️ TIN আপডেট করুন</div><button class="modal-x" onclick="closeModal('tinUpdateModal')">&times;</button></div>
+    <div class="modal-body">
+      <div class="modal-field"><label>TIN নম্বর</label><input id="newTin" type="text" placeholder="123456789012" maxlength="12"/></div>
+      <div class="modal-field"><label>জন্ম তারিখ</label><input id="newDob" type="date"/></div>
+      <div class="modal-info" style="background:var(--teal-xpale);padding:10px 14px;border-radius:var(--radius-sm);border:1px solid rgba(27,107,90,0.12)">ℹ️ TIN আপডেট করলে NBR এর সাথে যাচাই করা হবে। প্রক্রিয়া ২-৩ কার্যদিবস লাগতে পারে।</div>
+    </div>
+    <div class="modal-foot"><button class="modal-btn modal-btn-outline" onclick="closeModal('tinUpdateModal')">বাতিল</button><button class="modal-btn modal-btn-teal" onclick="confirmTinUpdate()">আপডেট করুন</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Upload Confirmation -->
+<div class="modal-bg" id="uploadModal">
+  <div class="modal" style="max-width:400px">
+    <div class="modal-head"><div class="modal-title">📤 আপলোড নিশ্চিত করুন</div><button class="modal-x" onclick="closeModal('uploadModal')">&times;</button></div>
+    <div class="modal-body" style="text-align:center">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px">📤</div>
+      <div style="font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px">ডকুমেন্ট আপলোড করুন?</div>
+      <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid);line-height:1.5" id="uploadMsg">এই ডকুমেন্টটি আপলোড করা হবে। আপলোডের পর যাচাই করা হবে।</div>
+    </div>
+    <div class="modal-foot" style="justify-content:center"><button class="modal-btn modal-btn-outline" onclick="closeModal('uploadModal')">বাতিল</button><button class="modal-btn modal-btn-teal" onclick="doUpload()">আপলোড করুন</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Delete Document -->
+<div class="modal-bg" id="deleteDocModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-head"><div class="modal-title">🗑️ ডকুমেন্ট মুছুন</div><button class="modal-x" onclick="closeModal('deleteDocModal')">&times;</button></div>
+    <div class="modal-body" style="text-align:center">
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--red-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-size:26px">⚠️</div>
+      <div style="font-family:var(--font-bn);font-size:14px;font-weight:700;color:var(--text-dark);margin-bottom:6px" id="deleteDocTitle">ডকুমেন্ট মুছে ফেলুন?</div>
+      <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid);line-height:1.5">এই ডকুমেন্টটি স্থায়ীভাবে মুছে ফেলা হবে। এই কাজটি পূর্বাবস্থায় ফেরানো যাবে না।</div>
+    </div>
+    <div class="modal-foot" style="justify-content:center"><button class="modal-btn modal-btn-outline" onclick="closeModal('deleteDocModal')">বাতিল</button><button class="modal-btn modal-btn-red" onclick="confirmDeleteDoc()">মুছে ফেলুন</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Quarterly Detail -->
+<div class="modal-bg" id="quarterlyModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-head"><div class="modal-title" id="qModalTitle">Q1 বিস্তারিত</div><button class="modal-x" onclick="closeModal('quarterlyModal')">&times;</button></div>
+    <div class="modal-body">
+      <div class="modal-row"><span class="modal-row-label">পিরিয়ড</span><span class="modal-row-val" id="qPeriod">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">মোট আয়</span><span class="modal-row-val" id="qIncome" style="color:var(--teal)">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">কর কাটা</span><span class="modal-row-val" id="qTax" style="color:var(--coral)">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">নেট আয়</span><span class="modal-row-val" id="qNet">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">সুত্র</span><span class="modal-row-val" id="qSource">—</span></div>
+      <div class="modal-row"><span class="modal-row-label">স্ট্যাটাস</span><span class="modal-row-val" id="qStatus">—</span></div>
+    </div>
+    <div class="modal-foot"><button class="modal-btn modal-btn-outline" onclick="closeModal('quarterlyModal')">বন্ধ করুন</button><button class="modal-btn modal-btn-gold" onclick="showToast('স্টেটমেন্ট ডাউনলোড হচ্ছে...')">📥 Download</button></div>
+  </div>
+</div>
+
+<!-- MODAL: Tax Summary -->
+<div class="modal-bg" id="taxSummaryModal">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-head"><div class="modal-title">📊 ট্যাক্স সারসংক্ষেপ</div><button class="modal-x" onclick="closeModal('taxSummaryModal')">&times;</button></div>
+    <div class="modal-body">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-light)">FY 2025-26 Total</div>
+        <div style="font-family:var(--font-en);font-size:28px;font-weight:800;color:var(--teal)">৳5,80,000</div>
+      </div>
+      <div class="modal-row"><span class="modal-row-label">Q1 আয়</span><span class="modal-row-val">৳1,45,000</span></div>
+      <div class="modal-row"><span class="modal-row-label">Q2 আয়</span><span class="modal-row-val">৳1,68,000</span></div>
+      <div class="modal-row"><span class="modal-row-label">Q3 আয় (প্রাক্কলিত)</span><span class="modal-row-val">৳1,32,000</span></div>
+      <div class="modal-row"><span class="modal-row-label">Q4 আয় (প্রাক্কলিত)</span><span class="modal-row-val">৳1,35,000</span></div>
+      <div style="height:1px;background:var(--border-light);margin:12px 0"></div>
+      <div class="modal-row"><span class="modal-row-label">মোট কর কাটা</span><span class="modal-row-val" style="color:var(--coral)">৳58,000</span></div>
+      <div class="modal-row"><span class="modal-row-label">সারসুলভ হার</span><span class="modal-row-val">10%</span></div>
+      <div class="modal-row"><span class="modal-row-label">নেট আয়</span><span class="modal-row-val" style="color:var(--green)">৳5,22,000</span></div>
+    </div>
+    <div class="modal-foot"><button class="modal-btn modal-btn-outline" onclick="closeModal('taxSummaryModal')">বন্ধ করুন</button><button class="modal-btn modal-btn-gold" onclick="showToast('ট্যাক্স সারসংক্ষেপ ডাউনলোড হচ্ছে...')">📥 Download Summary</button></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)';
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(20px)'; }, 2600);
+}
+
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-bg').forEach(o => { o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); }); });
+
+// Document Detail
+function openDocDetail(name, id, status, date, expiry, issuer, fileId) {
+  document.getElementById('docDetailTitle').textContent = name + ' — বিস্তারিত';
+  document.getElementById('ddName').textContent = name;
+  document.getElementById('ddId').textContent = id;
+  const statusColor = status === 'Verified' || status === 'Filed' ? 'var(--green)' : status === 'Pending' ? 'var(--amber)' : 'var(--red)';
+  document.getElementById('ddStatus').innerHTML = '<span style="display:inline-block;padding:2px 8px;border-radius:4px;background:' + (statusColor === 'var(--green)' ? 'var(--green-pale)' : statusColor === 'var(--amber)' ? 'var(--amber-pale)' : 'var(--red-pale)') + ';color:' + statusColor + ';font-size:11px;font-weight:700">' + status + '</span>';
+  document.getElementById('ddDate').textContent = date;
+  document.getElementById('ddExpiry').textContent = expiry;
+  document.getElementById('ddIssuer').textContent = issuer;
+  document.getElementById('ddFileId').textContent = fileId;
+  openModal('docDetailModal');
+}
+
+// TIN Update
+function confirmTinUpdate() {
+  const tin = document.getElementById('newTin').value.trim();
+  if (tin.length !== 12) { showToast('১২ ডিজিটের TIN নম্বর দিন!'); return; }
+  document.getElementById('tinNumber').textContent = tin;
+  closeModal('tinUpdateModal');
+  showToast('TIN নম্বর আপডেট করা হয়েছে! যাচাই প্রক্রিয়াধীন।');
+}
+
+// Upload
+let pendingUpload = null;
+function confirmUpload() {
+  const type = document.getElementById('uploadType').value;
+  const fy = document.getElementById('uploadFY').value;
+  pendingUpload = { type, fy };
+  document.getElementById('uploadMsg').textContent = type + ' (' + fy + ') আপলোড করা হবে।';
+  openModal('uploadModal');
+}
+function doUpload() {
+  closeModal('uploadModal');
+  if (pendingUpload) {
+    showToast(pendingUpload.type + ' সফলভাবে আপলোড করা হয়েছে! যাচাই প্রক্রিয়াধীন।');
+    pendingUpload = null;
+  }
+}
+
+// Delete Document
+let pendingDelete = null;
+function openDeleteDocModal(name) {
+  pendingDelete = name;
+  document.getElementById('deleteDocTitle').textContent = name + ' মুছে ফেলুন?';
+  openModal('deleteDocModal');
+}
+function confirmDeleteDoc() {
+  closeModal('deleteDocModal');
+  if (pendingDelete) {
+    showToast(pendingDelete + ' সফলভাবে মুছে ফেলা হয়েছে!');
+    pendingDelete = null;
+  }
+}
+
+// Quarterly Detail
+const quarterlyData = {
+  Q1: { period: 'Jan - Mar 2026', income: '৳1,45,000', tax: '৳14,500', net: '৳1,30,500', source: 'In-Stream Ads, Stars, Subscriptions', status: 'Completed' },
+  Q2: { period: 'Apr - Jun 2026', income: '৳1,68,000', tax: '৳16,800', net: '৳1,51,200', source: 'In-Stream Ads, Stars, Branded Content', status: 'Completed' },
+  Q3: { period: 'Jul - Sep 2026', income: '৳1,32,000', tax: '৳13,200', net: '৳1,18,800', source: 'In-Stream Ads, Stars', status: 'In Progress' },
+  Q4: { period: 'Oct - Dec 2026', income: '—', tax: '—', net: '—', source: 'Not started', status: 'Upcoming' }
+};
+function openQuarterlyDetail(q) {
+  const d = quarterlyData[q];
+  document.getElementById('qModalTitle').textContent = q + ' — বিস্তারিত';
+  document.getElementById('qPeriod').textContent = d.period;
+  document.getElementById('qIncome').textContent = d.income;
+  document.getElementById('qTax').textContent = d.tax;
+  document.getElementById('qNet').textContent = d.net;
+  document.getElementById('qSource').textContent = d.source;
+  const statusColor = d.status === 'Completed' ? 'var(--green)' : d.status === 'In Progress' ? 'var(--amber)' : 'var(--text-light)';
+  document.getElementById('qStatus').innerHTML = '<span style="color:' + statusColor + ';font-weight:700">' + d.status + '</span>';
+  openModal('quarterlyModal');
+}
+
+// Download All
+function downloadAll() {
+  showToast('সব ডকুমেন্ট ZIP ফরম্যাটে ডাউনলোড হচ্ছে...');
+}
+</script>
 
 </body>
 </html>

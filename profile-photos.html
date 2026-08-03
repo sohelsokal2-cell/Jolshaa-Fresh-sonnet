@@ -200,6 +200,13 @@
       .stat-chip{padding:3px 8px}
       .pf-content{padding:16px 12px 60px}
     }
+    /* Image Lightbox */
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; display: none; align-items: center; justify-content: center; cursor: pointer; }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); cursor: default; }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: white; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-caption { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-family: var(--font-bn); font-size: 14px; text-align: center; max-width: 600px; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -237,7 +244,7 @@
   <!-- ═══════════════════ PROFILE HEADER ═══════════════════ -->
   <div class="profile-header-wrap">
     <div class="cover-photo-wrap">
-      <img src="profile_cover_photo_1783610015722.png" class="cover-photo-img" alt="Cover photo" onerror="this.style.display='none'" />
+      <img src="images/profile_cover_photo_1783610015722.png" class="cover-photo-img" alt="Cover photo" onerror="this.style.display='none'" />
       <div class="cover-bottom-fade"></div>
       <button class="edit-cover-btn" title="কভার ছবি পরিবর্তন করুন / Edit cover photo">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
@@ -405,6 +412,13 @@
   <div class="pp-lightbox-info" id="ppLightboxInfo"></div>
 </div>
 
+<!-- Image Lightbox -->
+<div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()"/>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
 <!-- Toast -->
 <div style="position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--teal);color:white;padding:12px 24px;border-radius:var(--radius-sm);font-family:var(--font-bn);font-size:13px;font-weight:600;box-shadow:var(--shadow-md);z-index:3000;opacity:0;transition:opacity 0.3s;pointer-events:none" id="ppToast"></div>
 
@@ -451,14 +465,39 @@ document.querySelectorAll('.pp-photo').forEach(function(photo) {
     var date = this.getAttribute('data-date');
     var emoji = this.querySelector('.pp-photo-bg').textContent.trim();
     lb.style.background = 'rgba(0,0,0,0.92)';
-    lb.innerHTML = '<button class="pp-lightbox-close" onclick="closeLightbox()">&times;</button><div style="font-size:120px;display:flex;align-items:center;justify-content:center;height:80vh">' + emoji + '</div><div class="pp-lightbox-info">❤️ ' + likes + ' likes · ' + date + '</div>';
+    lb.innerHTML = '<button class="pp-lightbox-close" onclick="closePpLightbox()">&times;</button><div style="font-size:120px;display:flex;align-items:center;justify-content:center;height:80vh">' + emoji + '</div><div class="pp-lightbox-info">❤️ ' + likes + ' likes · ' + date + '</div>';
     lb.classList.add('show');
   });
 });
 
-function closeLightbox() {
+function closePpLightbox() {
   document.getElementById('ppLightbox').classList.remove('show');
 }
+
+function openLightbox(src, alt) {
+  var lb = document.getElementById('imageLightbox');
+  var img = document.getElementById('lightboxImg');
+  var cap = document.getElementById('lightboxCaption');
+  img.src = src; img.alt = alt || ''; cap.textContent = alt || '';
+  lb.classList.add('show'); document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && (e.target === document.getElementById('imageLightbox') || e.target.classList.contains('lightbox-close'))) {
+    document.getElementById('imageLightbox').classList.remove('show');
+    document.body.style.overflow = '';
+  }
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { document.getElementById('imageLightbox').classList.remove('show'); document.body.style.overflow = ''; }
+});
+document.addEventListener('DOMContentLoaded', function() {
+  document.querySelectorAll('img[src*="images/"]').forEach(function(img) {
+    if (!img.closest('.lightbox-overlay')) {
+      img.style.cursor = 'pointer';
+      img.addEventListener('click', function() { openLightbox(this.src, this.alt); });
+    }
+  });
+});
 
 // Profile More dropdown
 function toggleProfileMore() {

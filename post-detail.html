@@ -358,6 +358,13 @@
       .feed-center { margin-left: 0; padding: 14px 12px 40px; }
       .nav-center { display: none; }
     }
+    /* Image Lightbox */
+    .lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000; display: none; align-items: center; justify-content: center; cursor: pointer; }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; box-shadow: 0 8px 40px rgba(0,0,0,0.5); cursor: default; }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(255,255,255,0.15); color: white; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+    .lightbox-caption { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: white; font-family: var(--font-bn); font-size: 14px; text-align: center; max-width: 600px; text-shadow: 0 1px 4px rgba(0,0,0,0.5); }
   </style>
 </head>
 <body>
@@ -512,7 +519,7 @@
           <span style="font-family:var(--font-en);font-size:13px;color:var(--text-light);">The whole neighborhood came together for iftar today! These moments make life beautiful.</span>
         </p>
 
-        <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering" />
+        <img src="images/post_community_1783606546707.png" class="post-media" alt="Community gathering" />
 
         <div class="post-react-summary">
           <div style="display:flex;align-items:center;">
@@ -726,6 +733,13 @@
 
 </div>
 
+<!-- Image Lightbox -->
+<div class="lightbox-overlay" id="imageLightbox" onclick="closeLightbox(event)">
+  <button class="lightbox-close" onclick="closeLightbox(event)">&times;</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" onclick="event.stopPropagation()"/>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
 <script>
   function toggleReact(btn) {
     btn.classList.toggle('reacted');
@@ -756,6 +770,31 @@
     commentsList.insertBefore(newComment, commentsList.firstChild);
     input.value = '';
   }
+
+  function openLightbox(src, alt) {
+    var lb = document.getElementById('imageLightbox');
+    var img = document.getElementById('lightboxImg');
+    var cap = document.getElementById('lightboxCaption');
+    img.src = src; img.alt = alt || ''; cap.textContent = alt || '';
+    lb.classList.add('show'); document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox(e) {
+    if (e.target === document.getElementById('imageLightbox') || e.target.classList.contains('lightbox-close')) {
+      document.getElementById('imageLightbox').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { document.getElementById('imageLightbox').classList.remove('show'); document.body.style.overflow = ''; }
+  });
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('img[src*="images/"]').forEach(function(img) {
+      if (!img.closest('.lightbox-overlay')) {
+        img.style.cursor = 'pointer';
+        img.addEventListener('click', function() { openLightbox(this.src, this.alt); });
+      }
+    });
+  });
 
   document.getElementById('commentInput').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') { e.preventDefault(); addComment(); }
