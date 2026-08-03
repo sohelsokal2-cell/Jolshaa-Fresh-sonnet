@@ -745,7 +745,7 @@
     <div class="results-stack">
 
       <!-- ═══ PEOPLE RESULTS CARD ═══ -->
-      <div class="result-card" id="peopleCard">
+      <div class="result-card" id="peopleCard" onclick="window.location='profile.html'" style="cursor:pointer;">
         <div class="rc-header">
           <div class="rc-title-wrap">
             <div class="rc-icon rci-people">
@@ -845,7 +845,7 @@
       </div>
 
       <!-- ═══ PAGES RESULTS CARD ═══ -->
-      <div class="result-card" id="pagesCard">
+      <div class="result-card" id="pagesCard" onclick="window.location='profile.html'" style="cursor:pointer;">
         <div class="rc-header">
           <div class="rc-title-wrap">
             <div class="rc-icon rci-pages">
@@ -1097,6 +1097,21 @@
       const q = e.target.value.trim();
       if (q) document.querySelector('.sb-query-text').textContent = `"${q}"`;
     }
+  });
+
+  /* ─── Result item clicks ─── */
+  document.querySelectorAll('.person-row').forEach(function(row){
+    row.addEventListener('click', function(e){
+      if(e.target.closest('button')) return;
+      window.location = 'profile.html';
+    });
+  });
+
+  document.querySelectorAll('.page-row').forEach(function(row){
+    row.addEventListener('click', function(e){
+      if(e.target.closest('button')) return;
+      window.location = 'pages.html';
+    });
   });
 </script>
 </body>

@@ -37,6 +37,7 @@
       --text-xlight:#aaa;
       --border:     #E8E2DA;
       --border-light: #F0EBE3;
+      --shadow-xs:  0 1px 3px rgba(0,0,0,0.05);
       --shadow-sm:  0 1px 6px rgba(0,0,0,0.07);
       --shadow-md:  0 4px 16px rgba(0,0,0,0.09);
       --shadow-lg:  0 8px 32px rgba(0,0,0,0.12);
@@ -58,6 +59,16 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
+
+    /* ===================== SKIP LINK ===================== */
+    .skip-link {
+      position: absolute; top: -100%; left: 16px; z-index: 9999;
+      padding: 12px 20px; border-radius: 0 0 10px 10px;
+      background: var(--teal); color: white; font-family: var(--font-bn);
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
 
     /* ===================== SCROLLBAR ===================== */
     ::-webkit-scrollbar { width: 5px; }
@@ -849,6 +860,7 @@
     /* Utility */
     .flex-center { display: flex; align-items: center; }
     .text-truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
     /* ===================== RESPONSIVE AUTO-ADJUST ===================== */
     /* 1280px — shrink both sidebars slightly */
@@ -880,9 +892,233 @@
       .nav-search { max-width: 160px; }
       .feed-center { padding: 12px 8px 32px; }
     }
+
+    /* ===================== REDUCED MOTION ===================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* ===================== TOAST ===================== */
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px);
+      background: var(--text-dark); color: #fff; padding: 12px 20px; border-radius: 999px;
+      font-family: var(--font-bn); font-size: 14px; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 500; max-width: calc(100vw - 32px); text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* ===================== CPM PRIVACY MENU ===================== */
+    .cpm-privacy { position: relative; }
+    .cpm-privacy-menu {
+      position: absolute; top: calc(100% + 6px); left: 0; z-index: 30;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-md); padding: 6px; min-width: 150px; display: none;
+    }
+    .cpm-privacy-menu.open { display: block; }
+    .cpm-privacy-menu button {
+      display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: none;
+      padding: 8px 10px; border-radius: 8px; cursor: pointer; text-align: left;
+      font-family: var(--font-bn); font-size: 14px; color: var(--text-dark);
+    }
+    .cpm-privacy-menu button:hover { background: var(--off-white); }
+    .cpm-privacy-menu button:disabled { color: var(--teal); font-weight: 600; }
+
+    /* ===================== FACEBOOK STYLE REACTION PICKER ===================== */
+    .react-btn-wrap { position: relative; flex: 1; display: flex; justify-content: center; }
+    .fb-reaction-picker {
+      position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) scale(0.8);
+      transform-origin: bottom center; opacity: 0; pointer-events: none;
+      background: var(--card-bg); border-radius: 40px; padding: 6px 12px;
+      display: flex; gap: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+      border: 1px solid var(--border-light); z-index: 100; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .react-btn-wrap:hover .fb-reaction-picker,
+    .fb-reaction-picker.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) scale(1); }
+    .fb-rx-btn {
+      background: none; border: none; font-size: 24px; cursor: pointer;
+      transition: transform 0.15s ease; padding: 2px 4px; line-height: 1;
+    }
+    .fb-rx-btn:hover { transform: scale(1.35) translateY(-4px); }
+
+    /* ===================== INLINE COMMENTS DRAWER ===================== */
+    .comments-drawer {
+      display: none; padding: 12px 16px 16px; border-top: 1px solid var(--border-light);
+      background: var(--off-white);
+    }
+    .comments-drawer.open { display: block; }
+    .comment-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .comment-item { display: flex; gap: 10px; align-items: flex-start; }
+    .comment-av {
+      width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--teal-light), var(--teal));
+      color: white; font-family: var(--font-bn); font-size: 14px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .comment-content-box {
+      background: var(--card-bg); border-radius: 14px; padding: 8px 14px;
+      box-shadow: var(--shadow-xs); max-width: calc(100% - 45px); border: 1px solid var(--border-light);
+    }
+    .comment-author { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .comment-text { font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); margin-top: 2px; line-height: 1.4; }
+    .comment-meta { display: flex; gap: 12px; margin-top: 4px; font-family: var(--font-en); font-size: 10px; color: var(--text-light); }
+    .comment-like-btn { cursor: pointer; font-weight: 600; background: none; border: none; font-family: var(--font-en); font-size: 10px; color: var(--text-light); padding: 0; }
+    .comment-like-btn:hover { color: var(--teal); }
+
+    .comment-input-row { display: flex; gap: 10px; align-items: center; }
+    .comment-input-field {
+      flex: 1; padding: 8px 14px; border-radius: 20px; border: 1.5px solid var(--border);
+      background: var(--card-bg); font-family: var(--font-bn); font-size: 13px;
+      color: var(--text-dark); outline: none; transition: border-color 0.15s;
+    }
+    .comment-input-field:focus { border-color: var(--teal); }
+    .comment-send-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--teal);
+      color: white; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s; flex-shrink: 0;
+    }
+    .comment-send-btn:hover { background: var(--teal-hover); }
+
+    /* COMPOSER MEDIA PREVIEW & SELECTOR POPOVERS */
+    .composer-preview-box {
+      margin: 10px 20px; padding: 10px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--off-white);
+      position: relative; display: none; align-items: center; gap: 12px;
+    }
+    .composer-preview-box.show { display: flex; }
+    .composer-preview-thumb { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+    .composer-preview-info { flex: 1; min-width: 0; font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); }
+    .composer-preview-remove {
+      width: 28px; height: 28px; border-radius: 50%; border: none; background: var(--card-bg);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-mid);
+      box-shadow: var(--shadow-xs);
+    }
+    .composer-preview-remove:hover { background: var(--coral-pale); color: var(--coral); }
+
+    .composer-chip-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 20px 8px; }
+    .composer-chip {
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+      border-radius: 20px; background: var(--teal-pale); color: var(--teal);
+      font-family: var(--font-bn); font-size: 12px; font-weight: 600;
+    }
+    .composer-chip-remove { cursor: pointer; opacity: 0.7; }
+    .composer-chip-remove:hover { opacity: 1; }
+
+    .popover-menu {
+      display: none; position: absolute; bottom: 100%; left: 0; z-index: 100;
+      background: var(--card-bg); border-radius: var(--radius-md); border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg); padding: 8px; min-width: 220px; max-height: 200px; overflow-y: auto;
+    }
+    .popover-menu.open { display: block; }
+    .popover-item {
+      display: flex; align-items: center; width: 100%; padding: 8px 12px;
+      border: none; background: none; border-radius: 8px; cursor: pointer;
+      font-family: var(--font-bn); font-size: 13px; color: var(--text-dark); text-align: left;
+      transition: background 0.12s;
+    }
+    .popover-item:hover { background: var(--off-white); }
+
+    /* ===================== ENHANCED COMPOSER STYLES ===================== */
+    .cpm-status-line {
+      font-family: var(--font-bn); font-size: 13px; color: var(--teal);
+      font-weight: 600; margin-top: 2px; display: none;
+    }
+    .cpm-status-line.show { display: block; }
+    
+    /* Background Themes Palette */
+    .cpm-bg-palette {
+      display: flex; align-items: center; gap: 8px; padding: 6px 20px;
+      overflow-x: auto; margin-bottom: 4px;
+    }
+    .cpm-bg-circle {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
+      cursor: pointer; flex-shrink: 0; transition: transform 0.15s, border-color 0.15s;
+      box-shadow: var(--shadow-xs);
+    }
+    .cpm-bg-circle:hover, .cpm-bg-circle.active { transform: scale(1.15); border-color: var(--teal); }
+    .bg-theme-white { background: #ffffff; }
+    .bg-theme-sunset { background: linear-gradient(135deg, #e85c4a, #ff7e5f); }
+    .bg-theme-teal { background: linear-gradient(135deg, #1B6B5A, #2bb696); }
+    .bg-theme-purple { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
+    .bg-theme-ocean { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+    .bg-theme-emerald { background: linear-gradient(135deg, #059669, #10b981); }
+    .bg-theme-dark { background: linear-gradient(135deg, #1e293b, #0f172a); }
+
+    .cpm-textarea.themed {
+      min-height: 180px; border-radius: 12px; font-size: 22px; font-weight: 700;
+      text-align: center; color: white !important; display: flex; align-items: center; justify-content: center;
+      padding: 30px 20px; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .cpm-textarea.themed::placeholder { color: rgba(255,255,255,0.75); }
+
+    /* Popover search header & sub-tabs */
+    .popover-header-search {
+      padding: 4px 4px 8px; border-bottom: 1px solid var(--border-light); margin-bottom: 6px;
+    }
+    .popover-search-input {
+      width: 100%; padding: 6px 10px; border-radius: 16px; border: 1px solid var(--border);
+      font-family: var(--font-bn); font-size: 12px; outline: none; background: var(--off-white);
+    }
+    .popover-search-input:focus { border-color: var(--teal); background: white; }
+    
+    .popover-subtabs {
+      display: flex; gap: 4px; padding: 4px 0 8px; border-bottom: 1px solid var(--border-light); margin-bottom: 6px;
+    }
+    .popover-tab-btn {
+      flex: 1; padding: 4px; border: none; background: none; border-radius: 6px;
+      font-family: var(--font-bn); font-size: 11px; font-weight: 600; color: var(--text-light);
+      cursor: pointer; transition: all 0.15s; text-align: center;
+    }
+    .popover-tab-btn.active { background: var(--teal-pale); color: var(--teal); }
+
+    /* GIF Selector Grid */
+    .gif-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; max-height: 160px; overflow-y: auto;
+    }
+    .gif-card {
+      height: 70px; border-radius: 8px; overflow: hidden; cursor: pointer; position: relative;
+      background: #000; border: 1.5px solid transparent; transition: transform 0.15s;
+    }
+    .gif-card:hover { transform: scale(1.03); border-color: var(--teal); }
+    .gif-card img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Poll Creator Sub-box */
+    .poll-creator-box {
+      display: none; margin: 10px 20px; padding: 12px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border); background: var(--off-white);
+    }
+    .poll-creator-box.show { display: block; }
+    .poll-option-input {
+      width: 100%; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+      font-family: var(--font-bn); font-size: 13px; margin-bottom: 6px; outline: none; background: white;
+    }
+    .poll-option-input:focus { border-color: var(--teal); }
+
+    /* Emergency Blood Group & Phone Sub-box */
+    .emergency-sub-box {
+      display: none; margin: 10px 20px; padding: 12px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--coral-pale); background: var(--coral-pale);
+    }
+    .emergency-sub-box.show { display: block; }
+    .blood-group-selector {
+      display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0;
+    }
+    .bg-chip {
+      padding: 4px 10px; border-radius: 16px; border: 1px solid var(--coral);
+      background: white; color: var(--coral); font-family: var(--font-en); font-size: 12px;
+      font-weight: 700; cursor: pointer; transition: all 0.15s;
+    }
+    .bg-chip.selected, .bg-chip:hover { background: var(--coral); color: white; }
   </style>
 </head>
 <body>
+
+<!-- Skip to content link for accessibility -->
+<a href="#mainFeed" class="skip-link">মূল কনটেন্টে যান · Skip to content</a>
 
 <!-- ========================= NAVBAR ========================= -->
 <nav class="navbar">
@@ -898,7 +1134,7 @@
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
     </span>
     <input type="text" id="navSearch" placeholder="খুঁজুন... / Search..." aria-label="Search"
-      onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'" />
+      onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html?q='+encodeURIComponent(this.value.trim())" />
   </div>
 
   <!-- Center nav icons -->
@@ -933,7 +1169,7 @@
     </button>
     <!-- Messages -->
     <button class="nav-icon-btn" title="বার্তা / Messages" aria-label="Messages" onclick="window.location='messenger.html'">
-      <div class="nav-badge">5</div>
+      <div class="nav-badge">৫</div>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
         <circle cx="9" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15" cy="11" r="1" fill="currentColor"/>
@@ -963,16 +1199,16 @@
   <div class="nav-right">
     <div class="nav-avatar-wrap" onclick="toggleProfileDropdown(event)" tabindex="0" role="button" aria-label="Profile menu" aria-haspopup="true">
       <div class="nav-avatar">আ</div>
-      <div class="nav-avatar-badge">3</div>
+      <div class="nav-avatar-badge">৩</div>
       <!-- Profile Dropdown -->
       <div class="profile-dropdown" id="profileDropdown">
-        <div class="pd-header">
+        <a href="profile.html" class="pd-header" style="text-decoration:none;">
           <div class="pd-avatar">আ</div>
           <div>
             <div class="pd-name">আমিনুল হক</div>
             <div class="pd-link">প্রোফাইল দেখুন · See your profile</div>
           </div>
-        </div>
+        </a>
         <div class="pd-divider"></div>
         <a href="settings.html" class="pd-item">
           <div class="pd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
@@ -987,7 +1223,7 @@
           <span>সাহায্য ও সাপোর্ট · Help & Support</span>
         </a>
         <div class="pd-divider"></div>
-        <a href="login.html" class="pd-item pd-logout">
+        <a href="landing.html" class="pd-item pd-logout">
           <div class="pd-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
           <span>লগ আউট · Log Out</span>
         </a>
@@ -1162,8 +1398,9 @@
 
 
   <!-- ========================= CENTER FEED ========================= -->
-  <main class="feed-center" aria-label="News Feed">
+  <main class="feed-center" id="mainFeed" aria-label="News Feed">
     <div class="feed-inner">
+      <h1 class="sr-only">নিউজ ফিড · News Feed</h1>
 
       <!-- ---- STORIES BAR ---- -->
       <section class="stories-bar" aria-label="Stories — স্টোরি">
@@ -1172,12 +1409,12 @@
             <span class="stories-bar-title-bn">স্টোরি</span>
             <span class="stories-bar-title-en">· Stories</span>
           </div>
-          <button class="stories-see-all" aria-label="See all stories">See all</button>
+          <button class="stories-see-all" aria-label="See all stories" onclick="window.location='stories.html'">See all</button>
         </div>
         <div class="stories-scroll" role="list">
 
           <!-- Your Story -->
-          <div class="story-card-yours" role="listitem" tabindex="0" aria-label="আপনার স্টোরি যোগ করুন — Add your story">
+          <div class="story-card-yours" role="listitem" tabindex="0" aria-label="আপনার স্টোরি যোগ করুন — Add your story" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-add-circle">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             </div>
@@ -1186,7 +1423,7 @@
           </div>
 
           <!-- Stories with freshness rings -->
-          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="রাহেলা বেগমের স্টোরি — ১ ঘণ্টা আগে">
+          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="রাহেলা বেগমের স্টোরি — ১ ঘণ্টা আগে" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-bg story-grad-1" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1194,7 +1431,7 @@
             </div>
           </div>
 
-          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="করিম ভাইয়ের স্টোরি — ২ ঘণ্টা আগে">
+          <div class="story-card fresh" role="listitem" tabindex="0" aria-label="করিম ভাইয়ের স্টোরি — ২ ঘণ্টা আগে" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-bg story-grad-5" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1202,7 +1439,7 @@
             </div>
           </div>
 
-          <div class="story-card recent" role="listitem" tabindex="0" aria-label="নিলুফারের স্টোরি — ৪ ঘণ্টা আগে">
+          <div class="story-card recent" role="listitem" tabindex="0" aria-label="নিলুফারের স্টোরি — ৪ ঘণ্টা আগে" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-bg story-grad-2" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1210,7 +1447,7 @@
             </div>
           </div>
 
-          <div class="story-card recent" role="listitem" tabindex="0" aria-label="তানভীর আহমেদের স্টোরি — ৫ ঘণ্টা আগে">
+          <div class="story-card recent" role="listitem" tabindex="0" aria-label="তানভীর আহমেদের স্টোরি — ৫ ঘণ্টা আগে" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-bg story-grad-3" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1218,7 +1455,7 @@
             </div>
           </div>
 
-          <div class="story-card older" role="listitem" tabindex="0" aria-label="ফারহানের স্টোরি — ৮ ঘণ্টা আগে">
+          <div class="story-card older" role="listitem" tabindex="0" aria-label="ফারহানের স্টোরি — ৮ ঘণ্টা আগে" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-bg story-grad-4" style="height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1226,7 +1463,7 @@
             </div>
           </div>
 
-          <div class="story-card older" role="listitem" tabindex="0" aria-label="সুমাইয়ার স্টোরি — ১০ ঘণ্টা আগে">
+          <div class="story-card older" role="listitem" tabindex="0" aria-label="সুমাইয়ার স্টোরি — ১০ ঘণ্টা আগে" onclick="window.location='stories.html'" style="cursor:pointer;">
             <div class="story-bg" style="background:linear-gradient(145deg,#f472b6,#9333ea);height:100%"></div>
             <span class="story-freshness-dot"></span>
             <div class="story-overlay">
@@ -1265,12 +1502,12 @@
             <span>লাইভ <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light);display:block;margin-top:1px;">Live</span></span>
           </button>
           <!-- Photo/Video -->
-          <button class="create-action-btn" aria-label="ছবি বা ভিডিও যোগ করুন — Add Photo/Video">
+          <button class="create-action-btn" onclick="openCreatePostModalWithMedia()" aria-label="ছবি বা ভিডিও যোগ করুন — Add Photo/Video">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
             <span>ছবি/ভিডিও <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light);display:block;margin-top:1px;">Photo/Video</span></span>
           </button>
           <!-- Feeling -->
-          <button class="create-action-btn" aria-label="অনুভূতি বা কার্যকলাপ — Feeling/Activity">
+          <button class="create-action-btn" onclick="showToast('অনুভূতি শীঘ্রই আসছে · Feelings coming soon')" aria-label="অনুভূতি বা কার্যকলাপ — Feeling/Activity">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
             <span>অনুভূতি <span style="font-family:var(--font-en);font-size:10px;color:var(--text-light);display:block;margin-top:1px;">Feeling</span></span>
           </button>
@@ -1291,26 +1528,178 @@
         <div class="cpm-content">
           <div class="cpm-header">
             <div class="cpm-title">নতুন পোস্ট তৈরি করুন · Create Post</div>
-            <button class="cpm-close" onclick="closeCreatePostModal()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+            <button class="cpm-close" onclick="closeCreatePostModal()" aria-label="Close modal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
           <div class="cpm-user">
             <div class="cpm-avatar">আ</div>
             <div>
-              <div class="cpm-name">আমিনুল হক</div>
-              <button class="cpm-privacy">🌐 Public ▾</button>
+              <div class="cpm-name" id="cpmAuthorName">আমিনুল হক</div>
+              <div class="cpm-status-line" id="cpmStatusLine"></div>
+              <button class="cpm-privacy" onclick="togglePrivacyMenu(event)" aria-label="প্রাইভেসি — Privacy"><span id="cpmPrivacyText">🌐 Public ▾</span></button>
+              <div class="cpm-privacy-menu" id="cpmPrivacyMenu">
+                <button data-privacy="🌐 Public ▾" onclick="setPrivacy(event)">🌐 Public</button>
+                <button data-privacy="👥 Friends ▾" onclick="setPrivacy(event)">👥 Friends</button>
+                <button data-privacy="🔒 Only Me ▾" onclick="setPrivacy(event)">🔒 Only Me</button>
+              </div>
             </div>
           </div>
-          <textarea class="cpm-textarea" placeholder="আমিনুল, কী মনে হচ্ছে? · What's on your mind?" rows="4"></textarea>
-          <div class="cpm-addons">
-            <div class="cpm-addons-label">পোস্টে যোগ করুন · Add to your post</div>
+
+          <!-- Text Area -->
+          <textarea class="cpm-textarea" id="cpmTextarea" placeholder="আমিনুল, কী মনে হচ্ছে? · What's on your mind?" rows="4"></textarea>
+
+          <!-- Background Themes Palette -->
+          <div class="cpm-bg-palette">
+            <span style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--text-light);margin-right:4px;">থিম:</span>
+            <div class="cpm-bg-circle bg-theme-white active" onclick="setBgTheme('white', this)" title="সাধারণ (Classic)"></div>
+            <div class="cpm-bg-circle bg-theme-sunset" onclick="setBgTheme('sunset', this)" title="সানসেট কোরাল"></div>
+            <div class="cpm-bg-circle bg-theme-teal" onclick="setBgTheme('teal', this)" title="জলশা টিল"></div>
+            <div class="cpm-bg-circle bg-theme-purple" onclick="setBgTheme('purple', this)" title="রয়াল পার্পল"></div>
+            <div class="cpm-bg-circle bg-theme-ocean" onclick="setBgTheme('ocean', this)" title="ওশান ব্লু"></div>
+            <div class="cpm-bg-circle bg-theme-emerald" onclick="setBgTheme('emerald', this)" title="ইমারেল্ড গ্রিন"></div>
+            <div class="cpm-bg-circle bg-theme-dark" onclick="setBgTheme('dark', this)" title="ডার্ক নাইট"></div>
+          </div>
+
+          <!-- Composer Chips (Tags / Feeling / Location / Sahajjo) -->
+          <div class="composer-chip-bar" id="composerChipBar"></div>
+
+          <!-- Poll Sub-box -->
+          <div class="poll-creator-box" id="pollCreatorBox">
+            <div style="font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px;">📊 পোল/ভোট তৈরি করুন</div>
+            <input type="text" class="poll-option-input" id="pollOpt1" placeholder="অপশন ১ (Option 1)..." />
+            <input type="text" class="poll-option-input" id="pollOpt2" placeholder="অপশন ২ (Option 2)..." />
+            <input type="text" class="poll-option-input" id="pollOpt3" placeholder="+ অপশন ৩ (ঐচ্ছিক)..." />
+          </div>
+
+          <!-- Emergency Sub-box -->
+          <div class="emergency-sub-box" id="emergencySubBox">
+            <div style="font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--coral);display:flex;align-items:center;gap:6px;">🚨 জরুরী সাহায্য মোড (Emergency Request)</div>
+            <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-dark);margin-top:6px;">রক্তের গ্রুপ প্রয়োজন? (Select Blood Group):</div>
+            <div class="blood-group-selector">
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'A+')">A+</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'A-')">A-</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'B+')">B+</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'B-')">B-</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'O+')">O+</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'O-')">O-</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'AB+')">AB+</span>
+              <span class="bg-chip" onclick="toggleBloodChip(this, 'AB-')">AB-</span>
+            </div>
+            <input type="text" class="poll-option-input" id="emergencyPhoneInput" placeholder="📞 জরুরী যোগাযোগ নম্বর (Contact Phone)..." style="margin-top:4px;" />
+          </div>
+
+          <!-- Attachment Preview Box -->
+          <div class="composer-preview-box" id="composerPreviewBox">
+            <img src="" class="composer-preview-thumb" id="composerPreviewThumb" alt="Attachment Preview" />
+            <div class="composer-preview-info" id="composerPreviewInfo"></div>
+            <button class="composer-preview-remove" onclick="removeComposerMedia()" title="Remove Media">✕</button>
+          </div>
+
+          <div class="cpm-addons" style="position:relative;">
+            <div class="cpm-addons-label">পোস্টে যোগ করুন · Add to post</div>
             <div class="cpm-addon-btns">
-              <button class="cpm-addon" title="ছবি/ভিডিও"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
-              <button class="cpm-addon" title="ব্যক্তিগন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
-              <button class="cpm-addon" title="অনুভূতি"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
-              <button class="cpm-addon" title="লোকেশন"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
-              <button class="cpm-addon" title="লাইভ" onclick="window.location='live-stream-dashboard.html'"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></button>
+              <!-- Photo/Video -->
+              <button class="cpm-addon" title="ছবি/ভিডিও" onclick="pickMedia(this)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></button>
+              
+              <!-- Tag Friends -->
+              <button class="cpm-addon" title="ট্যাগ করুন" onclick="togglePopover('tagPopover', event)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></button>
+              
+              <!-- Feelings & Activities -->
+              <button class="cpm-addon" title="অনুভূতি / কার্যক্রম" onclick="togglePopover('feelingPopover', event)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></button>
+              
+              <!-- Location / Check-In -->
+              <button class="cpm-addon" title="লোকেশন / চেক-ইন" onclick="togglePopover('locationPopover', event)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></button>
+
+              <!-- GIF Selector -->
+              <button class="cpm-addon" title="GIF অ্যানিমেশন" onclick="togglePopover('gifPopover', event)" style="font-weight:800;font-size:12px;color:#8b5cf6;">GIF</button>
+
+              <!-- Poll -->
+              <button class="cpm-addon" title="পোল ভোট" onclick="togglePollCreator()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg></button>
+
+              <!-- Sahajjo Request Mode -->
+              <button class="cpm-addon" title="সাহায্য চাই" onclick="toggleSahajjoComposer()"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e85c4a" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></button>
             </div>
+
+            <!-- Tag Friends Popover -->
+            <div class="popover-menu" id="tagPopover">
+              <div class="popover-header-search">
+                <input type="text" class="popover-search-input" placeholder="🔍 বন্ধু খুঁজুন / Search friends..." oninput="filterPopoverList(this, 'tagList')" />
+              </div>
+              <div id="tagList">
+                <button class="popover-item" onclick="addComposerChip('tag', '👤 রহিম আহমেদ')">👤 রহিম আহমেদ</button>
+                <button class="popover-item" onclick="addComposerChip('tag', '👤 প্রিয়া রানী দাস')">👤 প্রিয়া রানী দাস</button>
+                <button class="popover-item" onclick="addComposerChip('tag', '👤 করিম উদ্দিন')">👤 করিম উদ্দিন</button>
+                <button class="popover-item" onclick="addComposerChip('tag', '👤 তানভীর আহমেদ')">👤 তানভীর আহমেদ</button>
+                <button class="popover-item" onclick="addComposerChip('tag', '👤 সামিয়া আক্তার')">👤 সামিয়া আক্তার</button>
+                <button class="popover-item" onclick="addComposerChip('tag', '👤 ফারহান চৌধুরী')">👤 ফারহান চৌধুরী</button>
+              </div>
+            </div>
+
+            <!-- Feeling & Activities Popover -->
+            <div class="popover-menu" id="feelingPopover" style="min-width:260px;">
+              <div class="popover-header-search">
+                <input type="text" class="popover-search-input" placeholder="🔍 অনুভূতি/কাজ খুঁজুন..." oninput="filterPopoverList(this, 'feelingContent')" />
+              </div>
+              <div class="popover-subtabs">
+                <button class="popover-tab-btn active" id="btnTabFeeling" onclick="switchFeelingTab('feeling')">😊 অনুভূতি</button>
+                <button class="popover-tab-btn" id="btnTabActivity" onclick="switchFeelingTab('activity')">🍲 কার্যক্রম</button>
+              </div>
+              <div id="feelingContent">
+                <!-- Feelings list -->
+                <div id="tabFeelingGroup">
+                  <button class="popover-item" onclick="addComposerChip('feeling', '😊 অনুভূতি: আনন্দিত')">😊 আনন্দিত · Happy</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '❤️ অনুভূতি: ভালোবাসায়')">❤️ ভালোবাসায় · Loved</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '🤩 অনুভূতি: উত্তেজিত')">🤩 উত্তেজিত · Excited</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '😢 অনুভূতি: বিষণ্ণ')">😢 বিষণ্ণ · Sad</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '🙏 অনুভূতি: কৃতজ্ঞ')">🙏 কৃতজ্ঞ · Blessed</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '😴 অনুভূতি: ক্লান্ত')">😴 ক্লান্ত · Tired</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '😎 অনুভূতি: দারুণ')">😎 দারুণ · Cool</button>
+                  <button class="popover-item" onclick="addComposerChip('feeling', '🥳 অনুভূতি: উদযাপনে')">🥳 উদযাপনে · Festive</button>
+                </div>
+                <!-- Activities list -->
+                <div id="tabActivityGroup" style="display:none;">
+                  <button class="popover-item" onclick="addComposerChip('activity', '🍲 খাচ্ছি: বিরিয়ানি')">🍲 খাচ্ছি · Eating Biryani</button>
+                  <button class="popover-item" onclick="addComposerChip('activity', '✈️ ভ্রমণে: কক্সবাজার')">✈️ ভ্রমণে · Traveling to Cox's Bazar</button>
+                  <button class="popover-item" onclick="addComposerChip('activity', '📺 দেখছি: সিনেমা')">📺 দেখছি · Watching Movie</button>
+                  <button class="popover-item" onclick="addComposerChip('activity', '📚 পড়ছি: বই')">📚 পড়ছি · Reading Book</button>
+                  <button class="popover-item" onclick="addComposerChip('activity', '🎧 শুনছি: গান')">🎧 শুনছি · Listening Music</button>
+                  <button class="popover-item" onclick="addComposerChip('activity', '☕ চা খাচ্ছি: বন্ধুদের সাথে')">☕ চা খাচ্ছি · Drinking Tea</button>
+                  <button class="popover-item" onclick="addComposerChip('activity', '🎮 খেলছি: ফুটবল')">🎮 খেলছি · Playing Football</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Popover -->
+            <div class="popover-menu" id="locationPopover">
+              <div class="popover-header-search">
+                <input type="text" class="popover-search-input" placeholder="📍 স্থান খুঁজুন / Search location..." oninput="filterPopoverList(this, 'locationList')" />
+              </div>
+              <div id="locationList">
+                <button class="popover-item" onclick="addComposerChip('location', '📍 ঢাকা, বাংলাদেশ')">📍 ঢাকা, বাংলাদেশ</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 ধানমন্ডি লেক, ঢাকা')">📍 ধানমন্ডি লেক, ঢাকা</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 কক্সবাজার সমুদ্র সৈকত')">📍 কক্সবাজার সমুদ্র সৈকত</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 সিলেট জাফলং')">📍 সিলেট জাফলং</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 চট্টগ্রাম পতেঙ্গা')">📍 চট্টগ্রাম পতেঙ্গা</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 সুন্দরবন, খুলনা')">📍 সুন্দরবন, খুলনা</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 সাজেক ভ্যালি, রাঙ্গামাটি')">📍 সাজেক ভ্যালি, রাঙ্গামাটি</button>
+                <button class="popover-item" onclick="addComposerChip('location', '📍 রাজশাহী বিশ্ববিদ্যালয়')">📍 রাজশাহী বিশ্ববিদ্যালয়</button>
+              </div>
+            </div>
+
+            <!-- GIF Popover -->
+            <div class="popover-menu" id="gifPopover" style="min-width:240px;">
+              <div class="popover-header-search">
+                <input type="text" class="popover-search-input" placeholder="🔍 GIF খুঁজুন / Search GIF..." />
+              </div>
+              <div class="gif-grid">
+                <div class="gif-card" style="background:linear-gradient(135deg,#f59e0b,#dc2626);" onclick="selectComposerGif('card_meal_1783598025690.png', '🍛 খাবার খাচ্ছি · Eating')"><img src="card_meal_1783598025690.png" alt="Eating GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">🍛 Eating</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#06b6d4,#0891b2);" onclick="selectComposerGif('card_rickshaw_1783598075647.png', '🛺 রিকশা ভ্রমণ · Rickshaw')"><img src="card_rickshaw_1783598075647.png" alt="Rickshaw GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">🛺 Rickshaw</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#10b981,#059669);" onclick="selectComposerGif('card_tea_shop_1783598165220.png', '☕ চা খাচ্ছি · Tea Time')"><img src="card_tea_shop_1783598165220.png" alt="Tea GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">☕ Tea Time</div></div>
+                <div class="gif-card" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);" onclick="selectComposerGif('card_video_call_1783598116850.png', '📹 ভিডিও কল · Video Call')"><img src="card_video_call_1783598116850.png" alt="Video Call GIF" /><div style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);color:white;font-size:11px;padding:4px;font-weight:700;">📹 Video Call</div></div>
+              </div>
+              </div>
+
           </div>
+          <input type="file" id="composerMediaInput" accept="image/*,video/*" hidden onchange="onMediaPicked(event)">
           <button class="cpm-submit" onclick="submitPost()">পোস্ট করুন · Post</button>
         </div>
       </div>
@@ -1332,13 +1721,13 @@
             </div>
           </div>
           <div style="position:relative;">
-            <button class="post-more-btn" aria-label="More options" onclick="togglePostMenu(this, event)">
+            <button class="post-more-btn" aria-label="More options" aria-expanded="false" onclick="togglePostMenu(this, event)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
             </button>
             <div class="post-menu">
               <a href="saved.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>সেভ করুন · Save post</a>
               <a href="report-center.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>রিপোর্ট করুন · Report</a>
-              <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);this.querySelector('svg').outerHTML='<span style=color:var(--green);font-weight:600;>✓ লিংক কপি হয়েছে</span>'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
+              <button class="post-menu-item" onclick="copyPostMenuLink(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
             </div>
           </div>
         </div>
@@ -1351,7 +1740,7 @@
         </a>
 
         <a href="post-detail.html" style="display:block;">
-          <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering — সামাজিক অনুষ্ঠান"
+          <img src="post_community_1783606546707.png" class="post-media" alt="Community gathering — সামাজিক অনুষ্ঠান" loading="lazy"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
           <div class="post-media post-media-placeholder img-placeholder-1" style="display:none">🍛</div>
         </a>
@@ -1368,22 +1757,32 @@
           <span class="post-comment-count">৩৭ মন্তব্য · 37 comments</span>
         </div>
 
-        <!-- Reaction bar — ORIGINAL iconography -->
+        <!-- Reaction bar — Facebook style floating reaction picker & inline comments -->
         <div class="post-reaction-bar" role="group" aria-label="Post reactions">
-          <!-- React: heart-wave -->
-          <button class="react-btn" id="reactBtn1" onclick="toggleReact(this)" aria-label="প্রতিক্রিয়া / React">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
-              <path d="M3 14 Q5 11 7 14 Q9 17 11 14" stroke-width="1.5" stroke-dasharray="2,2" opacity="0.5"/>
-            </svg>
-            <div>
-              <div class="react-btn-label-bn">প্রতিক্রিয়া</div>
-              <div class="react-btn-label-en">React</div>
+          <!-- React button with reaction picker -->
+          <div class="react-btn-wrap">
+            <div class="fb-reaction-picker">
+              <button class="fb-rx-btn" onclick="selectReaction(this, '👍', 'লাইক', 'Like', '#1B6B5A')" title="Like">👍</button>
+              <button class="fb-rx-btn" onclick="selectReaction(this, '❤️', 'লাভ', 'Love', '#e85c4a')" title="Love">❤️</button>
+              <button class="fb-rx-btn" onclick="selectReaction(this, '🥰', 'কেয়ার', 'Care', '#f59e0b')" title="Care">🥰</button>
+              <button class="fb-rx-btn" onclick="selectReaction(this, '😂', 'হাাহা', 'Haha', '#f59e0b')" title="Haha">😂</button>
+              <button class="fb-rx-btn" onclick="selectReaction(this, '😮', 'ওয়াও', 'Wow', '#f59e0b')" title="Wow">😮</button>
+              <button class="fb-rx-btn" onclick="selectReaction(this, '😢', 'স্যাড', 'Sad', '#3b82f6')" title="Sad">😢</button>
+              <button class="fb-rx-btn" onclick="selectReaction(this, '😡', 'এংরি', 'Angry', '#ef4444')" title="Angry">😡</button>
             </div>
-          </button>
+            <button class="react-btn" id="reactBtn1" onclick="toggleReact(this)" aria-label="প্রতিক্রিয়া / React">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+              </svg>
+              <div>
+                <div class="react-btn-label-bn">প্রতিক্রিয়া</div>
+                <div class="react-btn-label-en">React</div>
+              </div>
+            </button>
+          </div>
 
           <!-- Comment: bubble with dots -->
-          <button class="react-btn" aria-label="মন্তব্য / Comment">
+          <button class="react-btn" onclick="toggleCommentsDrawer(this)" aria-label="মন্তব্য / Comment">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
               <circle cx="8.5" cy="11" r="1" fill="currentColor"/><circle cx="12" cy="11" r="1" fill="currentColor"/><circle cx="15.5" cy="11" r="1" fill="currentColor"/>
@@ -1395,7 +1794,7 @@
           </button>
 
           <!-- Share/Boost: person with forward arrow -->
-          <button class="react-btn" aria-label="শেয়ার / Share">
+          <button class="react-btn" onclick="openShareModal(this)" aria-label="শেয়ার / Share">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <circle cx="7" cy="12" r="3"/>
               <path d="M10 12h11M18 9l3 3-3 3"/>
@@ -1407,16 +1806,50 @@
           </button>
 
           <!-- Save: bookmark ribbon -->
-          <button class="react-btn" aria-label="সেভ / Save">
+          <button class="react-btn" onclick="toggleSave(this, event)" aria-label="সেভ / Save">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
               <path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>
-              <path d="M9 11h6" stroke-width="1.5" opacity="0.6"/>
             </svg>
             <div>
               <div class="react-btn-label-bn">সেভ</div>
               <div class="react-btn-label-en">Save</div>
             </div>
           </button>
+        </div>
+
+        <!-- Inline Comments Drawer -->
+        <div class="comments-drawer">
+          <div class="comment-list">
+            <div class="comment-item">
+              <div class="comment-av">ন</div>
+              <div class="comment-content-box">
+                <div class="comment-author">নিলুফার বেগম</div>
+                <div class="comment-text">মাশাল্লাহ! সবাই মিলে খুব সুন্দর ইফতারের আয়োজন হয়েছে। ❤️</div>
+                <div class="comment-meta">
+                  <button class="comment-like-btn" onclick="toggleCommentLike(this)" aria-label="Like comment">Like</button>
+                  <span>১ ঘণ্টা আগে</span>
+                </div>
+              </div>
+            </div>
+            <div class="comment-item">
+              <div class="comment-av">ত</div>
+              <div class="comment-content-box">
+                <div class="comment-author">তানভীর আহমেদ</div>
+                <div class="comment-text">আমন্ত্রণ জানানোর জন্য ধন্যবাদ রহিম ভাই!</div>
+                <div class="comment-meta">
+                  <button class="comment-like-btn" onclick="toggleCommentLike(this)" aria-label="Like comment">Like</button>
+                  <span>৩০ মিনিট আগে</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="comment-input-row">
+            <div class="comment-av">আ</div>
+            <input type="text" class="comment-input-field" placeholder="মন্তব্য লিখুন... · Write a comment..." onkeydown="if(event.key==='Enter') submitComment(this)" />
+            <button class="comment-send-btn" onclick="submitComment(this)" title="Send">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
         </div>
       </article>
 
@@ -1440,7 +1873,7 @@
           </div>
           <div style="display:flex;align-items:flex-start;gap:8px;">
             <!-- FACT-CHECK BADGE — Jolshaa signature feature -->
-            <button class="fact-check-badge amber" id="factBadgeBtn" onclick="toggleFactCheck()" aria-label="সত্যি নাকি গুজব? — Fact check status: under review">
+            <button class="fact-check-badge amber" id="factBadgeBtn" onclick="toggleFactCheck()" aria-label="সত্যি নাকি গুজব? — Fact check status: under review" aria-expanded="true">
               <!-- Shield SVG -->
               <svg width="13" height="14" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M10 2L3 5v6c0 5 3.5 9.7 7 11 3.5-1.3 7-6 7-11V5L10 2z"/>
@@ -1452,13 +1885,13 @@
               </div>
             </button>
             <div style="position:relative;">
-              <button class="post-more-btn" aria-label="More options" onclick="togglePostMenu(this, event)">
+              <button class="post-more-btn" aria-label="More options" aria-expanded="false" onclick="togglePostMenu(this, event)">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
               </button>
               <div class="post-menu">
                 <a href="saved.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>সেভ করুন · Save post</a>
                 <a href="report-center.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>রিপোর্ট করুন · Report</a>
-                <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);this.querySelector('svg').outerHTML='<span style=color:var(--green);font-weight:600;>✓ লিংক কপি হয়েছে</span>'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
+              <button class="post-menu-item" onclick="copyPostMenuLink(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
               </div>
             </div>
           </div>
@@ -1499,7 +1932,7 @@
         </a>
 
         <a href="post-detail.html" style="display:block;">
-          <img src="post_factcheck_1783606561350.png" class="post-media" alt="Neighbourhood street — মহল্লার রাস্তা"
+          <img src="post_factcheck_1783606561350.png" class="post-media" alt="Neighbourhood street — মহল্লার রাস্তা" loading="lazy"
             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
           <div class="post-media post-media-placeholder img-placeholder-2" style="display:none">🏘️</div>
         </a>
@@ -1565,13 +1998,13 @@
             </div>
           </div>
           <div style="position:relative;">
-            <button class="post-more-btn" aria-label="More options" onclick="togglePostMenu(this, event)">
+            <button class="post-more-btn" aria-label="More options" aria-expanded="false" onclick="togglePostMenu(this, event)">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
             </button>
             <div class="post-menu">
               <a href="saved.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>সেভ করুন · Save post</a>
               <a href="report-center.html" class="post-menu-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>রিপোর্ট করুন · Report</a>
-              <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);this.querySelector('svg').outerHTML='<span style=color:var(--green);font-weight:600;>✓ লিংক কপি হয়েছে</span>'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
+              <button class="post-menu-item" onclick="copyPostMenuLink(this)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন · Copy link</button>
             </div>
           </div>
         </div>
@@ -1638,7 +2071,7 @@
           <div class="widget-title-bn">বন্ধু অনুরোধ</div>
           <div class="widget-title-en">Friend Requests</div>
         </div>
-        <button class="widget-action" aria-label="See all friend requests">See all</button>
+        <button class="widget-action" aria-label="See all friend requests" onclick="window.location='friends.html'">See all</button>
       </div>
 
       <div class="friend-req-item">
@@ -1758,7 +2191,7 @@
           <div class="widget-title-bn">পরিচিত হতে পারেন</div>
           <div class="widget-title-en">People You May Know</div>
         </div>
-        <button class="widget-action" aria-label="See all suggestions">See all</button>
+        <button class="widget-action" aria-label="See all suggestions" onclick="window.location='friends.html'">See all</button>
       </div>
 
       <div class="pymk-item">
@@ -1912,31 +2345,827 @@
 
 
 <script>
+  let composerAttachedMedia = null;
+  let composerChips = [];
+  let isSahajjoComposer = false;
+  let currentBgTheme = 'white';
+  let isPollComposer = false;
+  let selectedBloodGroup = '';
+  const votedPolls = new Set();
+
+  // Safe localStorage helpers
+  function storageGet(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+    catch(e) { return fallback; }
+  }
+  function storageSet(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch(e) { showToast('⚠️ Storage full — some data may not save'); }
+  }
+
   // Create post modal
   function openCreatePostModal() {
     document.getElementById('createPostModal').classList.add('open');
     document.body.style.overflow = 'hidden';
+    const ta = document.getElementById('cpmTextarea');
+    if (ta) setTimeout(() => ta.focus(), 100);
   }
   function closeCreatePostModal() {
     document.getElementById('createPostModal').classList.remove('open');
     document.body.style.overflow = '';
+    closeAllPopovers();
   }
-  function submitPost() {
-    const textarea = document.querySelector('.cpm-textarea');
-    if (textarea && textarea.value.trim()) {
-      showToast('✓ পোস্ট পাঠানো হয়েছে · Post published!');
-      textarea.value = '';
-      closeCreatePostModal();
-    } else {
-      showToast('পোস্ট লিখুন · Write something first');
+
+  // Open modal then trigger media picker (used by top Photo/Video button)
+  function openCreatePostModalWithMedia() {
+    openCreatePostModal();
+    setTimeout(() => {
+      const input = document.getElementById('composerMediaInput');
+      if (input) {
+        input.value = '';
+        input.click();
+      }
+    }, 300);
+  }
+
+  // Background Theme Selector
+  function setBgTheme(theme, el) {
+    currentBgTheme = theme;
+    document.querySelectorAll('.cpm-bg-circle').forEach(c => c.classList.remove('active'));
+    if (el) el.classList.add('active');
+    const ta = document.getElementById('cpmTextarea');
+    if (!ta) return;
+    
+    ta.className = 'cpm-textarea';
+    ta.style.background = '';
+    
+    if (theme === 'sunset') {
+      ta.classList.add('themed');
+      ta.style.background = 'linear-gradient(135deg, #e85c4a, #ff7e5f)';
+    } else if (theme === 'teal') {
+      ta.classList.add('themed');
+      ta.style.background = 'linear-gradient(135deg, #1B6B5A, #2bb696)';
+    } else if (theme === 'purple') {
+      ta.classList.add('themed');
+      ta.style.background = 'linear-gradient(135deg, #8b5cf6, #ec4899)';
+    } else if (theme === 'ocean') {
+      ta.classList.add('themed');
+      ta.style.background = 'linear-gradient(135deg, #2563eb, #06b6d4)';
+    } else if (theme === 'emerald') {
+      ta.classList.add('themed');
+      ta.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+    } else if (theme === 'dark') {
+      ta.classList.add('themed');
+      ta.style.background = 'linear-gradient(135deg, #1e293b, #0f172a)';
     }
+  }
+
+  // Popover menus (Tags, Feelings, Location, GIF)
+  function togglePopover(id, e) {
+    if (e) e.stopPropagation();
+    const target = document.getElementById(id);
+    if (!target) return;
+    const isOpen = target.classList.contains('open');
+    closeAllPopovers();
+    if (!isOpen) target.classList.add('open');
+  }
+  function closeAllPopovers() {
+    document.querySelectorAll('.popover-menu').forEach(m => m.classList.remove('open'));
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.cpm-addons')) closeAllPopovers();
+  });
+
+  // Search filter inside popovers
+  function filterPopoverList(input, containerId) {
+    const term = input.value.toLowerCase().trim();
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const btns = container.querySelectorAll('.popover-item');
+    btns.forEach(b => {
+      const txt = b.textContent.toLowerCase();
+      b.style.display = txt.includes(term) ? 'flex' : 'none';
+    });
+  }
+
+  // Feelings / Activity Tabs
+  function switchFeelingTab(tab) {
+    const fBtn = document.getElementById('btnTabFeeling');
+    const aBtn = document.getElementById('btnTabActivity');
+    const fGrp = document.getElementById('tabFeelingGroup');
+    const aGrp = document.getElementById('tabActivityGroup');
+    if (tab === 'feeling') {
+      if (fBtn) fBtn.className = 'popover-tab-btn active';
+      if (aBtn) aBtn.className = 'popover-tab-btn';
+      if (fGrp) fGrp.style.display = 'block';
+      if (aGrp) aGrp.style.display = 'none';
+    } else {
+      if (aBtn) aBtn.className = 'popover-tab-btn active';
+      if (fBtn) fBtn.className = 'popover-tab-btn';
+      if (aGrp) aGrp.style.display = 'block';
+      if (fGrp) fGrp.style.display = 'none';
+    }
+  }
+
+  // GIF Picker
+  function selectComposerGif(url, title) {
+    composerAttachedMedia = { url, isVid: false, name: title, isGif: true };
+    const box = document.getElementById('composerPreviewBox');
+    const thumb = document.getElementById('composerPreviewThumb');
+    const info = document.getElementById('composerPreviewInfo');
+    if (thumb) thumb.src = url;
+    if (info) info.textContent = 'GIF: ' + title;
+    if (box) box.classList.add('show');
+    closeAllPopovers();
+    showToast('GIF যোগ করা হয়েছে');
+  }
+
+  // Poll Creator
+  let isPollCreator = false;
+  function togglePollCreator() {
+    isPollCreator = !isPollCreator;
+    const box = document.getElementById('pollCreatorBox');
+    if (box) box.classList.toggle('show', isPollCreator);
+    showToast(isPollCreator ? '📊 পোল তৈরি মোড চালু' : 'পোল মোড বন্ধ');
+  }
+
+  // Emergency & Blood Group
+  function toggleBloodChip(el, group) {
+    document.querySelectorAll('.blood-group-selector .bg-chip').forEach(c => c.classList.remove('selected'));
+    if (selectedBloodGroup === group) {
+      selectedBloodGroup = '';
+    } else {
+      selectedBloodGroup = group;
+      if (el) el.classList.add('selected');
+    }
+    updateComposerStatusLine();
+  }
+
+  function toggleSahajjoComposer() {
+    isSahajjoComposer = !isSahajjoComposer;
+    const box = document.getElementById('emergencySubBox');
+    if (box) box.classList.toggle('show', isSahajjoComposer);
+    renderComposerChips();
+    showToast(isSahajjoComposer ? '🚨 জরুরী সাহায্য মোড চালু' : 'সাধারণ পোস্ট মোড');
+  }
+
+  // Composer Chips
+  function addComposerChip(type, text) {
+    composerChips = composerChips.filter(c => c.type !== type);
+    composerChips.push({ type, text });
+    renderComposerChips();
+    updateComposerStatusLine();
+    closeAllPopovers();
+    showToast(text + ' যোগ করা হয়েছে');
+  }
+  function removeComposerChip(idx) {
+    composerChips.splice(idx, 1);
+    renderComposerChips();
+    updateComposerStatusLine();
+  }
+  function renderComposerChips() {
+    const container = document.getElementById('composerChipBar');
+    if (!container) return;
+    container.innerHTML = composerChips.map((c, i) => `
+      <span class="composer-chip">
+        ${c.text}
+        <span class="composer-chip-remove" onclick="removeComposerChip(${i})">✕</span>
+      </span>
+    `).join('');
+    if (isSahajjoComposer) {
+      container.innerHTML += `
+        <span class="composer-chip" style="background:var(--coral-pale);color:var(--coral);">
+          🚨 সাহায্য চাই (Emergency Request)
+          <span class="composer-chip-remove" onclick="toggleSahajjoComposer()">✕</span>
+        </span>
+      `;
+    }
+  }
+
+  function updateComposerStatusLine() {
+    const line = document.getElementById('cpmStatusLine');
+    if (!line) return;
+    let parts = [];
+    const feel = composerChips.find(c => c.type === 'feeling' || c.type === 'activity');
+    if (feel) parts.push(feel.text);
+    const loc = composerChips.find(c => c.type === 'location');
+    if (loc) parts.push(loc.text);
+    const tag = composerChips.find(c => c.type === 'tag');
+    if (tag) parts.push('with ' + tag.text);
+    if (selectedBloodGroup) parts.push('🩸 রক্তের গ্রুপ: ' + selectedBloodGroup);
+
+    if (parts.length > 0) {
+      line.textContent = parts.join(' — ');
+      line.classList.add('show');
+    } else {
+      line.textContent = '';
+      line.classList.remove('show');
+    }
+  }
+
+  // Media Attachment in Composer
+  function pickMedia(btn) {
+    const input = document.getElementById('composerMediaInput');
+    if (!input) return;
+    input.value = '';
+    input.click();
+  }
+  function onMediaPicked(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const isVid = file.type.startsWith('video');
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const url = ev.target.result; // data URL — survives page reload
+      composerAttachedMedia = { file, url, isVid, name: file.name };
+
+      const box = document.getElementById('composerPreviewBox');
+      const thumb = document.getElementById('composerPreviewThumb');
+      const info = document.getElementById('composerPreviewInfo');
+
+      if (isVid) {
+        if (thumb) thumb.src = 'card_video_call_1783598116850.png'; // video icon placeholder
+      } else {
+        if (thumb) thumb.src = url;
+      }
+      if (info) info.textContent = (isVid ? '🎬 ' : '🖼️ ') + file.name + ' (' + (file.size / (1024*1024)).toFixed(1) + ' MB)';
+      if (box) box.classList.add('show');
+      showToast('মিডিয়া যোগ করা হয়েছে · Media attached');
+    };
+    reader.readAsDataURL(file);
+  }
+  function removeComposerMedia() {
+    composerAttachedMedia = null;
+    const box = document.getElementById('composerPreviewBox');
+    if (box) box.classList.remove('show');
+    const input = document.getElementById('composerMediaInput');
+    if (input) input.value = '';
+  }
+
+  // Escape HTML to prevent XSS
+  function esc(str) {
+    if (typeof str !== 'string') return '';
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  // Reset all composer state after post submit
+  function resetComposer() {
+    const ta = document.getElementById('cpmTextarea');
+    if (ta) {
+      ta.value = '';
+      ta.className = 'cpm-textarea';
+      ta.style.background = '';
+    }
+    // Reset background theme palette
+    currentBgTheme = 'white';
+    document.querySelectorAll('.cpm-bg-circle').forEach(c => c.classList.remove('active'));
+    const whiteCircle = document.querySelector('.bg-theme-white');
+    if (whiteCircle) whiteCircle.classList.add('active');
+    // Reset chips
+    composerChips = [];
+    renderComposerChips();
+    // Reset media
+    composerAttachedMedia = null;
+    removeComposerMedia();
+    // Reset poll
+    isPollCreator = false;
+    const pollBox = document.getElementById('pollCreatorBox');
+    if (pollBox) pollBox.classList.remove('show');
+    const p1 = document.getElementById('pollOpt1'); if (p1) p1.value = '';
+    const p2 = document.getElementById('pollOpt2'); if (p2) p2.value = '';
+    const p3 = document.getElementById('pollOpt3'); if (p3) p3.value = '';
+    // Reset emergency / sahajjo
+    isSahajjoComposer = false;
+    const emBox = document.getElementById('emergencySubBox');
+    if (emBox) emBox.classList.remove('show');
+    selectedBloodGroup = '';
+    document.querySelectorAll('.blood-group-selector .bg-chip').forEach(c => c.classList.remove('selected'));
+    const phoneInput = document.getElementById('emergencyPhoneInput');
+    if (phoneInput) phoneInput.value = '';
+    // Reset privacy
+    const privacyText = document.getElementById('cpmPrivacyText');
+    if (privacyText) privacyText.textContent = '🌐 Public ▾';
+    // Reset status line
+    const statusLine = document.getElementById('cpmStatusLine');
+    if (statusLine) {
+      statusLine.textContent = '';
+      statusLine.classList.remove('show');
+    }
+    // Close privacy menu
+    const privacyMenu = document.getElementById('cpmPrivacyMenu');
+    if (privacyMenu) privacyMenu.classList.remove('open');
+  }
+
+  // Submit & Post Creation
+  function submitPost() {
+    const textarea = document.getElementById('cpmTextarea');
+    const text = textarea ? textarea.value.trim() : '';
+
+    const poll1 = document.getElementById('pollOpt1') ? document.getElementById('pollOpt1').value.trim() : '';
+    const poll2 = document.getElementById('pollOpt2') ? document.getElementById('pollOpt2').value.trim() : '';
+    const poll3 = document.getElementById('pollOpt3') ? document.getElementById('pollOpt3').value.trim() : '';
+
+    if (!text && !composerAttachedMedia && composerChips.length === 0 && !poll1 && !selectedBloodGroup) {
+      showToast('কিছু লিখুন অথবা অপশন যুক্ত করুন!');
+      return;
+    }
+
+    const phone = document.getElementById('emergencyPhoneInput') ? document.getElementById('emergencyPhoneInput').value.trim() : '';
+
+    // Emergency posts require a phone number
+    if (isSahajjoComposer && !phone) {
+      showToast('⚠️ জরুরি পোস্টে ফোন নম্বর দিন!');
+      const emBox = document.getElementById('emergencySubBox');
+      if (emBox) emBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    // Emergency posts require blood group
+    if (isSahajjoComposer && !selectedBloodGroup) {
+      showToast('⚠️ জরুরি পোস্টে রক্তের গ্রুপ নির্বাচন করুন!');
+      return;
+    }
+
+    const postObj = {
+      id: 'post_' + Date.now(),
+      author: 'আমিনুল হক',
+      avatar: 'আ',
+      time: 'এইমাত্র · Just now',
+      text: text,
+      bgTheme: currentBgTheme,
+      mediaUrl: composerAttachedMedia ? composerAttachedMedia.url : null,
+      isVid: composerAttachedMedia ? composerAttachedMedia.isVid : false,
+      chips: [...composerChips],
+      isSahajjo: isSahajjoComposer,
+      bloodGroup: selectedBloodGroup,
+      phone: phone,
+      pollOpts: poll1 && poll2 ? [poll1, poll2, poll3 || null] : null,
+      pollVotes: poll1 && poll2 ? [0, 0, 0] : null,
+      privacy: document.getElementById('cpmPrivacyText') ? document.getElementById('cpmPrivacyText').textContent.replace(' ▾', '') : '🌐 Public',
+      reactionsCount: 0,
+      commentsCount: 0
+    };
+
+    // Prepend post to feed
+    prependPostToFeed(postObj);
+
+    // Save to localStorage
+    const saved = storageGet('jolshaa_posts', []);
+    saved.unshift(postObj);
+    storageSet('jolshaa_posts', saved);
+
+    // Fully reset composer
+    resetComposer();
+    closeCreatePostModal();
+
+    showToast('✓ আপনার পোস্ট প্রকাশিত হয়েছে!');
+  }
+
+  function prependPostToFeed(post) {
+    const feedContainer = document.querySelector('.feed-inner');
+    if (!feedContainer) return;
+
+    const postEl = document.createElement('article');
+    postEl.className = 'post-card';
+    postEl.id = post.id;
+
+    // --- Chips (tags / feeling / location) ---
+    let chipsHTML = '';
+    if (post.chips && post.chips.length > 0) {
+      chipsHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px;">
+        ${post.chips.map(c => `<span style="font-family:var(--font-bn);font-size:12px;font-weight:600;color:var(--teal);background:var(--teal-pale);padding:3px 10px;border-radius:20px;">${esc(c.text)}</span>`).join('')}
+      </div>`;
+    }
+
+    // --- Emergency Sahajjo header ---
+    let sahajjoHTML = '';
+    if (post.isSahajjo) {
+      sahajjoHTML = `<div style="padding:10px 16px;background:linear-gradient(135deg,var(--coral-pale),#fff5f4);color:var(--coral-dark);font-family:var(--font-bn);font-size:14px;font-weight:700;border-bottom:1.5px solid rgba(232,92,74,0.3);">
+        🚨 সাহায্য প্রয়োজন (Emergency Request)
+      </div>`;
+    }
+
+    // --- Emergency details: blood group + phone ---
+    let emergencyInfoHTML = '';
+    if (post.isSahajjo) {
+      emergencyInfoHTML = `
+        <div style="display:flex;gap:10px;flex-wrap:wrap;padding:0 16px 12px;">
+          ${post.bloodGroup ? `<div style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;background:#fff;border:2px solid var(--coral);color:var(--coral-dark);font-family:var(--font-en);font-size:15px;font-weight:800;box-shadow:var(--shadow-xs);">🩸 ${esc(post.bloodGroup)}</div>` : ''}
+          ${post.phone ? `<a href="tel:${esc(post.phone)}" style="display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:20px;background:var(--coral);color:white;font-family:var(--font-bn);font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(232,92,74,0.3);">📞 ${esc(post.phone)}</a>` : ''}
+        </div>`;
+    }
+
+    // --- Background theme (text styling) ---
+    let textStyle = '';
+    let textClass = 'post-text';
+    let themeBanner = '';
+    if (post.bgTheme && post.bgTheme !== 'white') {
+      const themes = {
+        sunset: 'linear-gradient(135deg, #e85c4a, #ff7e5f)',
+        teal: 'linear-gradient(135deg, #1B6B5A, #2bb696)',
+        purple: 'linear-gradient(135deg, #8b5cf6, #ec4899)',
+        ocean: 'linear-gradient(135deg, #2563eb, #06b6d4)',
+        emerald: 'linear-gradient(135deg, #059669, #10b981)',
+        dark: 'linear-gradient(135deg, #1e293b, #0f172a)'
+      };
+      const grad = themes[post.bgTheme] || '';
+      if (grad) {
+        textClass = 'post-text';
+        textStyle = `background:${grad};color:#fff;font-size:22px;font-weight:700;text-align:center;padding:32px 20px;border-radius:0;text-shadow:0 2px 6px rgba(0,0,0,0.3);margin:0;`;
+      }
+      themeBanner = `<div style="padding:5px 16px;font-family:var(--font-en);font-size:10px;color:var(--text-light);background:var(--off-white);border-bottom:1px solid var(--border-light);">🎨 ${post.bgTheme}</div>`;
+    }
+
+    // --- Poll rendering ---
+    let pollHTML = '';
+    if (post.pollOpts && post.pollOpts.length >= 2) {
+      const totalVotes = (post.pollVotes || [0,0,0]).reduce((a, b) => a + b, 0);
+      pollHTML = `
+        <div style="padding:12px 16px;border-top:1px solid var(--border-light);background:var(--teal-xpale);">
+          <div style="font-family:var(--font-bn);font-size:13px;font-weight:700;color:var(--teal);margin-bottom:8px;">📊 পোল/ভোট (Poll)</div>
+          ${post.pollOpts.map((opt, i) => {
+            if (!opt) return '';
+            const votes = (post.pollVotes || [0,0,0])[i] || 0;
+            const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+            return `
+              <div style="margin-bottom:8px;">
+                <button onclick="votePoll('${post.id}', ${i})" style="width:100%;text-align:left;padding:9px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--card-bg);cursor:pointer;font-family:var(--font-bn);font-size:13px;color:var(--text-dark);transition:all 0.15s;">
+                  ${esc(opt)} <span style="font-family:var(--font-en);font-size:11px;color:var(--text-light);float:right;">${votes} ভোট · ${pct}%</span>
+                </button>
+                <div style="height:4px;border-radius:2px;background:var(--border);margin-top:4px;overflow:hidden;">
+                  <div style="height:100%;width:${pct}%;background:var(--teal);border-radius:2px;transition:width 0.3s ease;"></div>
+                </div>
+              </div>`;
+          }).join('')}
+          <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);">${totalVotes} মোট ভোট · Total votes</div>
+        </div>`;
+    }
+
+    // --- Media: video vs image ---
+    let mediaHTML = '';
+    if (post.mediaUrl) {
+      const safeUrl = esc(post.mediaUrl);
+      if (post.isVid) {
+        mediaHTML = `<div style="overflow:hidden;max-height:420px;background:#000;">
+          <video src="${safeUrl}" controls style="width:100%;max-height:420px;display:block;background:#000;" preload="metadata"></video>
+        </div>`;
+      } else {
+        mediaHTML = `<div style="overflow:hidden;max-height:420px;background:#000;">
+          <img src="${safeUrl}" style="width:100%;height:100%;object-fit:cover;display:block;" alt="Uploaded media" />
+        </div>`;
+      }
+    }
+
+    // --- Privacy icon based on selection ---
+    let privacyIcon = '🌐';
+    let privacyLabel = 'Public';
+    if (post.privacy) {
+      if (post.privacy.includes('Friends') || post.privacy.includes('বন্ধু')) { privacyIcon = '👥'; privacyLabel = 'Friends'; }
+      else if (post.privacy.includes('Only Me') || post.privacy.includes('শুধুমাত্র')) { privacyIcon = '🔒'; privacyLabel = 'Only Me'; }
+    }
+
+    postEl.innerHTML = `
+      ${sahajjoHTML}
+      <div class="post-header">
+        <div class="post-header-left">
+          <a href="profile.html" class="post-avatar post-avatar-1" style="text-decoration:none;">${esc(post.avatar || 'আ')}</a>
+          <div>
+            <a href="profile.html" class="post-meta-name" style="text-decoration:none;">${esc(post.author)}</a>
+            <div class="post-meta-row">
+              <span class="post-meta-time">${esc(post.time)}</span>
+              <span class="post-meta-sep">·</span>
+              <span class="post-meta-privacy">${privacyIcon} ${esc(privacyLabel)}</span>
+            </div>
+          </div>
+        </div>
+        <div style="position:relative;">
+          <button class="post-more-btn" onclick="togglePostMenu(this, event)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+          </button>
+          <div class="post-menu">
+            <button class="post-menu-item" onclick="deletePost('${post.id}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>মুছে ফেলুন · Delete</button>
+            <button class="post-menu-item" onclick="navigator.clipboard.writeText(window.location.href);showToast('লিংক কপি হয়েছে')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>লিংক কপি করুন</button>
+          </div>
+        </div>
+      </div>
+      ${themeBanner}
+      ${chipsHTML}
+      ${emergencyInfoHTML}
+      <div style="padding:0 14px 10px;">
+        <p class="${textClass}" style="${textStyle}">${esc(post.text)}</p>
+      </div>
+      ${pollHTML}
+      ${mediaHTML}
+      <div class="post-react-summary">
+        <div class="flex-center">
+          <div class="post-react-emojis">
+            <div class="post-react-emoji-bubble">👍</div>
+            <div class="post-react-emoji-bubble">❤️</div>
+          </div>
+          <span class="post-react-count"><span class="rx-num" data-base="1">1</span> জন</span>
+        </div>
+        <span class="post-comment-count"><span class="cm-num" data-base="0">0</span> মন্তব্য</span>
+      </div>
+      <div class="post-reaction-bar">
+        <div class="react-btn-wrap">
+          <div class="fb-reaction-picker">
+            <button class="fb-rx-btn" onclick="selectReaction(this, '👍', 'লাইক', 'Like', '#1B6B5A')">👍</button>
+            <button class="fb-rx-btn" onclick="selectReaction(this, '❤️', 'লাভ', 'Love', '#e85c4a')">❤️</button>
+            <button class="fb-rx-btn" onclick="selectReaction(this, '🥰', 'কেয়ার', 'Care', '#f59e0b')">🥰</button>
+            <button class="fb-rx-btn" onclick="selectReaction(this, '😂', 'হাাহা', 'Haha', '#f59e0b')">😂</button>
+            <button class="fb-rx-btn" onclick="selectReaction(this, '😮', 'ওয়াও', 'Wow', '#f59e0b')">😮</button>
+            <button class="fb-rx-btn" onclick="selectReaction(this, '😢', 'স্যাড', 'Sad', '#3b82f6')">😢</button>
+            <button class="fb-rx-btn" onclick="selectReaction(this, '😡', 'এংরি', 'Angry', '#ef4444')">😡</button>
+          </div>
+          <button class="react-btn" onclick="toggleReact(this)">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            <div><div class="react-btn-label-bn">প্রতিক্রিয়া</div><div class="react-btn-label-en">React</div></div>
+          </button>
+        </div>
+        <button class="react-btn" onclick="toggleCommentsDrawer(this)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          <div><div class="react-btn-label-bn">মন্তব্য</div><div class="react-btn-label-en">Comment</div></div>
+        </button>
+        <button class="react-btn" onclick="openShareModal(this)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="12" r="3"/><path d="M10 12h11M18 9l3 3-3 3"/></svg>
+          <div><div class="react-btn-label-bn">শেয়ার</div><div class="react-btn-label-en">Share</div></div>
+        </button>
+        <button class="react-btn" onclick="toggleSave(this, event)">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+          <div><div class="react-btn-label-bn">সেভ</div><div class="react-btn-label-en">Save</div></div>
+        </button>
+      </div>
+      <div class="comments-drawer">
+        <div class="comment-list"></div>
+        <div class="comment-input-row">
+          <div class="comment-av">আ</div>
+          <input type="text" class="comment-input-field" placeholder="মন্তব্য লিখুন... · Write a comment..." onkeydown="if(event.key==='Enter') submitComment(this)" />
+          <button class="comment-send-btn" onclick="submitComment(this)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    `;
+
+    // Insert right after create post box
+    const createBox = document.querySelector('.create-post');
+    if (createBox && createBox.nextSibling) {
+      feedContainer.insertBefore(postEl, createBox.nextSibling);
+    } else {
+      feedContainer.prepend(postEl);
+    }
+  }
+
+  // Poll voting
+  function votePoll(postId, optIndex) {
+    // Prevent double voting per option
+    if (votedPolls.has(postId + '_' + optIndex)) {
+      showToast('⚠️ আপনি ইতিমধ্যে এই অপশনে ভোট দিয়েছেন');
+      return;
+    }
+    votedPolls.add(postId + '_' + optIndex);
+
+    const saved = storageGet('jolshaa_posts', []);
+    const post = saved.find(p => p.id === postId);
+    if (!post || !post.pollVotes) return;
+
+    post.pollVotes[optIndex] = (post.pollVotes[optIndex] || 0) + 1;
+    storageSet('jolshaa_posts', saved);
+
+    // Re-render vote counts on the DOM
+    const el = document.getElementById(postId);
+    if (el) {
+      const totalVotes = post.pollVotes.reduce((a, b) => a + b, 0);
+      const buttons = el.querySelectorAll('button[onclick^="votePoll"]');
+      buttons.forEach((btn, i) => {
+        const votes = (post.pollVotes[i] || 0);
+        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+        const span = btn.querySelector('span');
+        if (span) span.textContent = ` ${votes} ভোট · ${pct}%`;
+        const bar = btn.parentElement.querySelector('div[style*="height:4px"] > div');
+        if (bar) bar.style.width = pct + '%';
+      });
+      // Update total votes line (last one inside poll box)
+      const pollBox = el.querySelector('div[style*="পোল/ভোট"]');
+      if (pollBox) {
+        const totalLine = pollBox.parentElement.querySelector('div[style*="Total votes"], div[style*="মোট ভোট"]');
+        if (totalLine) totalLine.textContent = `${totalVotes} মোট ভোট · Total votes`;
+      }
+    }
+    showToast('✓ আপনার ভোট রেকর্ড হয়েছে!');
+  }
+
+  function deletePost(id) {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+    const saved = storageGet('jolshaa_posts', []);
+    const filtered = saved.filter(p => p.id !== id);
+    storageSet('jolshaa_posts', filtered);
+    showToast('পোস্ট মুছে ফেলা হয়েছে');
+  }
+
+  // Parse numbers robustly — handles Bengali (১২৩) and English (123) digits
+  function parseNum(text) {
+    if (typeof text !== 'string') return 0;
+    const bnMap = { '০':0,'১':1,'২':2,'৩':3,'৪':4,'৫':5,'৬':6,'৭':7,'৮':8,'৯':9 };
+    let digits = '';
+    for (const ch of text) {
+      if (ch >= '0' && ch <= '9') digits += ch;
+      else if (bnMap[ch] !== undefined) digits += bnMap[ch];
+      else if (digits.length > 0) break; // stop at first non-digit boundary
+    }
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  // Reaction Picker Functionality
+  function selectReaction(btn, emoji, labelBn, labelEn, color) {
+    const card = btn.closest('.post-card');
+    const reactBtn = card.querySelector('.react-btn');
+    const labelBnEl = reactBtn.querySelector('.react-btn-label-bn');
+    const labelEnEl = reactBtn.querySelector('.react-btn-label-en');
+    
+    reactBtn.style.color = color;
+    if (labelBnEl) labelBnEl.textContent = emoji + ' ' + labelBn;
+    if (labelEnEl) labelEnEl.textContent = labelEn;
+    
+    // Update summary count — use base value from data attribute for new posts
+    const rxNumEl = card.querySelector('.rx-num');
+    const rxCountEl = card.querySelector('.post-react-count');
+    if (rxNumEl) {
+      const base = parseNum(rxNumEl.getAttribute('data-base') || rxNumEl.textContent) || 1;
+      const next = base + 1;
+      rxNumEl.textContent = next;
+      rxNumEl.setAttribute('data-base', String(next));
+      // Refresh parent text (keep Bengali suffix pattern)
+      rxCountEl.innerHTML = `<span class="rx-num" data-base="${next}">${next}</span> জন`;
+    } else if (rxCountEl && !rxCountEl.querySelector('.rx-num')) {
+      // Static posts — just translate the existing count
+      let currentVal = parseNum(rxCountEl.textContent) || 1;
+      rxCountEl.innerHTML = `<span class="rx-num" data-base="${currentVal + 1}">${currentVal + 1}</span> জন`;
+    }
+    
+    showToast(emoji + ' ' + labelBn + ' প্রতিক্রিয়া দেওয়া হয়েছে');
+  }
+
+  // Comment like toggle
+  function toggleCommentLike(btn) {
+    const isLiked = btn.textContent.trim() === 'Liked!';
+    btn.textContent = isLiked ? 'Like' : 'Liked!';
+    btn.style.fontWeight = isLiked ? '600' : '700';
+    btn.style.color = isLiked ? '' : 'var(--teal)';
+  }
+
+  // Comments Drawer Functions
+  function toggleCommentsDrawer(btn) {
+    const card = btn.closest('.post-card');
+    const drawer = card.querySelector('.comments-drawer');
+    if (drawer) {
+      drawer.classList.toggle('open');
+      if (drawer.classList.contains('open')) {
+        const inp = drawer.querySelector('.comment-input-field');
+        if (inp) inp.focus();
+      }
+    }
+  }
+
+  function submitComment(el) {
+    const card = el.closest('.post-card');
+    const drawer = card.querySelector('.comments-drawer');
+    const input = drawer.querySelector('.comment-input-field');
+    const text = input ? input.value.trim() : '';
+
+    if (!text) return;
+
+    const list = drawer.querySelector('.comment-list');
+    const commentItem = document.createElement('div');
+    commentItem.className = 'comment-item';
+    commentItem.innerHTML = `
+      <div class="comment-av">আ</div>
+      <div class="comment-content-box">
+        <div class="comment-author">আমিনুল হক</div>
+        <div class="comment-text">${esc(text)}</div>
+        <div class="comment-meta">
+          <button class="comment-like-btn" onclick="toggleCommentLike(this)" aria-label="Like comment">Like</button>
+          <span>এইমাত্র</span>
+        </div>
+      </div>
+    `;
+    list.appendChild(commentItem);
+    input.value = '';
+
+    // Update comment counter — handles Bengali and English digits
+    const cmNumEl = card.querySelector('.cm-num');
+    const cmCountEl = card.querySelector('.post-comment-count');
+    if (cmNumEl) {
+      let currentVal = parseNum(cmNumEl.getAttribute('data-base') || cmNumEl.textContent) || 0;
+      const next = currentVal + 1;
+      cmNumEl.textContent = next;
+      cmNumEl.setAttribute('data-base', String(next));
+      cmCountEl.innerHTML = `<span class="cm-num" data-base="${next}">${next}</span> মন্তব্য`;
+    } else if (cmCountEl && !cmCountEl.querySelector('.cm-num')) {
+      // Static posts — translate existing count
+      let currentVal = parseNum(cmCountEl.textContent) || 0;
+      cmCountEl.innerHTML = `<span class="cm-num" data-base="${currentVal + 1}">${currentVal + 1}</span> মন্তব্য`;
+    }
+
+    showToast('✓ মন্তব্য যোগ করা হয়েছে');
+  }
+
+  // Share Options Modal
+  function openShareModal(btn) {
+    const card = btn.closest('.post-card');
+    if (!card) return;
+    const postId = card.id || 'post_' + Date.now();
+    const postUrl = window.location.href.split('#')[0] + '#' + postId;
+
+    // Create share modal if not exists
+    let shareModal = document.getElementById('shareModal');
+    if (!shareModal) {
+      shareModal = document.createElement('div');
+      shareModal.id = 'shareModal';
+      shareModal.className = 'create-post-modal';
+      shareModal.innerHTML = `
+        <div class="cpm-overlay" onclick="closeShareModal()"></div>
+        <div class="cpm-content" style="max-width:420px;">
+          <div class="cpm-header">
+            <div class="cpm-title">পোস্ট শেয়ার করুন · Share Post</div>
+            <button class="cpm-close" onclick="closeShareModal()" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </div>
+          <div style="padding:16px 20px;">
+            <div style="display:flex;gap:10px;flex-direction:column;">
+              <button class="popover-item" onclick="shareToFeed('${postId}')" style="justify-content:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border-light);border-radius:10px;margin-bottom:6px;">
+                <span style="font-size:20px;">📝</span>
+                <div>
+                  <div style="font-family:var(--font-bn);font-size:14px;font-weight:600;">আপনার টাইমলাইনে শেয়ার করুন</div>
+                  <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);">Share to your timeline</div>
+                </div>
+              </button>
+              <button class="popover-item" onclick="shareToMessenger('${postId}')" style="justify-content:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border-light);border-radius:10px;margin-bottom:6px;">
+                <span style="font-size:20px;">💬</span>
+                <div>
+                  <div style="font-family:var(--font-bn);font-size:14px;font-weight:600;">মেসেঞ্জারে পাঠান</div>
+                  <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);">Send in Messenger</div>
+                </div>
+              </button>
+              <button class="popover-item" onclick="copyPostLink('${postUrl}')" style="justify-content:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--border-light);border-radius:10px;margin-bottom:6px;">
+                <span style="font-size:20px;">🔗</span>
+                <div>
+                  <div style="font-family:var(--font-bn);font-size:14px;font-weight:600;">লিংক কপি করুন</div>
+                  <div style="font-family:var(--font-en);font-size:11px;color:var(--text-light);">Copy link</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(shareModal);
+    }
+    shareModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeShareModal() {
+    const modal = document.getElementById('shareModal');
+    if (modal) modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function shareToFeed(postId) {
+    closeShareModal();
+    showToast('✓ আপনার টাইমলাইনে শেয়ার করা হয়েছে!');
+  }
+
+  function shareToMessenger(postId) {
+    closeShareModal();
+    window.location = 'messenger.html';
+  }
+
+  function copyPostLink(url) {
+    navigator.clipboard.writeText(url).then(() => {
+      closeShareModal();
+      showToast('🔗 পোস্টের লিংক কপি হয়েছে!');
+    });
+  }
+
+  function copyPostMenuLink(btn) {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const svg = btn.querySelector('svg');
+      if (svg) {
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<span style="color:var(--fact-green);font-weight:600;">✓ লিংক কপি হয়েছে</span>';
+        setTimeout(() => { btn.innerHTML = originalHTML; }, 2000);
+      }
+      showToast('🔗 লিংক কপি হয়েছে');
+    });
   }
 
   // Profile dropdown toggle
   function toggleProfileDropdown(e) {
     e.stopPropagation();
     const dd = document.getElementById('profileDropdown');
-    dd.classList.toggle('open');
+    if (dd) dd.classList.toggle('open');
   }
   document.addEventListener('click', (e) => {
     const dd = document.getElementById('profileDropdown');
@@ -1946,51 +3175,50 @@
   // Post menu toggle
   function togglePostMenu(btn, e) {
     e.stopPropagation();
-    // Close all other menus first
     document.querySelectorAll('.post-menu.open').forEach(m => { if(m !== btn.nextElementSibling) m.classList.remove('open'); });
-    btn.nextElementSibling.classList.toggle('open');
+    if (btn.nextElementSibling) {
+      const isOpen = btn.nextElementSibling.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
   }
   document.addEventListener('click', () => {
     document.querySelectorAll('.post-menu.open').forEach(m => m.classList.remove('open'));
+    document.querySelectorAll('.post-more-btn[aria-expanded="true"]').forEach(b => b.setAttribute('aria-expanded', 'false'));
   });
 
-  // Toggle heart reaction
+  // Toggle heart reaction fallback
   function toggleReact(btn) {
     btn.classList.toggle('reacted');
     const svg = btn.querySelector('svg');
     if (btn.classList.contains('reacted')) {
-      svg.setAttribute('fill', 'currentColor');
-      svg.removeAttribute('stroke');
+      btn.style.color = '#e85c4a';
+      if (svg) svg.setAttribute('fill', 'currentColor');
     } else {
-      svg.setAttribute('fill', 'none');
-      svg.setAttribute('stroke', 'currentColor');
+      btn.style.color = '';
+      if (svg) svg.setAttribute('fill', 'none');
     }
   }
 
   // Toggle fact-check panel
   function toggleFactCheck() {
     const panel = document.getElementById('factCheckInfo');
-    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+    const btn = document.getElementById('factBadgeBtn');
+    if (panel) {
+      const isVisible = panel.style.display !== 'none';
+      panel.style.display = isVisible ? 'none' : 'block';
+      if (btn) btn.setAttribute('aria-expanded', String(!isVisible));
+    }
   }
-
-  // Hover tooltip on fact-check badge states
-  const badges = document.querySelectorAll('.fact-check-badge');
-  badges.forEach(b => {
-    b.addEventListener('mouseenter', () => {
-      b.style.transform = 'scale(1.04)';
-    });
-    b.addEventListener('mouseleave', () => {
-      b.style.transform = 'scale(1)';
-    });
-  });
 
   // Navbar scroll shadow
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('.navbar');
-    if (window.scrollY > 10) {
-      nav.style.boxShadow = '0 2px 16px rgba(0,0,0,0.1)';
-    } else {
-      nav.style.boxShadow = '0 1px 6px rgba(0,0,0,0.07)';
+    if (nav) {
+      if (window.scrollY > 10) {
+        nav.style.boxShadow = '0 2px 16px rgba(0,0,0,0.1)';
+      } else {
+        nav.style.boxShadow = '0 1px 6px rgba(0,0,0,0.07)';
+      }
     }
   });
 
@@ -2000,6 +3228,11 @@
       const modal = document.getElementById('createPostModal');
       if (modal && modal.classList.contains('open')) {
         closeCreatePostModal();
+        return;
+      }
+      const shareModal = document.getElementById('shareModal');
+      if (shareModal && shareModal.classList.contains('open')) {
+        closeShareModal();
         return;
       }
       const dd = document.getElementById('profileDropdown');
@@ -2012,18 +3245,22 @@
   document.querySelectorAll('.fr-accept').forEach(btn => {
     btn.addEventListener('click', function() {
       const item = this.closest('.friend-req-item');
-      item.style.opacity = '0';
-      item.style.transform = 'translateX(20px)';
-      item.style.transition = 'all 0.3s ease';
-      setTimeout(() => { item.style.display = 'none'; }, 300);
+      if (item) {
+        item.style.opacity = '0';
+        item.style.transform = 'translateX(20px)';
+        item.style.transition = 'all 0.3s ease';
+        setTimeout(() => { item.style.display = 'none'; }, 300);
+      }
     });
   });
   document.querySelectorAll('.fr-delete').forEach(btn => {
     btn.addEventListener('click', function() {
       const item = this.closest('.friend-req-item');
-      item.style.opacity = '0';
-      item.style.transition = 'opacity 0.25s ease';
-      setTimeout(() => { item.style.display = 'none'; }, 250);
+      if (item) {
+        item.style.opacity = '0';
+        item.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => { item.style.display = 'none'; }, 250);
+      }
     });
   });
 
@@ -2036,7 +3273,64 @@
       this.disabled = true;
     });
   });
+
+  // TOAST
+  function showToast(text) {
+    let container = document.getElementById('toastContainer');
+    if (!container) {
+      container = document.createElement('div');
+      container.id = 'toastContainer';
+      document.body.appendChild(container);
+    }
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = text;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 250);
+    }, 2500);
+  }
+
+  // Save Bookmark Toggle
+  function toggleSave(btn, e) {
+    if (e) e.preventDefault();
+    btn.classList.toggle('reacted');
+    if (btn.classList.contains('reacted')) {
+      btn.style.color = 'var(--teal)';
+      showToast('সেভ করা হয়েছে · Saved!');
+    } else {
+      btn.style.color = '';
+      showToast('সেভ মুছে ফেলা হয়েছে · Removed');
+    }
+  }
+
+  // Privacy dropdown
+  let cpmOpen = null;
+  function togglePrivacyMenu(e) {
+    const btn = e.currentTarget || this;
+    e.stopPropagation();
+    if (cpmOpen) cpmOpen.classList.remove('open');
+    const menu = document.getElementById('cpmPrivacyMenu');
+    if (menu) {
+      menu.classList.toggle('open');
+      cpmOpen = menu;
+    }
+  }
+  function setPrivacy(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    const btn = e.currentTarget;
+    const txt = document.getElementById('cpmPrivacyText');
+    if (txt) txt.textContent = btn.textContent;
+    if (cpmOpen) cpmOpen.classList.remove('open');
+    showToast('প্রাইভেসি আপডেট হয়েছে · Privacy updated');
+  }
 </script>
+
+  <!-- Toast container -->
+  <div id="toastContainer"></div>
 
 </body>
 </html>
