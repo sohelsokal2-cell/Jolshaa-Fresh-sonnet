@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>তোমার ডেটা ডাউনলোড করো — জলশা | Download Your Data</title>
+  <meta name="description" content="জলশা থেকে তোমার ডেটা ডাউনলোড করুন। Download your Jolshaa data including posts, photos, and messages."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="variables.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-bn); background: var(--off-white); color: var(--text-dark); min-height: 100vh; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cfc8be; border-radius: 4px; }
+
+    /* ═══════════════════ NAVBAR ═══════════════════ */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: var(--nav-h); background: var(--card-bg);
+      border-bottom: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; padding: 0 16px; gap: 10px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 9px; text-decoration: none; flex-shrink: 0; }
+    .nav-logo-badge {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(145deg, var(--teal), var(--teal-light));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(27,107,90,0.28);
+    }
+    .nav-logo-badge span { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: white; line-height: 1; }
+    .nav-wordmark { font-family: var(--font-en); font-size: 18px; font-weight: 700; color: var(--teal); letter-spacing: -0.3px; }
+    .nav-search { flex: 1; max-width: 280px; position: relative; margin-left: 4px; }
+    .nav-search input {
+      width: 100%; padding: 9px 16px 9px 38px; border-radius: 50px;
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-en); font-size: 13px; color: var(--text-dark); outline: none; transition: all 0.2s;
+    }
+    .nav-search input:focus { border-color: var(--teal); background: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+    .nav-search input::placeholder { color: var(--text-light); }
+    .nav-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-light); pointer-events: none; }
+    .nav-center { flex: 1; display: flex; align-items: center; justify-content: center; gap: 4px; }
+    .nav-icon-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 52px; height: 46px; border-radius: 10px; border: none; background: transparent; cursor: pointer; color: var(--text-light); transition: all 0.2s; }
+    .nav-icon-btn:hover { background: var(--off-white); color: var(--teal); }
+    .nav-icon-btn.active { color: var(--teal); background: var(--teal-xpale); }
+    .nav-badge { position: absolute; top: 5px; right: 7px; background: var(--coral); color: white; font-family: var(--font-en); font-size: 9px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px; padding: 0 4px; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+    .nav-sahajjo { display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 50px; background: var(--coral); color: white; border: none; cursor: pointer; flex-shrink: 0; font-family: var(--font-bn); font-size: 13px; font-weight: 600; box-shadow: 0 3px 12px rgba(232,92,74,0.35); transition: all 0.2s; }
+    .nav-sahajjo-dot { width: 7px; height: 7px; border-radius: 50%; background: white; animation: dotPulse 1.5s ease-in-out infinite; }
+    @keyframes dotPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.45;transform:scale(.75)} }
+    .nav-avatar { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: white; cursor: pointer; border: 2px solid var(--teal-pale); }
+
+    /* ═══════════════════ PAGE LAYOUT ═══════════════════ */
+    .page-body { display: flex; padding-top: var(--nav-h); min-height: 100vh; }
+
+    /* ═══════════════════ LEFT SIDEBAR ═══════════════════ */
+    .sidebar-left {
+      width: var(--sb-w); position: fixed; top: var(--nav-h); left: 0; bottom: 0;
+      overflow-y: auto; padding: 18px 10px 40px; background: var(--card-bg);
+      border-right: 1px solid var(--border-light);
+    }
+    /* Header */
+    .sb-hdr { display: flex; align-items: center; gap: 10px; padding: 2px 6px 16px; }
+    .sb-hdr-icon { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .sb-title-bn { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark); }
+    .sb-title-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    /* User mini-card */
+    .sb-user-card { display: flex; align-items: center; gap: 10px; padding: 11px 12px; margin: 0 2px 14px; border-radius: var(--radius-md); background: linear-gradient(135deg,var(--teal-xpale),var(--teal-pale)); border: 1.5px solid rgba(27,107,90,0.12); }
+    .suc-av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.12); flex-shrink: 0; }
+    .suc-name { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+    .suc-handle { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+
+    /* Category items */
+    .sb-cat-section { margin-bottom: 6px; }
+    .sb-cat-lbl { font-family: var(--font-en); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-xlight); padding: 6px 8px 4px; }
+    .sb-cat-item {
+      display: flex; align-items: center; gap: 11px; padding: 10px 10px; border-radius: 12px;
+      border: none; background: transparent; cursor: pointer; transition: all 0.18s; text-align: left; width: 100%;
+      position: relative; margin-bottom: 2px;
+    }
+    .sb-cat-item:hover { background: var(--off-white); }
+    .sb-cat-item.active {
+      background: var(--teal-xpale);
+      border-left: 3px solid var(--teal);
+      padding-left: 7px;
+    }
+    .sci-icon {
+      width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.18s;
+    }
+    .sb-cat-item:hover .sci-icon { transform: scale(1.06); }
+    .sci-text { flex: 1; min-width: 0; }
+    .sci-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); line-height: 1.2; }
+    .sb-cat-item.active .sci-bn { color: var(--teal); font-weight: 700; }
+    .sci-en { font-family: var(--font-en); font-size: 9.5px; color: var(--text-light); margin-top: 1px; }
+    .sci-arrow { color: var(--text-xlight); transition: transform 0.18s; }
+    .sb-cat-item.active .sci-arrow { color: var(--teal); transform: translateX(2px); }
+    .sb-cat-item:hover .sci-arrow { color: var(--text-light); }
+    .sb-divider { height: 1px; background: var(--border-light); margin: 10px 4px; }
+
+    /* ═══════════════════ MAIN CONTENT ═══════════════════ */
+    .main-content { margin-left: var(--sb-w); flex: 1; padding: 28px 28px 60px; max-width: 720px; }
+
+    /* Breadcrumb */
+    .breadcrumb { display: flex; align-items: center; gap: 6px; margin-bottom: 20px; }
+    .bc-link { font-family: var(--font-en); font-size: 12px; color: var(--teal); text-decoration: none; }
+    .bc-link:hover { text-decoration: underline; }
+    .bc-sep { font-family: var(--font-en); font-size: 12px; color: var(--text-xlight); }
+    .bc-current { font-family: var(--font-en); font-size: 12px; color: var(--text-light); }
+
+    /* Page Header */
+    .page-header { margin-bottom: 24px; }
+    .ph-icon {
+      width: 48px; height: 48px; border-radius: 14px; margin-bottom: 12px;
+      background: var(--teal-pale); display: flex; align-items: center; justify-content: center;
+    }
+    .ph-title-bn { font-family: var(--font-bn); font-size: 22px; font-weight: 700; color: var(--text-dark); }
+    .ph-title-en { font-family: var(--font-en); font-size: 12px; color: var(--text-light); margin-top: 3px; }
+    .ph-desc { font-family: var(--font-bn); font-size: 14px; color: var(--text-mid); line-height: 1.6; margin-top: 10px; }
+
+    /* Card */
+    .card {
+      background: var(--card-bg); border: 1px solid var(--border-light);
+      border-radius: var(--radius-md); box-shadow: var(--shadow-xs);
+      overflow: hidden; margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px 18px 14px; border-bottom: 1px solid var(--border-light);
+    }
+    .card-header-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-title-bn { font-family: var(--font-bn); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+    .card-title-en { font-family: var(--font-en); font-size: 10.5px; color: var(--text-light); margin-top: 1px; }
+    .card-body { padding: 16px 18px; }
+
+    /* Select Fields */
+    .select-group { margin-bottom: 16px; }
+    .select-group:last-child { margin-bottom: 0; }
+    .select-label-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; display: block; }
+    .select-label-en { font-family: var(--font-en); font-size: 10.5px; color: var(--text-light); margin-bottom: 6px; display: block; }
+    .select-field {
+      width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border); background: var(--off-white);
+      font-family: var(--font-en); font-size: 13px; color: var(--text-dark);
+      outline: none; cursor: pointer; transition: all 0.2s;
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center;
+      padding-right: 36px;
+    }
+    .select-field:focus { border-color: var(--teal); background-color: white; box-shadow: 0 0 0 3px rgba(27,107,90,0.08); }
+
+    /* Category Grid */
+    .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .cat-item {
+      display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+      border-radius: var(--radius-sm); border: 1.5px solid var(--border-light);
+      cursor: pointer; transition: all 0.2s; user-select: none;
+    }
+    .cat-item:hover { border-color: var(--teal-pale); background: var(--teal-xpale); }
+    .cat-item.selected { border-color: var(--teal); background: var(--teal-xpale); }
+    .cat-checkbox {
+      width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0;
+      border: 2px solid var(--border); display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s;
+    }
+    .cat-item.selected .cat-checkbox { border-color: var(--teal); background: var(--teal); }
+    .cat-item.selected .cat-checkbox::after { content: '✓'; color: white; font-size: 11px; font-weight: 700; }
+    .cat-icon {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cat-info { flex: 1; min-width: 0; }
+    .cat-name { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .cat-desc { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+    .cat-count { font-family: var(--font-en); font-size: 10px; color: var(--teal); font-weight: 600; }
+
+    /* Select All / Deselect All */
+    .select-actions { display: flex; gap: 10px; margin-bottom: 12px; }
+    .select-action-btn {
+      padding: 6px 12px; border-radius: 20px; border: 1.5px solid var(--border);
+      background: var(--off-white); font-family: var(--font-bn); font-size: 11px;
+      color: var(--text-mid); cursor: pointer; transition: all 0.2s;
+    }
+    .select-action-btn:hover { border-color: var(--teal); color: var(--teal); }
+    .select-action-btn.active { background: var(--teal-pale); border-color: var(--teal); color: var(--teal); font-weight: 600; }
+
+    /* Info Box */
+    .info-box {
+      display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px;
+      border-radius: var(--radius-sm); background: var(--teal-xpale);
+      border: 1px solid rgba(27,107,90,0.12); margin-top: 16px;
+    }
+    .info-text { font-family: var(--font-bn); font-size: 12.5px; color: var(--text-mid); line-height: 1.5; }
+
+    /* Buttons */
+    .btn-group { display: flex; gap: 10px; margin-top: 20px; }
+    .btn-action {
+      display: flex; align-items: center; gap: 8px; padding: 12px 24px;
+      border-radius: var(--radius-sm); border: none; cursor: pointer;
+      font-family: var(--font-bn); font-size: 14px; font-weight: 700;
+      transition: all 0.2s;
+    }
+    .btn-action.primary {
+      background: var(--teal); color: white;
+      box-shadow: 0 3px 12px rgba(27,107,90,0.3);
+    }
+    .btn-action.primary:hover { background: var(--teal-hover); transform: translateY(-1px); }
+    .btn-action.secondary {
+      background: var(--off-white); color: var(--text-mid);
+      border: 1.5px solid var(--border);
+    }
+    .btn-action.secondary:hover { background: var(--card-bg); border-color: var(--text-light); }
+
+    /* Download History */
+    .history-item {
+      display: flex; align-items: center; gap: 14px; padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-icon {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .history-info { flex: 1; min-width: 0; }
+    .history-title { font-family: var(--font-bn); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .history-meta { font-family: var(--font-en); font-size: 11px; color: var(--text-light); margin-top: 3px; }
+    .history-status {
+      padding: 4px 10px; border-radius: 20px; font-family: var(--font-en);
+      font-size: 10.5px; font-weight: 600; flex-shrink: 0;
+    }
+    .status-ready { background: #dcfce7; color: #16a34a; }
+    .status-pending { background: #fef3c7; color: #D97706; }
+    .status-expired { background: #fee2e2; color: #dc2626; }
+    .history-download {
+      padding: 6px 12px; border-radius: 8px; border: none; cursor: pointer;
+      font-family: var(--font-bn); font-size: 11px; font-weight: 600;
+      background: var(--teal); color: white; transition: all 0.2s;
+    }
+    .history-download:hover { background: var(--teal-hover); }
+    .history-download:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Size Estimate */
+    .size-estimate {
+      display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+      border-radius: var(--radius-sm); background: var(--off-white);
+      border: 1px solid var(--border-light); margin-top: 16px;
+    }
+    .size-bar { flex: 1; height: 8px; background: var(--border-light); border-radius: 4px; overflow: hidden; }
+    .size-fill { height: 100%; background: var(--teal); border-radius: 4px; transition: width 0.5s ease; }
+    .size-text { font-family: var(--font-en); font-size: 12px; color: var(--text-mid); font-weight: 600; }
+
+    /* Responsive */
+    @media(max-width:900px) {
+      .sidebar-left { display: none; }
+      .main-content { margin-left: 0; padding: 20px 16px 60px; }
+    }
+    @media(max-width:600px) {
+      .navbar { padding: 0 10px; }
+      .nav-search { display: none; }
+      .nav-center { display: none; }
+      .nav-sahajjo span:last-child { display: none; }
+      .category-grid { grid-template-columns: 1fr; }
+      .btn-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <nav class="navbar">
+    <a href="newsfeed.html" class="nav-logo">
+      <div class="nav-logo-badge"><span>জ</span></div>
+      <span class="nav-wordmark">Jolshaa</span>
+    </a>
+    <div class="nav-search">
+      <svg class="nav-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" placeholder="খুঁজুন... / Search..." aria-label="Search"
+        onkeydown="if(event.key==='Enter'&&this.value.trim())window.location='search.html'"/>
+    </div>
+    <div class="nav-center">
+      <button class="nav-icon-btn" onclick="window.location='newsfeed.html'" title="হোম"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V21a1 1 0 01-1 1H5a1 1 0 01-1-1z"/><path d="M9 22V12h6v10"/></svg></button>
+      <button class="nav-icon-btn" onclick="window.location='groups.html'" title="গ্রুপ"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="7" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M1 21c0-4 3.6-7 8-7s8 3 8 7"/><path d="M19 21c0-2.5-1.5-4.5-4-5.5"/></svg></button>
+      <button class="nav-icon-btn" onclick="window.location='watch.html'" title="ওয়াচ / Watch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="5" width="20" height="15" rx="3"/><polygon points="10 9 16 12 10 15" fill="currentColor" opacity="0.7" stroke="none"/></svg></button>
+      <button class="nav-icon-btn" onclick="window.location='marketplace.html'" title="বাজার"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg></button>
+      <button class="nav-icon-btn" onclick="window.location='messenger.html'" title="বার্তা"><div class="nav-badge">5</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></button>
+      <button class="nav-icon-btn" onclick="window.location='notifications.html'" title="নোটিফিকেশন"><div class="nav-badge">3</div><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></button>
+    </div>
+    <button class="nav-sahajjo" onclick="window.location='sahajjo.html'">
+      <div class="nav-sahajjo-dot"></div>
+      <span>সাহাজ্য</span>
+    </button>
+    <div class="nav-avatar" onclick="window.location='profile.html'" title="প্রোফাইল">ম</div>
+  </nav>
+
+  <div class="page-body">
+
+    <!-- ═══════════════════ LEFT SIDEBAR ═══════════════════ -->
+    <aside class="sidebar-left" aria-label="Settings navigation">
+
+      <div class="sb-hdr">
+        <div class="sb-hdr-icon">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        </div>
+        <div>
+          <div class="sb-title-bn">সেটিংস</div>
+          <div class="sb-title-en">Settings</div>
+        </div>
+      </div>
+
+      <!-- User mini card -->
+      <div class="sb-user-card">
+        <div class="suc-av">ম</div>
+        <div>
+          <div class="suc-name">মন্টু মিয়া</div>
+          <div class="suc-handle">@montu_mia · Jolshaa</div>
+        </div>
+      </div>
+
+      <!-- Main settings categories -->
+      <div class="sb-cat-section">
+        <div class="sb-cat-lbl">General</div>
+
+        <a href="settings.html" class="sb-cat-item" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--teal-pale))">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">সাধারণ</div>
+            <div class="sci-en">General</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a href="privacy-center.html" class="sb-cat-item" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">গোপনীয়তা</div>
+            <div class="sci-en">Privacy</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a href="security-audit.html" class="sb-cat-item" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,#fef9ec,#fde68a)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">নিরাপত্তা</div>
+            <div class="sci-en">Security</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a href="billing-payment.html" class="sb-cat-item" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,#fffbeb,#fde68a)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">বিলিং ও পেমেন্ট</div>
+            <div class="sci-en">Billing & Payment</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-cat-section">
+        <div class="sb-cat-lbl">Account</div>
+
+        <a href="deactivate-account.html" class="sb-cat-item" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,var(--danger-pale),#fca5a5)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2.2" stroke-linecap="round"><path d="M18.36 6.64A9 9 0 115.64 17.36"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">অ্যাকাউন্ট নিষ্ক্রিয়করণ</div>
+            <div class="sci-en">Deactivate Account</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+
+        <a href="download-your-data.html" class="sb-cat-item active" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--teal-pale))">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">ডেটা ডাউনলোড</div>
+            <div class="sci-en">Download Your Data</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+
+      <div class="sb-divider"></div>
+
+      <div class="sb-cat-section">
+        <div class="sb-cat-lbl">Help</div>
+
+        <a href="help-support.html" class="sb-cat-item" style="text-decoration:none">
+          <div class="sci-icon" style="background:linear-gradient(135deg,#f0f9ff,#bae6fd)">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="sci-text">
+            <div class="sci-bn">সাহায্য ও সহায়তা</div>
+            <div class="sci-en">Help & Support</div>
+          </div>
+          <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- ═══════════════════ MAIN CONTENT ═══════════════════ -->
+    <main class="main-content">
+
+      <!-- Breadcrumb -->
+      <div class="breadcrumb">
+        <a href="settings.html" class="bc-link">সেটিংস</a>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">ডেটা ডাউনলোড</span>
+      </div>
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="ph-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </div>
+        <div class="ph-title-bn">তোমার ডেটা ডাউনলোড করো</div>
+        <div class="ph-title-en">Download Your Data</div>
+        <div class="ph-desc">জলশা থেকে তোমার পোস্ট, ফটো, বার্তা এবং অন্যান্য ডেটা ডাউনলোড করো। ডাউনলোড লিংক তোমার ইমেইলে পাঠানো হবে।</div>
+      </div>
+
+      <!-- ═══ Format Selection ═══ -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-icon" style="background:var(--teal-pale)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <div class="card-title-bn">ফরম্যাট ও মান নির্বাচন</div>
+            <div class="card-title-en">Format & Quality Selection</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="select-group">
+            <label class="select-label-bn">ডেটা ফরম্যাট</label>
+            <label class="select-label-en">Data Format</label>
+            <select class="select-field" id="formatSelect" onchange="updateEstimate()">
+              <option value="html">HTML — ওয়েব ব্রাউজারে দেখার জন্য</option>
+              <option value="json">JSON — প্রোগ্রামিংয়ের জন্য</option>
+            </select>
+          </div>
+          <div class="select-group">
+            <label class="select-label-bn">মিডিয়া মান</label>
+            <label class="select-label-en">Media Quality</label>
+            <select class="select-field" id="qualitySelect" onchange="updateEstimate()">
+              <option value="original">মূল মান / Original Quality</option>
+              <option value="high">উচ্চ মান / High (720p)</option>
+              <option value="medium">মাঝারি / Medium (480p)</option>
+              <option value="low">কম / Low (360p)</option>
+            </select>
+          </div>
+          <div class="select-group">
+            <label class="select-label-bn">তারিখ পরিসীমা</label>
+            <label class="select-label-en">Date Range</label>
+            <select class="select-field" id="dateRangeSelect" onchange="updateEstimate()">
+              <option value="all">সব সময় / All Time</option>
+              <option value="last_month">গত মাস / Last Month</option>
+              <option value="last_3_months">গত ৩ মাস / Last 3 Months</option>
+              <option value="last_6_months">গত ৬ মাস / Last 6 Months</option>
+              <option value="last_year">গত বছর / Last Year</option>
+              <option value="custom">নির্দিষ্ট সময় / Custom Range</option>
+            </select>
+          </div>
+
+          <div class="size-estimate">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="M16 12l-4-4-4 4"/><path d="M12 16V8"/></svg>
+            <div style="flex:1">
+              <div style="font-family:var(--font-bn);font-size:12px;color:var(--text-mid)">আনুমানিক সাইজ</div>
+              <div class="size-bar"><div class="size-fill" id="sizeFill" style="width:35%"></div></div>
+            </div>
+            <div class="size-text" id="sizeText">~২.৪ GB</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Category Selection ═══ -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-icon" style="background:#ede9fe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <div>
+            <div class="card-title-bn">ডেটা ক্যাটাগরি বাছাই</div>
+            <div class="card-title-en">Select Data Categories</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="select-actions">
+            <button class="select-action-btn active" onclick="selectAll(this)">সব নির্বাচন / Select All</button>
+            <button class="select-action-btn" onclick="deselectAll(this)">সব বাদ দাও / Deselect All</button>
+          </div>
+
+          <div class="category-grid" id="categoryGrid">
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,var(--teal-pale),#d1ebe3)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">পোস্ট</div>
+                <div class="cat-desc">Posts</div>
+                <div class="cat-count">২৩৪ টি</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">ফটো</div>
+                <div class="cat-desc">Photos</div>
+                <div class="cat-count">১,৫৬৭ টি</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#fff1f2,#fecdd3)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">ভিডিও</div>
+                <div class="cat-desc">Videos</div>
+                <div class="cat-count">৮৯ টি</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#fef3c7,#fde68a)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">বার্তা</div>
+                <div class="cat-desc">Messages</div>
+                <div class="cat-count">৩,৪৫৬ টি</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#e0f2fe,#bae6fd)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">বন্ধু</div>
+                <div class="cat-desc">Friends</div>
+                <div class="cat-count">৪৫৬ জন</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#fdf2f8,#fce7f3)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ec4899" stroke-width="2.2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">পছন্দ</div>
+                <div class="cat-desc">Likes</div>
+                <div class="cat-count">১,২৩৪ টি</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">কমেন্ট</div>
+                <div class="cat-desc">Comments</div>
+                <div class="cat-count">৫,৬৭৮ টি</div>
+              </div>
+            </div>
+
+            <div class="cat-item selected" onclick="toggleCategory(this)">
+              <div class="cat-checkbox"></div>
+              <div class="cat-icon" style="background:linear-gradient(135deg,#fef3c7,#fed7aa)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="cat-info">
+                <div class="cat-name">অ্যাক্টিভিটি</div>
+                <div class="cat-desc">Activity Log</div>
+                <div class="cat-count">৮,৯০১ টি</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <div class="info-text">ডাউনলোড তৈরি হতে ১-৩ দিন সময় লাগতে পারে। ডাউনলোড রেডি হলে তোমার ইমেইলে একটি লিংক পাঠানো হবে।</div>
+          </div>
+
+          <div class="btn-group">
+            <button class="btn-action primary" onclick="requestDownload()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              ডাউনলোড অনুরোধ করো
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Download History ═══ -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-icon" style="background:#fef3c7">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="card-title-bn">আগের ডাউনলোড</div>
+            <div class="card-title-en">Previous Downloads</div>
+          </div>
+        </div>
+        <div class="card-body" id="historyList">
+          <div class="history-item">
+            <div class="history-icon" style="background:var(--teal-pale)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </div>
+            <div class="history-info">
+              <div class="history-title">সম্পূর্ণ ডেটা সেট / Full Data Set</div>
+              <div class="history-meta">HTML · সব ক্যাটাগরি · ২.১ GB · Jan 15, 2026</div>
+            </div>
+            <span class="history-status status-ready">রেডি / Ready</span>
+            <button class="history-download" onclick="showToast('ডাউনলোড শুরু হচ্ছে...')">ডাউনলোড</button>
+          </div>
+          <div class="history-item">
+            <div class="history-icon" style="background:#fef3c7">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="history-info">
+              <div class="history-title">শুধু ফটো / Photos Only</div>
+              <div class="history-meta">JSON · ফটো ক্যাটাগরি · Dec 20, 2025</div>
+            </div>
+            <span class="history-status status-pending">প্রসেসিং</span>
+            <button class="history-download" disabled>অপেক্ষা</button>
+          </div>
+          <div class="history-item">
+            <div class="history-icon" style="background:#fee2e2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+            <div class="history-info">
+              <div class="history-title">বার্তা সেট / Messages</div>
+              <div class="history-meta">HTML · বার্তা ক্যাটাগরি · Nov 5, 2025</div>
+            </div>
+            <span class="history-status status-expired">মেয়াদ শেষ</span>
+            <button class="history-download" disabled>মেয়াদ শেষ</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" style="position:fixed;bottom:24px;right:24px;z-index:2000"></div>
+
+<script>
+  var selectedCount = 8;
+  var totalCount = 8;
+
+  function toggleCategory(el) {
+    el.classList.toggle('selected');
+    selectedCount = document.querySelectorAll('.cat-item.selected').length;
+    updateSelectAllBtn();
+    updateEstimate();
+  }
+
+  function selectAll(btn) {
+    document.querySelectorAll('.cat-item').forEach(function(c) { c.classList.add('selected'); });
+    selectedCount = totalCount;
+    updateSelectAllBtn();
+    updateEstimate();
+  }
+
+  function deselectAll(btn) {
+    document.querySelectorAll('.cat-item').forEach(function(c) { c.classList.remove('selected'); });
+    selectedCount = 0;
+    updateSelectAllBtn();
+    updateEstimate();
+  }
+
+  function updateSelectAllBtn() {
+    var btns = document.querySelectorAll('.select-action-btn');
+    if (selectedCount === totalCount) {
+      btns[0].classList.add('active');
+      btns[1].classList.remove('active');
+    } else {
+      btns[0].classList.remove('active');
+    }
+  }
+
+  function updateEstimate() {
+    var quality = document.getElementById('qualitySelect').value;
+    var sizeMap = { original: 2.4, high: 1.8, medium: 1.2, low: 0.6 };
+    var baseSize = sizeMap[quality] || 2.4;
+    var size = (baseSize * selectedCount / totalCount).toFixed(1);
+    document.getElementById('sizeText').textContent = '~' + size + ' GB';
+    document.getElementById('sizeFill').style.width = (selectedCount / totalCount * 100) + '%';
+  }
+
+  function requestDownload() {
+    if (selectedCount === 0) {
+      showToast('অন্তত একটি ক্যাটাগরি নির্বাচন করো');
+      return;
+    }
+    showToast('ডাউনলোড অনুরোধ জমা হয়েছে! ইমেইল চেক করো।');
+    
+    var historyList = document.getElementById('historyList');
+    var newItem = document.createElement('div');
+    newItem.className = 'history-item';
+    newItem.style.opacity = '0';
+    newItem.innerHTML = '<div class="history-icon" style="background:#fef3c7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="history-info"><div class="history-title">নতুন অনুরোধ / New Request</div><div class="history-meta">তৈরি হচ্ছে... · Just now</div></div><span class="history-status status-pending">প্রসেসিং</span><button class="history-download" disabled>অপেক্ষা</button>';
+    historyList.insertBefore(newItem, historyList.firstChild);
+    setTimeout(function() { newItem.style.transition = 'opacity 0.3s'; newItem.style.opacity = '1'; }, 50);
+  }
+
+  function showToast(msg) {
+    var t = document.createElement('div');
+    t.style.cssText = 'display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:10px;background:#1a1a1a;color:white;font-family:var(--font-bn);font-size:13px;box-shadow:0 8px 30px rgba(0,0,0,0.2);animation:toastIn 0.3s ease';
+    t.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>' + msg;
+    document.getElementById('toastContainer').appendChild(t);
+    setTimeout(function() { t.remove(); }, 3000);
+  }
+</script>
+
+<script>
+(function(){
+  var t = localStorage.getItem('jolshaa-theme');
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
+
+</body>
+</html>

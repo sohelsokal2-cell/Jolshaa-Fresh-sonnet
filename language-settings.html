@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ভাষা সেটিংস — Jolshaa</title>
+<link rel="stylesheet" href="variables.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-lg: 0 4px 20px rgba(0,0,0,0.10);
+}
+
+[data-theme="dark"] {
+  --text-dark: #e8e8e8;
+  --text-mid: #b0b0b0;
+  --text-light: #777;
+  --text-xlight: #555;
+  --card-bg: #1e1e1e;
+  --off-white: #121212;
+  --border: #2a2a2a;
+  --border-light: #222;
+  --teal-pale: #1a3a32;
+  --teal-xpale: #142c24;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+  --shadow-md: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font-bn);
+  background: var(--off-white);
+  color: var(--text-dark);
+  min-height: 100vh;
+}
+
+/* Layout */
+.page-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 24px;
+  padding: 24px 20px;
+}
+
+@media (max-width: 900px) {
+  .page-layout { grid-template-columns: 1fr; }
+  .sidebar-left { display: none; }
+}
+
+/* Sidebar */
+.sidebar-left {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 18px 14px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+
+.sb-hdr { display: flex; align-items: center; gap: 10px; padding: 2px 6px 16px; }
+.sb-hdr-icon { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(135deg,var(--teal),var(--teal-light)); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sb-title-bn { font-family: var(--font-bn); font-size: 20px; font-weight: 700; color: var(--text-dark); }
+.sb-title-en { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+.sb-user-card { display: flex; align-items: center; gap: 10px; padding: 11px 12px; margin: 0 2px 14px; border-radius: var(--radius-md); background: linear-gradient(135deg,var(--teal-xpale),var(--teal-pale)); border: 1.5px solid rgba(27,107,90,0.12); }
+.suc-av { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#4ECDC4,var(--teal)); display: flex; align-items: center; justify-content: center; font-family: var(--font-bn); font-size: 16px; font-weight: 700; color: white; border: 2px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.12); flex-shrink: 0; }
+.suc-name { font-family: var(--font-bn); font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.suc-handle { font-family: var(--font-en); font-size: 10px; color: var(--text-light); margin-top: 1px; }
+.sb-cat-section { margin-bottom: 6px; }
+.sb-cat-lbl { font-family: var(--font-en); font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-xlight); padding: 6px 8px 4px; }
+.sb-cat-item { display: flex; align-items: center; gap: 11px; padding: 10px 10px; border-radius: 12px; border: none; background: transparent; cursor: pointer; transition: all 0.18s; text-align: left; width: 100%; position: relative; margin-bottom: 2px; }
+.sb-cat-item:hover { background: var(--off-white); }
+.sb-cat-item.active { background: var(--teal-xpale); border-left: 3px solid var(--teal); padding-left: 7px; }
+.sci-icon { width: 36px; height: 36px; border-radius: 11px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: transform 0.18s; }
+.sb-cat-item:hover .sci-icon { transform: scale(1.06); }
+.sci-text { flex: 1; min-width: 0; }
+.sci-bn { font-family: var(--font-bn); font-size: 13px; font-weight: 500; color: var(--text-dark); line-height: 1.2; }
+.sb-cat-item.active .sci-bn { color: var(--teal); font-weight: 700; }
+.sci-en { font-family: var(--font-en); font-size: 9.5px; color: var(--text-light); margin-top: 1px; }
+.sci-arrow { color: var(--text-xlight); transition: transform 0.18s; }
+.sb-cat-item.active .sci-arrow { color: var(--teal); transform: translateX(2px); }
+.sb-cat-item:hover .sci-arrow { color: var(--text-light); }
+.sb-divider { height: 1px; background: var(--border-light); margin: 10px 4px; }
+
+/* Main Content */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Page Header */
+.page-header {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+.page-header h1 {
+  font-family: var(--font-bn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+.page-header .subtitle {
+  font-family: var(--font-en);
+  font-size: 13px;
+  color: var(--text-light);
+}
+.page-header .header-icon {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--teal-xpale), var(--teal-pale));
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Settings Cards */
+.settings-card {
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+}
+.card-label {
+  font-family: var(--font-en);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-xlight);
+  margin-bottom: 14px;
+}
+.card-title-bn {
+  font-family: var(--font-bn);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+.card-title-en {
+  font-family: var(--font-en);
+  font-size: 11.5px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+
+/* Language Options */
+.lang-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 560px) {
+  .lang-options { grid-template-columns: 1fr; }
+}
+.lang-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s;
+  position: relative;
+}
+.lang-option:hover {
+  border-color: var(--teal-light);
+  background: var(--teal-xpale);
+}
+.lang-option.selected {
+  border-color: var(--teal);
+  background: var(--teal-xpale);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+.lang-flag {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  background: var(--off-white);
+  flex-shrink: 0;
+}
+.lang-option.selected .lang-flag {
+  background: var(--teal-pale);
+}
+.lang-info { flex: 1; min-width: 0; }
+.lang-name-bn {
+  font-family: var(--font-bn);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+.lang-name-en {
+  font-family: var(--font-en);
+  font-size: 10.5px;
+  color: var(--text-light);
+  margin-top: 1px;
+}
+.lang-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+.lang-option.selected .lang-radio {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+.lang-option.selected .lang-radio::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+.lang-badge {
+  font-family: var(--font-en);
+  font-size: 8.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--teal-pale);
+  color: var(--teal);
+}
+.lang-badge.rtl-badge {
+  background: #fef3c7;
+  color: var(--amber);
+}
+
+/* Toggle Row */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.toggle-row:last-child { border-bottom: none; }
+.toggle-info { flex: 1; margin-right: 16px; }
+.toggle-bn {
+  font-family: var(--font-bn);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.3;
+}
+.toggle-en {
+  font-family: var(--font-en);
+  font-size: 11.5px;
+  color: var(--text-light);
+  margin-top: 2px;
+}
+.toggle-desc {
+  font-family: var(--font-en);
+  font-size: 11px;
+  color: var(--text-xlight);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--border);
+  border-radius: 26px;
+  transition: all 0.22s;
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  top: 3px;
+  left: 3px;
+  transition: all 0.22s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--teal);
+}
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(20px);
+}
+
+/* Keyboard Tags */
+.keyboard-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.kb-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-bn);
+  font-size: 12.5px;
+  color: var(--text-mid);
+}
+.kb-tag:hover { border-color: var(--teal-light); background: var(--teal-xpale); }
+.kb-tag.active {
+  border-color: var(--teal);
+  background: var(--teal-pale);
+  color: var(--teal);
+  font-weight: 600;
+}
+.kb-check {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+}
+.kb-tag.active .kb-check {
+  border-color: var(--teal);
+  background: var(--teal);
+}
+.kb-tag.active .kb-check::after {
+  content: '✓';
+  font-size: 9px;
+  color: white;
+  font-weight: 700;
+}
+
+/* Format Preview */
+.format-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 560px) {
+  .format-grid { grid-template-columns: 1fr; }
+}
+.format-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: var(--off-white);
+}
+.format-label {
+  font-family: var(--font-en);
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-xlight);
+  margin-bottom: 8px;
+}
+.format-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.format-opt {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--card-bg);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-family: var(--font-en);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-mid);
+}
+.format-opt:hover { border-color: var(--teal-light); }
+.format-opt.active {
+  border-color: var(--teal);
+  background: var(--teal-pale);
+  color: var(--teal);
+  font-weight: 600;
+}
+.format-preview-box {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--teal-xpale);
+  font-family: var(--font-en);
+  font-size: 13px;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* Language Preview Card */
+.preview-card {
+  background: var(--off-white);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  margin-top: 12px;
+}
+.preview-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.preview-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.preview-title {
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+}
+.preview-body {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  border: 1px solid var(--border-light);
+}
+.preview-nav {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+.preview-nav-item {
+  font-family: var(--font-bn);
+  font-size: 13px;
+  color: var(--text-light);
+  cursor: default;
+}
+.preview-nav-item.active {
+  color: var(--teal);
+  font-weight: 700;
+  border-bottom: 2px solid var(--teal);
+  padding-bottom: 8px;
+  margin-bottom: -10px;
+}
+.preview-post {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--off-white);
+  margin-bottom: 10px;
+}
+.preview-post-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.preview-post-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4ECDC4, var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: white;
+  font-weight: 700;
+}
+.preview-post-name {
+  font-family: var(--font-bn);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+.preview-post-time {
+  font-family: var(--font-en);
+  font-size: 10px;
+  color: var(--text-xlight);
+}
+.preview-post-text {
+  font-family: var(--font-bn);
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+.preview-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-light);
+}
+.preview-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-bn);
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+/* RTL Notice */
+.rtl-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: #fef9ee;
+  border: 1px solid #fde68a;
+  margin-top: 16px;
+}
+[data-theme="dark"] .rtl-notice {
+  background: #2a2206;
+  border-color: #5c4d00;
+}
+.rtl-notice-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #fef3c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+[data-theme="dark"] .rtl-notice-icon {
+  background: #3d3100;
+}
+.rtl-notice-text {
+  font-family: var(--font-bn);
+  font-size: 12.5px;
+  color: var(--text-mid);
+  line-height: 1.5;
+}
+.rtl-notice-text strong {
+  color: var(--amber);
+}
+
+/* Save Bar */
+.save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 28px;
+  background: var(--card-bg);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  position: sticky;
+  bottom: 20px;
+  z-index: 10;
+}
+.save-info {
+  font-family: var(--font-bn);
+  font-size: 13px;
+  color: var(--text-light);
+}
+.save-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, var(--teal), var(--teal-light));
+  color: white;
+  font-family: var(--font-bn);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(27,107,90,0.3);
+}
+.save-btn:hover {
+  background: linear-gradient(135deg, var(--teal-hover), var(--teal));
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(27,107,90,0.4);
+}
+.save-btn:active { transform: translateY(0); }
+.reset-btn {
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  color: var(--text-mid);
+  font-family: var(--font-bn);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.reset-btn:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+  background: #fef2f2;
+}
+[data-theme="dark"] .reset-btn:hover {
+  background: #2a1212;
+}
+</style>
+</head>
+<body>
+
+<div class="page-layout">
+
+<!-- Sidebar -->
+<aside class="sidebar-left" aria-label="Language Settings navigation">
+  <div class="sb-hdr">
+    <div class="sb-hdr-icon">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+    </div>
+    <div>
+      <div class="sb-title-bn">ভাষা</div>
+      <div class="sb-title-en">Language</div>
+    </div>
+  </div>
+  <div class="sb-user-card">
+    <div class="suc-av">ম</div>
+    <div>
+      <div class="suc-name">মন্টু মিয়া</div>
+      <div class="suc-handle">@montu_mia · Jolshaa</div>
+    </div>
+  </div>
+  <div class="sb-cat-section">
+    <div class="sb-cat-lbl">Language Settings</div>
+    <a href="language-settings.html" class="sb-cat-item active" style="text-decoration:none">
+      <div class="sci-icon" style="background:linear-gradient(135deg,#f0fdf4,#bbf7d0)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div class="sci-text"><div class="sci-bn">ভাষা সেটিংস</div><div class="sci-en">Language Settings</div></div>
+      <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+  </div>
+  <div class="sb-divider"></div>
+  <div class="sb-cat-section">
+    <div class="sb-cat-lbl">Quick Links</div>
+    <a href="settings.html" class="sb-cat-item" style="text-decoration:none">
+      <div class="sci-icon" style="background:linear-gradient(135deg,var(--teal-xpale),var(--teal-pale))"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+      <div class="sci-text"><div class="sci-bn">সেটিংস</div><div class="sci-en">Settings</div></div>
+      <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+    <a href="privacy-center.html" class="sb-cat-item" style="text-decoration:none">
+      <div class="sci-icon" style="background:linear-gradient(135deg,#ede9fe,#ddd6fe)"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="sci-text"><div class="sci-bn">গোপনীয়তা</div><div class="sci-en">Privacy</div></div>
+      <svg class="sci-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 18l6-6-6-6"/></svg>
+    </a>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="main-content">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="header-icon">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+    </div>
+    <h1>ভাষা সেটিংস / Language Settings</h1>
+    <div class="subtitle">আপনার Jolshaa ভাষা এবং অনুবাদ পছন্দ পরিচালনা করুন</div>
+  </div>
+
+  <!-- Primary Language Selector -->
+  <div class="settings-card">
+    <div class="card-label">Primary Language</div>
+    <div class="card-title-bn">প্রাথমিক ভাষা নির্বাচন করুন</div>
+    <div class="card-title-en">Choose your primary language for Jolshaa interface</div>
+
+    <div class="lang-options" id="langOptions">
+      <button class="lang-option selected" data-lang="bn" onclick="selectLang(this)">
+        <div class="lang-flag">🇧🇩</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">বাংলা</div>
+          <div class="lang-name-en">Bengali</div>
+        </div>
+        <div class="lang-badge">Default</div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="en" onclick="selectLang(this)">
+        <div class="lang-flag">🇬🇧</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">ইংরেজি</div>
+          <div class="lang-name-en">English</div>
+        </div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="hi" onclick="selectLang(this)">
+        <div class="lang-flag">🇮🇳</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">হিন্দি</div>
+          <div class="lang-name-en">Hindi</div>
+        </div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="ur" onclick="selectLang(this)">
+        <div class="lang-flag">🇵🇰</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">উর্দু</div>
+          <div class="lang-name-en">Urdu</div>
+        </div>
+        <div class="lang-badge rtl-badge">RTL</div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="ar" onclick="selectLang(this)">
+        <div class="lang-flag">🇸🇦</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">আরবি</div>
+          <div class="lang-name-en">Arabic</div>
+        </div>
+        <div class="lang-badge rtl-badge">RTL</div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="ta" onclick="selectLang(this)">
+        <div class="lang-flag">🇱🇰</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">তামিল</div>
+          <div class="lang-name-en">Tamil</div>
+        </div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="ne" onclick="selectLang(this)">
+        <div class="lang-flag">🇳🇵</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">নেপালি</div>
+          <div class="lang-name-en">Nepali</div>
+        </div>
+        <div class="lang-radio"></div>
+      </button>
+      <button class="lang-option" data-lang="mra" onclick="selectLang(this)">
+        <div class="lang-flag">🇲🇲</div>
+        <div class="lang-info">
+          <div class="lang-name-bn">মারমা</div>
+          <div class="lang-name-en">Marma</div>
+        </div>
+        <div class="lang-radio"></div>
+      </button>
+    </div>
+
+    <div class="rtl-notice" id="rtlNotice" style="display:none;">
+      <div class="rtl-notice-icon">⚠️</div>
+      <div class="rtl-notice-text">
+        <strong>RTL সাপোর্ট / RTL Support:</strong> এই ভাষার জন্য Jolshaa ইন্টারফেস ডান-থেকে-বাম (Right-to-Left) দিশায় প্রদর্শিত হবে। কিছু UI উপাদান স্বয়ংক্রিয়ভাবে সাজানো হবে।
+      </div>
+    </div>
+  </div>
+
+  <!-- Display Language & Translation -->
+  <div class="settings-card">
+    <div class="card-label">Translation Settings</div>
+    <div class="card-title-bn">ভাষা ও অনুবাদ পছন্দ</div>
+    <div class="card-title-en">Control how content is translated and displayed</div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-bn">স্বয়ংক্রিয় অনুবাদ / Auto-Translate Posts</div>
+        <div class="toggle-en">Automatically translate posts from other languages</div>
+        <div class="toggle-desc">When enabled, posts in other languages will be auto-translated to your primary language</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" checked id="autoTranslate"/>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-bn">অনুবাদ প্রস্তাব / Suggest Translation</div>
+        <div class="toggle-en">Show "Suggest Translation" button on posts</div>
+        <div class="toggle-desc">Allow community members to contribute better translations for posts</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" checked id="suggestTrans"/>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <div class="toggle-info">
+        <div class="toggle-bn">মূল ভাষায় দেখান / Show Original Language</div>
+        <div class="toggle-en">Display original text alongside translation</div>
+        <div class="toggle-desc">Shows the original language text below the translated version</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="showOriginal"/>
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Keyboard Input Languages -->
+  <div class="settings-card">
+    <div class="card-label">Keyboard Input</div>
+    <div class="card-title-bn">কীবোর্ড ইনপুট ভাষা</div>
+    <div class="card-title-en">Select which keyboard input languages to enable (multi-select)</div>
+
+    <div class="keyboard-tags" id="kbTags">
+      <button class="kb-tag active" onclick="toggleKb(this)"><div class="kb-check"></div>বাংলা / Bengali</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>English</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>হিন্দি / Hindi</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>উর্দু / Urdu</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>العربية / Arabic</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>তামিল / Tamil</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>English ( Phonetic )</button>
+      <button class="kb-tag" onclick="toggleKb(this)"><div class="kb-check"></div>বাংলা ( ইনস্ক্রিপ্ট )</button>
+    </div>
+  </div>
+
+  <!-- Date & Time Format -->
+  <div class="settings-card">
+    <div class="card-label">Date & Time Format</div>
+    <div class="card-title-bn">তারিখ ও সময় ফরম্যাট</div>
+    <div class="card-title-en">Choose how dates and times appear across Jolshaa</div>
+
+    <div class="format-grid">
+      <div class="format-item">
+        <div class="format-label">Date Format / তারিখ ফরম্যাট</div>
+        <div class="format-options" id="dateFormatOpts">
+          <button class="format-opt active" onclick="selectFormat(this,'date')">DD/MM/YYYY</button>
+          <button class="format-opt" onclick="selectFormat(this,'date')">MM/DD/YYYY</button>
+          <button class="format-opt" onclick="selectFormat(this,'date')">YYYY-MM-DD</button>
+          <button class="format-opt" onclick="selectFormat(this,'date')">DD.MM.YYYY</button>
+        </div>
+        <div class="format-preview-box" id="datePreview">04/08/2026</div>
+      </div>
+
+      <div class="format-item">
+        <div class="format-label">Time Format / সময় ফরম্যাট</div>
+        <div class="format-options" id="timeFormatOpts">
+          <button class="format-opt active" onclick="selectFormat(this,'time')">12-hour</button>
+          <button class="format-opt" onclick="selectFormat(this,'time')">24-hour</button>
+        </div>
+        <div class="format-preview-box" id="timePreview">2:30 PM</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Number Format -->
+  <div class="settings-card">
+    <div class="card-label">Number Format</div>
+    <div class="card-title-bn">সংখ্যা ফরম্যাট</div>
+    <div class="card-title-en">How numbers, currency, and percentages are displayed</div>
+
+    <div class="format-grid">
+      <div class="format-item">
+        <div class="format-label">Number Style / সংখ্যা শৈলী</div>
+        <div class="format-options" id="numFormatOpts">
+          <button class="format-opt active" onclick="selectFormat(this,'num')">1,000.00</button>
+          <button class="format-opt" onclick="selectFormat(this,'num')">1.000,00</button>
+          <button class="format-opt" onclick="selectFormat(this,'num')">1 000,00</button>
+        </div>
+        <div class="format-preview-box" id="numPreview">1,234,567.89</div>
+      </div>
+
+      <div class="format-item">
+        <div class="format-label">Currency / মুদ্রা</div>
+        <div class="format-options" id="currFormatOpts">
+          <button class="format-opt active" onclick="selectFormat(this,'curr')">৳ 1,000</button>
+          <button class="format-opt" onclick="selectFormat(this,'curr')">BDT 1,000</button>
+          <button class="format-opt" onclick="selectFormat(this,'curr')">$1,000</button>
+        </div>
+        <div class="format-preview-box" id="currPreview">৳ 12,500.00</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Language Preview -->
+  <div class="settings-card">
+    <div class="card-label">Live Preview</div>
+    <div class="card-title-bn">ভাষা পূর্বরূপ</div>
+    <div class="card-title-en">See how Jolshaa will look with your selected language</div>
+
+    <div class="preview-card">
+      <div class="preview-header">
+        <div class="preview-dot"></div>
+        <div class="preview-title">UI Preview / ইন্টারফেস পূর্বরূপ</div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-nav" id="previewNav">
+          <span class="preview-nav-item active">হোম</span>
+          <span class="preview-nav-item">বন্ধু</span>
+          <span class="preview-nav-item">বার্তা</span>
+          <span class="preview-nav-item">নোটিফিকেশন</span>
+        </div>
+        <div class="preview-post">
+          <div class="preview-post-user">
+            <div class="preview-post-avatar">র</div>
+            <div>
+              <div class="preview-post-name" id="previewUserName">রহিম ভাই</div>
+              <div class="preview-post-time" id="previewTime">আজ ২:৩০ PM</div>
+            </div>
+          </div>
+          <div class="preview-post-text" id="previewPostText">আজ চট্টগ্রামে অসাধারণ আবহাওয়া! সবাইকে জোলশায় আসতে বলুন। 🌤️</div>
+          <div class="preview-actions" id="previewActions">
+            <span class="preview-action">❤️ পছন্দ</span>
+            <span class="preview-action">💬 মন্তব্য</span>
+            <span class="preview-action">🔗 শেয়ার</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Bar -->
+  <div class="save-bar">
+    <div class="save-info" id="saveInfo">পরিবর্তনগুলো সংরক্ষণ করুন</div>
+    <div style="display:flex;gap:10px;">
+      <button class="reset-btn" onclick="resetSettings()">রিসেট</button>
+      <button class="save-btn" onclick="saveSettings()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg>
+        সংরক্ষণ করুন / Save
+      </button>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// Language Data
+var langData = {
+  bn: {
+    name: 'বাংলা',
+    preview: { nav: ['হোম','বন্ধু','বার্তা','নোটিফিকেশন'], user: 'রহিম ভাই', time: 'আজ ২:৩০ PM', post: 'আজ চট্টগ্রামে অসাধারণ আবহাওয়া! সবাইকে জোলশায় আসতে বলুন। 🌤️', actions: ['❤️ পছন্দ','💬 মন্তব্য','🔗 শেয়ার'] }
+  },
+  en: {
+    name: 'English',
+    preview: { nav: ['Home','Friends','Messages','Notifications'], user: 'Rahim Bhai', time: 'Today 2:30 PM', post: 'Amazing weather in Chittagong today! Tell everyone to join Jolshaa. 🌤️', actions: ['❤️ Like','💬 Comment','🔗 Share'] }
+  },
+  hi: {
+    name: 'हिन्दी',
+    preview: { nav: ['होम','दोस्त','संदेश','सूचनाएं'], user: 'रहीम भाई', time: 'आज 2:30 PM', post: 'आज चिट्टागंग में अद्भुत मौसम! सभी को जोलशा पर आने के लिए कहें। 🌤️', actions: ['❤️ पसंद','💬 टिप्पणी','🔗 साझा करें'] }
+  },
+  ur: {
+    name: '�র্দু',
+    preview: { nav: ['گھر','دوست','پیغامات','اطلاعات'], user: 'رحیم بھائی', time: 'آج 2:30 PM', post: 'آج چٹاگنگ میں شاندار موسم! سب کو جولشا میں آنے کو کہیں۔ 🌤️', actions: ['❤️ پسند','💬 تبصرہ','🔗 شیئر'] }
+  },
+  ar: {
+    name: 'العربية',
+    preview: { nav: ['الرئيسية','الأصدقاء','الرسائل','الإشعارات'], user: 'رحيم باي', time: 'اليوم 2:30 م', post: 'طقس رائع في تشيتاغونغ اليوم! أخبر الجميع بالانضمام إلى جولشا. 🌤️', actions: ['❤️ إعجاب','💬 تعليق','🔗 مشاركة'] }
+  },
+  ta: {
+    name: 'தமிழ்',
+    preview: { nav: ['முகப்பு','நண்பர்கள்','செய்திகள்','அறிவிப்புகள்'], user: 'ரஹீம் பாய்', time: 'இன்று 2:30 PM', post: 'இன்று சிட்டகாங்கில் அற்புதமான வானிலை! அனைவரையும் ஜோல்ஷாவில் இணையுங்கள். 🌤️', actions: ['❤️ விரும்பு','💬 கருத்து','🔗 பகிர்'] }
+  },
+  ne: {
+    name: 'नेपाली',
+    preview: { nav: ['होम','साथीहरू','सन्देश','सूचनाहरू'], user: 'रहीम भाई', time: 'आज 2:30 PM', post: 'आज चिट्टागङमा अद्भुत मौसम! सबैलाई जोल्शामा आउन भन्नुहोस्। 🌤️', actions: ['❤️ मन पराउनुहोस','💬 टिप्पणी','🔗 साझा गर्नुहोस'] }
+  },
+  mra: {
+    name: 'মারমা',
+    preview: { nav: ['হম','তৈনী','প্রতা','সূচনা'], user: 'রহিম বই', time: 'সেদি ২:৩০ PM', post: 'সেদি চিতাংন গৈ অসাধারণ আকাশ! সবাই গৈ জোলশায় আইতে গায়। 🌤️', actions: ['❤️ পছন্দ','💬 মতামত','🔗 শেয়ার'] }
+  }
+};
+
+var currentLang = 'bn';
+
+function selectLang(el) {
+  document.querySelectorAll('.lang-option').forEach(function(o){ o.classList.remove('selected'); });
+  el.classList.add('selected');
+  currentLang = el.dataset.lang;
+
+  // RTL notice
+  var rtlNotice = document.getElementById('rtlNotice');
+  if(currentLang === 'ar' || currentLang === 'ur') {
+    rtlNotice.style.display = 'flex';
+  } else {
+    rtlNotice.style.display = 'none';
+  }
+
+  // Update preview
+  var data = langData[currentLang];
+  if(data) {
+    var nav = document.getElementById('previewNav');
+    nav.innerHTML = '';
+    data.preview.nav.forEach(function(item,i){
+      var span = document.createElement('span');
+      span.className = 'preview-nav-item' + (i===0?' active':'');
+      span.textContent = item;
+      nav.appendChild(span);
+    });
+    document.getElementById('previewUserName').textContent = data.preview.user;
+    document.getElementById('previewTime').textContent = data.preview.time;
+    document.getElementById('previewPostText').textContent = data.preview.post;
+    var actionsEl = document.getElementById('previewActions');
+    actionsEl.innerHTML = '';
+    data.preview.actions.forEach(function(a){
+      var sp = document.createElement('span');
+      sp.className = 'preview-action';
+      sp.textContent = a;
+      actionsEl.appendChild(sp);
+    });
+  }
+}
+
+function toggleKb(el) {
+  el.classList.toggle('active');
+}
+
+function selectFormat(el, type) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('.format-opt').forEach(function(o){ o.classList.remove('active'); });
+  el.classList.add('active');
+
+  if(type === 'date') {
+    document.getElementById('datePreview').textContent = el.textContent === 'DD/MM/YYYY' ? '04/08/2026' : el.textContent === 'MM/DD/YYYY' ? '08/04/2026' : el.textContent === 'YYYY-MM-DD' ? '2026-08-04' : '04.08.2026';
+  } else if(type === 'time') {
+    document.getElementById('timePreview').textContent = el.textContent === '12-hour' ? '2:30 PM' : '14:30';
+  } else if(type === 'num') {
+    document.getElementById('numPreview').textContent = el.textContent === '1,000.00' ? '1,234,567.89' : el.textContent === '1.000,00' ? '1.234.567,89' : '1 234 567,89';
+  } else if(type === 'curr') {
+    document.getElementById('currPreview').textContent = el.textContent === '৳ 1,000' ? '৳ 12,500.00' : el.textContent === 'BDT 1,000' ? 'BDT 12,500.00' : '$12,500.00';
+  }
+}
+
+function saveSettings() {
+  var btn = document.querySelector('.save-btn');
+  btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> সংরক্ষিত! / Saved!';
+  btn.style.background = 'linear-gradient(135deg, #16a34a, #22c55e)';
+  setTimeout(function(){
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg> সংরক্ষণ করুন / Save';
+    btn.style.background = 'linear-gradient(135deg, var(--teal), var(--teal-light))';
+  }, 1800);
+}
+
+function resetSettings() {
+  // Reset language
+  document.querySelectorAll('.lang-option').forEach(function(o){ o.classList.remove('selected'); });
+  document.querySelector('[data-lang="bn"]').classList.add('selected');
+  selectLang(document.querySelector('[data-lang="bn"]'));
+
+  // Reset toggles
+  document.getElementById('autoTranslate').checked = true;
+  document.getElementById('suggestTrans').checked = true;
+  document.getElementById('showOriginal').checked = false;
+
+  // Reset keyboard tags
+  document.querySelectorAll('.kb-tag').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelector('.kb-tag').classList.add('active');
+
+  // Reset format
+  document.querySelectorAll('.format-opt').forEach(function(o){ o.classList.remove('active'); });
+  document.querySelectorAll('.format-opt:first-child').forEach(function(o){ o.classList.add('active'); });
+  document.getElementById('datePreview').textContent = '04/08/2026';
+  document.getElementById('timePreview').textContent = '2:30 PM';
+  document.getElementById('numPreview').textContent = '1,234,567.89';
+  document.getElementById('currPreview').textContent = '৳ 12,500.00';
+}
+</script>
+
+<script>
+(function(){
+  var t = localStorage.getItem('jolshaa-theme');
+  if(t === 'dark') document.documentElement.setAttribute('data-theme','dark');
+})();
+</script>
+</body>
+</html>
